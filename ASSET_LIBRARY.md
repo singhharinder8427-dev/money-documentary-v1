@@ -213,3 +213,12 @@ Reference notes: `graphics/codex-library/*.md`. Status for all rows: **IMPORTED*
 | Fund screen (waffle 10x10) | `props_dc.fund_screen(c, x, y, s, t, title, share, grid)` | nvidia-files-part2 ch5 | LOCKED |
 | Chip box (H200) | `props_dc.chip_box(c, x, y, s, rot, label_text)` | nvidia-files-part2 ch5 | LOCKED |
 | Question card | `props_dc.question_card(c, x, y, s, rot, n, line1, line2, u)` | nvidia-files-part2 ch5 | LOCKED |
+
+## The $15 Billion Bitcoin Seizure (29 Nov 2026)
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Chen Zhi | cast `chen` | short black swept-back hair (quiff), high forehead, narrow face, thin chin goatee + faint pencil moustache, charcoal suit, white shirt, navy tie, Prince crown chest badge (REAL; ref: VnExpress press photo; always tagged, "charged, not convicted") | LOCKED (29 Nov) |
+| Chin goatee | kit spec `goatee=True` | small chin goatee in hair colour, follows the head turn | LOCKED (29 Nov) |
+| Prince Group crown (rough) | `logos.prince_crown(c, x, y, h)`, `logos.prince` badge | maroon `#700E10` / gold `#B79561` / navy `#202F50` segments (sampled from the logo file; company site offline) | LOCKED (29 Nov) |
+| Bitcoin mining farm (real-colour night) | set `night/mining_farm` | one-point aisle between racks of silver miners with fans + blue LEDs, exhaust fans, roof strip lights, concrete floor (generic, like LuBian) | PENDING |
+| Prince Holding Group HQ, Phnom Penh (real-colour night) | set `night/prince_hq` | blue-glass cube, silver diagonal frame with planted terraces, finned left wing, dark base + lit lobby, rooftop PRINCE sign with the crown, rain trees, lamps (ref: NBC News photo Jan 2026) | PENDING |

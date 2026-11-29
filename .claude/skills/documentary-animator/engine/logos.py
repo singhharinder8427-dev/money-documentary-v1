@@ -3,11 +3,14 @@ never a traced copy. Used on signs, screens, props and as chest badges on charac
 Colours checked 24 Nov 2026 (videos/trillion-morning/sources.md):
   Anthropic  #141413 dark, #FAF9F5 ivory, #D97757 orange (Anthropic brand-guidelines file)
   OpenAI     black / white only (openai.com/brand: no added colours on the Blossom)
-  Nasdaq     #0092BC Nasdaq Blue (PMS 313 C, brand-guideline summary)"""
+  Nasdaq     #0092BC Nasdaq Blue (PMS 313 C, brand-guideline summary)
+  Prince Holding Group  crown: maroon #700E10, gold #B79561, navy #202F50; name grey #3D3E3C (colours sampled from the
+             logo file on Wikipedia, 29 Nov 2026 - the company site is offline; videos/bitcoin-seizure/sources.md)"""
 import math, skia
 from engine.kit import fp, ink
 
-BRAND = {'anthropic': ('#141413', '#FAF9F5', '#D97757'), 'openai': ('#000000', '#FFFFFF'), 'nasdaq': ('#0092BC', '#FFFFFF')}
+BRAND = {'anthropic': ('#141413', '#FAF9F5', '#D97757'), 'openai': ('#000000', '#FFFFFF'), 'nasdaq': ('#0092BC', '#FFFFFF'),
+         'prince': ('#700E10', '#B79561', '#202F50', '#3D3E3C')}
 
 def anthropic(c, x, y, r):
     """Dark roundel with a rough ivory 'A' + slash mark."""
@@ -34,13 +37,28 @@ def nasdaq(c, x, y, r):
     """Black roundel with the rough Nasdaq 'N' mark."""
     c.drawCircle(x, y, r, fp('#0B0D12')); nasdaq_n(c, x - r * .05, y, r * 1.1)
 
-MARKS = {'anthropic': anthropic, 'openai': openai, 'nasdaq': nasdaq}
+def prince_crown(c, x, y, h):
+    """Rough Prince Group crown (h = height, centred on x, y): three pointed segments - maroon left, gold centre, navy right."""
+    mr, gd, nv, _ = BRAND['prince']; w = h * 1.7; b = y + h * .45
+    for pts, col in (([(-.5, .45), (-.5, -.2), (-.17, .1), (-.17, .45)], mr),
+                     ([(-.17, .45), (-.17, .1), (0, -.55), (.17, .1), (.17, .45)], gd),
+                     ([(.17, .45), (.17, .1), (.5, -.2), (.5, .45)], nv)):
+        p = skia.Path(); p.moveTo(x + pts[0][0] * w, y + pts[0][1] * h)
+        for px, py in pts[1:]: p.lineTo(x + px * w, y + py * h)
+        p.close(); c.drawPath(p, fp(col))
+    c.drawRect(skia.Rect(x - w * .5, b - h * .12, x + w * .5, b), fp(gd))   # band under the crown
+
+def prince(c, x, y, r):
+    """Ivory roundel with the rough three-colour Prince crown."""
+    c.drawCircle(x, y, r, fp('#F4EFE2')); prince_crown(c, x, y + r * .05, r * .95)
+
+MARKS = {'anthropic': anthropic, 'openai': openai, 'nasdaq': nasdaq, 'prince': prince}
 
 def badge(c, name, x, y, r=15):
     """Chest badge: the company mark with a thin white rim (reads on dark jackets)."""
     c.drawCircle(x, y, r + 2.5, fp('#F4EFE2')); MARKS[name](c, x, y, r)
 
 if __name__ == '__main__':
-    s = skia.Surface(200, 60); cv = s.getCanvas()
+    s = skia.Surface(300, 60); cv = s.getCanvas()
     for i, n in enumerate(MARKS): badge(cv, n, 30 + i * 70, 30, 22)
     assert s.makeImageSnapshot().toarray()[..., 3].sum() > 0; print('logos self-check ok:', ', '.join(MARKS))

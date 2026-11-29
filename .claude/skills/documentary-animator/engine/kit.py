@@ -364,6 +364,10 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawPath(bp, fp(spec.get('beard_col', '#B9B9C0'))); c.drawPath(bp, ink(lw * .8))
         for k_ in (-2, -1, 0, 1, 2): c.drawLine(k_ * 24, 80, k_ * 26 + 3, 94, ink(lw * .4, (140, 140, 150)))
         c.restore()
+    if spec.get('goatee'):   # small chin goatee under the mouth (Chen Zhi, 29 Nov 2026); moves with the head turn
+        gx = face * 34; gp = skia.Path(); gp.moveTo(gx - 15, 62); gp.quadTo(gx, 58, gx + 15, 62)
+        gp.cubicTo(gx + 14, 74, gx + 7, 82, gx, 84); gp.cubicTo(gx - 7, 82, gx - 14, 74, gx - 15, 62); gp.close()
+        c.save(); c.clipPath(head, doAntiAlias=True); c.drawPath(gp, fp(spec.get('hair_col', '#1C1B22'))); c.drawPath(gp, ink(lw * .55)); c.restore()
     fx = face * 40; eyy = -6
     for ex0 in (-30, 30):
         ex = ex0 + fx; far = (face > 0 and ex0 > 0) or (face < 0 and ex0 < 0); sq = 1 - .3 * abs(face) if far else 1.0

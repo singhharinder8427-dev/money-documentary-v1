@@ -137,3 +137,14 @@ REAL.update({
 ARCHETYPES['trader2'] = dict(ARCHETYPES['trader'], hair='curly', hair_col='#1A1414', skin='#B97A50', skin_d='#9A6038', suit='#2B4A7A', suit_d='#1F3860')
 CAST.update(REAL); CAST['trader2'] = ARCHETYPES['trader2']
 NAMES.update({'dario': 'DARIO AMODEI', 'daniela': 'DANIELA AMODEI', 'altman': 'SAM ALTMAN', 'trader2': 'THE SECOND TRADER'})
+
+# ---- The $15 Billion Bitcoin Seizure (29 Nov 2026) - 'chen' LOCKED by the owner 29 Nov 2026 (do not change without asking). Real person: signature traits only (never a photo likeness), always with
+# a name tag ("Chen Zhi", "Chairman, Prince Group" / "Charged, not convicted"). Ref: VnExpress 17 Oct 2025 press photo (Prince Holding Group):
+# short black hair swept up and back, high forehead, narrow longish face, thin chin goatee + faint moustache, charcoal suit, white shirt, navy tie, no glasses.
+REAL.update({
+ 'chen': dict(skin='#EBC49C', skin_d='#CFA67E', suit='#2E3036', suit_d='#1E2025', lapel='#3A3D45', shirt=WHITE, tie='#1F2E52',
+              hair='quiff', hair_col='#15141A', goatee=True, moustache=True, moustache_style='pencil', moustache_col='#2A2830',
+              face_shape=(.94, 1.06), brow_col='#1A1A20', eye_h=.72, chest='prince'),
+})
+CAST['chen'] = REAL['chen']
+NAMES['chen'] = 'CHEN ZHI'
