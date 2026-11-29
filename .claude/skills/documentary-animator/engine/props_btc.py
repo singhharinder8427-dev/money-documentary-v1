@@ -1,4 +1,4 @@
-"""Props for "The $15 Billion Bitcoin Seizure" (29 Nov 2026) - PENDING owner approval. Brand style: flat shapes, one ink outline,
+"""Props for "The $15 Billion Bitcoin Seizure" (29 Nov 2026) - LOCKED by the owner 29 Nov 2026. Brand style: flat shapes, one ink outline,
 gold = money (bitcoin coins are gold, owner 29 Nov), orange = losses only. All draw at (x, y) centre, scale s; u / *_k = 0..1 animation."""
 import math
 from engine.kit import rect, poly, circ, line, label, fp, ink, skia, ease_out, lerp

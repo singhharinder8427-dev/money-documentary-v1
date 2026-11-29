@@ -149,7 +149,7 @@ REAL.update({
 CAST['chen'] = REAL['chen']
 NAMES['chen'] = 'CHEN ZHI'
 
-# The Judge (generic, Bitcoin Seizure 29 Nov 2026) - PENDING owner approval: black robe, white shirt collar, dark tie, silver hair, glasses.
+# The Judge (generic, Bitcoin Seizure 29 Nov 2026) - LOCKED by the owner 29 Nov 2026: black robe, white shirt collar, dark tie, silver hair, glasses.
 ARCHETYPES['judge'] = dict(skin='#E8BE98', skin_d='#CBA07A', suit='#17171C', suit_d='#0E0E12', shirt=WHITE, tie='#2A2A33', outfit='robe',
                            hair='silver', glasses=True)
 CAST['judge'] = ARCHETYPES['judge']; NAMES['judge'] = 'THE JUDGE'

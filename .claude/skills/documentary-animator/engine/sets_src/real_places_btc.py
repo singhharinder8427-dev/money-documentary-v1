@@ -4,7 +4,7 @@ Sets: mining_farm (a bitcoin mining hall like LuBian's - generic, no real photo 
       prince_hq (Prince Holding Group HQ, Phnom Penh - ref: NBC News photo Jan 2026: blue-glass cube, a diagonal silver frame with
       planted terraces on the left wing, vertical fins at the far left, dark base storey, big rain trees in front).
 More sets: compound (scam compound outside), scam_floor, phone_farm, brooklyn_court (EDNY courthouse), courtroom (+ claimant tables in front), auction (NY auction room, generic).
-Status: PENDING owner approval. Company mark from engine/logos.py (rough 2D, real colours)."""
+Status: LOCKED by the owner 29 Nov 2026. Company mark from engine/logos.py (rough 2D, real colours)."""
 import skia
 from engine.core import W, H, F_LABEL
 from engine.sets_src.night_scenes import rect, line, poly, circ, txt, fp, ink
