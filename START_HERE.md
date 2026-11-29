@@ -32,8 +32,8 @@ render anything without consent; 3 thumbnail variations from the owner's referen
 1. `documentary-script` - researched, sourced script (Template A), `script.json`, voice script, sources.
 2. `documentary-animator` - the engine (`engine/`), runner `make_video.py` (`voices`, `stills`, `render`, `audio`,
    `final`, `check`), per-video `videos/<slug>/shots.py`. Read its `SKILL.md` and `FIXES.md` (owner feedback 1-38).
-3. `thumbnail-prompt` - **Claude draws the thumbnail in code** in the LOCKED style ("$20 MILLION GONE" v3:
-   sharp night-print set, huge emotional character, whole story packed in, big Alfa Slab headline).
+3. `thumbnail-prompt` - **painted thumbnails (from 29 Nov 2026):** Claude writes 3 prompts, the owner paints them in
+   ChatGPT (fully painted character + background). Videos stay animated in our style. Code-drawn thumbnails = fallback.
 4. Publishing checklist + `videos/<slug>/youtube.md` (titles, description with chapters + sources, tags).
 
 ## Locked look (details in BRAND.md)

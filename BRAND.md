@@ -92,9 +92,13 @@ or down arrow; gains in navy ink with an up arrow (no green); small handwriting 
   cards + typewriter, counters, stamps, red-flags board, outro + end screen.
 - Every real person a video is about gets a character built from their **real traits** (face cut, hair, facial hair,
   glasses, build, signature outfit and props) in our 2D style, and **the same character appears in the video and on
-  the thumbnail**. Claude draws the thumbnail in code with the channel engine.
+  the thumbnail**. (Exception from 29 Nov 2026: thumbnails are now painted in ChatGPT - see Thumbnails below.)
 
 ## Thumbnails (locked) - `.claude/skills/thumbnail-prompt/`
+- **PAINTED STYLE, default from 29 Nov 2026 (owner's decision):** videos stay in our animated style; **thumbnails only**
+  are painted in ChatGPT by the owner (background + character fully painted, cartoon caricature, never photo-real),
+  from 3 prompts Claude writes per video (template in the thumbnail skill). Same palette jobs: navy + gold, orange only
+  for losses, no green except real company logos. The older code-drawn style below stays as a fallback.
 - **Locked style (owner-approved "$20 MILLION GONE" v3):** the channel's own night-print set as a sharp background, a
   huge emotional main character with shock lines and a glow, the whole story packed around him (crowd, police car +
   spotlight, newspaper headline, key prop, flying cash, coins, crash arrow), a big Alfa Slab headline (white + one
