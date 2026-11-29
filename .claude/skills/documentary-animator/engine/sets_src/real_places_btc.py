@@ -3,7 +3,7 @@ flat in REAL colours (fresh shapes, never traced), then looks.real_night brands 
 Sets: mining_farm (a bitcoin mining hall like LuBian's - generic, no real photo of LuBian exists publicly),
       prince_hq (Prince Holding Group HQ, Phnom Penh - ref: NBC News photo Jan 2026: blue-glass cube, a diagonal silver frame with
       planted terraces on the left wing, vertical fins at the far left, dark base storey, big rain trees in front).
-More sets: compound (scam compound outside), scam_floor, phone_farm, brooklyn_court (EDNY courthouse), courtroom (+ claimant tables in front), auction (NY auction room, generic).
+More sets: compound (scam compound outside), scam_floor, phone_farm, brooklyn_court (EDNY courthouse), courtroom (+ claimant tables in front), auction (NY auction room, generic), gala (Phnom Penh hotel ballroom - replaces the codex charity gala, owner 29 Nov).
 Status: LOCKED by the owner 29 Nov 2026. Company mark from engine/logos.py (rough 2D, real colours)."""
 import skia
 from engine.core import W, H, F_LABEL
@@ -261,3 +261,28 @@ def draw_auction(c):
 
 def auction_night():
     return _night([_pl(960, 380, 330, 1.0), _pl(1480, 420, 260, .6), _pl(960, 100, 900, .35)], src=(BULB,))
+
+
+# ---------- 9. Gala ballroom (Phnom Penh hotel, night): cream walls, gold chandeliers, stage banner, round tables with white cloths
+def _chandelier(c, x, y, s=1.0):
+    line(c, x, 0, x, y - 30 * s, 3)
+    poly(c, [(x - 90 * s, y), (x + 90 * s, y), (x + 60 * s, y + 40 * s), (x - 60 * s, y + 40 * s)], '#C9A24A', 4)
+    for k in range(-3, 4): circ(c, x + k * 26 * s, y + 52 * s, 9 * s, BULB, 2)
+
+def _gala_table(c, x, y, s):
+    for dx in (-150, 150): rect(c, x + (dx - 30) * s, y - 70 * s, x + (dx + 30) * s, y + 40 * s, '#C9A24A', 3, r=8)   # gold chair backs
+    c.drawOval(skia.Rect(x - 170 * s, y - 30 * s, x + 170 * s, y + 30 * s), fp('#F4F2EC')); c.drawOval(skia.Rect(x - 170 * s, y - 30 * s, x + 170 * s, y + 30 * s), ink(4))
+    rect(c, x - 160 * s, y, x + 160 * s, y + 90 * s, '#E8E4DA', 4)                                         # tablecloth drop
+    for dx in (-60, 0, 60): line(c, x + dx * s, y - 10 * s, x + dx * s, y - 60 * s, 3); circ(c, x + dx * s, y - 66 * s, 7 * s, LIT, 2)   # candles
+
+def draw_gala(c):
+    rect(c, -10, -10, W + 10, 720, '#E6D8B8', 0)                                                        # cream ballroom walls
+    for x in range(0, W, 240): rect(c, x + 20, 120, x + 220, 640, '#D9C9A4', 3, r=6)                  # wall panels
+    rect(c, 560, 150, 1360, 470, '#7A2E2E', 5); rect(c, 590, 180, 1330, 440, '#8E3838', 3)             # stage backdrop
+    txt(c, 'GALA DINNER', 960, 340, 96, '#E8C77A', font=F_LABEL, align='center', skew=0)
+    for x, y in ((300, 110), (960, 80), (1620, 110)): _chandelier(c, x, y, 1.1)
+    rect(c, -10, 720, W + 10, H + 10, '#7A2E2E', 0)                                                     # red carpet
+    for x, y, s in ((320, 760, .7), (1600, 760, .7), (560, 930, 1.0), (1360, 930, 1.0)): _gala_table(c, x, y, s)
+
+def gala_night():
+    return _night([_pl(960, 320, 520, .7), _pl(300, 170, 260, .7), _pl(1620, 170, 260, .7), _pl(960, 900, 700, .45)], src=(BULB, LIT))

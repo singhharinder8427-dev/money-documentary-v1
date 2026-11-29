@@ -1,4 +1,11 @@
-# Checkpoint - 24 Nov 2026 (read this right after START_HERE.md)
+# Checkpoint - 29 Nov 2026 (read this right after START_HERE.md)
+
+## Latest (29 Nov 2026)
+- **The $15 Billion Bitcoin Seizure** (English, ~5:20, PC render, no end screen): script + assets locked, shots coded, QA fixed,
+  owner's narration in. NOT rendered yet. Full status + next steps: `videos/bitcoin-seizure/CHECKPOINT.md`.
+- Trillion Morning HINDI is still paused at its own checkpoint: `videos/trillion-morning-hindi/CHECKPOINT.md`.
+
+# Older notes (24 Nov 2026)
 
 ## 0. Latest (24 Nov 2026)
 - **The Nvidia Files - Part 2** ("Who Warned Trump About Nvidia's CEO?", 6:10) is **DONE and LIVE on YouTube** (category

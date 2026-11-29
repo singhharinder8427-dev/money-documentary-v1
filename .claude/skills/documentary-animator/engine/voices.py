@@ -133,13 +133,13 @@ def _mono16k(path):
     y, sr = sf.read(path); y = y.mean(1) if y.ndim > 1 else y; return resample_poly(y, 16000, sr).astype(np.float32) if sr != 16000 else y.astype(np.float32)
 def words_with_times(path, chunk=24.0):
     """Speech-to-text with word timings: [(word, start, end)]. Decodes in 24 s chunks with 1 s overlap."""
-    if LANG == 'hi':   # Whisper (faster-whisper) for Hindi
+    if LANG == 'hi' or not os.path.exists(os.path.join(PARAKEET, 'encoder.int8.onnx')):   # Whisper for Hindi, and for English when Parakeet is not installed (owner's PC)
         global _WH
         if '_WH' not in globals():
             from faster_whisper import WhisperModel; _WH = WhisperModel(WHISPER, device='cpu', compute_type='int8')   # load once
         y = _mono16k(path)   # array, not path: skips PyAV (version clash)
         def tr(a, off, **kw):
-            segs, _ = _WH.transcribe(a, language='hi', word_timestamps=True, condition_on_previous_text=False, **kw)
+            segs, _ = _WH.transcribe(a, language='hi' if LANG == 'hi' else 'en', word_timestamps=True, condition_on_previous_text=False, **kw)
             return [(w.word.strip(), w.start + off, w.end + off) for s in segs for w in s.words if w.word.strip()]
         out = tr(y, 0, vad_filter=True, vad_parameters=dict(min_silence_duration_ms=300, max_speech_duration_s=20))   # VAD: without it words at 30 s window edges are dropped
         rms = lambda a, b: float(np.sqrt(np.mean(y[int(a * 16000):int(b * 16000)] ** 2) + 1e-12)); loud = rms(0, len(y) / 16000)
