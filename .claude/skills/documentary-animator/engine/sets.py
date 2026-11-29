@@ -98,6 +98,13 @@ SETS = {
  'night/openai_hq':     dict(real=RI.draw_openai_hq, night=RI.openai_hq_night, spots={'door': (960, 880, .55), 'left': (500, 900, .6), 'right': (1420, 900, .6)}),   # LOCKED
  'night/mining_farm':  dict(real=RB.draw_mining_farm, night=RB.mining_farm_night, spots={'aisle': (960, 1000, .9), 'left': (700, 1010, 1.0), 'right': (1220, 1010, 1.0)}),   # PENDING (29 Nov)
  'night/prince_hq':    dict(real=RB.draw_prince_hq, night=RB.prince_hq_night, spots={'pavement': (960, 900, .6), 'left': (560, 900, .6), 'right': (1300, 900, .6)}),   # PENDING (29 Nov)
+ 'night/compound':     dict(real=RB.draw_compound, night=RB.compound_night, spots={'road': (960, 960, .75), 'left': (560, 960, .75), 'right': (1360, 960, .75)}),   # PENDING (29 Nov)
+ 'night/scam_floor':   dict(real=RB.draw_scam_floor, night=RB.scam_floor_night, spots={'left': (600, 1040, 1.0), 'center': (960, 1040, 1.0), 'right': (1320, 1040, 1.0)}),   # PENDING (29 Nov)
+ 'night/phone_farm':   dict(real=RB.draw_phone_farm, night=RB.phone_farm_night, spots={'center': (960, 1010, 1.0), 'left': (600, 1010, 1.0), 'right': (1320, 1010, 1.0)}),   # PENDING (29 Nov)
+ 'night/brooklyn_court': dict(real=RB.draw_brooklyn_court, night=RB.brooklyn_court_night, spots={'steps': (960, 900, .6), 'left': (600, 900, .6), 'right': (1320, 900, .6)}),   # PENDING (29 Nov)
+ 'night/courtroom':   dict(real=RB.draw_courtroom, real_fg=RB.courtroom_fg, night=RB.courtroom_night, spots={'judge': (960, 400, .55), 'left': (480, 1000, 1.0), 'right': (1440, 1000, 1.0)}),   # PENDING (29 Nov)
+ 'night/courtroom_bench': dict(real=lambda c: RB.draw_courtroom(c, tables=False), real_fg=RB.courtroom_bench_fg, night=RB.courtroom_night, spots={'judge': (960, 640, .85)}),   # judge BEHIND the bench, feet hidden; zoom the camera for a close-up (PENDING 29 Nov)
+ 'night/auction':     dict(real=RB.draw_auction, night=RB.auction_night, spots={'rostrum': (1480, 640, .6), 'phones': (360, 800, .8), 'center': (960, 1010, 1.0)}),   # PENDING (29 Nov)
  'night/desk_clean': dict(real=RP.draw_desk_clean, night=RP.desk_clean_night, spots={}),          # top-down desk WITHOUT the Ponzi leftovers (QA 22 Nov)
  'night/megaspeed':  dict(real=RP.draw_megaspeed, night=RP.megaspeed_night, spots={'desk_left': (330, 1010, 1.0), 'center': (960, 1000, 1.0), 'right': (1450, 1000, 1.0)}),
  'night/diner93':    dict(real=RP.draw_diner93, real_fg=RP._diner_table, night=RP.diner93_night, spots={'left': (800, 1010, 1.1), 'right': (1280, 1010, 1.1)}),

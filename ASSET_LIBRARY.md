@@ -222,3 +222,19 @@ Reference notes: `graphics/codex-library/*.md`. Status for all rows: **IMPORTED*
 | Prince Group crown (rough) | `logos.prince_crown(c, x, y, h)`, `logos.prince` badge | maroon `#700E10` / gold `#B79561` / navy `#202F50` segments (sampled from the logo file; company site offline) | LOCKED (29 Nov) |
 | Bitcoin mining farm (real-colour night) | set `night/mining_farm` | one-point aisle between racks of silver miners with fans + blue LEDs, exhaust fans, roof strip lights, concrete floor (generic, like LuBian) | PENDING |
 | Prince Holding Group HQ, Phnom Penh (real-colour night) | set `night/prince_hq` | blue-glass cube, silver diagonal frame with planted terraces, finned left wing, dark base + lit lobby, rooftop PRINCE sign with the crown, rain trees, lamps (ref: NBC News photo Jan 2026) | PENDING |
+| Scam compound, outside (real-colour night) | set `night/compound` | dormitory blocks with barred windows, high wall + razor wire, steel gate, guard tower with searchlight, gate lamp, dirt road | PENDING |
+| Scam floor (real-colour night) | set `night/scam_floor` | rows of desks with glowing monitors + phones in holders, strip lights, barred windows, wordless tally chart | PENDING |
+| Phone farm (real-colour night) | set `night/phone_farm` | wall of racks with hundreds of lit phones, cables | PENDING |
+| Brooklyn federal courthouse (real-colour night) | set `night/brooklyn_court` | pale granite tower, grid windows, glass entrance pavilion + lit doors, UNITED STATES COURTHOUSE sign, US flag, trees, lamps (shape approximate) | PENDING |
+| The Judge | cast `judge` + kit `outfit='robe'` | black robe (no lapels, soft pleats), white collar, dark tie, silver hair, glasses; use with `night/courtroom_bench` + `props_btc.gavel` | PENDING |
+| Federal courtroom (real-colour night) | set `night/courtroom` | wood panels, raised bench, gold seal, US flag, bar rail, claimant tables in FRONT of actors (`real_fg`) | PENDING |
+| Courtroom, judge's view (real-colour night) | set `night/courtroom_bench` | same room, bench in FRONT so the judge sits behind it (spot `judge`) | PENDING |
+| New York auction room (real-colour night) | set `night/auction` | deep red walls, painting on an easel under a spotlight, rostrum, phone-bidding desk, rows of chairs (generic, no real house) | PENDING |
+| Bitcoin wallet widget | `props_btc.wallet(c, x, y, s, t, drain, lock, addr)` | vault card + address strip; coins pour out (drain), gold padlock swings shut (lock) | PENDING |
+| Address match | `props_btc.address_match(c, x, y, s, u, a, b, tag)` | two address strips slide together, turn gold, "SAME COINS" | PENDING |
+| Bitcoin coin | `props_btc.btc_coin(c, x, y, r, rot)` | GOLD coin with a rough B mark (owner: our gold, not bitcoin orange); rot spins it | PENDING |
+| Golden key (motif) | `props_btc.golden_key(c, x, y, s, rot, glint)` | big gold key, glint shine | PENDING |
+| Luxury watch / yacht / private jet | `props_btc.watch`, `props_btc.yacht`, `props_btc.jet` | gold watch with moving second hand; white yacht with lit portholes, bobbing; white jet with gold cheat line | PENDING |
+| Painting (invented cubist style) | `props_btc.painting(c, x, y, s, rot)` | gold frame, angular planes, one eye, guitar curve - NOT a copy of any real artwork | PENDING |
+| Gavel | `props_btc.gavel(c, x, y, s, slam)` | wooden gavel + block, swings down, gold impact lines | PENDING |
+| Flags: Cambodia, UK | `anim.flag(c, 'cambodia' / 'uk', ...)` | simplified, waving (national flags = colour exception) | PENDING |

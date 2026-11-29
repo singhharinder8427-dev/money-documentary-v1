@@ -206,7 +206,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         bt.moveTo(0, by); bt.lineTo(24, by - 14); bt.lineTo(24, by + 14); bt.close(); shape(c, bt, spec['tie'], lw * .75); circ(c, 0, by, 5, spec['tie'], lw * .7)
      else:
         poly(c, [(-9, BODY_TOP + 24), (9, BODY_TOP + 24), (13, BODY_TOP + 82), (0, BODY_TOP + 98), (-13, BODY_TOP + 82)], spec['tie'], lw * .75)
-     for sx in (-1, 1):
+     for sx in ((-1, 1) if outfit != 'robe' else ()):   # robe (judge, 29 Nov 2026): no suit lapels
         lp = skia.Path(); lp.moveTo(sx * 36, BODY_TOP - 2); lp.lineTo(sx * 2, BODY_TOP + 98); lp.lineTo(sx * 2, BODY_BOT); c.drawPath(lp, ink(lw * .75))
         c.drawLine(sx * 22, BODY_TOP + 58, sx * 40, BODY_TOP + 44, ink(lw * .6))
      if spec.get('pin'):   # small flag lapel pin (viewer's right lapel)
@@ -221,6 +221,10 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawLine(0, BODY_TOP + 44, 0, BODY_BOT, ink(lw * .7))
         for yy in range(BODY_TOP + 56, BODY_BOT - 6, 22): c.drawLine(-5, yy, 5, yy, ink(lw * .45, (190, 190, 200)))
         c.drawLine(34, BODY_TOP + 96, 70, BODY_TOP + 96, ink(lw * .6))
+     if outfit == 'robe':   # judge's robe: front opening + soft pleats
+        c.drawLine(0, BODY_TOP + 60, 0, BODY_BOT, ink(lw * .7))
+        for sx in (-1, 1):
+            for k_ in (1, 2): c.drawLine(sx * 22 * k_, BODY_TOP + 70, sx * 26 * k_, BODY_BOT - 4, ink(lw * .4, (70, 70, 84)))
      if outfit == 'vest':   # hi-vis vest (gold) with grey reflective stripes
         for sx in (-1, 1):
             poly(c, [(sx * 10, BODY_TOP + 4), (sx * 62, BODY_TOP + 4), (sx * 86, BODY_BOT), (sx * 10, BODY_BOT)], spec.get('vest_col', '#FCA311'), lw * .8)

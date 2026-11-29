@@ -94,6 +94,10 @@ def flag(c, kind, cx, cy, w, h, t=0.0, style=None):
         x0 = cx - w / 2 + i * sw; u = i / n; dy = math.sin(u * 6 + t * 4) * h * .04 * u; shade = 1 - .12 * (math.sin(u * 6 + t * 4) * .5 + .5) * u
         def P(hexc):
             r_, g_, b_ = (int(hexc[k:k + 2], 16) for k in (1, 3, 5)); return (r_ * shade, g_ * shade, b_ * shade)
+        if kind in ('cambodia', 'uk'):   # Bitcoin Seizure (29 Nov 2026): blue-red-blue bands / blue field (crosses drawn after)
+            for k, (f0, f1, cl) in enumerate(((0, .25, '#032EA1'), (.25, .75, '#E00025'), (.75, 1, '#032EA1')) if kind == 'cambodia' else ((0, 1, '#012169'),)):
+                c.drawRect(skia.Rect(x0, cy - h / 2 + h * f0 + dy, x0 + sw + .8, cy - h / 2 + h * f1 + dy + .8), fp(P(cl)))
+            continue
         if kind in ('china', 'singapore', 'malaysia'):   # national flags (allowed exception to the no-green / colour rules)
             if kind == 'china': cc = '#DE2910'
             elif kind == 'singapore': cc = '#EF3340'
@@ -123,6 +127,14 @@ def flag(c, kind, cx, cy, w, h, t=0.0, style=None):
         for i, (dx, dy2) in enumerate(((-.17, -.38), (-.1, -.26), (-.1, -.1), (-.17, .02))): star(cx + w * dx, cy + h * dy2, h * .055, 20 * i)
     if kind == 'singapore':
         c.drawCircle(cx - w * .3, cy - h * .25, h * .16, fp('#FFFFFF')); c.drawCircle(cx - w * .26, cy - h * .25, h * .15, fp('#EF3340'))
+    if kind == 'cambodia':   # simplified white temple (three towers) in the red band
+        tw = h * .5; c.drawRect(skia.Rect(cx - tw * .7, cy + h * .08, cx + tw * .7, cy + h * .2), fp('#FFFFFF'))
+        for dx, th in ((-tw * .45, .22), (0, .32), (tw * .45, .22)): c.drawPath(skia.Path.Polygon([skia.Point(cx + dx - tw * .14, cy + h * .08), skia.Point(cx + dx, cy - h * th), skia.Point(cx + dx + tw * .14, cy + h * .08)], True), fp('#FFFFFF'))
+    if kind == 'uk':   # simplified Union Jack: white + red diagonals, white + red cross
+        for a, b in (((-1, -1), (1, 1)), ((-1, 1), (1, -1))):
+            c.drawLine(cx + a[0] * w / 2, cy + a[1] * h / 2, cx + b[0] * w / 2, cy + b[1] * h / 2, ink(h * .2, '#FFFFFF')); c.drawLine(cx + a[0] * w / 2, cy + a[1] * h / 2, cx + b[0] * w / 2, cy + b[1] * h / 2, ink(h * .07, '#C8102E'))
+        c.drawRect(skia.Rect(cx - w / 2, cy - h * .17, cx + w / 2, cy + h * .17), fp('#FFFFFF')); c.drawRect(skia.Rect(cx - h * .17, cy - h / 2, cx + h * .17, cy + h / 2), fp('#FFFFFF'))
+        c.drawRect(skia.Rect(cx - w / 2, cy - h * .1, cx + w / 2, cy + h * .1), fp('#C8102E')); c.drawRect(skia.Rect(cx - h * .1, cy - h / 2, cx + h * .1, cy + h / 2), fp('#C8102E'))
     if kind == 'malaysia':
         c.drawCircle(cx - w * .3, cy - h * .2, h * .17, fp('#FFCC00')); c.drawCircle(cx - w * .27, cy - h * .2, h * .15, fp('#010066'))
     if kind == 'usa':
