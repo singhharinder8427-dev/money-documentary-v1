@@ -40,6 +40,32 @@ Apply the storytelling techniques from the owner's research and four reference t
 - No "in this video", no "subscribe", no "like", no wrap-up phrases ("to sum up", "in conclusion").
 - Original wording every time.
 
+**Native American English (owner, 30 Nov 2026 - English videos)**
+The script must sound like an American telling a friend the story, not a translation, a textbook or a news anchor.
+- **Everyday American words.** money (not funds), buy (not purchase), got (not obtained), help (not assist), use (not
+  utilise), start (not commence), a lot / huge / broke / paycheck / rent / groceries / credit card / 401(k).
+- **American vocabulary and spelling, never British or Indian English.** gas (petrol), apartment (flat), phone or cell
+  (mobile), vacation (holiday), line (queue), check (cheque), math (maths), trash (rubbish), color, center, dollars.
+  Never: lakhs / crores, "do the needful", "revert back", "prepone", "kindly", "today itself", "fortnight", "whilst",
+  "amongst", "reckon", "brilliant" (as praise), "mate".
+- **US formats.** $7.5 billion, June 1, 2023, miles / feet / Fahrenheit; foreign money converted to US dollars.
+- **Contractions always** (it's, didn't, they'd, here's the thing, that's when).
+- **Relatable to US life.** Size numbers against things Americans know: a year's rent, a median home, a paycheck, a
+  Super Bowl ad, every person in Texas, the price of a tank of gas.
+- **Natural idioms, sparingly.** red flag, too good to be true, follow the money, cash out, out of thin air, on the hook,
+  the house always wins. Never forced slang.
+- **Dialogue sounds real.** "Wait, what?" "No way." "You're kidding me." "So where'd the money go?"
+- **Read-aloud test:** if a line sounds stiff, formal or translated when said out loud by an American, rewrite it.
+
+**Titles in common American words (owner, 30 Nov 2026)**
+The video title, the 3 alternatives, chapter titles, thumbnail text and the description use the words Americans
+actually type and say - match the search terms from the search-demand rule.
+- Plain words: How, Why, What Happened, The Guy Who, Nobody, Secret, Scam, Broke, Billion, Got Away With, Lost, Stole.
+- No stiff or fancy words: Unveiled, Saga, Debacle, Nexus, Enigma, Odyssey, Chronicles, Unraveling, Delve.
+- Numbers as digits with the dollar sign ($15 Billion). About 60 characters or fewer. Curiosity over description.
+- Good: "How the US Seized $15 Billion in Bitcoin From a Scam Empire", "The $40 Trillion Bill Nobody Will Pay".
+  Bad: "The Bitcoin Seizure Saga Unveiled", "An Analysis of the Prince Group Forfeiture".
+
 ---------------------------------------------------------------------------------------------------------------------
 ## 2. Workflow
 
@@ -167,6 +193,8 @@ Total ~1,500 words for 10 minutes.
 - [ ] Something new every 20-30 s (check the line list).
 - [ ] Every number sourced, dated, converted; proven vs alleged correct; no invented quotes; private people unnamed.
 - [ ] No "subscribe", no "in this video", no wrap-up phrases; original wording.
+- [ ] Native American English: everyday US words, US spelling and formats, contractions, no British / Indian English
+  phrasing; the title and chapter titles use common American search words.
 - [ ] Read aloud with one sentence per line in the working draft. Listen for runs of similar lengths or
   cadences, stiff phrasing, and rushed reveals. Time the draft with cards and holds included.
 

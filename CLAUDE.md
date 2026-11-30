@@ -48,6 +48,10 @@ suggestions, recent news volume, competitor videos' views) and pick the topic an
 If the owner has a script: fact-check/adapt it into Template A (`documentary-script` skill). If not: research + write it
 with the `documentary-script` skill (3 outlines -> full script -> sources). Wait for the owner to lock the script.
 
+**Native American English (standing rule, owner-set 30 Nov 2026):** every English script, title, chapter title,
+thumbnail text and description is written in natural, everyday American English that a US viewer would say out loud -
+common words, US spelling and formats, contractions, no British or Indian English phrasing, titles in the words Americans
+actually search. Details and word lists: `documentary-script` SKILL.md, "Native American English" and "Titles".
 **No wallet chapter - one continuous video (standing rule, owner-set 24 Nov 2026):** NEVER add a separate "your wallet" /
 lesson chapter (Template A Ch5, day-print lesson sets, red-flags board). Every video is one continuous story from the first
 frame to the last, motion never stops, the viewer never looks away; any money point is woven into the story itself.
