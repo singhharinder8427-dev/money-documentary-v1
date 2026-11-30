@@ -62,6 +62,10 @@ fix them all, re-check the changed shots, then report.
 - Check consecutive story beats on the timeline. Use each background composition and graphic element once, and switch to
   a distinct, script-relevant visual every 3 to 3.5 seconds. A six-second line needs multiple visual beats.
 - Use the map / explainer modules where the story moves between countries or companies (only where needed).
+- **Text / graphic stages (owner, 30 Nov 2026):** text cards, counters and diagrams sit INSIDE story objects
+  (`engine/stages.py`: desk, cork, board, monitor, phone, blur + the old framed / black). The same stage never comes back
+  within ~60 s: read `out/qa_stages.txt` (written by `make_video.py qa`) and fix every REPEAT before asking to render.
+  Pick the stage that fits the line (a scam text -> phone, evidence -> cork, a money total -> monitor, a question -> board).
 
 ## 7. Props and assets
 - Every new prop the story needs is BUILT as a proper prop in `engine/props.py` (not drawn ad hoc inside a shot),

@@ -93,22 +93,27 @@ def type_times(s, dur):
     """Reveal time of every character of a typed card (same times drive the typewriter sound)."""
     n = max(len(s), 1); cps = min(max(n / max(dur * .5, .1), TYPE_CPS[0]), TYPE_CPS[1])
     return [i / cps for i in range(len(s))]
-def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0):
+def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, box=(0, 0, W, H), tf=F_TYPE, gold=GOLD):
     """Typed text card: Special Elite, revealed LETTER BY LETTER at a typewriter pace (type_times), gold block cursor.
-    t = seconds into the card, dur = the voice line length. First letter visible on frame 1. Max ~12 words."""
-    c.drawRect(skia.Rect(0, 0, W, H), fp(bg)); words = s.split(); lines = wrap(words, F_TYPE, size, 1500)
-    times = type_times(s, dur); shown = max(1, sum(1 for x in times if x <= t)); f = _font(F_TYPE, size); lh = size * 1.35
-    y0 = H / 2 - (len(lines) - 1) * lh / 2 + size * .3; k = 0; cx = cy = None
+    t = seconds into the card, dur = the voice line length. First letter visible on frame 1. Max ~12 words.
+    box/tf/gold: type inside a stage's area (engine/stages.py) - text shrinks to fit the box; bg=None draws no background."""
+    if bg: c.drawRect(skia.Rect(0, 0, W, H), fp(bg))
+    words = s.split(); bw, bh = box[2] - box[0], box[3] - box[1]; maxw = min(1500, bw - 60)
+    lines = wrap(words, tf, size, maxw)
+    while size > 34 and len(lines) * size * 1.35 > bh - 40: size -= 4; lines = wrap(words, tf, size, maxw)
+    times = type_times(s, dur); shown = max(1, sum(1 for x in times if x <= t)); f = _font(tf, size); lh = size * 1.35
+    bx, by = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    y0 = by - (len(lines) - 1) * lh / 2 + size * .3; k = 0; cx = cy = None
     gw = {g.lower().strip('.,!?') for g in gold_words}
     for i, ln in enumerate(lines):
-        x = W / 2 - mw(f, ' '.join(ln)) / 2; y = y0 + i * lh
+        x = bx - mw(f, ' '.join(ln)) / 2; y = y0 + i * lh
         for wd in ln:
-            col_ = GOLD if wd.lower().strip('.,!?') in gw else color
+            col_ = gold if wd.lower().strip('.,!?') in gw else color
             vis = wd[:max(0, min(len(wd), shown - k))]
             if vis: ds(c, vis, x, y, f, fp(col_)); cx, cy = x + mw(f, vis) + 8, y
             x += mw(f, wd + ' '); k += len(wd) + 1
-    if cx is None: cx, cy = W / 2 - f.measureText(' '.join(lines[0])) / 2, y0
-    if shown < len(s) or int(t * 2.5) % 2 == 0: c.drawRect(skia.Rect(cx, cy - size * .78, cx + size * .45, cy + size * .08), fp(GOLD))
+    if cx is None: cx, cy = bx - f.measureText(' '.join(lines[0])) / 2, y0
+    if shown < len(s) or int(t * 2.5) % 2 == 0: c.drawRect(skia.Rect(cx, cy - size * .78, cx + size * .45, cy + size * .08), fp(gold))
 
 def chapter_card(c, n, title, u):
     """Navy chapter card: 'CHAPTER n' in gold Barlow, title in Alfa Slab popping in, gold rule growing."""

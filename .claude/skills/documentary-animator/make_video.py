@@ -112,12 +112,24 @@ def cmd_final():
     from engine.captions import srt
     print(f, render.frame_sheet(f, str(OUT / 'frames.jpg')), srt(tl, str(OUT / 'captions.srt')))
 
+def stage_repeats(sh, gap=60.0):
+    """Owner rule (30 Nov 2026): the same text/graphic stage (framed, black, desk, cork, board, monitor, phone, blur) must not
+    come back within ~60 s. Prints every repeat and writes out/qa_stages.txt; fix them before asking to render."""
+    t, last, out = 0.0, {}, []
+    for x in sh:
+        st = getattr(x['draw'], 'stage', None)
+        if st in last and t - last[st][0] < gap: out.append(f"REPEAT {st}: {last[st][1]} ({last[st][0]:.0f}s) -> {x['name']} ({t:.0f}s)")
+        if st: last[st] = (t, x['name'])
+        t += x['dur']
+    (OUT / 'qa_stages.txt').write_text(chr(10).join(out) or 'no stage repeats', encoding='utf-8')
+    print(chr(10).join(out) or 'stage check: no repeats within 60 s')
+
 def cmd_qa():
     """MANDATORY creative quality check (SKILL.md step 5): 3 frames per shot (start / middle / end) with the real camera move,
     HUD and captions, on compact sheets (out/qa_sheet_N.jpg, 6 shots per sheet, labelled). Review every shot, fix, re-run on changed shots:
     QA_ONLY=n012,n013 python make_video.py qa"""
     from PIL import Image, ImageDraw
-    tl, sh = shot_list(); only = set(filter(None, os.environ.get('QA_ONLY', '').split(','))); sh = [x for x in sh if not only or x['name'] in only]
+    tl, sh = shot_list(); stage_repeats(sh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(','))); sh = [x for x in sh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
     for si in range(0, len(sh), per):
         grp = sh[si:si + per]; S = Image.new('RGB', (cw * 3 + 150, chh * len(grp)), (12, 18, 36)); d = ImageDraw.Draw(S)

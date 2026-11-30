@@ -4,7 +4,7 @@ title card | chart | counter over a set | polaroid ending."""
 import skia
 from engine.core import W, H
 from engine.sets import get_set
-from engine import widgets as Wd, ambience
+from engine import widgets as Wd, ambience, stages as ST
 
 VIGNETTE = 0.78   # owner: cinematic vignette on every scene shot (framed stage + cards have their own look)
 def _v(f, k=VIGNETTE, inner=.42):
@@ -47,12 +47,17 @@ def closeup(set_name, actor, focus=(960, 540), overlay=None, t0=0.0, blur=13, zo
     return _v(draw, .85)
 
 def card(kind, dur, **kw):
-    """kind: 'text' (text=, gold_words=), 'chapter' (n=, title=), 'title' (title=, gold_word=, sub=)."""
+    """kind: 'text' (text=, gold_words=, stage=, set_name=), 'chapter' (n=, title=), 'title' (title=, gold_word=, sub=).
+    stage (owner, 30 Nov 2026): type the text INSIDE a story object - 'desk' 'cork' 'board' 'monitor' 'phone' 'blur' (engine/stages.py);
+    default None = the plain black card. Never the same stage twice within ~60 s."""
+    stage = kw.get('stage')
     def draw(c, t):
         u = t / max(dur, 1e-3)
-        if kind == 'text': Wd.text_card(c, kw['text'], max(t - kw.get('lead', 0.3), 0), kw.get('gold_words', ()), dur=dur)   # typing starts with the voice (0.3 s lead)
+        if kind == 'text' and stage: ST.text(c, stage, kw['text'], max(t - kw.get('lead', 0.3), 0), kw.get('gold_words', ()), dur, kw.get('set_name'))
+        elif kind == 'text': Wd.text_card(c, kw['text'], max(t - kw.get('lead', 0.3), 0), kw.get('gold_words', ()), dur=dur)   # typing starts with the voice (0.3 s lead)
         elif kind == 'chapter': Wd.chapter_card(c, kw.get('n'), kw['title'], u)
         else: Wd.title_card(c, kw['title'], u, kw.get('gold_word'), kw.get('sub'))
+    if kind == 'text': draw.stage = stage or 'black'
     return draw
 
 def desk(overlay, set_name='night/desk'):
@@ -61,13 +66,17 @@ def desk(overlay, set_name='night/desk'):
     def draw(c, t): c.drawImage(st.base, 0, 0); overlay(c, t)
     return _v(draw)
 
-def plain(overlay, bg='#14213D', framed=True):
+def plain(overlay, bg='#14213D', framed=True, stage=None, set_name=None):
     """Stage for diagrams, documents, newspapers, charts, counters. framed=True (default, owner's reference):
-    navy with a soft dotted vignette and a double rounded border."""
+    navy with a soft dotted vignette and a double rounded border. stage= draws the graphic inside a story object instead
+    (engine/stages.py: 'desk' 'cork' 'board' 'monitor' 'phone' 'blur' + set_name; place it in ST.AREA[stage]['box'])."""
+    if stage: framed = False
     def draw(c, t):
-        if framed: Wd.framed_bg(c)
+        if stage: ST.bg(c, stage, t, set_name)
+        elif framed: Wd.framed_bg(c)
         else: c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.Color4f.FromColor(int('FF' + bg.lstrip('#'), 16))))
         overlay(c, t)
     draw.cap_y = 975 if framed else None
+    draw.stage = stage or ('framed' if framed else 'plain')
     draw.framed = framed                                                 # border drawn in screen space (render: Wd.framed_mat)                                 # captions sit above the inner border (owner, 25 Nov)
     return _v(draw, .5)

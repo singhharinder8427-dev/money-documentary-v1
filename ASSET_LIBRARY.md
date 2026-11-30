@@ -239,3 +239,15 @@ Reference notes: `graphics/codex-library/*.md`. Status for all rows: **IMPORTED*
 | Gavel | `props_btc.gavel(c, x, y, s, slam)` | wooden gavel + block, swings down, gold impact lines | LOCKED (29 Nov) |
 | Flags: Cambodia, UK | `anim.flag(c, 'cambodia' / 'uk', ...)` | simplified, waving (national flags = colour exception) | LOCKED (29 Nov) |
 | Gala ballroom, Phnom Penh (real-colour night) | set `night/gala` | cream walls, gold chandeliers, red GALA DINNER backdrop, round tables with white cloths + candles, red carpet (replaces the codex charity gala, owner 29 Nov) | LOCKED (owner, 30 Nov 2026) |
+
+## Text / graphic stages (`engine/stages.py`, LOCKED by the owner 30 Nov 2026 - owner: "same graphic backgrounds for text looks very repeating")
+Use with `shots.card('text', ..., stage=)` or `shots.plain(overlay, stage=)`; graphics go inside `stages.AREA[name]['box']`.
+Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_stages.txt`).
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Night desk paper | stage `desk` | top-down walnut desk, gold lamp pool, lined paper sheet + paperclip, mug, pen; typed navy text | LOCKED (owner, 30 Nov 2026) |
+| Corkboard index card | stage `cork` | cork in a wood frame, gold pushpins + gold string, photos + gold sticky notes, ruled index card | LOCKED (owner, 30 Nov 2026) |
+| Chalkboard | stage `board` | dark slate (no green), wood frame + tray, chalk smudges; hand-chalk text, gold chalk for key words | LOCKED (owner, 30 Nov 2026) |
+| Computer monitor | stage `monitor` | dark office, glowing monitor with a window bar; counters (`panel=False`) or typed text on screen | LOCKED (owner, 30 Nov 2026) |
+| Phone in hand | stage `phone` | phone held in ball hands over night bokeh; message typed into a chat bubble | LOCKED (owner, 30 Nov 2026) |
+| Blurred story set + card | stage `blur` + `set_name=` | the scene's own set blurred behind a frosted navy card with a gold border | LOCKED (owner, 30 Nov 2026) |

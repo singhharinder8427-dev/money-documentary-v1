@@ -132,6 +132,11 @@ record it in the shot hint. Never skip it and never wait for the owner to ask.
 - **Visual variety.** Use each story background composition and graphic element for one beat. Change the main visual
   every 3 to 3.5 seconds. Break longer lines into distinct, script-relevant visual beats and plan enough scenes, props,
   diagrams, documents, or character reactions to show what each line describes.
+- **Text and graphic stages (owner, 30 Nov 2026).** Never put text cards, counters and diagrams on the same background
+  again and again. Type them INSIDE a story object that fits the line, using `engine/stages.py`: `desk`, `cork`, `board`,
+  `monitor`, `phone`, `blur` (the scene's own set behind a frosted card), plus the old `framed` navy stage and the `black` card,
+  each used sparingly. Counters go on screens and in props (`panel=False`). The same stage must not return within about
+  60 seconds; `make_video.py qa` lists repeats in `out/qa_stages.txt`. Fix them all before asking to render.
 - **Digital counters.** Center the rendered orange digits horizontally and vertically inside the border. Keep visible
   padding around the full value, including signs and symbols, throughout the count and at the final value.
 - **Character acting.** Match facial expressions and body language to each spoken line and update them as the emotion
