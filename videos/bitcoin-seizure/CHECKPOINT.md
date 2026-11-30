@@ -1,4 +1,4 @@
-# Checkpoint - The $15 Billion Bitcoin Seizure (29 Nov 2026, evening IST)
+# Checkpoint - The $15 Billion Bitcoin Seizure (CLOSED 30 Nov 2026)
 
 "How the US Seized $15 Billion in Bitcoin From a Scam Empire" - English, US audience, ~5:20, render on the owner's PC,
 NO end screen (subscribe line ends it), no wallet chapter. Angle A "follow the coins". Nothing rendered as video yet.
@@ -17,11 +17,8 @@ NO end screen (subscribe line ends it), no wallet chapter. Angle A "follow the c
   Speech check (Whisper) on every clip: all complete (only number-format / "Lou Bien" flags).
 - Engine: voices.py falls back to Whisper for English when Parakeet is missing (owner's PC); set cache tracks real_places_btc.py.
 
-## Next (in this order)
-1. Owner looks through `out/qa_sheet_1..16.jpg` (rebuilt with the real narration) and gives feedback; Claude re-checks the 15
-   sheets not re-viewed after the re-time.
-2. Owner approves `night/gala` -> mark LOCKED in sets.py + ASSET_LIBRARY.md.
-3. ASK before rendering (PC): `make_video.py render` -> `audio` -> `final`; tune the sounds (QA_CHECKLIST 3, soft under the voice).
-4. QA on frames of the finished video + `check`; then youtube.md (title, description, chapters, sources, "not financial advice").
-5. Thumbnails: ask for reference thumbnails -> 3 prompts (thumbnail-prompt skill), Chen Zhi + gold coins + golden key.
-- If the video goes out after ~6 Dec: change n068 "Last week" to "In late November" and re-record that line.
+## CLOSED (30 Nov 2026) - project finished
+- `night/gala` LOCKED by the owner. Rendered on the PC: `out/final.mp4` (5:57, 92 shots), `out/captions.srt`, speech check 0.936.
+- `youtube.md` ready (title, description, chapters, sources, tags, pinned comment).
+- Thumbnails: 3 painted prompts (relatable, ordinary man) in `thumbnails/prompts.md`; the owner paints them in ChatGPT. Test A first.
+- Only open item: if the video goes out after ~6 Dec, change n068 "Last week" to "In late November" and re-record that line.
