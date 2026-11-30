@@ -238,4 +238,4 @@ Reference notes: `graphics/codex-library/*.md`. Status for all rows: **IMPORTED*
 | Painting (invented cubist style) | `props_btc.painting(c, x, y, s, rot)` | gold frame, angular planes, one eye, guitar curve - NOT a copy of any real artwork | LOCKED (29 Nov) |
 | Gavel | `props_btc.gavel(c, x, y, s, slam)` | wooden gavel + block, swings down, gold impact lines | LOCKED (29 Nov) |
 | Flags: Cambodia, UK | `anim.flag(c, 'cambodia' / 'uk', ...)` | simplified, waving (national flags = colour exception) | LOCKED (29 Nov) |
-| Gala ballroom, Phnom Penh (real-colour night) | set `night/gala` | cream walls, gold chandeliers, red GALA DINNER backdrop, round tables with white cloths + candles, red carpet (replaces the codex charity gala, owner 29 Nov) | PENDING |
+| Gala ballroom, Phnom Penh (real-colour night) | set `night/gala` | cream walls, gold chandeliers, red GALA DINNER backdrop, round tables with white cloths + candles, red carpet (replaces the codex charity gala, owner 29 Nov) | LOCKED (owner, 30 Nov 2026) |

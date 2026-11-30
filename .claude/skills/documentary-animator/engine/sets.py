@@ -105,7 +105,7 @@ SETS = {
  'night/courtroom':   dict(real=RB.draw_courtroom, real_fg=RB.courtroom_fg, night=RB.courtroom_night, spots={'judge': (960, 400, .55), 'left': (480, 1000, 1.0), 'right': (1440, 1000, 1.0)}),   # LOCKED (29 Nov)
  'night/courtroom_bench': dict(real=lambda c: RB.draw_courtroom(c, tables=False), real_fg=RB.courtroom_bench_fg, night=RB.courtroom_night, spots={'judge': (960, 640, .85)}),   # judge BEHIND the bench, feet hidden; zoom the camera for a close-up (LOCKED 29 Nov)
  'night/auction':     dict(real=RB.draw_auction, night=RB.auction_night, spots={'rostrum': (1480, 640, .6), 'phones': (360, 800, .8), 'center': (960, 1010, 1.0)}),   # LOCKED (29 Nov)
- 'night/gala':        dict(real=RB.draw_gala, night=RB.gala_night, spots={'left': (560, 1040, 1.0), 'right': (1360, 1040, 1.0), 'back': (960, 820, .7)}),   # PENDING (29 Nov)
+ 'night/gala':        dict(real=RB.draw_gala, night=RB.gala_night, spots={'left': (560, 1040, 1.0), 'right': (1360, 1040, 1.0), 'back': (960, 820, .7)}),   # LOCKED (owner, 30 Nov 2026)
  'night/desk_clean': dict(real=RP.draw_desk_clean, night=RP.desk_clean_night, spots={}),          # top-down desk WITHOUT the Ponzi leftovers (QA 22 Nov)
  'night/megaspeed':  dict(real=RP.draw_megaspeed, night=RP.megaspeed_night, spots={'desk_left': (330, 1010, 1.0), 'center': (960, 1000, 1.0), 'right': (1450, 1000, 1.0)}),
  'night/diner93':    dict(real=RP.draw_diner93, real_fg=RP._diner_table, night=RP.diner93_night, spots={'left': (800, 1010, 1.1), 'right': (1280, 1010, 1.1)}),
