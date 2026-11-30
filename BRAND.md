@@ -5,8 +5,21 @@ Owner-approved, 18 Nov 2026. Change only with the owner's say-so.
 **Working rule:** never save / commit / push without the owner's OK - after every change, ask: "save now or later?"
 
 ## Channel
-- Long-form 16:9 money videos for a **US audience**: money lessons + real money stories. Max **10 minutes**.
+- Long-form 16:9 money videos for a **US audience**: real money stories in the 4 content pillars below. Max **10 minutes**.
 - Delivery: **1920x1080, 30 fps, 24 Mbps**; render on PC or in the cloud - ask the owner for every video.
+
+## Content pillars (LOCKED by the owner, 30 Nov 2026) - every topic search starts here
+1. **The Billionaire Playbook** - how the richest people keep their money: tax tricks, loopholes, trusts, tax havens
+   (e.g. "buy, borrow, die", the step-up rule at death).
+2. **Inside the Giants** - what is really happening inside big companies: power struggles, secret deals, cover-ups, the
+   CEO drama behind the stock price (e.g. The Nvidia Files).
+3. **Resource Wars** - the money war between countries and corporations over minerals, chips, oil, water and the ocean
+   floor; who controls it and why it changes your prices (e.g. the China-US race to mine the deep Pacific).
+4. **Scams & Scandals** - when the money is a lie: frauds, Ponzi schemes, crypto crimes, stolen public money
+   (e.g. the Ponzi story, the $15 Billion Bitcoin Seizure).
+Every pillar: big, current and searched by Americans (show the evidence); one continuous story with a hook that puts
+the viewer inside it; a true link to the viewer's own money; sourced facts, allegations stay allegations; everyday
+American English.
 
 ## Colours (locked)
 | Colour | Hex | Job |
