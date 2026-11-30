@@ -116,6 +116,10 @@ SETS = {
  'night/nauru_air':  dict(real=RO.draw_nauru_air, night=RO.nauru_air_night, spots={}),   # LOCKED (owner, 30 Nov) - Nauru from the air (no actors)
  'night/refinery':   dict(real=RO.draw_refinery, night=RO.refinery_night, spots={'left': (560, 980, .8), 'right': (1360, 980, .8)}),   # LOCKED (owner, 30 Nov) - cobalt refinery, China
  'night/marine_lab': dict(real=RO.draw_marine_lab, real_fg=RO._lab_bench, night=RO.marine_lab_night, spots={'left': (640, 900, 1.0), 'right': (1240, 900, 1.0), 'center': (960, 900, 1.0)}),   # LOCKED (owner, 30 Nov) - marine lab, bench in front
+ 'night/midwater':     dict(real=RO.draw_midwater, night=RO.midwater_night, spots={}),   # PENDING (30 Nov) - water column on the way down
+ 'night/seabed_top':   dict(real=RO.draw_seabed_top, night=RO.seabed_top_night, spots={}),   # PENDING (30 Nov) - seabed from straight above
+ 'night/seabed_close': dict(real=RO.draw_seabed_close, night=RO.seabed_close_night, spots={}),   # PENDING (30 Nov) - macro, life on the rocks
+ 'night/isa_hq':       dict(real=RO.draw_isa_hq, night=RO.isa_hq_night, spots={'door': (900, 880, .6), 'left': (560, 900, .65), 'right': (1300, 900, .65)}),   # PENDING (30 Nov) - ISA HQ Kingston outside
  'night/desk_clean': dict(real=RP.draw_desk_clean, night=RP.desk_clean_night, spots={}),          # top-down desk WITHOUT the Ponzi leftovers (QA 22 Nov)
  'night/megaspeed':  dict(real=RP.draw_megaspeed, night=RP.megaspeed_night, spots={'desk_left': (330, 1010, 1.0), 'center': (960, 1000, 1.0), 'right': (1450, 1000, 1.0)}),
  'night/diner93':    dict(real=RP.draw_diner93, real_fg=RP._diner_table, night=RP.diner93_night, spots={'left': (800, 1010, 1.1), 'right': (1280, 1010, 1.1)}),

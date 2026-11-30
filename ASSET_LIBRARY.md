@@ -318,3 +318,22 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | CCZ map | `props_ocean.ccz_map(c, x, y, s, u, overlay)` | Hawaii, US / Mexico coast, zone fills in, lower-48 outline slides over for scale | LOCKED (30 Nov) |
 | The Diplomat / The Executive | cast `diplomat` (director + UN lanyard), `executive` (CEO + TMC badge) | new keys; locked originals untouched | LOCKED (30 Nov) |
 | China Minmetals logo | - | NOT BUILT: colours unverified (official site blocks automated access); owner can send a picture | BLOCKED |
+
+### Batch 6 (anti-repetition) - PENDING owner approval (preview + QA: `videos/ocean-floor/assets_preview6.py`)
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Water column (real-colour night) | set `night/midwater` | deep navy water + marine-snow specks, pale far jellies, winch cable; robot + depth gauge added per shot | PENDING |
+| Seabed from above | set `night/seabed_top` | sediment fills the frame, nodules from the top, sea cucumber, brittle star, round lamp pool | PENDING |
+| Seabed close-up (life on the rocks) | set `night/seabed_close` | big nodules carrying a sponge, an anemone, a pink worm | PENDING |
+| ISA headquarters, Kingston (real-colour night) | set `night/isa_hq` | generic waterfront office block (shape approximate), blue-glass bands, lit entrance, ISA flag, palms, lamps, harbour | PENDING |
+| Collector noise rings | `props_ocean.collector(..., noise=)` | rings spread from the body ("it's loud") | PENDING |
+| Products (phone, EV, wind turbine) | `props_ocean.products(c, x, y, s, t, u, streams, src)` | pop in one by one, turbine blades turn, metal-coloured dots flow in from a nodule | PENDING |
+| Foam-cup pressure test + thermometer | `props_ocean.pressure_cup(...)`, `props_ocean.thermometer(...)` | cup shrinks AFTER THE DIVE; thermometer tagged NEAR FREEZING | PENDING |
+| Age bar | `props_ocean.age_bar(c, x, y, s, u)` | HUMANS sliver vs THIS ROCK - millions of years | PENDING |
+| Sponsor chain | `props_ocean.sponsor_chain(c, x, y, s, u)` | COMPANY (TMC) -> SPONSOR COUNTRY (Nauru flag) -> UN SEABED AUTHORITY (ISA) with gold arrows | PENDING |
+| Door | `props_ocean.door(c, x, y, s, open_k, behind, t)` | swings open on a lit space with a US / Nauru flag | PENDING |
+| Hourglass | `props_ocean.hourglass(c, x, y, s, u, t)` | sand runs down | PENDING |
+| No sun / no plants | `props_ocean.no_icons(c, x, y, s, u)` | orange slashes strike a sun and a plant | PENDING |
+| "Next year" letter | `props_ocean.document(..., kind='letter')` | to the ISA, RE: COLLECTOR TEST (no Minmetals logo) | PENDING |
+| Rock hand to hand | `props_ocean.hands_pass(c, x, y, s, u, t)`; `hand_rock(..., sleeve, skin, rock)` | three different hands pass the rock | PENDING |
+| Foreground drift (engine option) | `shots.wide(..., drift=1/-1, near=)` | set 4.8 / characters 10.4 / near plane 16.8 px per s, capped at 6 s, overscan; overlay + HUD never move; OFF by default | PENDING |

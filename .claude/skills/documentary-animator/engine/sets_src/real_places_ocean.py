@@ -369,3 +369,81 @@ def draw_nickel_mine(c):
     for x, y in ((1330, 520), (1450, 455)):
         rect(c, x - 44, y - 24, x + 26, y + 8, '#F2C230', 3); rect(c, x + 26, y - 14, x + 50, y + 8, '#F2C230', 3)
         for wx in (x - 26, x + 36): circ(c, wx, y + 12, 10, '#8A8F98', 3)
+
+# =====================================================================================================================
+# Batch 6 (30 Nov 2026, PENDING): more seabed angles + the water column + ISA headquarters, so no composition repeats.
+WATER_FULL = ('#1C2850', '#1F2C56', '#22305C')
+
+def draw_midwater(c):
+    """The water column on the way down: no floor, no surface - deep navy water (real_night 'sky' = navy + specks = marine snow),
+    a few pale far-off jellies, the winch cable running down the middle. The robot + depth gauge are added per shot."""
+    for k, (y0, y1) in enumerate(((0, 360), (360, 720), (720, H))): c.drawRect(skia.Rect(0, y0, W, y1 + 1), fp(WATER_FULL[k]))
+    line(c, 960, -10, 960, 700, 4, (60, 64, 72))
+    for x, y, s in ((300, 260, 1.0), (1600, 420, .7), (520, 820, .6), (1380, 860, .9)):
+        c.drawOval(skia.Rect(x - 40 * s, y - 26 * s, x + 40 * s, y + 10 * s), fp('#C9D6EA'))
+        for k in range(4): line(c, x - 24 * s + k * 16 * s, y + 6 * s, x - 28 * s + k * 16 * s, y + 60 * s, 2 * s, (190, 204, 226))
+
+def midwater_night():
+    yy = [(960, 620, 420, .55, 1.0)]
+    return _night(yy, src=('#FFFFFE',), sky=WATER_FULL)
+
+def draw_seabed_top(c):
+    """Seabed from straight above: sediment fills the frame, round nodules seen from the top, a sea cucumber, a brittle star,
+    a sponge stalk shadow. For the ruler / growth and species beats."""
+    c.drawRect(skia.Rect(0, 0, W, H), fp(SED)); rnd = random.Random(31)
+    for _ in range(300): circ(c, rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(1, 3), SED_D, 0)
+    pts = []
+    while len(pts) < 70:
+        x, y, r = rnd.uniform(40, W - 40), rnd.uniform(40, H - 40), rnd.uniform(26, 62)
+        if all((x - a) ** 2 + (y - b) ** 2 > (r + q + 14) ** 2 for a, b, q in pts): pts.append((x, y, r))
+    for i, (x, y, r) in enumerate(pts):
+        c.drawCircle(x + r * .15, y + r * .18, r, fp(SED_D)); p = nodule_shape(x, y, r, 500 + i, squash=.92); c.drawPath(p, fp(ROCK)); c.drawPath(p, ink(3))
+        for k in range(4): circ(c, x - r * .3 + k * r * .2, y - r * .35 + (k % 2) * r * .2, r * .14, ROCK_HI, 0)
+    _cucumber(c, 1220, 560, 1.3)
+    for k in range(5):                                                                   # brittle star
+        a = math.radians(k * 72 + 10); line(c, 640, 380, 640 + 90 * math.cos(a), 380 + 90 * math.sin(a), 8, (226, 190, 160))
+    circ(c, 640, 380, 18, '#E2BEA0', 3)
+
+def seabed_top_night():
+    return _night([(960, 540, 760, 1.0, 1.2)], src=('#FFFFFE',))
+
+def draw_seabed_close(c):
+    """Macro close-up of the floor: a few big nodules, one carrying a white sponge, an anemone and a tiny pink worm - life ON the rocks."""
+    hz = 260
+    for k, (y0, y1) in enumerate(((0, hz * .5), (hz * .5, hz))): c.drawRect(skia.Rect(0, y0, W, y1 + 1), fp(WATER[k]))
+    c.drawRect(skia.Rect(0, hz, W, H), fp(SED))
+    for k in range(8): y = hz + 40 + k * k * 11; line(c, 0, y, W, y + (k % 2) * 6, 2, (160, 146, 120), 140)
+    _field(c, hz, 60, 6, 30, 44, y_from=hz + 4)
+    for x, y, r, sd in ((420, 760, 190, 11), (1080, 700, 150, 12), (1560, 860, 220, 13), (760, 1010, 140, 14)): draw_nodule(c, x, y, r, sd, w=6)
+    _sponge(c, 1090, 620, 1.3); _anemone(c, 420, 640, 1.8)
+    p = skia.Path(); p.moveTo(1500, 700); p.cubicTo(1540, 660, 1600, 720, 1640, 680); c.drawPath(p, ink(12, '#D98AA8')); c.drawPath(p, ink(2))
+
+def seabed_close_night():
+    return _night([(1000, 760, 760, 1.0, 1.4)], src=('#FFFFFE',), sky=WATER)
+
+def draw_isa_hq(c):
+    """ISA headquarters, Kingston waterfront at night (generic modern office block - shape approximate, no photo copied): pale
+    walls, blue-glass window bands, lit entrance, the ISA flag (emblem on dark blue) on a pole, palm trees, street lamps, harbour water."""
+    hz = 820; _sky(c, hz)
+    rect(c, 1500, 640, W + 10, hz, '#1E3A5C', 0)                                            # harbour on the right
+    for k in range(6): line(c, 1520 + k * 60, 680 + k * 22, 1600 + k * 60, 680 + k * 22, 2, (52, 88, 128))
+    rect(c, 360, 220, 1440, hz, '#E8E3D6', 6)                                              # building
+    for fl in range(6):
+        y = 250 + fl * 90; rect(c, 390, y, 1410, y + 56, '#5E87B5', 3)
+        for k in range(1, 12): line(c, 390 + k * 85, y, 390 + k * 85, y + 56, 2, (70, 95, 130))
+        if fl in (1, 3, 4): rect(c, 390 + (fl * 3 % 7) * 85, y + 4, 390 + (fl * 3 % 7 + 3) * 85, y + 52, LIT, 0)
+    rect(c, 820, 700, 980, hz, LIT, 5); line(c, 900, 700, 900, hz, 3)                        # lit entrance
+    rect(c, 760, 680, 1040, 700, '#C9C3B4', 4)
+    line(c, 1180, hz, 1180, 470, 6, (180, 180, 186)); rect(c, 1186, 470, 1346, 570, ISA_BLUE, 3); isa_emblem(c, 1266, 520, 36)   # flag
+    for x, s in ((200, 1.1), (1520, .9)):                                                   # palms
+        p = skia.Path(); p.moveTo(x, hz); p.quadTo(x + 30 * s, hz - 200 * s, x + 10 * s, hz - 380 * s); c.drawPath(p, ink(16 * s, (110, 86, 60)))
+        for k in range(6):
+            a = math.radians(-160 + k * 28); fx, fy = x + 10 * s, hz - 380 * s
+            q = skia.Path(); q.moveTo(fx, fy); q.quadTo(fx + 120 * s * math.cos(a), fy + 60 * s * math.sin(a) - 30 * s, fx + 190 * s * math.cos(a), fy + 120 * s * math.sin(a) + 40 * s)
+            c.drawPath(q, ink(14 * s, (60, 120, 60)))
+    rect(c, -10, hz, W + 10, H + 10, '#5A5E66', 0)
+    for x in (560, 1300): line(c, x, hz + 30, x, hz - 230, 6, (60, 64, 72)); rect(c, x - 26, hz - 250, x + 26, hz - 228, LAMP, 3)
+
+def isa_hq_night():
+    return _night([_pl(900, 780, 380, .8), _pl(560, 820, 300, .7), _pl(1300, 820, 300, .7)], glows=[(560, 581, 24), (1300, 581, 24)],
+                  src=(LIT, LAMP), keep=(ISA_BLUE,), sky=NSKY)

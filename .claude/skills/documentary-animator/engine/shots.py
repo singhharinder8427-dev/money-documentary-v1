@@ -12,13 +12,37 @@ def _v(f, k=VIGNETTE, inner=.42):
     f.vignette_inner = inner
     return f
 
-def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()):
+# Foreground drift (owner, 30 Nov 2026, from the competitor study; opt-in, default OFF so older videos render identically).
+# Three planes move sideways at different speeds (px per second): set 4.8, characters 10.4, near plane (tables in front, `near`
+# props, front actors) 16.8 - the reference's 12 / 26 / 42 px over 75 frames. Movement stops growing after DRIFT_CAP s.
+# The set and the near plane are scaled up a little (overscan) so no edge ever shows. overlay (HUD, cards, tags) never moves.
+DRIFT_SPEEDS, DRIFT_CAP = (4.8, 10.4, 16.8), 6.0
+def _overscan(c, shift, anchor_y):
+    k = 1 + 2 * (abs(shift) + 2) / W; c.translate(W / 2, anchor_y); c.scale(k, k); c.translate(-W / 2, -anchor_y)
+
+def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None):
     """Set + actors (back = behind desks/tables, front = in front). overlay(c, t) draws graphics on top. t0 = shot start (absolute).
-    amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor)."""
+    amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor).
+    drift = 0 (off) | 1 (planes slide right) | -1 (slide left): foreground drift, see DRIFT_SPEEDS.
+    near(c, t) = story props on the NEAR plane (drift fastest); without drift it is drawn just before overlay."""
     st = get_set(set_name)
     def draw(c, t):
-        st.draw(c, [lambda c: ambience.draw(c, t0 + t, set_name, amb)] + [lambda c, a=a: a.draw(c, t, t0 + t) for a in back_actors],
-                [lambda c, a=a: a.draw(c, t, t0 + t) for a in front_actors])
+        if not drift:
+            st.draw(c, [lambda c: ambience.draw(c, t0 + t, set_name, amb)] + [lambda c, a=a: a.draw(c, t, t0 + t) for a in back_actors],
+                    [lambda c, a=a: a.draw(c, t, t0 + t) for a in front_actors])
+            if near: near(c, t)
+        else:
+            tt = min(max(t, 0.0), DRIFT_CAP); rear, mid, fore = (v * tt * drift for v in DRIFT_SPEEDS)
+            full = DRIFT_SPEEDS[0] * DRIFT_CAP
+            c.save(); c.translate(rear, 0); _overscan(c, full, H / 2); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
+            c.save(); c.translate(mid, 0)
+            for a in back_actors: a.draw(c, t, t0 + t)
+            c.restore()
+            c.save(); c.translate(fore, 0)
+            if st.fg is not None: c.save(); _overscan(c, DRIFT_SPEEDS[2] * DRIFT_CAP, H); c.drawImage(st.fg, 0, 0); c.restore()
+            if near: near(c, t)
+            for a in front_actors: a.draw(c, t, t0 + t)
+            c.restore()
         if overlay: overlay(c, t)
     draw.amb_sound = (set_name, amb, t0)                                # living-background sounds (make_video audio)
     return _v(draw, *st.vignette) if st.vignette else _v(draw)

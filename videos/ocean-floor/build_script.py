@@ -198,8 +198,9 @@ for i, (beat, spk, voice, text, card, counter, src, hint) in enumerate(L, 1):
 title_after = [l['id'] for l in lines if l['beat'] == 'HOOK'][-1]
 doc = {'title': "Why China and the US Are Racing to Mine the Ocean Floor", 'working_title': "The Race for the Ocean Floor",
        'title_after': title_after, 'end_screen': 20.0, 'narrator_gain': 1.26,
-       'metaphors': ["the rock with a battery inside (nodule in a hand)", "a depth gauge 0 -> 17,500 ft",
-                     "a chessboard on the seabed (China vs US, Nauru piece)", "an oxygen bubble rising from a rock"],
+       'metaphors': {'rock': 'the rock with a battery inside (props_ocean.hand_rock / nodule / battery)', 'miles down': 'depth gauge (props_ocean.depth_gauge)',
+                     'feet': 'depth gauge (props_ocean.depth_gauge)', 'race': 'seabed chessboard, China vs US + Nauru piece (props_ocean.chessboard)',
+                     'contracts': 'seabed chessboard (props_ocean.chessboard)', 'oxygen': 'oxygen bubble rising from a rock (props_ocean.bubbles)'},
        'lines': lines}
 OUT.joinpath('script.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
 

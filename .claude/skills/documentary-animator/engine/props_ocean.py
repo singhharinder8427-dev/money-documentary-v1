@@ -44,16 +44,16 @@ def nodule(c, x, y, r, seed=5, crack=0.0, glow=0.0, rot=0.0):
             c.save(); c.translate(sgn * gap, r * .1 * k); c.rotate(sgn * 16 * k); body(side); c.restore()
     c.restore()
 
-def hand_rock(c, x, y, s=1.0, crack=0.0, glow=0.0, t=0.0):
+def hand_rock(c, x, y, s=1.0, crack=0.0, glow=0.0, t=0.0, sleeve='#2B3348', skin=None, rock=True):
     """Close-up: a hand (navy sleeve, white cuff) holding the nodule in the palm. (x, y) = rock centre."""
     c.save(); c.translate(x, y + 2 * math.sin(t * 1.6)); c.scale(s, s)
-    poly(c, [(260, 150), (620, 330), (620, 620), (180, 420)], '#2B3348', 6)              # sleeve from the bottom right
+    sk = skin or SKIN; poly(c, [(260, 150), (620, 330), (620, 620), (180, 420)], sleeve, 6)              # sleeve from the bottom right
     poly(c, [(200, 150), (290, 150), (220, 430), (130, 400)], PAPER, 5)                  # cuff
-    c.drawOval(skia.Rect(-230, 40, 230, 250), fp(SKIN)); c.drawOval(skia.Rect(-230, 40, 230, 250), ink(6))   # palm
-    nodule(c, 0, -10, 150, seed=5, crack=crack, glow=glow)
+    c.drawOval(skia.Rect(-230, 40, 230, 250), fp(sk)); c.drawOval(skia.Rect(-230, 40, 230, 250), ink(6))   # palm
+    if rock: nodule(c, 0, -10, 150, seed=5, crack=crack, glow=glow)
     for i, fx in enumerate((-170, -95, -20, 55)):                                        # curled fingers in front of the rock
-        rect(c, fx, 120 - abs(i - 1.5) * 10, fx + 70, 205, SKIN, 5, r=30)
-    c.save(); c.translate(185, 60); c.rotate(-28); rect(c, -36, -110, 36, 60, SKIN, 5, r=34); c.drawOval(skia.Rect(-20, -100, 20, -60), fp(SKIN_D)); c.restore()   # thumb along the rock
+        rect(c, fx, 120 - abs(i - 1.5) * 10, fx + 70, 205, sk, 5, r=30)
+    c.save(); c.translate(185, 60); c.rotate(-28); rect(c, -36, -110, 36, 60, sk, 5, r=34); c.drawOval(skia.Rect(-20, -100, 20, -60), fp(SKIN_D)); c.restore()   # thumb along the rock
     c.restore()
 
 def metal_chips(c, x, y, s=1.0, u=1.0):
@@ -148,7 +148,7 @@ def bubbles(c, x, y, s=1.0, t=0.0, n=9, height=520, spark=0.0):
     c.restore()
 
 # ---------- 5. collector (Kunpeng)
-def collector(c, x, y, s=1.0, t=0.0, livery='kunpeng', intake=0.0, plume=0.0, lamps=True, face=-1):
+def collector(c, x, y, s=1.0, t=0.0, livery='kunpeng', intake=0.0, plume=0.0, lamps=True, face=-1, noise=0.0):
     """Seabed nodule collector seen from the side: two tracks, box body, lamp mast, wide intake at the front.
     livery 'kunpeng' = yellow body + KUNPENG + small China flag (Minmetals logo NOT drawn until its colours are verified);
     'generic' = white/grey body, no name (CH4 'a mining machine'). intake 0..1 = suction lines + nodules flying in;
@@ -177,6 +177,10 @@ def collector(c, x, y, s=1.0, t=0.0, livery='kunpeng', intake=0.0, plume=0.0, la
         for lx in (-215, -145): circ(c, lx, -400, 14, '#FFE2A0', 3)
         cone = skia.Path(); cone.moveTo(-180, -400); cone.lineTo(-760, -40); cone.lineTo(-420, 80); cone.close()
         c.drawPath(cone, fp('#FFE9B8', 95, blur=22))
+    if noise > 0:                                                        # noise rings spreading from the body ("it's loud")
+        for k in range(4):
+            p = (t * .8 + k / 4) % 1; r = 200 + p * 520
+            c.drawArc(skia.Rect(-r, -200 - r * .6, r, -200 + r * .6), 200, 140, False, ink(5, '#BFD9F2', int(220 * noise * (1 - p))))
     if intake > 0:
         for k in range(6):
             p = (t * 1.4 + k / 6) % 1; px = lerp(-760, -400, p); py = lerp(-10 + (k % 3) * 18, -60, p)
@@ -314,6 +318,11 @@ def document(c, x, y, s=1.0, kind='treaty', rot=0.0):
         logos.tmc_wordmark(c, -200, -230, 34)
         for k in range(9): line(c, -200, -140 + k * 34, 200, -140 + k * 34, 4, (170, 170, 178))
         label(c, 'RESEARCH SUPPORT', 0, 210, 40, NAVY, font=F_LABEL, align='center', skew=0)
+    elif kind == 'letter':   # Minmetals' note to the ISA (no logo: colours unverified)
+        label(c, 'TO: INTERNATIONAL SEABED AUTHORITY', 0, -270, 28, NAVY, font=F_LABEL, align='center', skew=0)
+        label(c, 'RE: COLLECTOR TEST', 0, -230, 30, NAVY, font=F_LABEL, align='center', skew=0)
+        for k in range(10): line(c, -200, -170 + k * 34, 200, -170 + k * 34, 4, (170, 170, 178))
+        label(c, 'NEXT YEAR', 0, 230, 46, NAVY, font=F_TITLE, align='center', skew=0)
     else:   # report
         label(c, 'SEAFLOOR OXYGEN', 0, -270, 38, NAVY, font=F_LABEL, align='center', skew=0)
         rect(c, -200, -220, 200, 20, '#E9EEF6', 4)
@@ -369,4 +378,127 @@ def ccz_map(c, x, y, s=1.0, u=1.0, overlay=0.0):
     if overlay > 0:
         o = ease_out(overlay); c.save(); c.translate(lerp(-1200, -440, o), -150); c.scale(.85, .85)
         poly(c, _US48, None, 6, v=WHITE); c.restore()
+    c.restore()
+
+# ---------- batch 6 (30 Nov 2026, PENDING): more story objects so no beat repeats
+def products(c, x, y, s=1.0, t=0.0, u=1.0, streams=0.0, src=(-560, 0)):
+    """A phone, an electric car and a wind turbine (blades turn), popping in one by one; streams 0..1 = coloured metal dots
+    flowing from src (a nodule, relative to x, y) into each product."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    spots = [(-150, 0), (150, 30), (450, -40)]
+    for i, (px, py) in enumerate(spots):
+        k = ease_out(min(max(u * 3 - i, 0), 1))
+        if k <= 0: continue
+        if streams > 0:
+            for j in range(10):
+                p = (t * .7 + j / 10) % 1 * streams; col = METALS[j % 4][1]
+                qx, qy = lerp(src[0], px, p), lerp(src[1], py, p) - math.sin(p * math.pi) * 90
+                c.drawCircle(qx, qy, 9, fp(col)); c.drawCircle(qx, qy, 9, ink(2))
+        c.save(); c.translate(px, py); c.scale(k, k)
+        if i == 0:
+            rect(c, -60, -110, 60, 110, '#1B1D26', 6, r=16); c.drawRect(skia.Rect(-48, -94, 48, 90), fp('#5B9BE8')); circ(c, 0, 100, 5, '#5A616C', 0)
+        elif i == 1:
+            car = skia.Path(); car.moveTo(-130, 30); car.lineTo(-120, -10); car.quadTo(-60, -60, 10, -62); car.quadTo(80, -60, 110, -20); car.lineTo(130, -10); car.lineTo(130, 30); car.close()
+            c.drawPath(car, fp('#3E6BB0')); c.drawPath(car, ink(5)); poly(c, [(-70, -16), (-40, -46), (50, -46), (80, -16)], '#CFE3EA', 4)
+            for wx in (-80, 80): circ(c, wx, 32, 26, '#2A2E36', 5); circ(c, wx, 32, 10, '#C9CBD0', 3)
+            poly(c, [(-6, -38), (-18, -18), (-6, -18), (-12, 0), (8, -24), (-4, -24)], GOLD, 2)
+        else:
+            poly(c, [(-10, 140), (10, 140), (5, -120), (-5, -120)], '#E8E8E4', 4); circ(c, 0, -125, 14, '#E8E8E4', 4)
+            for b in range(3):
+                a = t * 90 + b * 120; c.save(); c.translate(0, -125); c.rotate(a); poly(c, [(0, -6), (0, 6), (-150, 2), (-150, -2)], '#F4F4F0', 3); c.restore()
+        c.restore()
+    c.restore()
+
+def pressure_cup(c, x, y, s=1.0, crush=1.0):
+    """The deep-sea foam-cup trick: a normal cup next to the same cup after the dive, shrunk by the pressure (crush 0..1 shrinks it)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    def cup(cx, k, lab):
+        w0, w1, h = 90 * k, 64 * k, 190 * k
+        poly(c, [(cx - w0, -h), (cx + w0, -h), (cx + w1, 0), (cx - w1, 0)], '#F4F2EC', 5); c.drawOval(skia.Rect(cx - w0, -h - 14 * k, cx + w0, -h + 14 * k), fp('#E2DED4'))
+        c.drawOval(skia.Rect(cx - w0, -h - 14 * k, cx + w0, -h + 14 * k), ink(4)); tw = 26 + 15 * len(lab); rect(c, cx - tw / 2 - 20, 30, cx + tw / 2 + 20, 80, PAPER, 4, r=6)
+        label(c, lab, cx, 66, 32, NAVY, font=F_LABEL, align='center', skew=0)
+    cup(-170, 1.0, 'BEFORE'); cup(170, lerp(1, .42, ease_out(crush)), 'AFTER THE DIVE')
+    c.restore()
+
+def thermometer(c, x, y, s=1.0, level=.18, text='NEAR FREEZING'):
+    """Thermometer with the column low (cold blue), a label tag."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -26, -300, 26, 60, '#F4F2EC', 5, r=26); circ(c, 0, 90, 50, '#5B92E5', 5)
+    c.drawRect(skia.Rect(-12, 60 - 360 * level, 12, 70), fp('#5B92E5'))
+    for k in range(8): line(c, 26, -260 + k * 40, 50, -260 + k * 40, 3, WHITE)
+    rect(c, 70, -20, 330, 40, PAPER, 4, r=6); label(c, text, 200, 22, 34, NAVY, font=F_LABEL, align='center', skew=0)
+    c.restore()
+
+def age_bar(c, x, y, s=1.0, u=1.0):
+    """Two bars on one scale: HUMANS (about 300,000 years) is a sliver, THIS ROCK (millions of years) runs across; u grows the rock bar."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    label(c, 'HUMANS', -620, -70, 40, WHITE, font=F_LABEL, skew=0); rect(c, -620, -50, -608, 0, GOLD, 3)
+    label(c, 'THIS ROCK', -620, 90, 40, WHITE, font=F_LABEL, skew=0)
+    rect(c, -620, 110, -620 + 1240 * ease_out(u), 160, '#4E453C', 4)
+    label(c, 'MILLIONS OF YEARS', 0, 220, 36, GOLD, font=F_LABEL, align='center', skew=0)
+    c.restore()
+
+def sponsor_chain(c, x, y, s=1.0, u=1.0):
+    """Company -> sponsor country -> UN seabed authority: three cards linked by arrows that draw in order (u 0..1)."""
+    from engine import logos, anim
+    c.save(); c.translate(x, y); c.scale(s, s)
+    cards = (('COMPANY', -560), ('SPONSOR COUNTRY', 0), ('UN SEABED AUTHORITY', 560))
+    for i, (lab, cx) in enumerate(cards):
+        k = ease_out(min(max(u * 3 - i, 0), 1))
+        if k <= 0: continue
+        c.save(); c.translate(cx, 0); c.scale(k, k)
+        rect(c, -210, -170, 210, 170, PAPER, 6, r=14)
+        if i == 0: logos.badge(c, 'tmc', 0, -40, 70)
+        elif i == 1: anim.flag(c, 'nauru', 0, -40, 170, 104, t=.4)
+        else: logos.badge(c, 'isa', 0, -40, 70)
+        label(c, lab, 0, 120, 34 if len(lab) < 16 else 28, NAVY, font=F_LABEL, align='center', skew=0); c.restore()
+        if i < 2 and u * 3 - i > 1:
+            a = ease_out(min(u * 3 - i - 1, 1)); x0 = cx + 220; x1 = x0 + 120 * a; line(c, x0, 0, x1, 0, 10, GOLD)
+            if a >= 1: poly(c, [(x1 + 6, 0), (x1 - 24, -22), (x1 - 24, 22)], GOLD, 0)
+    c.restore()
+
+def door(c, x, y, s=1.0, open_k=0.0, behind='usa', t=0.0):
+    """A door in a wall (y = floor): open_k 0..1 swings it open and a lit space with a flag ('usa' / 'nauru' / None) shows behind."""
+    from engine import anim
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -170, -480, 170, 0, '#FFE2A0', 6)
+    if behind: anim.flag(c, behind, 0, -280, 220, 132, t=t)
+    k = ease_out(open_k); dw = 340 * (1 - k * .82)
+    poly(c, [(-170, -480), (-170 + dw, -480 - 30 * k), (-170 + dw, 30 * k), (-170, 0)], '#8A6A48', 5)
+    circ(c, -170 + dw - 26 * (1 - k * .5), -240, 12, GOLD, 3)
+    rect(c, -200, -510, 200, -480, '#5A3E26', 5); rect(c, -200, -480, -170, 0, '#5A3E26', 5); rect(c, 170, -480, 200, 0, '#5A3E26', 5)
+    c.restore()
+
+def hourglass(c, x, y, s=1.0, u=0.0, t=0.0):
+    """Hourglass: sand runs from top to bottom as u goes 0 -> 1, a thin falling stream."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -150, -270, 150, -240, '#8A6A48', 5, r=6); rect(c, -150, 240, 150, 270, '#8A6A48', 5, r=6)
+    glass = skia.Path(); glass.moveTo(-120, -240); glass.lineTo(120, -240); glass.lineTo(14, 0); glass.lineTo(120, 240); glass.lineTo(-120, 240); glass.lineTo(-14, 0); glass.close()
+    c.drawPath(glass, fp('#CFE3EA', 120)); k = min(max(u, 0), 1)
+    c.save(); c.clipPath(glass, doAntiAlias=True)
+    c.drawRect(skia.Rect(-130, -240 + 230 * k, 130, -4), fp('#E8C77A')); c.drawRect(skia.Rect(-130, 240 - 230 * k, 130, 240), fp('#E8C77A'))
+    if 0 < k < 1: c.drawRect(skia.Rect(-4, 0, 4, 240 - 230 * k), fp('#E8C77A'))
+    c.restore(); c.drawPath(glass, ink(5)); c.restore()
+
+def no_icons(c, x, y, s=1.0, u=1.0):
+    """'No sunlight. No plants.': a sun and a plant, each struck through with an orange slash as u passes .25 / .75."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    circ(c, -220, 0, 70, GOLD, 5)
+    for k in range(8): a = math.radians(k * 45); line(c, -220 + 90 * math.cos(a), 90 * math.sin(a), -220 + 120 * math.cos(a), 120 * math.sin(a), 8, GOLD)
+    line(c, 220, 110, 220, -20, 8, (70, 140, 70))
+    for sx in (-1, 1): c.save(); c.translate(220, 30); c.rotate(sx * 40); c.drawOval(skia.Rect(-26, -110, 26, 0), fp('#5FA05A')); c.drawOval(skia.Rect(-26, -110, 26, 0), ink(4)); c.restore()
+    rect(c, 170, 110, 270, 160, '#8A6A48', 4)
+    for cx, th in ((-220, .25), (220, .75)):
+        if u > th: k = ease_out(min((u - th) / .2, 1)); line(c, cx - 150, -150, cx - 150 + 300 * k, -150 + 300 * k, 18, ORANGE)
+    c.restore()
+
+def hands_pass(c, x, y, s=1.0, u=0.0, t=0.0):
+    """'It belongs to all of us': three hands in different sleeves; the rock travels from hand to hand as u goes 0 -> 1."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    sleeves = (('#2B3348', SKIN), ('#7A5A3C', '#C98E62'), ('#2E4A6E', '#8A5A3C'))
+    xs = (-560, 0, 560)
+    for (sl, sk), hx in zip(sleeves, xs): hand_rock(c, hx, 0, .55, sleeve=sl, skin=sk, rock=False, t=t)
+    p = min(max(u, 0), 1) * 2; i = min(int(p), 1); f = ease_out(p - i)
+    rx = lerp(xs[i], xs[i + 1], f); ry = -5 - math.sin(f * math.pi) * 160
+    nodule(c, rx, ry, 80, seed=5)
     c.restore()

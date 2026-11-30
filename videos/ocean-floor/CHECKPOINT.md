@@ -47,6 +47,9 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 
 ## ALL ASSETS LOCKED (owner, 30 Nov 2026) - only the Minmetals logo is blocked (colours unverified).
 
+- Batch 6 PENDING (30 Nov, owner asked for more variety): midwater, seabed_top, seabed_close, isa_hq + 11 props + foreground drift
+  (`assets_preview6.py`). Beat estimate: ~153 visual beats for 87 lines (one every ~3 s).
+
 ## Next (in this order)
 1. End screen: YES (owner, 30 Nov; script.json end_screen 20 s). Then `make_video.py beats` -> fill beats.md -> shot plan -> shots.py.
 2. Step 3 asset plan: China Minmetals / Kunpeng robot, research ship, TMC collector, seabed set (real-colour night), UN/ISA
