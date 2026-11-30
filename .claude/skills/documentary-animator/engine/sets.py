@@ -45,6 +45,7 @@ from engine.sets_src import real_places_dc as RD   # Washington set for Nvidia F
 from engine.sets_src import real_places_study as RS   # Analyst study, ch5 (24 Nov 2026, LOCKED)
 from engine.sets_src import real_places_ipo as RI      # The $1.7 Trillion Morning (24 Nov 2026, LOCKED)
 from engine.sets_src import real_places_btc as RB     # The $15 Billion Bitcoin Seizure (29 Nov 2026, LOCKED)
+from engine.sets_src import real_places_ocean as RO   # The Race for the Ocean Floor (30 Nov 2026, batch 1 LOCKED)
 NS.KAL, NS.MRK, NS.HAND = F_LABEL2, F_TITLE, F_TYPE
 NS.txt = lambda c, s, x, y, size, color, font=None, align='left', stroke=0, rot=0.0, skew=0, sc=kit.INK: kit.label(c, s, x, y, size, color, font=font or NS.KAL, align=align, stroke=stroke, stroke_col=sc, skew=0, rot=rot)
 NS.night, NS.add_light = _night_w, _add_w
@@ -106,6 +107,11 @@ SETS = {
  'night/courtroom_bench': dict(real=lambda c: RB.draw_courtroom(c, tables=False), real_fg=RB.courtroom_bench_fg, night=RB.courtroom_night, spots={'judge': (960, 640, .85)}),   # judge BEHIND the bench, feet hidden; zoom the camera for a close-up (LOCKED 29 Nov)
  'night/auction':     dict(real=RB.draw_auction, night=RB.auction_night, spots={'rostrum': (1480, 640, .6), 'phones': (360, 800, .8), 'center': (960, 1010, 1.0)}),   # LOCKED (29 Nov)
  'night/gala':        dict(real=RB.draw_gala, night=RB.gala_night, spots={'left': (560, 1040, 1.0), 'right': (1360, 1040, 1.0), 'back': (960, 820, .7)}),   # LOCKED (owner, 30 Nov 2026)
+ 'night/seabed':     dict(real=RO.draw_seabed, night=RO.seabed_night, spots={'floor': (960, 900, .8), 'left': (560, 920, .8), 'right': (1360, 920, .8)}),   # LOCKED (owner, 30 Nov) - deep seabed, lamp-lit
+ 'night/seabed_low': dict(real=RO.draw_seabed_low, night=RO.seabed_low_night, spots={'floor': (960, 760, .8), 'left': (600, 780, .8), 'right': (1320, 780, .8)}),   # LOCKED (owner, 30 Nov) - low angle, big nodules in front
+ 'night/ship_sea':   dict(real=RO.draw_ship_sea, night=RO.ship_sea_night, spots={'deck': (1250, 545, .18)}),   # LOCKED (owner, 30 Nov) - ship side-on at night (flag per shot)
+ 'night/ship_deck':  dict(real=RO.draw_ship_deck, night=RO.ship_deck_night, spots={'left': (720, 1010, 1.0), 'right': (1260, 1010, 1.0), 'rail': (960, 900, .85)}),   # LOCKED (owner, 30 Nov) - stern deck, A-frame, winch
+ 'night/control_room': dict(real=RO.draw_control_room, night=RO.control_room_night, spots={'left': (640, 1040, 1.0), 'right': (1280, 1040, 1.0), 'center': (960, 1040, 1.0)}),   # LOCKED (owner, 30 Nov) - ship control room
  'night/desk_clean': dict(real=RP.draw_desk_clean, night=RP.desk_clean_night, spots={}),          # top-down desk WITHOUT the Ponzi leftovers (QA 22 Nov)
  'night/megaspeed':  dict(real=RP.draw_megaspeed, night=RP.megaspeed_night, spots={'desk_left': (330, 1010, 1.0), 'center': (960, 1000, 1.0), 'right': (1450, 1000, 1.0)}),
  'night/diner93':    dict(real=RP.draw_diner93, real_fg=RP._diner_table, night=RP.diner93_night, spots={'left': (800, 1010, 1.1), 'right': (1280, 1010, 1.1)}),
@@ -152,7 +158,7 @@ def _src_hash():
     folder = pathlib.Path(__file__).parent
     h = hashlib.md5()
     for p in ('sets_src/night_scenes.py', 'sets_src/day_scenes.py', 'sets_src/sales_floor.py',
-              'sets_src/boardroom.py', 'sets_src/courtroom.py', 'sets_src/documentary_locations.py', 'sets_src/real_places.py', 'sets_src/real_places_dc.py', 'sets_src/real_places_study.py', 'sets_src/real_places_ipo.py', 'sets_src/real_places_btc.py', 'logos.py', 'looks.py', 'kit.py', 'sets.py'):
+              'sets_src/boardroom.py', 'sets_src/courtroom.py', 'sets_src/documentary_locations.py', 'sets_src/real_places.py', 'sets_src/real_places_dc.py', 'sets_src/real_places_study.py', 'sets_src/real_places_ipo.py', 'sets_src/real_places_btc.py', 'sets_src/real_places_ocean.py', 'logos.py', 'looks.py', 'kit.py', 'sets.py'):
         h.update((folder / p).read_bytes())
     for path in sorted((folder / 'story_assets').rglob('*.py')):
         h.update(path.read_bytes())

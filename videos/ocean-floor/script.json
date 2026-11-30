@@ -1,0 +1,1257 @@
+{
+ "title": "Why China and the US Are Racing to Mine the Ocean Floor",
+ "working_title": "The Race for the Ocean Floor",
+ "title_after": "n011",
+ "end_screen": 0.0,
+ "narrator_gain": 1.26,
+ "metaphors": [
+  "the rock with a battery inside (nodule in a hand)",
+  "a depth gauge 0 -> 17,500 ft",
+  "a chessboard on the seabed (China vs US, Nauru piece)",
+  "an oxygen bubble rising from a rock"
+ ],
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Imagine you're holding a black rock. About the size of a potato.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "OPENING IMAGE: close-up, a hand turns a lumpy black nodule in torchlight (metaphor 1: the rock)"
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "It looks like nothing. But crack it open, and there's a battery inside.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "rock splits open, a glowing battery cell inside (metaphor 1)"
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Nickel. Cobalt. Manganese. Copper. The metals in your phone and your car.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2",
+    "S8"
+   ],
+   "shot_hint": "four metal chips pop out one by one with labels; phone + EV icons"
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "More than twenty-one billion tons of them lie three miles down, on the floor of the Pacific.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 21100000000,
+    "unit": "tons",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "seabed carpet of nodules, camera pulls back as a depth gauge drops past 15,000 ft (metaphor 2); counter tons gold on a sonar screen"
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "In November, a Chinese robot went down there. Seventeen thousand five hundred feet.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 17500,
+    "unit": "ft",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S4",
+    "S5"
+   ],
+   "shot_hint": "Kunpeng robot sinks past the gauge; counter ft orange on the gauge; date tag NOV 2026"
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "Who gave them permission?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst at a screen showing the robot; tag THE ANALYST"
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "DIPLOMAT",
+   "voice": "banker",
+   "text": "Technically? A UN office in Jamaica.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S23",
+    "S7"
+   ],
+   "shot_hint": "diplomat shrugs; small ISA sign 'Kingston, Jamaica'; tag THE DIPLOMAT"
+  },
+  {
+   "id": "n008",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "So... that's a yes?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst squints at the camera (sting)"
+  },
+  {
+   "id": "n009",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "America has its own plan to get there. It skips the UN entirely.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "US flag on a ship deck, a UN stamp slides off the table"
+  },
+  {
+   "id": "n010",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And scientists say these rocks might be doing something no rock should do.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "nodule on the seabed, one bubble rises (metaphor 4 teaser)"
+  },
+  {
+   "id": "n011",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So who gets to pick it up?",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "typed card over the rock in the hand; then TITLE CARD"
+  },
+  {
+   "id": "n012",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "The Clarion-Clipperton Zone. Pacific seafloor between Hawaii and Mexico.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "map: Pacific, the zone shades in between Hawaii and Mexico; place tag"
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "More than half the size of the lower forty-eight.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "zone outline slides over a US map and covers more than half of it"
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "Pitch black. Near freezing. Crushing pressure.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "split: a beach day vs the black seabed; a pressure gauge needle swings"
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "And the floor is covered in these rocks. Just lying there.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "slow push across the nodule field, a ghost hand tips a sack"
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "GEOLOGIST",
+   "voice": "analyst",
+   "text": "It's four mines in one rock.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "geologist on a research ship holding a nodule, tag POLYMETALLIC NODULE on it; tag THE GEOLOGIST"
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "CLERK",
+   "voice": "grad",
+   "text": "And you just pick it up?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "clerk with a clipboard, hopeful; tag THE CLERK"
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "GEOLOGIST",
+   "voice": "analyst",
+   "text": "Sure. From three miles down.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "geologist points over the rail at the dark water (sting)"
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "Here's the strange part. They grow a few millimeters every million years.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "card; a ruler with a tiny tick and a calendar flipping millions of years (PLANT: growth rate)"
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "The one in your hand is older than humans. By millions of years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "timeline bar: humans a sliver at the end, the rock's age a long bar"
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "For decades, nobody bothered. Too deep. Too expensive.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "old 1970s-style survey photo (sepia flashback) of a ship, then a price tag too big"
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "Then came electric cars. And a fight over who controls the metals inside them.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "EV rolls in, battery pack glows, chess pieces appear around it (metaphor 3 teaser)"
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "Three Miles Down",
+   "speaker": "NARRATOR",
+   "text": "One country saw it coming years ago.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger: a red flag with yellow stars unfurls on a ship mast"
+  },
+  {
+   "id": "n024",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "That country is China. In November 2026, it ran what state media called its first big mining trial in international waters.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "re-hook: Chinese research ship at night in the Pacific; date tag NOV 2026"
+  },
+  {
+   "id": "n025",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "A winch lowers a collector called Kunpeng, named after a giant fish from Chinese legend.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "winch drum pays out cable (depth gauge 17,500 ft callback), Kunpeng collector lands on the seabed; China hasn't said how much it collected; small sepia ink drawing of the fish-bird; tag KUNPENG / China Minmetals"
+  },
+  {
+   "id": "n026",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "ENGINEER",
+   "voice": "worker",
+   "text": "Target found.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "engineer at a sonar console on the ship; tag THE ENGINEER"
+  },
+  {
+   "id": "n027",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "SECOND ENGINEER",
+   "voice": "grad",
+   "text": "Three miles down? In the dark?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "second engineer leans in; tag THE SECOND ENGINEER"
+  },
+  {
+   "id": "n028",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "ENGINEER",
+   "voice": "worker",
+   "text": "Within three feet.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "screen zooms to a dot inside a small ring (sting)"
+  },
+  {
+   "id": "n029",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "And it almost didn't happen. In 2025, rough seas damaged the machine.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "flashback: waves slam the ship, the collector swings and dents; date tag OCT 2025"
+  },
+  {
+   "id": "n030",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "China told the UN's seabed authority it'd be back next year. It was.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "a polite letter slides across a desk, stamp POSTPONED, then a calendar flips to 2026"
+  },
+  {
+   "id": "n031",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "China holds five exploration contracts down there. More than any other country.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 5,
+    "unit": "contracts",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "seabed chessboard (metaphor 3): five red pieces placed on squares; counter on a contract board"
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "It's also the biggest funder of the authority that hands them out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "ISA building, a stack of coins with a red ribbon on the biggest pile"
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "REPORTER",
+   "voice": "reporter",
+   "text": "So they're funding the referee?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "reporter with a notepad; tag THE REPORTER"
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "More than anyone else is.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "analyst, dry face (sting)"
+  },
+  {
+   "id": "n035",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "And China already refines about three-quarters of the world's cobalt.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 75,
+    "unit": "%",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "refinery at night, a pie chart on a factory screen fills to 75%"
+  },
+  {
+   "id": "n036",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "Control the seabed and the refineries, and you get a say in what your next phone costs.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "price tag on a phone and an EV wobbles up"
+  },
+  {
+   "id": "n037",
+   "beat": "CH2",
+   "chapter": "China Got There First",
+   "speaker": "NARRATOR",
+   "text": "But the loudest push to start mining came from an island of twelve thousand people.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "shot_hint": "cliffhanger: camera flies over open ocean to a tiny island"
+  },
+  {
+   "id": "n038",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "The deep seabed belongs to no country.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "re-hook: the seabed chessboard with no flag on it"
+  },
+  {
+   "id": "n039",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "A UN treaty calls it the common heritage of mankind.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "card typed on a treaty document on a UN desk (PLANT for the ending)"
+  },
+  {
+   "id": "n040",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "To mine it, a company needs a sponsor country that signed that treaty.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "diagram: company -> sponsor country -> UN seabed authority"
+  },
+  {
+   "id": "n041",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "Nauru signed it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "shot_hint": "Nauru from the air (real colours, night look); place tag; counter-free"
+  },
+  {
+   "id": "n042",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "It sponsors a company called The Metals Company, or TMC.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "TMC office sign with a rough 2D logo; tag 'The Metals Company (TMC)'"
+  },
+  {
+   "id": "n043",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "June 2021. Nauru pulls an emergency lever, called the two-year rule.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "a big lever pulled in the ISA hall, a 2-year timer starts; date tag JUNE 2021"
+  },
+  {
+   "id": "n044",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "DELEGATE",
+   "voice": "investor",
+   "text": "Finish the mining rules in two years. Or we apply anyway.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "delegate at a UN-style podium; tag THE DELEGATE (paraphrase of Nauru's letter)"
+  },
+  {
+   "id": "n045",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "CLERK",
+   "voice": "grad",
+   "text": "Two years? We've been at this for years.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "clerk buried in a tower of draft rule books (sting)"
+  },
+  {
+   "id": "n046",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "Two years passed. The rules weren't done. They still aren't.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14",
+    "S7"
+   ],
+   "shot_hint": "timer hits zero; rule book still has blank pages; date tag JULY 2023"
+  },
+  {
+   "id": "n047",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "America never ratified that treaty. So it found another door.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "a second door opens in the hall wall with a US flag behind it"
+  },
+  {
+   "id": "n048",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "April 2025. President Trump signs an order to fast-track US mining permits. Even in international waters.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "White House (LOCKED set) at night; pen signs the order; date tag APRIL 2025; lower third 'Donald Trump', 'President of the United States'"
+  },
+  {
+   "id": "n049",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "China called it a violation of international law.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "red stamp VIOLATION lands on the order (stamp gold per brand rule)"
+  },
+  {
+   "id": "n050",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "So everyone says they're following the rules?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst looking at two thick books"
+  },
+  {
+   "id": "n051",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "DIPLOMAT",
+   "voice": "banker",
+   "text": "Sure. Different rule books.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "diplomat holds up a UN book and a US book (sting)"
+  },
+  {
+   "id": "n052",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "In January 2026, TMC applied to the US for a commercial mining permit.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "application folder slams on a NOAA desk; date tag JAN 2026"
+  },
+  {
+   "id": "n053",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "A sign-off is expected by mid-December. The final permit could come next year.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11",
+    "S12"
+   ],
+   "shot_hint": "calendar with mid-December circled; second page 2027"
+  },
+  {
+   "id": "n054",
+   "beat": "CH3",
+   "chapter": "The Island Loophole",
+   "speaker": "NARRATOR",
+   "text": "But those rocks might be doing a job nobody knew about.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "cliffhanger: the rock in the hand, a single bubble forms"
+  },
+  {
+   "id": "n055",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "In 2024, scientists measuring that seafloor saw something odd.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "lander on the seabed, sensor graph line starts rising; date tag 2024"
+  },
+  {
+   "id": "n056",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Oxygen. Rising in the dark. No sunlight. No plants.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "REVEAL HOLD: music drops; oxygen bubble rises from a rock (metaphor 4); card"
+  },
+  {
+   "id": "n057",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The team, led by Andrew Sweetman, said the rocks might be making it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "lower third 'Andrew Sweetman', 'Marine scientist'; scientist at a lab bench"
+  },
+  {
+   "id": "n058",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Like tiny batteries, splitting seawater. They called it dark oxygen.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "callback: the battery inside the rock sparks, water splits into bubbles; label DARK OXYGEN"
+  },
+  {
+   "id": "n059",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Here's the catch. Part of that research was paid for by The Metals Company.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15",
+    "S16"
+   ],
+   "shot_hint": "card; TMC logo on a funding letter (pause before and after)"
+  },
+  {
+   "id": "n060",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "SCIENTIST",
+   "voice": "reporter2",
+   "text": "Good news. We found oxygen.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "scientist hands over a report; tag THE SCIENTIST"
+  },
+  {
+   "id": "n061",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "EXECUTIVE",
+   "voice": "ceo",
+   "text": "We'd like a second opinion.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "executive pushes the report back across the desk (sting); tag THE EXECUTIVE"
+  },
+  {
+   "id": "n062",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "TMC disputed it. So did other scientists. A German team found no oxygen at all.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16",
+    "S17",
+    "S18"
+   ],
+   "shot_hint": "three reports stamped DISPUTED; small Germany flag on one"
+  },
+  {
+   "id": "n063",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Sweetman's team went back this year. No results yet.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "lander drops toward the seabed; hourglass"
+  },
+  {
+   "id": "n064",
+   "beat": "TWIST",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So nobody knows if the rocks breathe. And the permits might come first.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger: bubble pauses mid-rise, a permit stamp hangs above the rock"
+  },
+  {
+   "id": "n065",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "So what happens when a mining machine rolls across this floor?",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "re-hook: collector tracks roll onto the nodule field"
+  },
+  {
+   "id": "n066",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "It vacuums up the rocks. And whatever lives on them.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "intake sucks up nodules and a tiny sponge clinging to one"
+  },
+  {
+   "id": "n067",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "It kicks up clouds of mud. And it's loud.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "brown plume billows behind the machine; sound-wave rings"
+  },
+  {
+   "id": "n068",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "More than ninety percent of the species down there have never been named.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 90,
+    "unit": "%",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "specimen cards with blank name lines; counter on a lab monitor"
+  },
+  {
+   "id": "n069",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "SCIENTIST",
+   "voice": "reporter2",
+   "text": "What's this one called?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "scientist holds a jar with a strange see-through creature"
+  },
+  {
+   "id": "n070",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "SECOND SCIENTIST",
+   "voice": "grad",
+   "text": "Nothing yet. Maybe never.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "second scientist looks at the plume on a screen (dark sting)"
+  },
+  {
+   "id": "n071",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "Remember how fast these rocks grow?",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "PAYOFF: the ruler and million-year calendar return"
+  },
+  {
+   "id": "n072",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "What took millions of years can be gone in seconds.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "card; a nodule vanishes into the intake in one frame"
+  },
+  {
+   "id": "n073",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "TMC says mining on land is worse. It points to rainforest cleared for nickel mines.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "split: cleared rainforest mine pit (day look) vs seabed; tag 'TMC's view'"
+  },
+  {
+   "id": "n074",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "Critics say ocean mining won't replace those mines. It'll add to them.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "shot_hint": "the land pit stays, the seabed machine is added beside it: + sign"
+  },
+  {
+   "id": "n075",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "These metals end up in phones, electric cars and wind turbines.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "items line up on a store shelf at night (day look ok if ordinary life)"
+  },
+  {
+   "id": "n076",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "BUYER",
+   "voice": "saver",
+   "text": "So my next car...",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "buyer at a car dealership looking at an EV; tag THE BUYER"
+  },
+  {
+   "id": "n077",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "DEALER",
+   "voice": "banker",
+   "text": "Might start three miles under the Pacific.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S1",
+    "S8"
+   ],
+   "shot_hint": "dealer taps the battery; it shows a nodule icon (sting)"
+  },
+  {
+   "id": "n078",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "That's why this is a race. The prize isn't the rocks. It's who sets the price.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7",
+    "S8"
+   ],
+   "shot_hint": "seabed chessboard: red and blue pieces face off"
+  },
+  {
+   "id": "n079",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "In Jamaica, the rule book still isn't finished.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7",
+    "S23"
+   ],
+   "shot_hint": "ISA hall, half-written rule book, Kingston place tag"
+  },
+  {
+   "id": "n080",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "In Washington, a permit decision is getting close.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "NOAA desk, a stamp hovers over the TMC application"
+  },
+  {
+   "id": "n081",
+   "beat": "CH4",
+   "chapter": "Who Pays",
+   "speaker": "NARRATOR",
+   "text": "And in the Pacific, a Chinese robot already knows the way down.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "Kunpeng's lights in the dark, depth gauge reads 17,500 ft (callback)"
+  },
+  {
+   "id": "n082",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So picture that black rock in your hand again.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "CALLBACK: the same hand and rock from n001"
+  },
+  {
+   "id": "n083",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Millions of years to grow. A battery inside. Maybe even a little oxygen.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3",
+    "S15"
+   ],
+   "shot_hint": "rock: growth rings, battery glow, one bubble"
+  },
+  {
+   "id": "n084",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The treaty says it belongs to all of us.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "callback: the treaty card line, the rock passes from hand to hand"
+  },
+  {
+   "id": "n085",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "China wants it. America wants it. And a tiny island opened the door.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "chessboard: red piece, blue piece, a small Nauru piece holding a door"
+  },
+  {
+   "id": "n086",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So who should get to pick it up?",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "final card over the rock; hold"
+  },
+  {
+   "id": "n087",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Tell us in the comments.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "rock rests on the seabed, fade"
+  }
+ ]
+}

@@ -25,9 +25,25 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 ## Files
 - `fact_sheet.md` - all facts, sources, the verified additions from the reference documentary, and the uncertain list.
 
+## Script DRAFT written (30 Nov 2026) - waiting for the owner to read and lock
+- `script.md` (owner copy), `script.json` (87 lines, 852 words, 21 dialogue = 24%, 7 cards, 5 counters, 4 metaphors),
+  `voice_script.md` (narrator lines + PAUSE marks), `narrator_clean.txt`, `sources.md` (S1-S23 + uncertain list), `youtube.md`.
+- `build_script.py` regenerates all script files from one line list: edit lines there, then
+  `python videos/ocean-floor/build_script.py videos/ocean-floor`.
+- Length: 5.5 min speech -> about 6:45-7:00 final (Bitcoin ratio). Optional cuts to 6:00 listed at the end of script.md.
+- Correction found while checking: NOAA's mid-December step is a CERTIFICATION; the final permit is expected early 2027.
+
+## Script LOCKED by the owner (30 Nov 2026, "great script"). Still to do: fill the "URL to add" links in sources.md.
+
+## Assets (step 3) - plan in `asset_plan.md`
+- Batch 1 LOCKED (30 Nov): seabed sets + 4 metaphor props + Kunpeng collector (`assets_preview.py`).
+- Batch 2 LOCKED (30 Nov): ship at sea, ship deck, control room, winch, lander (`assets_preview2.py`).
+- Next: batch 3 characters (Sweetman - needs reference photos, geologist, 2 engineers, Nauru delegate, 2 scientists),
+  batch 4 places, batch 5 small props + logos. Kunpeng real look + Minmetals colours unverified (generic yellow, no logo).
+- Cloud setup for previews: `pip install skia-python numpy pillow soundfile scipy`, `apt-get install libegl1 libgl1`, `bash fetch_fonts.sh`.
+
 ## Next (in this order)
-1. Write the full script (documentary-script skill: Template A scaled to ~6 min, native American English, ~25% dialogue,
-   cards, counters, sources.md, script.json, voice_script.md). Owner reads and locks it.
+1. Finish the assets (batches 2-5), each approved and locked.
 2. Step 3 asset plan: China Minmetals / Kunpeng robot, research ship, TMC collector, seabed set (real-colour night), UN/ISA
    hall, Nauru, White House (LOCKED set exists), the metaphor props; show the library for reuse. Real people only if needed.
 3. `make_video.py beats` -> fill beats.md -> shot plan -> QA -> ask before render.

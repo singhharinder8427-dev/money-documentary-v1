@@ -259,3 +259,26 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | Date tag | `widgets.date_tag(c, s, u)` | white paper strip + gold tape, top-right (place_tag owns top-left), on every time jump | LOCKED (owner decision, 30 Nov 2026) |
 | Sepia flashback | `shots.sepia(draw)` | whole picture in sepia, HUD stays in brand colours | LOCKED (owner decision, 30 Nov 2026) |
 | Beats planner | `make_video.py beats` -> `beats.md`; QA `out/qa_beats.txt` | beats per line, key words, library matches, metaphor callbacks | LOCKED (owner decision, 30 Nov 2026) |
+
+## The Race for the Ocean Floor (30 Nov 2026) - batch 1, LOCKED by the owner 30 Nov 2026 (preview: `videos/ocean-floor/assets_preview.py`)
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Deep seabed - nodule field (lamp-lit) | set `night/seabed` (`real_places_ocean.py`) | CCZ abyssal plain: black-navy water (specks = marine snow), pale sediment, knobbly nodules, glass sponges, sea cucumbers, anemone; light only from a lamp pool | LOCKED (30 Nov) |
+| Deep seabed, low angle | set `night/seabed_low` | high horizon, big nodules close to the lens | LOCKED (30 Nov) |
+| Nodule (the rock) | `props_ocean.nodule(c, x, y, r, seed, crack, glow)` | potato-sized knobbly black rock; crack splits it to show the battery | LOCKED (30 Nov) |
+| Rock in a hand (metaphor 1) | `props_ocean.hand_rock(c, x, y, s, crack, glow, t)` | navy sleeve, cuff, palm, curled fingers, thumb | LOCKED (30 Nov) |
+| Battery cell | `props_ocean.battery(c, x, y, s, glow)` | navy cell, gold cap + bolt, glow | LOCKED (30 Nov) |
+| Four metals | `props_ocean.metal_chips(c, x, y, s, u)` | nickel / cobalt / manganese / copper chips in real metal colours, labels pop in | LOCKED (30 Nov) |
+| Depth gauge (metaphor 2) | `props_ocean.depth_gauge(c, x, y, s, depth)` | 0-20,000 ft, water darkens, gold arrow, orange counter readout (box sized to the digits) | LOCKED (30 Nov) |
+| Seabed chessboard (metaphor 3) | `props_ocean.chessboard(c, x, y, s, red, blue, nauru, door)` | China red pawns / US blue rooks drop in, small Nauru piece holds a door | LOCKED (30 Nov) |
+| Dark-oxygen bubbles (metaphor 4) | `props_ocean.bubbles(c, x, y, s, t, spark)` | bubbles rise from a rock, gold spark at the source | LOCKED (30 Nov) |
+| Kunpeng collector | `props_ocean.collector(c, x, y, s, t, livery, intake, plume)` | tracked collector, lamp mast + beam, intake sucking nodules, sediment plume; livery 'kunpeng' (yellow, KUNPENG, China flag; Minmetals logo NOT drawn - colours unverified) or 'generic' | LOCKED (30 Nov) |
+
+### Batch 2 - LOCKED by the owner 30 Nov 2026 (preview: `videos/ocean-floor/assets_preview2.py`)
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Research / mining ship at sea (real-colour night) | set `night/ship_sea` | generic vessel side-on: white superstructure, dark-blue hull, red antifouling band, yellow A-frame + winch at the stern, floodlights, light streaks on the water; national flag added per shot (`anim.flag`) | LOCKED (30 Nov) |
+| Ship deck, stern (real-colour night) | set `night/ship_deck` | steel deck, rail, A-frame with sheave + cable over the open sea, winch drum, floodlights, sample box; spots left / right / rail | LOCKED (30 Nov) |
+| Ship control room (real-colour night) | set `night/control_room` | window band on the night sea (moon + moon path), console with sonar / positioning / camera / data screens; spots left / center / right | LOCKED (30 Nov) |
+| Deep-sea winch | `props_ocean.winch(c, x, y, s, t, pay, cable)` | horizontal drum with cable wraps, turning flange spokes, cable over a sheave and down (Haiwei GD11000 type, generic) | LOCKED (30 Nov) |
+| Science lander | `props_ocean.lander(c, x, y, s, t, lamp, sensor)` | tripod frame, yellow floats, sensor chambers in the mud, lamp beam, O2 readout climbing | LOCKED (30 Nov) |
