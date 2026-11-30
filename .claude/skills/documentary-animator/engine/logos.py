@@ -52,7 +52,50 @@ def prince(c, x, y, r):
     """Ivory roundel with the rough three-colour Prince crown."""
     c.drawCircle(x, y, r, fp('#F4EFE2')); prince_crown(c, x, y + r * .05, r * .95)
 
-MARKS = {'anthropic': anthropic, 'openai': openai, 'nasdaq': nasdaq, 'prince': prince}
+def cn_flag(c, x, y, r):
+    """China flag patch (national flag = colour exception): red, one big gold star (crew patch on the ship engineers)."""
+    c.drawCircle(x, y, r, fp('#DE2910')); pts = []
+    for k in range(10):
+        a = math.radians(-90 + k * 36); rr = r * (.55 if k % 2 == 0 else .22); pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+    p = skia.Path(); p.moveTo(*pts[0])
+    for q in pts[1:]: p.lineTo(*q)
+    p.close(); c.drawPath(p, fp('#FFDE00'))
+def noaa(c, x, y, r):
+    """Rough NOAA mark (drawn fresh, official colours from noaa.gov: dark blue #003087, light blue #0085CA, white):
+    a circle, dark blue above / light blue below, split by a white gull-like swoosh."""
+    c.drawCircle(x, y, r, fp('#0085CA')); c.save(); p = skia.Path(); p.addCircle(x, y, r); c.clipPath(p, doAntiAlias=True)
+    c.drawRect(skia.Rect(x - r, y - r, x + r, y - r * .05), fp('#003087'))
+    g = skia.Path(); g.moveTo(x - r, y + r * .1); g.quadTo(x - r * .3, y - r * .45, x + r * .1, y + r * .05); g.quadTo(x + r * .5, y - r * .5, x + r, y - r * .2)
+    g.lineTo(x + r, y + r * .05); g.quadTo(x + r * .5, y - r * .2, x + r * .1, y + r * .3); g.quadTo(x - r * .3, y - r * .15, x - r, y + r * .35); g.close()
+    c.drawPath(g, fp('#FFFFFF')); c.restore()
+
+def tmc(c, x, y, r):
+    """Rough TMC badge (real logo = black lowercase wordmark 'the metals company' with a long drop line from the 'l';
+    metals.co, sampled 30 Nov 2026): black disc, white 'tmc' and the drop line."""
+    c.drawCircle(x, y, r, fp('#0A0A0A')); f = skia.Font(_tmc_face(), r * .85)
+    wt, wm = f.measureText('t'), f.measureText('mc'); gap = r * .16; x0 = x - (wt + gap + wm) / 2
+    c.drawString('t', x0, y + r * .2, f, fp('#FFFFFF')); c.drawString('mc', x0 + wt + gap, y + r * .2, f, fp('#FFFFFF'))
+    lx = x0 + wt + gap / 2; c.drawLine(lx, y - r * .55, lx, y + r * .7, ink(max(1.5, r * .07), '#FFFFFF'))   # the drop line, in its own gap
+
+def tmc_wordmark(c, x, y, h, col='#0A0A0A'):
+    """Rough TMC wordmark for signs / letterheads (x, y = left of the baseline of 'metals company'; h = letter height)."""
+    f = skia.Font(_tmc_face(), h); c.drawString('the', x + f.measureText('meta') - f.measureText('th') * .1, y - h * .95, f, fp(col))
+    c.drawString('metals company', x, y, f, fp(col)); lx = x + f.measureText('meta') + f.measureText('l') * .45
+    c.drawLine(lx, y - h * 1.7, lx, y + h * .9, ink(max(2, h * .09), col))
+
+_TF = []
+def _tmc_face():
+    if not _TF:
+        from engine.core import FONT_DIR
+        _TF.append(skia.Typeface.MakeFromFile(FONT_DIR + 'BarlowCondensed-SemiBold.ttf'))
+    return _TF[0]
+
+def isa(c, x, y, r):
+    """ISA badge: dark blue disc with the rough emblem (scale + waves) - see sets_src.real_places_ocean.isa_emblem."""
+    from engine.sets_src.real_places_ocean import isa_emblem
+    c.drawCircle(x, y, r, fp('#1F3F7A')); isa_emblem(c, x, y, r * .8)
+
+MARKS = {'anthropic': anthropic, 'openai': openai, 'nasdaq': nasdaq, 'prince': prince, 'cn_flag': cn_flag, 'noaa': noaa, 'tmc': tmc, 'isa': isa}
 
 def badge(c, name, x, y, r=15):
     """Chest badge: the company mark with a thin white rim (reads on dark jackets)."""

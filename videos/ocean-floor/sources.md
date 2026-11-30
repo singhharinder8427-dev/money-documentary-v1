@@ -28,6 +28,14 @@ still has to be copied in before the description is final.
 - S22 TMC's public position (land mining, e.g. nickel mines clearing rainforest in Indonesia, is worse) vs critics (ocean mining adds to land mining). Stated in the script only as "TMC says" / "Critics say". URL to add.
 - S23 International Seabed Authority, headquarters in Kingston, Jamaica: https://www.isa.org.jm
 
+- S24 SAMS staff profile, Prof. Andrew K. Sweetman (reference photo for the 2D character; chair of Seafloor Ecology and Biogeochemistry, SAMS UHI): https://www.sams.ac.uk/people/researchers/sweetman-professor-andrew-k
+
+## Logo colours (rule 3b, checked 30 Nov 2026)
+- NOAA: dark blue #003087 (PMS 287 C), light blue #0085CA (Process Blue C), white - https://www.noaa.gov/office-of-communication/about-noaa-emblem-and-logo (NOAA licenses its marks; we draw a rough editorial version only)
+- TMC: black lowercase wordmark with a drop line from the 'l' (white on dark) - sampled from the logo file on https://metals.co
+- ISA: emblem (scale, waves, olive branches) on a dark blue field - ISBA/8/A/12; https://fotw.info/FLAGS/int-isba.html
+- China Minmetals: NOT verified (official site blocks automated access) - no logo drawn
+
 ## Not checked / uncertain (show the owner)
 1. **NOAA timing:** mid-December 2026 is the expected CERTIFICATION of TMC's application, not the final permit (expected early 2027). The script says "a sign-off is expected by mid-December. The final permit could come next year." If the video goes out after NOAA acts, n052-n053 and n080 must be updated.
 2. **Kunpeng trial:** exact dive dates and tonnage are not reported; "November 2026" rests on SCMP 17 Nov 2026 + Interesting Engineering. The 17,500 ft depth is for the survey vehicles lowered by the winch (S5); the script ties it to "a Chinese robot", which fits.

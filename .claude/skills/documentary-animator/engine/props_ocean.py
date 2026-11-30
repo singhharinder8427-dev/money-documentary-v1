@@ -228,3 +228,145 @@ def lander(c, x, y, s=1.0, t=0.0, lamp=1.0, sensor=0.0):
         for a_, b_ in zip(pts, pts[1:]): line(c, a_[0], a_[1], b_[0], max(b_[1], -295), 3, '#BFD9F2')
         label(c, 'O2', -185, -305, 26, GOLD, font=F_LABEL, align='center', skew=0)
     c.restore()
+
+# ---------- batch 5 (30 Nov 2026, PENDING): small story props
+INK_SEPIA = '#3A2A1C'
+def legend_ink(c, x, y, s=1.0, u=1.0):
+    """Kunpeng legend (shown in sepia): a paper scroll with a brush-ink giant fish that turns into a huge bird (u 0..1 draws the bird in)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -520, -260, 520, 260, '#EFE3C8', 5, r=8); rect(c, -560, -280, -520, 280, '#8A6A48', 4, r=10); rect(c, 520, -280, 560, 280, '#8A6A48', 4, r=10)
+    p = skia.Path(); p.moveTo(-420, 40); p.quadTo(-300, -60, -140, 20); p.quadTo(-300, 110, -420, 40); p.close(); c.drawPath(p, fp(INK_SEPIA, 230))   # fish
+    poly(c, [(-140, 20), (-90, -20), (-95, 60)], INK_SEPIA, 0); circ(c, -370, 30, 6, '#EFE3C8', 0)
+    for k in range(5): c.drawArc(skia.Rect(-400 + k * 40, -10, -360 + k * 40, 50), 300, 120, False, ink(3, '#EFE3C8'))
+    for k in range(3): line(c, -80 + k * 60, 20, -50 + k * 60, 20, 6, INK_SEPIA, 120)                              # arrow of change
+    poly(c, [(110, 20), (80, -6), (80, 46)], INK_SEPIA, 0)
+    k = ease_out(u)
+    if k > 0:                                                                                                    # the bird (Peng)
+        c.save(); c.translate(300, 30); c.scale(k * .9, k * .9)
+        body = skia.Path(); body.moveTo(-150, 20); body.quadTo(-40, -10, 120, 10); body.quadTo(40, 40, -150, 20); body.close(); c.drawPath(body, fp(INK_SEPIA, 235))
+        for sy in (-1, 1):                                                   # two big spread wings
+            w = skia.Path(); w.moveTo(-40, 10); w.quadTo(10, sy * -170 - 10, 120, sy * -200 + 10 * sy); w.quadTo(60, sy * -80, 40, 10); w.close(); c.drawPath(w, fp(INK_SEPIA, 215 if sy < 0 else 160))
+        circ(c, 140, 4, 22, INK_SEPIA, 0); poly(c, [(158, -2), (196, 6), (158, 14)], INK_SEPIA, 0)       # head + beak
+        poly(c, [(-150, 20), (-220, -10), (-205, 24), (-222, 52)], INK_SEPIA, 0); c.restore()             # tail
+    c.restore()
+
+def timer(c, x, y, s=1.0, u=0.0, text='2 YEARS'):
+    """Countdown clock: gold ring empties as u goes 0 -> 1 (deadline), label inside; at u >= 1 the ring turns orange (missed)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    circ(c, 0, 0, 200, NAVY, 8); c.drawArc(skia.Rect(-170, -170, 170, 170), -90, 360 * (1 - min(u, 1)), False, ink(34, GOLD if u < 1 else ORANGE))
+    label(c, text, 0, 22, 64, WHITE, font=F_TITLE, align='center', skew=0)
+    rect(c, -30, -250, 30, -205, '#5A616C', 5, r=6); c.restore()
+
+def lever(c, x, y, s=1.0, pull=0.0):
+    """Big emergency lever on a wall plate; pull 0..1 swings it down, a red-gold knob."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -90, -150, 90, 150, '#5A616C', 6, r=12); rect(c, -60, -120, 60, 120, '#3C424C', 4, r=8)
+    c.save(); c.rotate(lerp(-35, 35, ease_out(pull))); rect(c, -14, -230, 14, 0, '#C9CBD0', 5, r=7); circ(c, 0, -240, 40, '#C8102E', 6); c.restore()
+    circ(c, 0, 0, 22, GOLD, 5); c.restore()
+
+def rule_book(c, x, y, s=1.0, title='RULES', col=NAVY, rot=0.0, open_k=0.0, blank=False):
+    """A thick rule book (closed: cover with a gold title; open_k > 0: lies open, blank=True shows empty pages)."""
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if open_k <= 0:
+        rect(c, -150, -200, 150, 200, col, 6, r=8); rect(c, 130, -196, 150, 196, '#F4EFE2', 3)
+        rect(c, -110, -60, 110, 20, '#F4EFE2', 3, r=4); label(c, title, 0, -8, 40 if len(title) < 9 else 30, NAVY, font=F_LABEL, align='center', skew=0)
+    else:
+        for sx in (-1, 1):
+            poly(c, [(0, -150), (sx * 300, -170), (sx * 300, 170), (0, 150)], '#F4EFE2', 5)
+            if not blank:
+                for k in range(8): line(c, sx * 40, -110 + k * 32, sx * 260, -122 + k * 32, 4, (140, 140, 150))
+        line(c, 0, -150, 0, 150, 4)
+    c.restore()
+
+def book_tower(c, x, y, s=1.0, n=8, t=0.0):
+    """Wobbly tower of draft rule books (y = floor)."""
+    c.save(); c.translate(x, y); c.scale(s, s); rnd = random.Random(2)
+    for k in range(n):
+        w = rnd.uniform(220, 280); dx = rnd.uniform(-20, 20) + math.sin(t * 2 + k) * k * .6
+        rect(c, -w / 2 + dx, -(k + 1) * 60, w / 2 + dx, -k * 60, (NAVY, '#2B4A7A', '#5A616C')[k % 3], 5, r=4)
+        rect(c, -w / 2 + dx + 10, -(k + 1) * 60 + 12, -w / 2 + dx + 60, -k * 60 - 12, GOLD, 0)
+        label(c, 'DRAFT', dx + 20, -k * 60 - 18, 30, '#F4EFE2', font=F_LABEL, align='center', skew=0)
+    c.restore()
+
+def document(c, x, y, s=1.0, kind='treaty', rot=0.0):
+    """Story documents (fresh layouts, never copies): 'treaty' (UN treaty page with the key line), 'order' (executive order with a
+    gold seal), 'application' (TMC USA permit application folder), 'funding' (letter with the rough TMC wordmark), 'report' (lab report + graph)."""
+    from engine import logos
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    if kind == 'application':
+        rect(c, -260, -340, 260, 340, '#D9B36C', 6, r=10); rect(c, -200, -380, 0, -330, '#D9B36C', 5, r=8)
+        rect(c, -200, -220, 200, -100, '#F4EFE2', 4); label(c, 'COMMERCIAL RECOVERY', 0, -170, 34, NAVY, font=F_LABEL, align='center', skew=0)
+        label(c, 'PERMIT APPLICATION', 0, -126, 34, NAVY, font=F_LABEL, align='center', skew=0); label(c, 'TMC USA', 0, 20, 60, NAVY, font=F_TITLE, align='center', skew=0)
+        c.restore(); return
+    rect(c, -260, -340, 260, 340, PAPER, 5)
+    if kind == 'treaty':
+        label(c, 'UNITED NATIONS', 0, -270, 34, NAVY, font=F_LABEL, align='center', skew=0); label(c, 'LAW OF THE SEA', 0, -230, 30, NAVY, font=F_LABEL, align='center', skew=0)
+        for k in range(4): line(c, -200, -170 + k * 36, 200, -170 + k * 36, 4, (170, 170, 178))
+        label(c, 'COMMON HERITAGE', 0, 20, 36, NAVY, font=F_TITLE, align='center', skew=0); label(c, 'OF MANKIND', 0, 70, 36, NAVY, font=F_TITLE, align='center', skew=0)
+        c.drawRect(skia.Rect(-220, 92, 220, 104), fp(GOLD, 150))
+        for k in range(4): line(c, -200, 160 + k * 36, 200, 160 + k * 36, 4, (170, 170, 178))
+    elif kind == 'order':
+        circ(c, 0, -230, 56, GOLD, 5); circ(c, 0, -230, 40, None, 3, v='#B07A0A')
+        label(c, 'EXECUTIVE ORDER', 0, -130, 44, NAVY, font=F_TITLE, align='center', skew=0); label(c, 'OFFSHORE CRITICAL MINERALS', 0, -86, 28, NAVY, font=F_LABEL, align='center', skew=0)
+        for k in range(8): line(c, -200, -30 + k * 34, 200, -30 + k * 34, 4, (170, 170, 178))
+        c.drawLine(40, 290, 220, 270, ink(4, NAVY))
+    elif kind == 'funding':
+        logos.tmc_wordmark(c, -200, -230, 34)
+        for k in range(9): line(c, -200, -140 + k * 34, 200, -140 + k * 34, 4, (170, 170, 178))
+        label(c, 'RESEARCH SUPPORT', 0, 210, 40, NAVY, font=F_LABEL, align='center', skew=0)
+    else:   # report
+        label(c, 'SEAFLOOR OXYGEN', 0, -270, 38, NAVY, font=F_LABEL, align='center', skew=0)
+        rect(c, -200, -220, 200, 20, '#E9EEF6', 4)
+        pts = [(-180 + i * 36, 0 - (i ** 1.7) * 3.6) for i in range(11)]
+        for a_, b_ in zip(pts, pts[1:]): line(c, a_[0], a_[1], b_[0], max(b_[1], -210), 5, (43, 74, 122))
+        for k in range(6): line(c, -200, 70 + k * 36, 200, 70 + k * 36, 4, (170, 170, 178))
+    c.restore()
+
+def specimen_jar(c, x, y, s=1.0, t=0.0):
+    """Glass specimen jar with an unnamed see-through deep-sea creature (glass-octopus-like, invented) + a blank name card."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -130, -300, 130, 0, '#CFE3EA', 6, r=24); c.drawRect(skia.Rect(-124, -240, 124, -6), fp('#9CC5D6', 120)); rect(c, -140, -330, 140, -290, '#5A616C', 5, r=8)
+    bob = 8 * math.sin(t * 1.5); c.drawOval(skia.Rect(-50, -200 + bob, 50, -120 + bob), fp('#F2E8F0', 200)); c.drawOval(skia.Rect(-50, -200 + bob, 50, -120 + bob), ink(3, '#B79AB0'))
+    for k in range(6):
+        p = skia.Path(); sx = -40 + k * 16; p.moveTo(sx, -130 + bob); p.quadTo(sx + 12 * math.sin(t * 2 + k), -80 + bob, sx - 6, -40 + bob); c.drawPath(p, ink(4, '#C9AFC2'))
+    circ(c, -16, -170 + bob, 6, '#3A2A3A', 0); circ(c, 16, -170 + bob, 6, '#3A2A3A', 0)
+    rect(c, -110, -70, 110, -14, PAPER, 4); label(c, 'NAME: ________', 0, -32, 30, NAVY, font=F_LABEL, align='center', skew=0)
+    c.restore()
+
+def growth_ruler(c, x, y, s=1.0, u=1.0):
+    """Ruler close-up: one tiny millimeter tick glows gold with the tag '1 MILLION YEARS' (u pops the tag)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -600, -70, 600, 70, '#E8D49A', 6, r=6)
+    for k in range(61):
+        if k == 60: continue
+        h = 50 if k % 10 == 0 else 34 if k % 5 == 0 else 20; line(c, -580 + k * 19.33, -70, -580 + k * 19.33, -70 + h, 4 if k % 10 == 0 else 2)
+        if k % 10 == 0: label(c, str(k // 10), -580 + k * 19.33, 40, 30, NAVY, font=F_LABEL, align='center', skew=0)
+    c.drawRect(skia.Rect(-580 + 30 * 19.33, -74, -580 + 31 * 19.33, -24), fp(GOLD))
+    label(c, 'CM', 588, -20, 24, NAVY, font=F_LABEL, align='right', skew=0)
+    if u > 0:
+        k = ease_out(u); rect(c, -40, -240 * k, 300, -160 * k, PAPER, 4, r=6); line(c, -580 + 30.5 * 19.33, -74, -20, -170 * k, 3, (140, 120, 80))
+        label(c, '1 MM = 1 MILLION YEARS', 130, -188 * k, 30, NAVY, font=F_LABEL, align='center', skew=0)
+    c.restore()
+
+# simplified outlines (hand-made, rough) on a 1000 x 600 design box
+_US48 = [(60, 140), (180, 110), (330, 120), (480, 130), (620, 120), (700, 90), (760, 130), (860, 110), (930, 80), (960, 140), (900, 200),
+         (880, 260), (860, 330), (800, 400), (760, 470), (720, 430), (640, 440), (560, 480), (500, 540), (440, 470), (360, 430), (250, 420),
+         (160, 380), (90, 300), (50, 220)]
+def ccz_map(c, x, y, s=1.0, u=1.0, overlay=0.0):
+    """Pacific map: Hawaii (dots), Mexico + US west coast, the Clarion-Clipperton Zone shaded between them (u 0..1 fills it);
+    overlay 0..1 slides in a lower-48 outline at the same scale to compare size (CCZ ~4.5M km2 vs lower 48 ~8.1M km2)."""
+    c.save(); c.translate(x, y); c.scale(s, s)
+    rect(c, -700, -380, 700, 380, '#1E3A5C', 6, r=12)
+    poly(c, [(300, -380), (700, -380), (700, 380), (620, 380), (560, 200), (470, 120), (420, 20), (360, -120), (330, -260)], '#C9B98F', 5)   # N. America coast
+    label(c, 'MEXICO', 560, 120, 34, NAVY, font=F_LABEL, align='center', skew=0); label(c, 'UNITED STATES', 520, -250, 30, NAVY, font=F_LABEL, align='center', skew=0)
+    for hx, hy, r_ in ((-560, -120, 10), (-530, -105, 7), (-505, -95, 9), (-480, -80, 14)): circ(c, hx, hy, r_, '#C9B98F', 3)
+    label(c, 'HAWAII', -520, -150, 30, '#E9EEF6', font=F_LABEL, align='center', skew=0)
+    k = ease_out(u)
+    if k > 0:
+        zone = [(-430, -10), (330, 30), (300, 150), (-460, 120)]
+        c.save(); c.clipRect(skia.Rect(-700, -380, -460 + 790 * k, 380)); poly(c, zone, (252, 163, 17), 5); c.restore()
+        label(c, 'CLARION-CLIPPERTON ZONE', -60, 80, 34, NAVY, font=F_LABEL, align='center', skew=0)
+    if overlay > 0:
+        o = ease_out(overlay); c.save(); c.translate(lerp(-1200, -440, o), -150); c.scale(.85, .85)
+        poly(c, _US48, None, 6, v=WHITE); c.restore()
+    c.restore()

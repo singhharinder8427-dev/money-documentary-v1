@@ -153,3 +153,32 @@ NAMES['chen'] = 'CHEN ZHI'
 ARCHETYPES['judge'] = dict(skin='#E8BE98', skin_d='#CBA07A', suit='#17171C', suit_d='#0E0E12', shirt=WHITE, tie='#2A2A33', outfit='robe',
                            hair='silver', glasses=True)
 CAST['judge'] = ARCHETYPES['judge']; NAMES['judge'] = 'THE JUDGE'
+
+# ---- The Race for the Ocean Floor (30 Nov 2026) - batch 3 generic roles, PENDING owner approval (see ASSET_LIBRARY.md).
+ARCHETYPES.update({
+    'geologist': dict(skin='#C98E62', skin_d='#A8714A', suit='#2E4A6E', suit_d='#22385A', shirt='#C9B98F', tie=None, outfit='open', hair='buzz', hair_col='#1A1414',
+                      glasses=True, hat_style='hard', hat_col='#FCA311', hat_band='#D68408'),          # pass hat=True to Actor for the hard hat
+    'engineer':  dict(skin='#EBC49C', skin_d='#CFA67E', suit='#2F4A78', suit_d='#22385E', shirt='#2F4A78', tie=None, outfit='sweater', hair='slick', hair_col='#15141A',
+                      headset=True, chest='cn_flag'),                                                   # ship crew coveralls + headset
+    'engineer2': dict(skin='#F0CFA8', skin_d='#D4AE84', suit='#2F4A78', suit_d='#22385E', shirt='#2F4A78', tie=None, outfit='sweater', hair='buzz', hair_col='#15141A',
+                      glasses=True, chest='cn_flag'),
+    'delegate':  dict(skin='#8A5A3C', skin_d='#6E4428', suit='#1E2433', suit_d='#141824', shirt=WHITE, tie='#002B7F', hair='curly', hair_col='#121212',
+                      pin='nauru', lanyard=NAVY),                                                       # Pacific delegate: dark suit, Nauru pin, delegate badge
+    'scientist': dict(skin='#F2D3B5', skin_d='#D9B593', suit='#F1F0EA', suit_d='#D6D4CC', shirt='#9DB0DA', tie=None, outfit='open', hair='long', hair_col='#3A2414',
+                      glasses=True),                                                                    # white lab coat
+    'scientist2': dict(skin='#B97A50', skin_d='#9A6038', suit='#F1F0EA', suit_d='#D6D4CC', shirt='#4A5568', tie=None, outfit='open', hair='curly', hair_col='#1A1414'),
+})
+CAST.update({k: ARCHETYPES[k] for k in ('geologist', 'engineer', 'engineer2', 'delegate', 'scientist', 'scientist2')})
+NAMES.update({'geologist': 'THE GEOLOGIST', 'engineer': 'THE ENGINEER', 'engineer2': 'THE SECOND ENGINEER', 'delegate': 'THE DELEGATE',
+              'scientist': 'THE SCIENTIST', 'scientist2': 'THE SECOND SCIENTIST'})
+# Andrew Sweetman (REAL, Ocean Floor 30 Nov 2026) - PENDING owner approval. Signature traits only (never a photo likeness), always with
+# the name tag 'Andrew Sweetman', 'Marine scientist'. Ref: official SAMS staff photo (sams.ac.uk/people/researchers/sweetman-professor-andrew-k):
+# tousled light-brown hair swept up, high forehead, short light-brown stubble beard (no separate moustache, keeps the smile visible), fair skin, wide smile, navy crew-neck t-shirt.
+REAL.update({
+ 'sweetman': dict(skin='#F0C9A6', skin_d='#D6AA84', suit='#22345A', suit_d='#18264A', shirt='#22345A', tie=None, outfit='sweater',
+                  hair='tousled', hair_col='#7A5A3A', beard=True, beard_col='#C09670', brow_col='#6A4A30'),
+})
+CAST['sweetman'] = REAL['sweetman']; NAMES['sweetman'] = 'ANDREW SWEETMAN'
+# Variants of LOCKED characters for this video (new keys; the locked originals are untouched) - PENDING owner approval:
+ARCHETYPES['diplomat'] = person('director', lanyard='#5B92E5'); ARCHETYPES['executive'] = person('ceo', chest='tmc')
+CAST.update({k: ARCHETYPES[k] for k in ('diplomat', 'executive')}); NAMES.update({'diplomat': 'THE DIPLOMAT', 'executive': 'THE EXECUTIVE'})

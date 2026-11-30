@@ -10,6 +10,7 @@ import math, random
 import skia
 from engine.core import W, H
 from engine.sets_src.night_scenes import rect, line, poly, circ, fp, ink
+from engine.core import F_LABEL
 from engine.sets_src.real_places import _night, _pl
 
 WATER = ('#1C2850', '#22305C', '#2A3A6A')      # treated as "sky" by real_night (navy gradient + specks = marine snow)
@@ -204,3 +205,167 @@ def draw_control_room(c):
 
 def control_room_night():
     return _night([_pl(960, 560, 700, .55)], glows=[(1500, 170, 20)], src=(SCREEN, '#DCE6F2'))
+
+# =====================================================================================================================
+# Batch 4 (30 Nov 2026, PENDING): places. ISA hall + Nauru + refinery + marine lab in the real-colour night look; showroom and
+# nickel mine in the DAY look (ordinary life / "TMC's view", CLAUDE.md 4a). Generic drawings, no real photo copied.
+ISA_BLUE = '#1F3F7A'            # ISA flag: emblem on a dark blue field (ISBA/8/A/12; FOTW)
+
+def isa_emblem(c, x, y, r):
+    """Rough ISA emblem (drawn fresh): light oval with a balance scale (post, beam, two hanging pans) over wavy sea lines,
+    framed by two olive branches."""
+    lw = max(2, r * .045); B = '#1F3F7A'
+    c.drawOval(skia.Rect(x - r * .8, y - r, x + r * .8, y + r), fp('#E9EEF6')); c.drawOval(skia.Rect(x - r * .8, y - r, x + r * .8, y + r), ink(lw))
+    line(c, x, y - r * .62, x, y + r * .02, lw * 1.3, B); poly(c, [(x - r * .14, y + r * .06), (x + r * .14, y + r * .06), (x, y - r * .08)], B, 0)   # post + foot
+    line(c, x - r * .46, y - r * .55, x + r * .46, y - r * .55, lw * 1.3, B); circ(c, x, y - r * .66, r * .05, B, 0)                               # beam + knob
+    for sx in (-1, 1):
+        bx = x + sx * r * .46
+        line(c, bx, y - r * .55, bx - r * .14, y - r * .25, lw * .7, B); line(c, bx, y - r * .55, bx + r * .14, y - r * .25, lw * .7, B)      # strings
+        p = skia.Path(); p.moveTo(bx - r * .2, y - r * .25); p.quadTo(bx, y - r * .08, bx + r * .2, y - r * .25); p.close(); c.drawPath(p, fp(B))   # pan
+    for k in range(3):
+        p = skia.Path(); yy = y + r * (.25 + k * .19); p.moveTo(x - r * .55, yy)
+        for i in range(4): p.quadTo(x - r * .55 + (i + .5) * r * .275, yy - r * .08 * (1 if i % 2 == 0 else -1), x - r * .55 + (i + 1) * r * .275, yy)
+        c.drawPath(p, ink(lw, '#5B92E5'))
+    for sx in (-1, 1):                                                   # olive branches hugging the oval
+        stem = skia.Path(); stem.moveTo(x + sx * r * .2, y + r * 1.08); stem.quadTo(x + sx * r * 1.12, y + r * .7, x + sx * r * .92, y - r * .7)
+        c.drawPath(stem, ink(lw, '#E9EEF6'))
+        for k in range(6):
+            tk = (k + .5) / 6; px = (1 - tk) ** 2 * (x + sx * r * .2) + 2 * (1 - tk) * tk * (x + sx * r * 1.12) + tk * tk * (x + sx * r * .92)
+            py = (1 - tk) ** 2 * (y + r * 1.08) + 2 * (1 - tk) * tk * (y + r * .7) + tk * tk * (y - r * .7)
+            c.save(); c.translate(px + sx * r * .08, py); c.rotate(sx * 35); c.drawOval(skia.Rect(-r * .06, -r * .13, r * .06, r * .13), fp('#E9EEF6')); c.restore()
+
+def _plate(c, x, y, s, name):
+    rect(c, x - 60 * s, y - 22 * s, x + 60 * s, y + 8 * s, '#F4EFE2', 3 * s)
+    if name:
+        f = skia.Font(F_LABEL, 22 * s); c.drawString(name, x - f.measureText(name) / 2, y - 1 * s, f, fp('#14213D'))
+
+def _isa_podium(c):
+    """Podium on the right, drawn IN FRONT of the speaker (real_fg)."""
+    rect(c, 1560, 520, 1740, 760, '#6E5236', 5); rect(c, 1540, 500, 1760, 530, '#8A6A48', 4)
+    c.drawOval(skia.Rect(1610, 600, 1690, 680), fp(ISA_BLUE)); c.drawOval(skia.Rect(1610, 600, 1690, 680), ink(3))
+
+def draw_isa_hall(c):
+    """UN-style assembly room (Kingston conference centre, generic): wood back wall, dais with the ISA emblem panel, podium on the
+    right, curved rows of delegate desks with microphones and name plates in front. Spots: podium / floor."""
+    rect(c, -10, -10, W + 10, 560, '#9A7A58', 0)                                                       # wood panelling
+    for x in range(0, W, 96): line(c, x, 0, x, 560, 3, (130, 100, 72))
+    for k in range(6): rect(c, 160 + k * 300, 30, 260 + k * 300, 70, BULB, 3)                          # ceiling lights
+    rect(c, 700, 90, 1220, 470, ISA_BLUE, 6); isa_emblem(c, 960, 260, 120)                              # emblem panel
+    f = skia.Font(F_LABEL, 34); txt_ = 'INTERNATIONAL SEABED AUTHORITY'; c.drawString(txt_, 960 - f.measureText(txt_) / 2, 440, f, fp('#E9EEF6'))
+    rect(c, 300, 470, 1620, 600, '#6E5236', 5); rect(c, 300, 470, 1620, 500, '#8A6A48', 4)              # dais table
+    for k in range(7): circ(c, 420 + k * 180, 462, 8, '#2A2E36', 2); line(c, 420 + k * 180, 462, 410 + k * 180, 430, 3, (40, 40, 46))
+    rect(c, -10, 600, W + 10, H + 10, '#2F4E86', 0)                                                    # blue carpet
+    _isa_podium(c)
+    names = ('NAURU', '', 'CHINA', '', 'JAMAICA', '', 'TONGA', '', 'KIRIBATI', '', 'FRANCE', '', 'INDIA', '', 'BELGIUM', '')
+    for row, (y, s) in enumerate(((790, .8), (930, 1.0))):                                              # curved desk rows
+        p = skia.Path(); p.moveTo(-40, y + 40 * s); p.quadTo(960, y - 60 * s, W + 40, y + 40 * s); p.lineTo(W + 40, y + 120 * s); p.quadTo(960, y + 20 * s, -40, y + 120 * s); p.close()
+        c.drawPath(p, fp('#7A5A3C')); c.drawPath(p, ink(5))
+        for k in range(8):
+            x = 120 + k * 240 + row * 60; yy = y + 40 * s - 100 * s * (1 - ((x - 960) / 1000) ** 2)
+            line(c, x + 30 * s, yy, x + 46 * s, yy - 50 * s, 3, (40, 40, 46)); circ(c, x + 46 * s, yy - 52 * s, 6 * s, '#2A2E36', 2)
+            _plate(c, x - 30 * s, yy + 6 * s, s, names[k + row * 8])
+
+def isa_hall_night():
+    return _night([_pl(960, 300, 600, .6), _pl(1650, 620, 300, .7), _pl(960, 900, 700, .45)], glows=[], src=(BULB, '#E9EEF6'), keep=(ISA_BLUE,))
+
+def draw_nauru_air(c):
+    """Nauru from the air at night: small round island, reef ring, beach, ring road with street lights and coast-side homes,
+    green coastal belt, grey mined-out phosphate plateau ("Topside") inland, airstrip on the south-west coast."""
+    _waves(c, -10, H + 10, seed=12); cx, cy = 980, 540
+    for r_, col_ in ((430, '#3E8C9C'), (380, '#5FB3B0'), (330, '#E8DCB0'), (312, '#4E7A3A')): c.drawOval(skia.Rect(cx - r_ * 1.05, cy - r_, cx + r_ * 1.05, cy + r_), fp(col_))
+    c.drawOval(skia.Rect(cx - 330 * 1.05, cy - 330, cx + 330 * 1.05, cy + 330), ink(4))
+    p = nodule_shape(cx + 20, cy - 10, 230, 41, squash=.9); c.drawPath(p, fp('#9C9584')); c.drawPath(p, ink(3))   # phosphate plateau
+    rnd = random.Random(4)
+    for _ in range(40): circ(c, cx + rnd.uniform(-180, 200), cy + rnd.uniform(-180, 170), rnd.uniform(6, 16), '#7E776A', 0)   # pinnacles
+    c.drawOval(skia.Rect(cx - 292 * 1.05, cy - 292, cx + 292 * 1.05, cy + 292), ink(6, '#C9CBD0'))           # ring road
+    for k in range(48):
+        a = k / 48 * 2 * math.pi; rx, ry = cx + 292 * 1.05 * math.cos(a), cy + 292 * math.sin(a)
+        circ(c, rx, ry, 4, LIT, 0)
+        if k % 2 == 0: rect(c, cx + 308 * 1.05 * math.cos(a) - 7, cy + 308 * math.sin(a) - 5, cx + 308 * 1.05 * math.cos(a) + 7, cy + 308 * math.sin(a) + 5, LIT if k % 4 else '#D9D6CF', 1)
+    c.save(); c.translate(cx - 60, cy + 262); c.rotate(-10); rect(c, -140, -12, 140, 12, '#6E7078', 3); c.restore()   # airstrip
+
+def nauru_air_night():
+    return _night([(980, 540, 520, .55, 1.0)], src=(LIT,))
+
+def draw_refinery(c):
+    """Metal refinery at night (generic): tall stacks with red aviation lights, round tanks, pipe racks, a conveyor, sodium lights, steam."""
+    hz = 760; _sky(c, hz)
+    for x0, w_, h_ in ((180, 70, 520), (330, 60, 440), (1500, 80, 560)):
+        rect(c, x0, hz - h_, x0 + w_, hz, '#8A8F98', 4); rect(c, x0, hz - h_ + 30, x0 + w_, hz - h_ + 60, '#C9CBD0', 3); circ(c, x0 + w_ / 2, hz - h_ - 8, 7, '#FF5A6E', 2)
+        for k in range(3): c.drawCircle(x0 + w_ / 2 + 30 * k, hz - h_ - 60 - 70 * k, 50 + 20 * k, fp('#C9CDD6', 160))
+    for x, r_ in ((700, 140), (1000, 120), (1260, 100)):
+        rect(c, x - r_, hz - 230, x + r_, hz, '#B8BCC2', 5); c.drawOval(skia.Rect(x - r_, hz - 260, x + r_, hz - 200), fp('#CDD0D5')); c.drawOval(skia.Rect(x - r_, hz - 260, x + r_, hz - 200), ink(5))
+        for k in range(3): line(c, x - r_, hz - 180 + k * 60, x + r_, hz - 180 + k * 60, 2, (140, 146, 154))
+    for k in range(3): line(c, 0, hz - 300 + k * 26, W, hz - 300 + k * 26, 8, (110, 116, 124))           # pipe rack
+    for x in range(60, W, 180): line(c, x, hz - 300, x, hz, 6, (90, 96, 104))
+    poly(c, [(1350, hz - 60), (1900, hz - 330), (1920, hz - 300), (1370, hz - 30)], '#5A616C', 4)       # conveyor
+    rect(c, -10, hz, W + 10, H + 10, '#4A4E56', 0)
+    for x in (480, 1120, 1720): line(c, x, hz + 40, x, hz - 260, 6, (60, 64, 72)); rect(c, x - 30, hz - 280, x + 30, hz - 256, LAMP, 3)
+
+def refinery_night():
+    return _night([_pl(480, 760, 380, .8), _pl(1120, 760, 380, .8), _pl(1720, 760, 360, .8)], glows=[(480, 492, 26), (1120, 492, 26), (1720, 492, 26)],
+                  src=(LAMP, '#FF5A6E'), sky=NSKY)
+
+def _lab_bench(c):
+    rect(c, -10, 780, W + 10, 830, '#E4E2DC', 5); rect(c, 40, 830, W - 40, H + 10, '#5A616C', 5)
+    for k in range(4): rect(c, 120 + k * 450, 860, 520 + k * 450, 1040, '#6A717C', 3); circ(c, 320 + k * 450, 950, 8, '#C9CBD0', 2)
+
+def draw_marine_lab(c):
+    """Marine lab at night: shelves of sample jars, a window on the dark harbour, a monitor with an oxygen graph, bench in front
+    (real_fg) with a microscope and jars holding nodules. Spots behind the bench."""
+    rect(c, -10, -10, W + 10, 790, '#D9DCDF', 0)
+    rect(c, 1240, 90, 1800, 470, '#0F1A30', 6); line(c, 1520, 90, 1520, 470, 8, (120, 126, 134)); circ(c, 1660, 170, 20, '#DCE6F2', 2)   # window + moon
+    for row in range(3):
+        rect(c, 80, 150 + row * 170, 1080, 166 + row * 170, '#B8BCC2', 3)
+        for k in range(11):
+            x = 110 + k * 88; rect(c, x, 90 + row * 170, x + 54, 150 + row * 170, '#CFE3EA', 2, r=6); rect(c, x, 120 + row * 170, x + 54, 150 + row * 170, ('#8E7F66', '#5F8FA8', '#C98BA8')[(k + row) % 3], 0)
+    rect(c, 1240, 540, 1640, 760, '#1C2028', 5, r=6); c.drawRect(skia.Rect(1256, 556, 1624, 744), fp(SCREEN))   # monitor
+    pts = [(1270 + i * 30, 730 - (i ** 1.8) * 2.4) for i in range(11)]
+    for a_, b_ in zip(pts, pts[1:]): c.drawLine(*a_, *b_, ink(4, '#E6F4FF'))
+    f = skia.Font(F_LABEL, 30); c.drawString('O2', 1580, 590, f, fp('#E6F4FF'))
+    rect(c, 1420, 760, 1460, 780, '#1C2028', 3)
+    _lab_bench(c)
+    rect(c, 300, 690, 360, 780, '#3C424C', 4); circ(c, 330, 680, 26, '#3C424C', 4); line(c, 330, 690, 400, 620, 10, (60, 64, 72))   # microscope
+    for k in range(3): rect(c, 640 + k * 110, 700, 720 + k * 110, 780, '#CFE3EA', 3, r=8); draw_nodule(c, 680 + k * 110, 755, 22, 60 + k, w=2)
+
+def marine_lab_night():
+    return _night([_pl(700, 300, 600, .7), _pl(960, 820, 700, .6)], glows=[(1660, 170, 16)], src=(SCREEN, '#DCE6F2', '#CFE3EA'))
+
+# ---- DAY look sets (registered with draw=, day print)
+def draw_showroom(c):
+    """Electric-car showroom (ordinary life, day look): big front windows on a street, an EV on a low platform, price stand, ceiling lights."""
+    rect(c, -10, -10, W + 10, 640, '#E8E6E0', 0)
+    rect(c, 80, 80, W - 80, 560, '#BFD6E6', 6)                                                        # windows
+    for x in range(80, W, 352): line(c, x, 80, x, 560, 10, (90, 96, 104))
+    for k, (x0, w_, h_) in enumerate(((140, 260, 300), (520, 200, 220), (1500, 300, 260))): rect(c, x0, 560 - h_, x0 + w_, 560, '#9AA3AE', 3)   # street buildings
+    for k in range(5): rect(c, 200 + k * 360, 20, 320 + k * 360, 44, '#FFFFFF', 3)
+    rect(c, -10, 640, W + 10, H + 10, '#D2D0CA', 0); c.drawOval(skia.Rect(520, 820, 1400, 960), fp('#BDBAB2')); c.drawOval(skia.Rect(520, 820, 1400, 960), ink(4))   # floor + platform
+    car = skia.Path(); car.moveTo(600, 860); car.lineTo(620, 780); car.quadTo(760, 700, 960, 690); car.quadTo(1160, 690, 1260, 760); car.lineTo(1320, 790); car.lineTo(1320, 860); car.close()
+    c.drawPath(car, fp('#3E6BB0')); c.drawPath(car, ink(5))
+    poly(c, [(760, 760), (840, 712), (1080, 708), (1160, 760)], '#CFE3EA', 4); line(c, 960, 708, 960, 762, 4)
+    for wx in (740, 1180): circ(c, wx, 860, 54, '#2A2E36', 5); circ(c, wx, 860, 24, '#C9CBD0', 4)
+    rect(c, 1460, 760, 1480, 900, '#5A616C', 3); rect(c, 1400, 700, 1540, 780, '#FFFFFF', 4)          # price stand
+    f = skia.Font(F_LABEL, 30); c.drawString('ELECTRIC', 1412, 750, f, fp('#14213D'))
+
+def draw_nickel_mine(c):
+    """Open-pit nickel mine cut into rainforest ("TMC's view", day look): forested hills on the horizon, a terraced red-earth pit
+    (light tones so the day print keeps the steps readable), a muddy pond at the bottom, haul trucks on a ramp, forest edge."""
+    rect(c, -10, -10, W + 10, 300, '#EAF1F5', 0)
+    for x, r_ in ((150, 300), (700, 240), (1250, 320), (1800, 260)):
+        p = skia.Path(); p.addOval(skia.Rect(x - r_ * 1.4, 260 - r_ * .45, x + r_ * 1.4, 260 + r_ * .45)); c.drawPath(p, fp('#9CC888')); c.drawPath(p, ink(4))
+    rect(c, -10, 280, W + 10, H + 10, '#9CC888', 0); line(c, -10, 280, W + 10, 280, 4)
+    tones = ('#E6B48E', '#DDA47C', '#E6B48E', '#DDA47C', '#E6B48E')
+    for k in range(5):                                                                                 # irregular terraces (not rings)
+        r_ = 820 - k * 150; p = nodule_shape(960 + k * 22, 660 + k * 10, r_, 70, squash=.42)
+        c.drawPath(p, fp(tones[k])); c.drawPath(p, ink(4))
+        q = nodule_shape(960 + k * 22, 652 + k * 10, r_ - 26, 70, squash=.42); c.save(); c.clipRect(skia.Rect(0, 0, W, 620 + k * 10)); c.drawPath(q, ink(3, '#C98A62')); c.restore()   # bench edge
+    p = nodule_shape(1060, 700, 110, 5, squash=.35); c.drawPath(p, fp('#B9CCD6')); c.drawPath(p, ink(3))   # muddy pond
+    rnd = random.Random(9)
+    for _ in range(90):                                                                                # tree crowns outside the pit
+        x, y = rnd.uniform(0, W), rnd.uniform(300, H)
+        if ((x - 960) / 880) ** 2 + ((y - 660) / 370) ** 2 > 1:
+            cr = nodule_shape(x, y, rnd.uniform(30, 52), rnd.randint(0, 999), squash=.8); c.drawPath(cr, fp('#B6D9A2')); c.drawPath(cr, ink(3))   # leafy crown
+    poly(c, [(1240, 560), (1500, 420), (1540, 440), (1280, 580)], '#D2C2A8', 3)                           # haul ramp
+    for x, y in ((1330, 520), (1450, 455)):
+        rect(c, x - 44, y - 24, x + 26, y + 8, '#F2C230', 3); rect(c, x + 26, y - 14, x + 50, y + 8, '#F2C230', 3)
+        for wx in (x - 26, x + 36): circ(c, wx, y + 12, 10, '#8A8F98', 3)

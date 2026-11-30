@@ -112,11 +112,17 @@ SETS = {
  'night/ship_sea':   dict(real=RO.draw_ship_sea, night=RO.ship_sea_night, spots={'deck': (1250, 545, .18)}),   # LOCKED (owner, 30 Nov) - ship side-on at night (flag per shot)
  'night/ship_deck':  dict(real=RO.draw_ship_deck, night=RO.ship_deck_night, spots={'left': (720, 1010, 1.0), 'right': (1260, 1010, 1.0), 'rail': (960, 900, .85)}),   # LOCKED (owner, 30 Nov) - stern deck, A-frame, winch
  'night/control_room': dict(real=RO.draw_control_room, night=RO.control_room_night, spots={'left': (640, 1040, 1.0), 'right': (1280, 1040, 1.0), 'center': (960, 1040, 1.0)}),   # LOCKED (owner, 30 Nov) - ship control room
+ 'night/isa_hall':   dict(real=RO.draw_isa_hall, real_fg=RO._isa_podium, night=RO.isa_hall_night, spots={'podium': (1650, 620, .62), 'floor': (960, 1060, 1.0), 'left': (520, 1060, 1.0)}),   # PENDING (30 Nov) - UN seabed authority hall, Kingston
+ 'night/nauru_air':  dict(real=RO.draw_nauru_air, night=RO.nauru_air_night, spots={}),   # PENDING (30 Nov) - Nauru from the air (no actors)
+ 'night/refinery':   dict(real=RO.draw_refinery, night=RO.refinery_night, spots={'left': (560, 980, .8), 'right': (1360, 980, .8)}),   # PENDING (30 Nov) - cobalt refinery, China
+ 'night/marine_lab': dict(real=RO.draw_marine_lab, real_fg=RO._lab_bench, night=RO.marine_lab_night, spots={'left': (640, 900, 1.0), 'right': (1240, 900, 1.0), 'center': (960, 900, 1.0)}),   # PENDING (30 Nov) - marine lab, bench in front
  'night/desk_clean': dict(real=RP.draw_desk_clean, night=RP.desk_clean_night, spots={}),          # top-down desk WITHOUT the Ponzi leftovers (QA 22 Nov)
  'night/megaspeed':  dict(real=RP.draw_megaspeed, night=RP.megaspeed_night, spots={'desk_left': (330, 1010, 1.0), 'center': (960, 1000, 1.0), 'right': (1450, 1000, 1.0)}),
  'night/diner93':    dict(real=RP.draw_diner93, real_fg=RP._diner_table, night=RP.diner93_night, spots={'left': (800, 1010, 1.1), 'right': (1280, 1010, 1.1)}),
  'night/restaurant': dict(real=RP.draw_restaurant, real_fg=RP._rest_table, night=RP.restaurant_night, spots={'left': (760, 1060, 1.18), 'right': (1160, 1060, 1.18)}),
  'night/datacenter': dict(real=RP.draw_datacenter, night=RP.datacenter_night, spots={'aisle': (960, 700, .5), 'near_left': (620, 1010, .95), 'near_right': (1280, 1010, .95)}),
+ 'day/showroom':     dict(draw=RO.draw_showroom, spots={'left': (420, 1040, 1.0), 'right': (1600, 1040, 1.0)}),   # PENDING (30 Nov) - EV showroom (day look, ordinary life)
+ 'day/nickel_mine':  dict(draw=RO.draw_nickel_mine, spots={}),   # PENDING (30 Nov) - rainforest nickel pit (day look, "TMC's view")
  'day/living':     dict(fn=DS.living_room, spots={'left': (600, 975, .98), 'right': (860, 985, .98)}),
  'day/kitchen':    dict(fn=DS.kitchen, spots={'center': (600, 1000, 1.0)}),
  'day/bank':       dict(fn=DS.bank, spots={'left': (760, 1020, 1.0), 'right': (1120, 1025, 1.0)}),

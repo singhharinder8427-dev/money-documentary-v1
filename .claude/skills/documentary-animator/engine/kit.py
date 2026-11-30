@@ -209,7 +209,9 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
      for sx in ((-1, 1) if outfit != 'robe' else ()):   # robe (judge, 29 Nov 2026): no suit lapels
         lp = skia.Path(); lp.moveTo(sx * 36, BODY_TOP - 2); lp.lineTo(sx * 2, BODY_TOP + 98); lp.lineTo(sx * 2, BODY_BOT); c.drawPath(lp, ink(lw * .75))
         c.drawLine(sx * 22, BODY_TOP + 58, sx * 40, BODY_TOP + 44, ink(lw * .6))
-     if spec.get('pin'):   # small flag lapel pin (viewer's right lapel)
+     if spec.get('pin') == 'nauru':   # Nauru flag lapel pin (Ocean Floor, 30 Nov 2026): blue, gold stripe, white star
+        rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#002B7F', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 57, 54, BODY_TOP + 59), fp('#FFC61E')); circ(c, 39, BODY_TOP + 62, 1.8, '#FFFFFF', 0)
+     elif spec.get('pin'):   # small flag lapel pin (viewer's right lapel)
         rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#F4EFE2', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 55, 54, BODY_TOP + 58), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 61, 54, BODY_TOP + 64), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 52, 44, BODY_TOP + 58), fp('#2B4A7A'))
      if spec.get('hanky'): poly(c, [(30, BODY_TOP+96), (52, BODY_TOP+92), (48, BODY_TOP+76), (40, BODY_TOP+86), (33, BODY_TOP+76)], spec['hanky'], lw * .55)
      # ---- Nvidia-files outfit pieces (added; every other cast member is untouched)
@@ -351,11 +353,20 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawRect(skia.Rect(-R + 4, -96, R - 4, -64), fp(spec.get('hat_band', '#0E1424'))); c.drawLine(-R + 4, -96, R - 4, -96, ink(lw * .6))
         circ(c, 0, -R - 14 + 6, 16, GOLD, lw * .6)
         vz = skia.Path(); vz.moveTo(-R + 2, -66); vz.quadTo(0, -36, R - 2, -66); vz.close(); shape(c, vz, '#14141A', lw * .8)
+    elif hat and spec.get('hat_style') == 'hard':   # safety hard hat (Ocean Floor, 30 Nov 2026): dome, centre ridge, short brim
+        dome = skia.Path(); dome.moveTo(-R - 6, -60); dome.cubicTo(-R - 8, -R - 70, R + 8, -R - 70, R + 6, -60); dome.close()
+        shape(c, dome, spec.get('hat_col', '#FCA311'), lw)
+        rd = skia.Path(); rd.addRRect(skia.RRect.MakeRectXY(skia.Rect(-14, -R - 50, 14, -62), 10, 10)); shape(c, rd, spec.get('hat_band', '#D68408'), lw * .6)
+        oval(c, -R - 26, -72, R + 26, -50, spec.get('hat_col', '#FCA311'), lw)
     elif hat:
         crown = skia.Path(); crown.moveTo(-R + 6, -56); crown.cubicTo(-R - 2, -R - 82, R + 2, -R - 82, R - 6, -56); crown.close()
         shape(c, crown, spec.get('hat_col', '#2E2E38'), lw); c.save(); c.clipPath(crown, doAntiAlias=True)
         c.drawRect(skia.Rect(-R, -86, R, -56), fp(spec.get('hat_band', '#7E1C24'))); c.drawLine(-R, -86, R, -86, ink(lw * .7)); c.restore()
         c.drawPath(crown, ink(lw)); oval(c, -R - 40, -70, R + 40, -40, spec.get('hat_col', '#2E2E38'), lw)
+    if spec.get('headset'):   # headset over the head with a boom mic (Ocean Floor, 30 Nov 2026)
+        c.drawArc(skia.Rect(-R - 8, -R - 34, R + 8, R - 20), 180, 180, False, ink(lw * 1.6, '#2A2E36'))
+        for sx in (-1, 1): rect(c, sx * (R + 2) - 12, -30, sx * (R + 2) + 12, 20, '#2A2E36', lw * .6, r=8)
+        bm = skia.Path(); bm.moveTo(-R - 2, 10); bm.quadTo(-R + 10, 60, -24, 62); c.drawPath(bm, ink(lw * .8, '#2A2E36')); circ(c, -22, 62, 7, '#2A2E36', lw * .5)
     if spec.get('blush'):   # ruddy cheeks
         c.save(); c.clipPath(head, doAntiAlias=True)
         for sx in (-1, 1): c.drawOval(skia.Rect(sx * 62 - 24, 12, sx * 62 + 24, 44), fp(spec['blush'], 120, blur=8))

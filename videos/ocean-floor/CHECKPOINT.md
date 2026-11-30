@@ -38,8 +38,11 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 ## Assets (step 3) - plan in `asset_plan.md`
 - Batch 1 LOCKED (30 Nov): seabed sets + 4 metaphor props + Kunpeng collector (`assets_preview.py`).
 - Batch 2 LOCKED (30 Nov): ship at sea, ship deck, control room, winch, lander (`assets_preview2.py`).
-- Next: batch 3 characters (Sweetman - needs reference photos, geologist, 2 engineers, Nauru delegate, 2 scientists),
-  batch 4 places, batch 5 small props + logos. Kunpeng real look + Minmetals colours unverified (generic yellow, no logo).
+- Batch 3 PENDING (30 Nov): sweetman (ref: SAMS staff photo), geologist, engineer, engineer2, delegate, scientist, scientist2 (`character_preview.py`).
+- Batches 4-5 PENDING (30 Nov): 6 places, small props, logos (NOAA / TMC / ISA), flags, diplomat + executive (`assets_preview45.py`).
+  QA: 11 findings fixed (emblem, podium, plates, airstrip, graph, mine, bird, book colour, text overflow, ruler, TMC badge).
+  One sheet with everything: `previews/ALL_ASSETS_sheet.jpg`. Minmetals logo BLOCKED (colours unverified).
+- (old plan line) batch 4 places, batch 5 small props + logos. Kunpeng real look + Minmetals colours unverified (generic yellow, no logo).
 - Cloud setup for previews: `pip install skia-python numpy pillow soundfile scipy`, `apt-get install libegl1 libgl1`, `bash fetch_fonts.sh`.
 
 ## Next (in this order)
