@@ -8,3 +8,4 @@ videos/*/voices/
 !branding/*.png
 !videos/*/thumbnails/*.png
 videos/*/previews/
+videos/*/voices_estimate/

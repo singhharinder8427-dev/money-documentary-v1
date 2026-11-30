@@ -14,7 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.stdout.rec
 import numpy as np, soundfile as sf
 from engine import render, audio as A, timeline as T
 
-V = pathlib.Path.cwd(); OUT = V / 'out'; VO = V / 'voices'; OUT.mkdir(exist_ok=True); VO.mkdir(exist_ok=True)
+V = pathlib.Path.cwd(); OUT = V / 'out'; VO = V / os.environ.get('VOICES_DIR', 'voices'); OUT.mkdir(exist_ok=True); VO.mkdir(exist_ok=True)   # VOICES_DIR=voices_estimate: QA on estimated line lengths before the narration exists
 def script(): return json.load(open(V / 'script.json', encoding='utf-8'))
 def spoken(l): return l.get('say') or l['text']   # Hindi videos: 'say' = Devanagari for the voice, 'text' = Hinglish (Roman) caption
 def clips():

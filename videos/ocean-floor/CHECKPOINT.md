@@ -52,7 +52,10 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 
 ## Next (in this order)
 1. End screen: YES (owner, 30 Nov; script.json end_screen 20 s). `beats.md` FILLED (30 Nov, ~153 beats, stages / counters / callbacks planned)
-   - waiting for the owner's OK. Then code shots.py from it -> `make_video.py qa` (QA_CHECKLIST.md) -> owner records narration -> voices -> ask before render.
+   - owner OK. `shots.py` CODED (30 Nov, ~110 pictures). QA run on ESTIMATED line lengths (`make_estimate_clips.py` ->
+   `VOICES_DIR=voices_estimate make_video.py qa`): 18 sheets reviewed, 20 findings fixed, stage check clean, beat check clean
+   (only the 20 s end screen, by design). After the narration arrives: delete voices_estimate/, run voices, re-run qa.
+   Old plan line: code shots.py from it -> `make_video.py qa` (QA_CHECKLIST.md) -> owner records narration -> voices -> ask before render.
 2. Step 3 asset plan: China Minmetals / Kunpeng robot, research ship, TMC collector, seabed set (real-colour night), UN/ISA
    hall, Nauru, White House (LOCKED set exists), the metaphor props; show the library for reuse. Real people only if needed.
 3. `make_video.py beats` -> fill beats.md -> shot plan -> QA -> ask before render.
