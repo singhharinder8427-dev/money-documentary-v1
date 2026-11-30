@@ -46,6 +46,10 @@ def closeup(set_name, actor, focus=(960, 540), overlay=None, t0=0.0, blur=13, zo
     draw.amb_sound = (set_name, amb, t0)
     return _v(draw, .85)
 
+def sepia(draw):
+    """History flashback mood (owner, 30 Nov 2026): the whole picture in sepia, HUD stays in brand colours. Pair with date_tag."""
+    draw.grade = 'sepia'; return draw
+
 def card(kind, dur, **kw):
     """kind: 'text' (text=, gold_words=, stage=, set_name=), 'chapter' (n=, title=), 'title' (title=, gold_word=, sub=).
     stage (owner, 30 Nov 2026): type the text INSIDE a story object - 'desk' 'cork' 'board' 'monitor' 'phone' 'blur' (engine/stages.py);

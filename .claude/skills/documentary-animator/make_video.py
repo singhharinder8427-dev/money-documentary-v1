@@ -1,6 +1,7 @@
 """Runner for one video. Usage (from the video's folder, e.g. videos/<slug>/):
    python <skill>/make_video.py voices   # Kokoro character lines + cut the ElevenLabs narration into line clips
    python <skill>/make_video.py stills   # contact sheet of the busiest frames -> check before the long render
+   python <skill>/make_video.py beats    # BEFORE coding shots: beats.md = visual beats per line (key words, library matches, callbacks)
    python <skill>/make_video.py qa       # MANDATORY creative quality check: 3 frames per shot (start/mid/end) -> out/qa_sheet_N.jpg
    python <skill>/make_video.py render   # ASK THE OWNER FIRST: PC or cloud? Renders every shot (parallel)
    python <skill>/make_video.py audio    # voices + code music by mood + SFX, ducked, -14 LUFS
@@ -22,7 +23,7 @@ def clips():
 def shots_mod():
     spec = importlib.util.spec_from_file_location('shots_video', V / 'shots.py'); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 def timeline():
-    s = script(); m = shots_mod(); return T.build(s['lines'], clips(), shot_breaks=getattr(m, 'SHOT_BREAKS', ()), title_after=s.get('title_after'), end_screen=s.get('end_screen', 18.0))
+    s = script(); m = shots_mod() if (V / 'shots.py').exists() else None; return T.build(s['lines'], clips(), shot_breaks=getattr(m, 'SHOT_BREAKS', ()), title_after=s.get('title_after'), end_screen=s.get('end_screen', 18.0))
 def shot_list():
     tl = timeline(); sh = shots_mod().build(tl); t = 0.0
     for i, x in enumerate(sh): x.setdefault('name', f'{i:03d}'); x['t0'] = t; t += x['dur']
@@ -112,6 +113,12 @@ def cmd_final():
     from engine.captions import srt
     print(f, render.frame_sheet(f, str(OUT / 'frames.jpg')), srt(tl, str(OUT / 'captions.srt')))
 
+def _beat_check(sh):
+    """Owner rule (30 Nov 2026): a new visual element about every 3-3.5 s. Lists thin shots in out/qa_beats.txt."""
+    from engine import beats as B
+    out = B.check(sh); (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
+    print(f'beat check: {len(out)} thin shot(s) -> out/qa_beats.txt' if out else 'beat check: ok')
+
 def stage_repeats(sh, gap=60.0):
     """Owner rule (30 Nov 2026): the same text/graphic stage (framed, black, desk, cork, board, monitor, phone, blur) must not
     come back within ~60 s. Prints every repeat and writes out/qa_stages.txt; fix them before asking to render."""
@@ -124,12 +131,17 @@ def stage_repeats(sh, gap=60.0):
     (OUT / 'qa_stages.txt').write_text(chr(10).join(out) or 'no stage repeats', encoding='utf-8')
     print(chr(10).join(out) or 'stage check: no repeats within 60 s')
 
+def cmd_beats():
+    """Visual-beats plan (engine/beats.py) -> beats.md in the video folder. Fill it, show the owner, then code shots.py from it."""
+    from engine import beats as B
+    tl = timeline(); print(*B.write(script(), tl.cues, pathlib.Path(__file__).resolve().parents[3] / 'ASSET_LIBRARY.md', V / 'beats.md'))
+
 def cmd_qa():
     """MANDATORY creative quality check (SKILL.md step 5): 3 frames per shot (start / middle / end) with the real camera move,
     HUD and captions, on compact sheets (out/qa_sheet_N.jpg, 6 shots per sheet, labelled). Review every shot, fix, re-run on changed shots:
     QA_ONLY=n012,n013 python make_video.py qa"""
     from PIL import Image, ImageDraw
-    tl, sh = shot_list(); stage_repeats(sh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(','))); sh = [x for x in sh if not only or x['name'] in only]
+    tl, sh = shot_list(); stage_repeats(sh); _beat_check(sh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(','))); sh = [x for x in sh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
     for si in range(0, len(sh), per):
         grp = sh[si:si + per]; S = Image.new('RGB', (cw * 3 + 150, chh * len(grp)), (12, 18, 36)); d = ImageDraw.Draw(S)
@@ -147,4 +159,4 @@ def cmd_check():
     print('transcript match:', round(Vc.transcript_check(str(OUT / 'mix.wav'), txt), 3), '(aim > 0.9; the owner still watches once for timing)')
 
 if __name__ == '__main__':
-    {'voices': cmd_voices, 'stills': cmd_stills, 'render': cmd_render, 'audio': cmd_audio, 'final': cmd_final, 'qa': cmd_qa, 'check': cmd_check}[sys.argv[1]]()
+    {'voices': cmd_voices, 'stills': cmd_stills, 'render': cmd_render, 'audio': cmd_audio, 'final': cmd_final, 'qa': cmd_qa, 'beats': cmd_beats, 'check': cmd_check}[sys.argv[1]]()

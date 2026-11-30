@@ -28,6 +28,15 @@ def _clamp(focus, z):
     hx, hy = W / (2 * z), H / (2 * z)
     return (min(max(focus[0], hx), W - hx), min(max(focus[1], hy), H - hy))
 
+GRADES = {   # section moods (owner, 30 Nov 2026): shots.sepia(draw) for history flashbacks; day scenes use the day/ sets
+    'sepia': skia.ColorFilters.Matrix([.42, .80, .17, 0, .03,  .36, .70, .15, 0, .015,  .27, .53, .12, 0, -.02,  0, 0, 0, 1, 0]),
+}
+def _grade(surf, c, draw):
+    """Colour grade of the whole picture (not the HUD), e.g. sepia for a flashback."""
+    g = getattr(draw, 'grade', None)
+    if not g: return
+    img = surf.makeImageSnapshot(); p = skia.Paint(); p.setColorFilter(GRADES[g]); c.drawImage(img, 0, 0, skia.SamplingOptions(), p)
+
 def render_shot(out, dur, draw, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), whip_in=False, whip_out=False, shake=None, hud=None):
     """Render one shot to `out` (mp4).
     draw(c, t): draws the frame at local time t (seconds) in 1920x1080 world space.
@@ -48,6 +57,7 @@ def render_shot(out, dur, draw, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.
         if getattr(draw, 'framed', False): Wd.framed_mat(c)
         if getattr(draw, 'vignette', 0):
             _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
+        _grade(surf, c, draw)
         if hud: hud(c, t)
         if sig:
             img = surf.makeImageSnapshot(); c.clear(C((0, 0, 0))); bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(sig, 0.01, skia.TileMode.kClamp))
@@ -64,6 +74,7 @@ def still(draw, t, path, zoom=1.0, focus=(960, 540), hud=None):
     if getattr(draw, 'framed', False): Wd.framed_mat(c)
     if getattr(draw, 'vignette', 0):
         _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
+    _grade(surf, c, draw)
     if hud: hud(c, t)
     surf.makeImageSnapshot().save(path, skia.kPNG); return path
 
@@ -103,5 +114,6 @@ def frame_at(draw, t, dur, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), s
     fx, fy = _clamp(_focus(focus, e), z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
     if getattr(draw, 'framed', False): Wd.framed_mat(c)
     if getattr(draw, 'vignette', 0): _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
+    _grade(surf, c, draw)
     if hud: hud(c, t)
     return surf.makeImageSnapshot()

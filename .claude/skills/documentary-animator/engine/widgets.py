@@ -207,6 +207,34 @@ def place_tag(c, place, u, sub=None, y=120):
     text(c, place.upper(), x + 42, y - 14, 66, WHITE, F_LABEL, stroke=10, alpha=a)
     if sub: text(c, sub.upper(), x + 42, y + 36, 44, GOLD, F_LABEL2, stroke=8, alpha=a)
 
+def tag(c, s, x, y, u, rot=-6, hang=None, size=40, color=NAVY):
+    """Small paper label on a prop (owner, 30 Nov 2026: label every story object - TAXES, 30 YEARS, SEIZED...).
+    (x, y) = tag centre; hang=(hx, hy) draws the string to the prop. Pops in with a small swing."""
+    k = pop(u)
+    if k <= 0: return
+    f = _font(F_LABEL, size); w = f.measureText(s.upper()) + 70; h = size * 1.5
+    if hang: c.drawLine(hang[0], hang[1], x - w / 2 + 22, y, ink(3, '#C9B98F'))
+    sw = math.sin(min(max(u, 0), 1) * 9) * (1 - min(max(u, 0), 1)) * 8
+    c.save(); c.translate(x, y); c.rotate(rot + sw); c.scale(k, k)
+    pts = [(-w / 2 + 20, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2 + 20, h / 2), (-w / 2, 0)]
+    c.drawPath(_poly_path([(px + 5, py + 7) for px, py in pts]), fp((0, 0, 0), 70, blur=6)); poly(c, pts, PAPER, 4)
+    circ(c, -w / 2 + 22, 0, 6, '#C9B98F', 2); text(c, s.upper(), 12, size * .36, size, color, F_LABEL, 'center')
+    c.restore()
+
+def _poly_path(pts):
+    p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; p.close(); return p
+
+def date_tag(c, s, u, x=W - 80, y=70):
+    """Date sticker top-RIGHT (place_tag owns top-left): white paper strip + gold tape, navy Barlow, e.g. 'THU 1 JUN 2023'.
+    Use on every time jump; put it in the shot's hud so the camera never crops it."""
+    k = back(min(max(u / .35, 0), 1))
+    if k <= 0: return
+    f = _font(F_LABEL, 46); w = f.measureText(s.upper()) + 60
+    c.save(); c.translate(x - w / 2, y + 40); c.rotate(-3); c.scale(k, k)
+    c.drawRect(skia.Rect(-w / 2 + 6, -34, w / 2 + 6, 42), fp((0, 0, 0), 80, blur=8)); rect(c, -w / 2, -38, w / 2, 36, WHITE, 4)
+    c.save(); c.rotate(-8); c.drawRect(skia.Rect(-w / 2 - 20, -52, -w / 2 + 50, -26), fp(GOLD, 200)); c.restore()
+    text(c, s.upper(), 0, 16, 46, NAVY, F_LABEL, 'center'); c.restore()
+
 def sticky(c, s, x, y, u, rot=-5, w=220):
     """Gold-paper sticky note with navy Barlow text."""
     k = pop(u)

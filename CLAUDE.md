@@ -105,7 +105,7 @@ From now on EVERY new place, office, street, company building, room and prop sce
 3. Register it as a set with `real=` + `night=` in `engine/sets.py` (see `night/nvidia_hq`), show the owner a preview with
    a character in front, then add it to `ASSET_LIBRARY.md` (rule 3c).
 The Ponzi-era night-print sets stay LOCKED and reusable; every set made for The Nvidia Files was redrawn in this look and the old
-navy versions deleted. New assets ONLY use this look. Do not go back to monochrome line-art
+navy versions deleted. New assets ONLY use this look (exceptions, owner 30 Nov 2026: ordinary-life scenes may use the day look, history flashbacks sepia - see 4a). Do not go back to monochrome line-art
 recreations for new places.
 
 ## 4. Shot plan (the "Ponzi standard")
@@ -137,6 +137,19 @@ record it in the shot hint. Never skip it and never wait for the owner to ask.
   `monitor`, `phone`, `blur` (the scene's own set behind a frosted card), plus the old `framed` navy stage and the `black` card,
   each used sparingly. Counters go on screens and in props (`panel=False`). The same stage must not return within about
   60 seconds; `make_video.py qa` lists repeats in `out/qa_stages.txt`. Fix them all before asking to render.
+- **Kill repetition: visual beats (owner, 30 Nov 2026, from the "$40 Trillion" competitor study,
+  `research/competitor-style/erase_40_trillion_analysis.md`).**
+  1. **Beats plan before any shot code:** run `make_video.py beats` -> `beats.md` (beats each line needs, key words, money,
+     dates, matching library assets, metaphor callbacks). Fill every beat slot (what NEW element appears, on which word),
+     then code `shots.py` from it. A set may stay for several lines while a new element arrives about every 3 s. Each shot
+     lists its beat times in `'beats': [...]`; `make_video.py qa` writes thin shots to `out/qa_beats.txt` - fix them all.
+  2. **Metaphor objects:** each video picks 3-5 physical objects for its abstract ideas (e.g. the seized coins = a gold coin
+     mountain behind a vault door), listed in `script.json` `"metaphors"`, built as props at step 3, owner-approved.
+  3. **Labels and date tags:** small `widgets.tag` labels on story props; `widgets.date_tag` (top-right, in the hud) on every
+     time jump.
+  4. **Callbacks:** every metaphor object comes back later in a changed state (pile smaller, door shut); `beats.md` flags them.
+  5. **Section moods:** day look (`day/*` sets) for ordinary-life scenes, sepia (`shots.sepia(draw)`) for history
+     flashbacks; everything else stays in the real-colour night look (3d). No host character.
 - **Digital counters.** Center the rendered orange digits horizontally and vertically inside the border. Keep visible
   padding around the full value, including signs and symbols, throughout the count and at the final value.
 - **Character acting.** Match facial expressions and body language to each spoken line and update them as the emotion

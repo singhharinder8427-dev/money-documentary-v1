@@ -100,7 +100,10 @@ Work in `videos/<slug>/` (the video folder). The runner is `make_video.py` in th
    word timings) and makes every character line with that character's fixed Kokoro voice (`engine/voices.py`
    `CHARACTER_VOICES`). Without a narration file, narrator lines get a temporary Kokoro voice so work can start.
    Watch the log for `NOT MATCHED` lines and Kokoro OOV warnings (add the word to `lex_extra.txt`).
-4. **Shot list** - copy `template/shots.py` to the video folder and break each script line into visual beats using `CLAUDE.md` §4.
+4. **Beats plan, then shot list** - `python <skill>/make_video.py beats` writes `beats.md` (beats per line, key words,
+   library matches, metaphor callbacks). Fill every beat slot and show the owner. Then copy `template/shots.py` to the video
+   folder and code each line from its beats (`CLAUDE.md` §4 + 4a); give every shot `'beats': [times]`. Tools: `widgets.tag`,
+   `widgets.date_tag`, `stages.*` text stages, `shots.sepia` for flashbacks, `day/*` sets for ordinary life.
 5. **Creative quality check (mandatory, by Claude) - follow `QA_CHECKLIST.md` (repo root) item by item every time** - run `python <skill>/make_video.py qa` (3 frames per shot with the REAL camera zoom/pan, HUD and captions -> `out/qa_sheet_N.jpg`; `QA_ONLY=n012,n013` re-checks only changed shots). Never skip it, never render before it. It means: render 3 frames per shot (start / middle / end) into ONE
    compact sheet and review every shot against this checklist; fix everything before the owner renders:
    - **Mistakes:** cut-off text or props, overlaps, empty first frames, characters hidden or too small, tables/props

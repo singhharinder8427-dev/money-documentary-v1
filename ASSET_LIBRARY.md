@@ -251,3 +251,11 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | Computer monitor | stage `monitor` | dark office, glowing monitor with a window bar; counters (`panel=False`) or typed text on screen | LOCKED (owner, 30 Nov 2026) |
 | Phone in hand | stage `phone` | phone held in ball hands over night bokeh; message typed into a chat bubble | LOCKED (owner, 30 Nov 2026) |
 | Blurred story set + card | stage `blur` + `set_name=` | the scene's own set blurred behind a frosted navy card with a gold border | LOCKED (owner, 30 Nov 2026) |
+
+## Beat tools (built 30 Nov 2026, owner decision after the "$40 Trillion" competitor study)
+| Name | Code key | Notes | Status |
+|---|---|---|---|
+| Prop label tag | `widgets.tag(c, s, x, y, u, rot, hang)` | paper luggage tag, Barlow navy, string to the prop, pops in with a swing | LOCKED (owner decision, 30 Nov 2026) |
+| Date tag | `widgets.date_tag(c, s, u)` | white paper strip + gold tape, top-right (place_tag owns top-left), on every time jump | LOCKED (owner decision, 30 Nov 2026) |
+| Sepia flashback | `shots.sepia(draw)` | whole picture in sepia, HUD stays in brand colours | LOCKED (owner decision, 30 Nov 2026) |
+| Beats planner | `make_video.py beats` -> `beats.md`; QA `out/qa_beats.txt` | beats per line, key words, library matches, metaphor callbacks | LOCKED (owner decision, 30 Nov 2026) |
