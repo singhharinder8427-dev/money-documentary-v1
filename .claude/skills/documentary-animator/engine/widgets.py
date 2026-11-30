@@ -41,6 +41,21 @@ def framed_bg(c):
         _FRAME = s.makeImageSnapshot()
     c.drawImage(_FRAME, 0, 0)
 
+_MAT = None
+def framed_mat(c):
+    """The framed stage's border drawn in SCREEN space (render calls it for draw.framed shots), so a camera push-in never crops it
+    (owner QA, 30 Nov): navy mat outside the inner border + both border lines."""
+    global _MAT
+    if _MAT is None:
+        s = skia.Surface(W, H); cc = s.getCanvas()
+        outside = skia.Path(); outside.addRect(skia.Rect(-10, -10, W + 10, H + 10)); inner = skia.Path(); inner.addRRect(skia.RRect.MakeRectXY(skia.Rect(60, 60, W - 60, H - 60), 34, 34))
+        cc.drawPath(skia.Op(outside, inner, skia.PathOp.kDifference_PathOp), fp((14, 24, 52)))
+        for inset, wdt, col_ in ((26, 12, '#9DB0DA'), (60, 5, '#9DB0DA')):
+            cc.drawRRect(skia.RRect.MakeRectXY(skia.Rect(inset, inset, W - inset, H - inset), 34, 34), ink(wdt + 6, '#0A1124'))
+            cc.drawRRect(skia.RRect.MakeRectXY(skia.Rect(inset, inset, W - inset, H - inset), 34, 34), ink(wdt, col_))
+        _MAT = s.makeImageSnapshot()
+    c.drawImage(_MAT, 0, 0)
+
 def paper_card(c, x, y, title, lines, u, w=760, h=560, rot=3, slam=False):
     """Big paper card (owner's coupon reference): Barlow heading + rule, Special Elite lines.
     Default: flutters in from below (swaying, shadow lifting off the table) and settles with a small bounce.
@@ -135,12 +150,20 @@ def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel
     parts = ([('-', fb)] if loss else []) + ([(unit, _rf(fb) if unit == '₹' else fb)] if unit else [])
     for i, g in enumerate(groups): parts += [(g, fd)] + ([(',', fb)] if i < len(groups) - 1 else [])
     if suffix: parts.append((suffix, fb))
-    gap = size * .06; tw = sum(f.measureText(t) for t, f in parts) + gap * (len(parts) - 1); aw = size * .7 if loss else 0
+    def wd(t, f):                                                       # DSEG '1' sits on the right of a full cell: narrow it (owner QA, 30 Nov)
+        return sum(f.measureText(ch) * (.58 if ch == '1' else 1) for ch in t) if f is fd else f.measureText(t)
+    gap = size * .06; tw = sum(wd(t, f) for t, f in parts) + gap * (len(parts) - 1); aw = size * .7 if loss else 0
     if panel:
         pw, ph = tw + aw + size * .9, size * 1.45
         rect(c, x - pw / 2, y - ph / 2, x + pw / 2, y + ph / 2, NAVY, 6, r=14); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - pw / 2 + 8, y - ph / 2 + 8, x + pw / 2 - 8, y + ph / 2 - 8), 10, 10), ink(3, col))
     xx = x - (tw + aw) / 2; yy = y + size * .38
-    for t, f in parts: c.drawString(t, xx, yy, f, fp(col)); xx += f.measureText(t) + gap
+    for t, f in parts:
+        if f is fd:
+            x0 = xx
+            for ch in t:
+                cw = f.measureText(ch); c.drawString(ch, x0 - (cw * .42 if ch == '1' else 0), yy, f, fp(col)); x0 += cw * (.58 if ch == '1' else 1)
+        else: c.drawString(t, xx, yy, f, fp(col))
+        xx += wd(t, f) + gap
     if loss: ax = xx + aw * .45; poly(c, [(ax - aw * .35, y - size * .2), (ax + aw * .35, y - size * .2), (ax, y + size * .32)], ORANGE, 0)
     if label: text(c, label.upper(), x, y + size * 1.3, size * .5, WHITE, F_LABEL, 'center', stroke=8)
 

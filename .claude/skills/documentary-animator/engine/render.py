@@ -4,6 +4,7 @@ Before ANY render of a new video, ask the owner: render on their Windows PC or i
 On the PC with an NVIDIA card, set DOCANIM_ENCODER=h264_nvenc for faster encoding (same 24 Mbps)."""
 import os, subprocess, math, shutil, pathlib
 import skia
+from engine import widgets as Wd
 from engine.core import W, H, FPS, VIDEO_BITRATE
 from engine.kit import ease, lerp, C, vignette as _vignette
 
@@ -44,6 +45,7 @@ def render_shot(out, dur, draw, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.
         dx, dy = shake(t) if shake else (0, 0)
         c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + wx + dx, H / 2 + dy); z = lerp(zoom[0], zoom[1], e); r = lerp(rot[0], rot[1], e); c.scale(z * _rot_cover(r), z * _rot_cover(r))
         fx, fy = _clamp(_focus(focus, e), z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
+        if getattr(draw, 'framed', False): Wd.framed_mat(c)
         if getattr(draw, 'vignette', 0):
             _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
         if hud: hud(c, t)
@@ -59,6 +61,7 @@ def still(draw, t, path, zoom=1.0, focus=(960, 540), hud=None):
     """One test frame (for contact sheets before the long render)."""
     surf = skia.Surface(W, H); c = surf.getCanvas(); c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2, H / 2); c.scale(zoom, zoom); fx, fy = _clamp(_focus(focus, .6), zoom); c.translate(-fx, -fy)
     draw(c, t); c.restore()
+    if getattr(draw, 'framed', False): Wd.framed_mat(c)
     if getattr(draw, 'vignette', 0):
         _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
     if hud: hud(c, t)
@@ -98,6 +101,7 @@ def frame_at(draw, t, dur, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), s
     surf = skia.Surface(W, H); c = surf.getCanvas(); e = ease(min(max(t / max(dur, 1e-3), 0), 1)); dx, dy = shake(t) if shake else (0, 0)
     c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + dx, H / 2 + dy); z = lerp(zoom[0], zoom[1], e); r = lerp(rot[0], rot[1], e); c.scale(z * _rot_cover(r), z * _rot_cover(r))
     fx, fy = _clamp(_focus(focus, e), z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
+    if getattr(draw, 'framed', False): Wd.framed_mat(c)
     if getattr(draw, 'vignette', 0): _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
     if hud: hud(c, t)
     return surf.makeImageSnapshot()
