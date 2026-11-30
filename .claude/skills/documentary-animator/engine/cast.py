@@ -154,7 +154,7 @@ ARCHETYPES['judge'] = dict(skin='#E8BE98', skin_d='#CBA07A', suit='#17171C', sui
                            hair='silver', glasses=True)
 CAST['judge'] = ARCHETYPES['judge']; NAMES['judge'] = 'THE JUDGE'
 
-# ---- The Race for the Ocean Floor (30 Nov 2026) - batch 3 generic roles, PENDING owner approval (see ASSET_LIBRARY.md).
+# ---- The Race for the Ocean Floor (30 Nov 2026) - batch 3 generic roles, LOCKED by the owner 30 Nov 2026 (see ASSET_LIBRARY.md).
 ARCHETYPES.update({
     'geologist': dict(skin='#C98E62', skin_d='#A8714A', suit='#2E4A6E', suit_d='#22385A', shirt='#C9B98F', tie=None, outfit='open', hair='buzz', hair_col='#1A1414',
                       glasses=True, hat_style='hard', hat_col='#FCA311', hat_band='#D68408'),          # pass hat=True to Actor for the hard hat
@@ -171,7 +171,7 @@ ARCHETYPES.update({
 CAST.update({k: ARCHETYPES[k] for k in ('geologist', 'engineer', 'engineer2', 'delegate', 'scientist', 'scientist2')})
 NAMES.update({'geologist': 'THE GEOLOGIST', 'engineer': 'THE ENGINEER', 'engineer2': 'THE SECOND ENGINEER', 'delegate': 'THE DELEGATE',
               'scientist': 'THE SCIENTIST', 'scientist2': 'THE SECOND SCIENTIST'})
-# Andrew Sweetman (REAL, Ocean Floor 30 Nov 2026) - PENDING owner approval. Signature traits only (never a photo likeness), always with
+# Andrew Sweetman (REAL, Ocean Floor 30 Nov 2026) - LOCKED by the owner 30 Nov 2026. Signature traits only (never a photo likeness), always with
 # the name tag 'Andrew Sweetman', 'Marine scientist'. Ref: official SAMS staff photo (sams.ac.uk/people/researchers/sweetman-professor-andrew-k):
 # tousled light-brown hair swept up, high forehead, short light-brown stubble beard (no separate moustache, keeps the smile visible), fair skin, wide smile, navy crew-neck t-shirt.
 REAL.update({
@@ -179,6 +179,6 @@ REAL.update({
                   hair='tousled', hair_col='#7A5A3A', beard=True, beard_col='#C09670', brow_col='#6A4A30'),
 })
 CAST['sweetman'] = REAL['sweetman']; NAMES['sweetman'] = 'ANDREW SWEETMAN'
-# Variants of LOCKED characters for this video (new keys; the locked originals are untouched) - PENDING owner approval:
+# Variants of LOCKED characters for this video (new keys; the locked originals are untouched) - LOCKED by the owner 30 Nov 2026:
 ARCHETYPES['diplomat'] = person('director', lanyard='#5B92E5'); ARCHETYPES['executive'] = person('ceo', chest='tmc')
 CAST.update({k: ARCHETYPES[k] for k in ('diplomat', 'executive')}); NAMES.update({'diplomat': 'THE DIPLOMAT', 'executive': 'THE EXECUTIVE'})

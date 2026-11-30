@@ -197,7 +197,7 @@ for i, (beat, spk, voice, text, card, counter, src, hint) in enumerate(L, 1):
     lines.append(d)
 title_after = [l['id'] for l in lines if l['beat'] == 'HOOK'][-1]
 doc = {'title': "Why China and the US Are Racing to Mine the Ocean Floor", 'working_title': "The Race for the Ocean Floor",
-       'title_after': title_after, 'end_screen': 0.0, 'narrator_gain': 1.26,
+       'title_after': title_after, 'end_screen': 20.0, 'narrator_gain': 1.26,
        'metaphors': ["the rock with a battery inside (nodule in a hand)", "a depth gauge 0 -> 17,500 ft",
                      "a chessboard on the seabed (China vs US, Nauru piece)", "an oxygen bubble rising from a rock"],
        'lines': lines}

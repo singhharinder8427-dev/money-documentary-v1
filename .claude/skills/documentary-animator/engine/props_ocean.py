@@ -229,7 +229,7 @@ def lander(c, x, y, s=1.0, t=0.0, lamp=1.0, sensor=0.0):
         label(c, 'O2', -185, -305, 26, GOLD, font=F_LABEL, align='center', skew=0)
     c.restore()
 
-# ---------- batch 5 (30 Nov 2026, PENDING): small story props
+# ---------- batch 5 (LOCKED by the owner 30 Nov 2026): small story props
 INK_SEPIA = '#3A2A1C'
 def legend_ink(c, x, y, s=1.0, u=1.0):
     """Kunpeng legend (shown in sepia): a paper scroll with a brush-ink giant fish that turns into a huge bird (u 0..1 draws the bird in)."""

@@ -6,7 +6,7 @@
 **Motif:** the rock in your hand (n011, n020, n054, n082). **Plants -> payoffs:** growth rate (Ch1 -> Ch4), "common heritage of mankind" (Ch3 -> END), TMC as sponsor of Nauru (Ch3 -> TWIST funding), the 17,500 ft depth (HOOK -> Ch2 -> Ch4), battery inside the rock (HOOK -> TWIST "like tiny batteries").
 **Length:** 852 words = 5.5 min of speech; about 6:45-7:00 with the title card, 4 chapter cards and reveal holds (Bitcoin video: 708 words -> 5:57). Optional cuts to reach 6:00 are listed under the script. Dialogue 21 of 87 lines (24%, all dramatised).
 **Title alternatives:** China Just Sent a Robot 3 Miles Under the Pacific · The Rock at the Bottom of the Ocean Everyone Wants · Deep Sea Mining: The Race Nobody's Talking About
-**Title card:** "THE RACE FOR THE OCEAN FLOOR" (gold on OCEAN FLOOR). No end screen decided yet (asked at the shot-plan step).
+**Title card:** "THE RACE FOR THE OCEAN FLOOR" (gold on OCEAN FLOOR). End screen: YES (owner, 30 Nov 2026), about 20 s after the last line.
 
 
 ## HOOK

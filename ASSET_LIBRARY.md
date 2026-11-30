@@ -283,38 +283,38 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | Deep-sea winch | `props_ocean.winch(c, x, y, s, t, pay, cable)` | horizontal drum with cable wraps, turning flange spokes, cable over a sheave and down (Haiwei GD11000 type, generic) | LOCKED (30 Nov) |
 | Science lander | `props_ocean.lander(c, x, y, s, t, lamp, sensor)` | tripod frame, yellow floats, sensor chambers in the mud, lamp beam, O2 readout climbing | LOCKED (30 Nov) |
 
-### Batch 3 characters - PENDING owner approval (preview: `videos/ocean-floor/character_preview.py`)
+### Batch 3 characters - LOCKED by the owner 30 Nov 2026 (preview: `videos/ocean-floor/character_preview.py`)
 | Name (on screen) | Key | Look (signature traits) | Status |
 |---|---|---|---|
-| Andrew Sweetman (REAL) | cast `sweetman` | tousled light-brown hair swept up, light-brown stubble beard, fair skin, wide smile, navy crew-neck tee (ref: official SAMS staff photo); tag 'Andrew Sweetman', 'Marine scientist' | PENDING |
-| The Geologist | cast `geologist` (Actor `hat=True`) | gold hard hat, navy work jacket over khaki shirt, glasses, buzz cut | PENDING |
-| The Engineer | cast `engineer` | navy coveralls, headset with boom mic, China flag crew patch | PENDING |
-| The Second Engineer | cast `engineer2` | navy coveralls, glasses, buzz cut, China flag crew patch | PENDING |
-| The Delegate | cast `delegate` | dark suit, Nauru-blue tie, Nauru flag lapel pin, delegate badge, curly hair | PENDING |
-| The Scientist | cast `scientist` | white lab coat, light-blue shirt, long brown hair, glasses (female voice) | PENDING |
-| The Second Scientist | cast `scientist2` | white lab coat, grey shirt, curly hair | PENDING |
-| Kit add-ons | kit `hat_style='hard'`, `headset=True`, `pin='nauru'`; logos `cn_flag` badge | usable on any character | PENDING |
+| Andrew Sweetman (REAL) | cast `sweetman` | tousled light-brown hair swept up, light-brown stubble beard, fair skin, wide smile, navy crew-neck tee (ref: official SAMS staff photo); tag 'Andrew Sweetman', 'Marine scientist' | LOCKED (30 Nov) |
+| The Geologist | cast `geologist` (Actor `hat=True`) | gold hard hat, navy work jacket over khaki shirt, glasses, buzz cut | LOCKED (30 Nov) |
+| The Engineer | cast `engineer` | navy coveralls, headset with boom mic, China flag crew patch | LOCKED (30 Nov) |
+| The Second Engineer | cast `engineer2` | navy coveralls, glasses, buzz cut, China flag crew patch | LOCKED (30 Nov) |
+| The Delegate | cast `delegate` | dark suit, Nauru-blue tie, Nauru flag lapel pin, delegate badge, curly hair | LOCKED (30 Nov) |
+| The Scientist | cast `scientist` | white lab coat, light-blue shirt, long brown hair, glasses (female voice) | LOCKED (30 Nov) |
+| The Second Scientist | cast `scientist2` | white lab coat, grey shirt, curly hair | LOCKED (30 Nov) |
+| Kit add-ons | kit `hat_style='hard'`, `headset=True`, `pin='nauru'`; logos `cn_flag` badge | usable on any character | LOCKED (30 Nov) |
 
-### Batches 4-5 - PENDING owner approval (preview + QA: `videos/ocean-floor/assets_preview45.py`; all assets: `previews/ALL_ASSETS_sheet.jpg`)
+### Batches 4-5 - LOCKED by the owner 30 Nov 2026 (preview + QA: `videos/ocean-floor/assets_preview45.py`; all assets: `previews/ALL_ASSETS_sheet.jpg`)
 | Name | Code key | Notes | Status |
 |---|---|---|---|
-| ISA assembly hall, Kingston (real-colour night) | set `night/isa_hall` (+ podium `real_fg`) | wood wall, ceiling lights, ISA emblem panel on ISA dark blue, dais, podium in front of the speaker (spot `podium`), curved delegate desks with mics + name plates | PENDING |
-| Nauru from the air (real-colour night) | set `night/nauru_air` | round island, reef ring, beach, ring road with street lights, coastal homes, grey mined phosphate plateau, airstrip | PENDING |
-| Metal refinery (real-colour night) | set `night/refinery` | stacks with red aviation lights + steam, tanks, pipe rack, conveyor, sodium lamps | PENDING |
-| Marine lab (real-colour night) | set `night/marine_lab` (+ bench `real_fg`) | jar shelves, window + moon, O2 graph monitor, microscope, nodule jars; actors behind the bench | PENDING |
-| EV showroom (day look) | set `day/showroom` | windows on the street, EV on a platform, ELECTRIC price stand | PENDING |
-| Rainforest nickel mine (day look) | set `day/nickel_mine` | irregular terraced pit, muddy pond, haul trucks on a ramp, leafy forest crowns ("TMC's view") | PENDING |
-| ISA emblem (rough) | `real_places_ocean.isa_emblem(c, x, y, r)`, logos badge `isa` | scale + waves + olive branches, ISA dark blue `#1F3F7A` (emblem per ISBA/8/A/12, FOTW) | PENDING |
-| NOAA mark (rough) | logos badge `noaa` | official colours from noaa.gov: `#003087`, `#0085CA`, white; white gull swoosh (NOAA licenses its marks - rough editorial version only) | PENDING |
-| TMC badge + wordmark (rough) | logos badge `tmc`, `logos.tmc_wordmark(c, x, y, h, col)` | black lowercase wordmark with the drop line from the 'l' (metals.co, sampled 30 Nov 2026) | PENDING |
-| China crew patch | logos badge `cn_flag` | red disc + gold star (national flag exception) | PENDING |
-| Flags: Nauru, Germany | `anim.flag(c, 'nauru' / 'germany', ...)` | Nauru blue + gold stripe + 12-point star; black-red-gold | PENDING |
-| Kunpeng legend scroll | `props_ocean.legend_ink(c, x, y, s, u)` | brush-ink fish -> giant bird (use with `shots.sepia`) | PENDING |
-| Two-year timer / emergency lever | `props_ocean.timer(c, x, y, s, u, text)`, `props_ocean.lever(c, x, y, s, pull)` | gold ring empties, turns orange when missed; red-knob lever swings | PENDING |
-| Rule books / draft tower | `props_ocean.rule_book(...)`, `props_ocean.book_tower(...)` | closed / open / blank pages; wobbly DRAFT stack | PENDING |
-| Story documents | `props_ocean.document(c, x, y, s, kind)` | treaty (common heritage), executive order, TMC USA application folder, TMC funding letter, oxygen report | PENDING |
-| Specimen jar | `props_ocean.specimen_jar(c, x, y, s, t)` | see-through invented creature, blank NAME card | PENDING |
-| Growth ruler | `props_ocean.growth_ruler(c, x, y, s, u)` | 1 MM = 1 MILLION YEARS tag | PENDING |
-| CCZ map | `props_ocean.ccz_map(c, x, y, s, u, overlay)` | Hawaii, US / Mexico coast, zone fills in, lower-48 outline slides over for scale | PENDING |
-| The Diplomat / The Executive | cast `diplomat` (director + UN lanyard), `executive` (CEO + TMC badge) | new keys; locked originals untouched | PENDING |
+| ISA assembly hall, Kingston (real-colour night) | set `night/isa_hall` (+ podium `real_fg`) | wood wall, ceiling lights, ISA emblem panel on ISA dark blue, dais, podium in front of the speaker (spot `podium`), curved delegate desks with mics + name plates | LOCKED (30 Nov) |
+| Nauru from the air (real-colour night) | set `night/nauru_air` | round island, reef ring, beach, ring road with street lights, coastal homes, grey mined phosphate plateau, airstrip | LOCKED (30 Nov) |
+| Metal refinery (real-colour night) | set `night/refinery` | stacks with red aviation lights + steam, tanks, pipe rack, conveyor, sodium lamps | LOCKED (30 Nov) |
+| Marine lab (real-colour night) | set `night/marine_lab` (+ bench `real_fg`) | jar shelves, window + moon, O2 graph monitor, microscope, nodule jars; actors behind the bench | LOCKED (30 Nov) |
+| EV showroom (day look) | set `day/showroom` | windows on the street, EV on a platform, ELECTRIC price stand | LOCKED (30 Nov) |
+| Rainforest nickel mine (day look) | set `day/nickel_mine` | irregular terraced pit, muddy pond, haul trucks on a ramp, leafy forest crowns ("TMC's view") | LOCKED (30 Nov) |
+| ISA emblem (rough) | `real_places_ocean.isa_emblem(c, x, y, r)`, logos badge `isa` | scale + waves + olive branches, ISA dark blue `#1F3F7A` (emblem per ISBA/8/A/12, FOTW) | LOCKED (30 Nov) |
+| NOAA mark (rough) | logos badge `noaa` | official colours from noaa.gov: `#003087`, `#0085CA`, white; white gull swoosh (NOAA licenses its marks - rough editorial version only) | LOCKED (30 Nov) |
+| TMC badge + wordmark (rough) | logos badge `tmc`, `logos.tmc_wordmark(c, x, y, h, col)` | black lowercase wordmark with the drop line from the 'l' (metals.co, sampled 30 Nov 2026) | LOCKED (30 Nov) |
+| China crew patch | logos badge `cn_flag` | red disc + gold star (national flag exception) | LOCKED (30 Nov) |
+| Flags: Nauru, Germany | `anim.flag(c, 'nauru' / 'germany', ...)` | Nauru blue + gold stripe + 12-point star; black-red-gold | LOCKED (30 Nov) |
+| Kunpeng legend scroll | `props_ocean.legend_ink(c, x, y, s, u)` | brush-ink fish -> giant bird (use with `shots.sepia`) | LOCKED (30 Nov) |
+| Two-year timer / emergency lever | `props_ocean.timer(c, x, y, s, u, text)`, `props_ocean.lever(c, x, y, s, pull)` | gold ring empties, turns orange when missed; red-knob lever swings | LOCKED (30 Nov) |
+| Rule books / draft tower | `props_ocean.rule_book(...)`, `props_ocean.book_tower(...)` | closed / open / blank pages; wobbly DRAFT stack | LOCKED (30 Nov) |
+| Story documents | `props_ocean.document(c, x, y, s, kind)` | treaty (common heritage), executive order, TMC USA application folder, TMC funding letter, oxygen report | LOCKED (30 Nov) |
+| Specimen jar | `props_ocean.specimen_jar(c, x, y, s, t)` | see-through invented creature, blank NAME card | LOCKED (30 Nov) |
+| Growth ruler | `props_ocean.growth_ruler(c, x, y, s, u)` | 1 MM = 1 MILLION YEARS tag | LOCKED (30 Nov) |
+| CCZ map | `props_ocean.ccz_map(c, x, y, s, u, overlay)` | Hawaii, US / Mexico coast, zone fills in, lower-48 outline slides over for scale | LOCKED (30 Nov) |
+| The Diplomat / The Executive | cast `diplomat` (director + UN lanyard), `executive` (CEO + TMC badge) | new keys; locked originals untouched | LOCKED (30 Nov) |
 | China Minmetals logo | - | NOT BUILT: colours unverified (official site blocks automated access); owner can send a picture | BLOCKED |

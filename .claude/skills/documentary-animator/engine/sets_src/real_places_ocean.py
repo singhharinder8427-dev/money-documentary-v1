@@ -207,7 +207,7 @@ def control_room_night():
     return _night([_pl(960, 560, 700, .55)], glows=[(1500, 170, 20)], src=(SCREEN, '#DCE6F2'))
 
 # =====================================================================================================================
-# Batch 4 (30 Nov 2026, PENDING): places. ISA hall + Nauru + refinery + marine lab in the real-colour night look; showroom and
+# Batch 4 (LOCKED by the owner 30 Nov 2026): places. ISA hall + Nauru + refinery + marine lab in the real-colour night look; showroom and
 # nickel mine in the DAY look (ordinary life / "TMC's view", CLAUDE.md 4a). Generic drawings, no real photo copied.
 ISA_BLUE = '#1F3F7A'            # ISA flag: emblem on a dark blue field (ISBA/8/A/12; FOTW)
 
