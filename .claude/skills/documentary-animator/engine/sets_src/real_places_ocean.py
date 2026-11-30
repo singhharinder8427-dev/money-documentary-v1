@@ -371,7 +371,7 @@ def draw_nickel_mine(c):
         for wx in (x - 26, x + 36): circ(c, wx, y + 12, 10, '#8A8F98', 3)
 
 # =====================================================================================================================
-# Batch 6 (30 Nov 2026, PENDING): more seabed angles + the water column + ISA headquarters, so no composition repeats.
+# Batch 6 (LOCKED by the owner 30 Nov 2026): more seabed angles + the water column + ISA headquarters, so no composition repeats.
 WATER_FULL = ('#1C2850', '#1F2C56', '#22305C')
 
 def draw_midwater(c):

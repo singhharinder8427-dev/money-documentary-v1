@@ -47,11 +47,12 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 
 ## ALL ASSETS LOCKED (owner, 30 Nov 2026) - only the Minmetals logo is blocked (colours unverified).
 
-- Batch 6 PENDING (30 Nov, owner asked for more variety): midwater, seabed_top, seabed_close, isa_hq + 11 props + foreground drift
+- Batch 6 LOCKED (30 Nov, owner asked for more variety): midwater, seabed_top, seabed_close, isa_hq + 11 props + foreground drift
   (`assets_preview6.py`). Beat estimate: ~153 visual beats for 87 lines (one every ~3 s).
 
 ## Next (in this order)
-1. End screen: YES (owner, 30 Nov; script.json end_screen 20 s). Then `make_video.py beats` -> fill beats.md -> shot plan -> shots.py.
+1. End screen: YES (owner, 30 Nov; script.json end_screen 20 s). `beats.md` FILLED (30 Nov, ~153 beats, stages / counters / callbacks planned)
+   - waiting for the owner's OK. Then code shots.py from it -> `make_video.py qa` (QA_CHECKLIST.md) -> owner records narration -> voices -> ask before render.
 2. Step 3 asset plan: China Minmetals / Kunpeng robot, research ship, TMC collector, seabed set (real-colour night), UN/ISA
    hall, Nauru, White House (LOCKED set exists), the metaphor props; show the library for reuse. Real people only if needed.
 3. `make_video.py beats` -> fill beats.md -> shot plan -> QA -> ask before render.

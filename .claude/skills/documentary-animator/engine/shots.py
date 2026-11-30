@@ -12,7 +12,7 @@ def _v(f, k=VIGNETTE, inner=.42):
     f.vignette_inner = inner
     return f
 
-# Foreground drift (owner, 30 Nov 2026, from the competitor study; opt-in, default OFF so older videos render identically).
+# Foreground drift (LOCKED by the owner 30 Nov 2026, from the competitor study; opt-in, default OFF so older videos render identically).
 # Three planes move sideways at different speeds (px per second): set 4.8, characters 10.4, near plane (tables in front, `near`
 # props, front actors) 16.8 - the reference's 12 / 26 / 42 px over 75 frames. Movement stops growing after DRIFT_CAP s.
 # The set and the near plane are scaled up a little (overscan) so no edge ever shows. overlay (HUD, cards, tags) never moves.

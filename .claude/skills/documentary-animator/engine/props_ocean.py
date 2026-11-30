@@ -380,7 +380,7 @@ def ccz_map(c, x, y, s=1.0, u=1.0, overlay=0.0):
         poly(c, _US48, None, 6, v=WHITE); c.restore()
     c.restore()
 
-# ---------- batch 6 (30 Nov 2026, PENDING): more story objects so no beat repeats
+# ---------- batch 6 (LOCKED by the owner 30 Nov 2026): more story objects so no beat repeats
 def products(c, x, y, s=1.0, t=0.0, u=1.0, streams=0.0, src=(-560, 0)):
     """A phone, an electric car and a wind turbine (blades turn), popping in one by one; streams 0..1 = coloured metal dots
     flowing from src (a nodule, relative to x, y) into each product."""
