@@ -1,6 +1,12 @@
-# Checkpoint - 29 Nov 2026 (read this right after START_HERE.md)
+# Checkpoint - 1 Dec 2026 (read this right after START_HERE.md)
 
-## Latest (29 Nov 2026)
+## Latest (1 Dec 2026)
+- **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +
+  "$7 TRILLION RACE" thumbnail prompts ready. Owner: best and least repetitive video so far - reuse its recipe.
+  Open items (the $7T narration line before upload, etc.): `videos/ocean-floor/CHECKPOINT.md`.
+- Next: a NEW project - start with CLAUDE.md step 2.
+
+## Earlier (29 Nov 2026)
 - **The $15 Billion Bitcoin Seizure** (English, ~5:20, PC render, no end screen): script + assets locked, shots coded, QA fixed,
   owner's narration in. NOT rendered yet. Full status + next steps: `videos/bitcoin-seizure/CHECKPOINT.md`.
 - Trillion Morning HINDI is still paused at its own checkpoint: `videos/trillion-morning-hindi/CHECKPOINT.md`.

@@ -1,10 +1,12 @@
 # YouTube - The Race for the Ocean Floor (FINAL, 1 Dec 2026 - timestamps from the rendered video, 7:29)
 
-**Title (use this):** Why China and the US Are Racing to Mine the Ocean Floor
+**Title (owner's pick, 1 Dec 2026):** China Got There First. Now America Wants the Ocean Floor.
+**Thumbnail:** "THE $7 TRILLION RACE" (prompts A/B/C in thumbnail_prompts.md; test A vs C)
 **Alternatives (Test & Compare):**
-- China Just Sent a Robot 3 Miles Under the Pacific
-- The Rock at the Bottom of the Ocean Everyone Wants
-- Deep Sea Mining: The Race Nobody's Talking About
+- China and the US Are Racing to Mine the Ocean Floor (test this vs the main title)
+- Why China and America Are Fighting Over the Bottom of the Ocean
+- The Race Nobody's Talking About, 3 Miles Under the Pacific
+- China Sent a Robot 3 Miles Down. America Is Next.
 
 **Description (copy from here):**
 
@@ -39,4 +41,8 @@ Full list: S1-S24 in sources.md.
 
 **Settings:** Category Education. Upload `out/captions.srt` as English subtitles. End screen: the last 20 s (7:09-7:29) are built for it - add 2 videos + subscribe.
 
-## Thumbnails (painted, made by the owner in ChatGPT) - 3 prompts below in the chat reply; test A first.
+## BEFORE UPLOAD: the video must say the $7 trillion figure
+Add one narrator line after n004: "By some estimates, the metals inside are worth at least seven trillion dollars."
+(owner records it in ElevenLabs -> add counter -> re-mix -> re-render those shots). Sources: ISA-based calc $7-20T
+(intercalationstation.substack.com/p/deep-sea-mining-part-3), Arthur D. Little up to $18.4T (adlittle.com/node/24661).
+Gross in-place metal value, not profit.

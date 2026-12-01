@@ -75,3 +75,11 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 - QA on the real timing (1 Dec): 18 sheets reviewed, 8 fixes (calendar years overflowed the card in n030/n053 - fixed in engine/anim.py for all videos; n009 rule book off-frame; n041 flag cropped; analyst name tag on return n034/n050; n026 role "Mining test ship"; extra beats n005/n025/n048_2). Re-checked: clean (only the end screen is thin, by design).
 - RENDERED on the owner's PC (1 Dec 2026, owner OK): `out/final.mp4` 7:29, 1920x1080 30 fps ~19 Mbps, 1.1 GB, `out/captions.srt`; 105 shots, 32 min. Frame sheet `out/frames.jpg` checked.
 - Next: owner watches once; then thumbnails (ask for reference thumbnails -> 3 prompts, thumbnail-prompt skill) + youtube.md.
+
+## PROJECT CLOSED by the owner (1 Dec 2026)
+- Owner: "mind blowing", the most interesting and least repetitive video so far.
+- Final: out/final.mp4 (7:29, on the PC in D:/mdv1-ocean/videos/ocean-floor/out), youtube.md (title "China Got There First.
+  Now America Wants the Ocean Floor."), thumbnail_prompts.md ("THE $7 TRILLION RACE").
+- Open before/at upload (owner's call): (1) record the $7 trillion narration line (youtube.md) so the video matches the
+  thumbnail; (2) the owner mentioned "some flaws" but never sent the list; (3) NOAA decision (mid-Dec) / dark-oxygen
+  results may date lines n053, n063, n080.
