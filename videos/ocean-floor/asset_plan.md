@@ -33,7 +33,7 @@ Script locked by the owner ("great script", 30 Nov). REUSE = already LOCKED in A
 | Land nickel mine in rainforest (day look, "TMC's view") | CH4 | cleared red-earth pit next to green forest |
 | White House north front / Oval Office | CH3 | REUSE `night/white_house`, `night/oval_office` |
 | NOAA (part of the Commerce Dept) | CH3, CH4 | REUSE `night/commerce_hq` / `night/commerce_room` (NOAA sits inside Commerce - true) |
-| State media TV headline | CH2 | REUSE `night/newsroom` |
+| News TV headline | CH2 | REUSE `night/newsroom` |
 
 ## 3. Props
 **Metaphor objects (script.json "metaphors") - build first:**

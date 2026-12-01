@@ -154,7 +154,7 @@ def build(tl):
     add('n018', wide('night/ship_deck', back=[geo2], t0=at('n018')), zoom=(1.1, 1.25), focus=((900, 600), (1000, 560)))
     multi('n019', [(.5, lambda t0, d: dict(draw=wide('night/seabed_top', overlay=lambda c, t: P.growth_ruler(c, lerp(-400, 960, ease_out(K(t, 0, .8))), 860, .8, u=K(t, .9, .4)), t0=t0),
                                            zoom=(1.0, 1.05), sfx=[(0, 'paper'), (.9, 'pop')])),
-                   (.5, lambda t0, d: dict(draw=shots.card('text', d, text='A few millimeters every million years.', gold_words=['million'], stage='board'), zoom=(1.0, 1.03), sfx=[(.2, 'type_key')]))])
+                   (.5, lambda t0, d: dict(draw=shots.card('text', d, text='Just millimeters every million years.', gold_words=['million'], stage='board'), zoom=(1.0, 1.03), sfx=[(.2, 'type_key')]))])
     multi('n020', [(.4, lambda t0, d: dict(draw=hand_scene(lambda c, t: P.hand_rock(c, 960, 560, 1.0, t=t), t0), zoom=(1.0, 1.06))),
                    (.6, lambda t0, d: dict(draw=blurred('night/seabed_top', (960, 540), overlay=lambda c, t: (dim(c, 120), P.age_bar(c, 960, 520, 1.0, u=K(t, .2, 1.2)))), zoom=(1.0, 1.04), sfx=[(.2, 'whoosh')]))])
     def n021(c, t):
@@ -171,7 +171,7 @@ def build(tl):
     # ===================================== CH2 "China Got There First" =====================================
     fade_in(2, 'China Got There First', wide('night/ship_sea', t0=at('chapter:2'), overlay=lambda c, t: A.flag(c, 'china', 780, 70, 70, 46, t=t)), zoom=(1.2, 1.05))
     multi('n024', [(.4, lambda t0, d: dict(draw=wide('night/ship_sea', overlay=lambda c, t: A.flag(c, 'china', 780, 70, 70, 46, t=t), t0=t0, drift=1), zoom=(1.0, 1.06), hud=both(DT('NOV 2026'), TAG('CHINA MINMETALS', 480, 260, 1.6)), beats=[1.6], sfx=[(1.6, 'pop')])),
-                   (.35, lambda t0, d: dict(draw=wide('night/newsroom', overlay=lambda c, t: A.newspaper(c, 960, 560, t, 'STATE MEDIA', 'FIRST BIG DEEP-SEA MINING TRIAL', 'International waters, Pacific (paraphrase)'), t0=t0),
+                   (.35, lambda t0, d: dict(draw=wide('night/newsroom', overlay=lambda c, t: A.newspaper(c, 960, 560, t, 'NEWS REPORT', 'FIRST BIG DEEP-SEA MINING TEST', 'International waters, Pacific (paraphrase)'), t0=t0),
                                             zoom=(1.0, 1.08), sfx=[(.1, 'paper')])),
                    (.25, lambda t0, d: dict(draw=wide('night/ship_sea', overlay=lambda c, t: A.flag(c, 'china', 780, 70, 70, 46, t=t), t0=t0), zoom=(1.3, 1.35), focus=((1200, 560), (1250, 560)),
                                             hud=TAG('INTERNATIONAL WATERS', 1300, 300, .2, hang=(1250, 520)), sfx=[(.2, 'pop')]))])
@@ -243,7 +243,7 @@ def build(tl):
                    (.5, lambda t0, d: dict(draw=shots.desk(lambda c, t: P.rule_book(c, 960, 560, 1.3, open_k=1, blank=True), 'night/desk_clean'), zoom=(1.0, 1.08), sfx=[(.1, 'page')]))])
     def n047(c, t):
         P.rule_book(c, 520, 760, .7, 'UN TREATY', '#5B92E5', rot=-4)
-        if t > .4: PD.prop_stamp(c, 'NOT RATIFIED BY US', 520, 760, t - .4, rot=-12, size=44)
+        if t > .4: PD.prop_stamp(c, 'NEVER APPROVED', 520, 760, t - .4, rot=-12, size=44)
         if t > 1.6: P.door(c, 1360, 1010, .9, open_k=K(t, 1.6, .8), behind='usa', t=t)
     add('n047', wide('night/isa_hall', overlay=n047, t0=at('n047')), zoom=(1.0, 1.06), beats=[.4, 1.6], shake=shake(.4), sfx=[(.4, 'stamp'), (1.6, 'whoosh')])
     tr = act('trump', 960, 900, .98, face=0, arms=('hold', 'down'), mouth='flat');
@@ -252,7 +252,7 @@ def build(tl):
                    (.3, lambda t0, d: dict(draw=shots.desk(lambda c, t: P.document(c, 960, 540, 1.1, 'order', rot=-2), 'night/desk_clean'), zoom=(1.05, 1.15),
                                            hud=TAG('INTERNATIONAL WATERS', 1450, 300, .3), sfx=[(.1, 'paper'), (.3, 'pop')]))])
     def n049(c, t):
-        P.document(c, 960, 540, 1.1, 'order', rot=-2); PD.prop_stamp(c, 'VIOLATION?', 960, 640, t - .3, rot=-10, size=110); A.flag(c, 'china', 1560, 260, 240, 150, t=t)
+        P.document(c, 960, 540, 1.1, 'order', rot=-2); PD.prop_stamp(c, 'ILLEGAL?', 960, 640, t - .3, rot=-10, size=110); A.flag(c, 'china', 1560, 260, 240, 150, t=t)
     add('n049', shots.desk(n049, 'night/desk_clean'), zoom=(1.12, 1.18), hud=TAG("CHINA'S VIEW", 1560, 420, .8), shake=shake(.3), sfx=[(.3, 'stamp'), (.8, 'pop')])
     an = act('analyst', 760, 1010, 1.0, face=.3, arms=('present', 'present'), mouth='flat', brow=.4); say(an, 'n050')
     def books2(c, t):
@@ -300,8 +300,7 @@ def build(tl):
             if t > i * .4: P.document(c, 520 + i * 440, lerp(-400, 540, ease_out(K(t, i * .4, .4))), .7, 'report', rot=(-4, 2, -2)[i])
         for i in range(3):
             if t > 1.4 + i * .3: PD.prop_stamp(c, 'DISPUTED', 520 + i * 440, 600, t - 1.4 - i * .3, rot=-10, size=56)
-        if t > 3.2: A.flag(c, 'germany', 1400, 260, 160, 96, t=t)
-    add('n062', shots.desk(n062, 'night/desk_clean'), zoom=(1.0, 1.05), hud=TAG('GERMAN TEAM: NO OXYGEN', 1400, 400, 3.3), beats=[1.4, 3.2], sfx=[(0, 'paper'), (1.4, 'stamp'), (1.7, 'stamp'), (2.0, 'stamp'), (3.2, 'pop')])
+    add('n062', shots.desk(n062, 'night/desk_clean'), zoom=(1.0, 1.05), hud=TAG('CALLS TO RETRACT', 1400, 400, 3.3), beats=[1.4, 3.2], sfx=[(0, 'paper'), (1.4, 'stamp'), (1.7, 'stamp'), (2.0, 'stamp'), (3.2, 'pop')])
     def n063(c, t):
         P.lander(c, 760, lerp(300, 900, ease(K(t, 0, D('n063')))), .5, t=t)
         if t > 1.4: P.hourglass(c, 1500, 540, .6, u=K(t, 1.4, 4))

@@ -12,13 +12,13 @@ L = [
   "rock splits open, a glowing battery cell inside (metaphor 1)"),
  ('HOOK', N, None, "Nickel. Cobalt. Manganese. Copper. The metals in your phone and your car.", 0, None, ['S2', 'S8'],
   "four metal chips pop out one by one with labels; phone + EV icons"),
- ('HOOK', N, None, "More than twenty-one billion tons of them lie three miles down, on the floor of the Pacific.", 0, C(0, 21100000000, 'tons', 'gold'), ['S1'],
+ ('HOOK', N, None, "More than twenty-one billion tons of these rocks lie three miles down, on the floor of the Pacific.", 0, C(0, 21100000000, 'tons', 'gold'), ['S1'],
   "seabed carpet of nodules, camera pulls back as a depth gauge drops past 15,000 ft (metaphor 2); counter tons gold on a sonar screen"),
  ('HOOK', N, None, "In November, a Chinese robot went down there. Seventeen thousand five hundred feet.", 0, C(0, 17500, 'ft', 'orange'), ['S4', 'S5'],
   "Kunpeng robot sinks past the gauge; counter ft orange on the gauge; date tag NOV 2026"),
  ('HOOK', 'ANALYST', 'analyst', "Who gave them permission?", 0, None, [],
   "analyst at a screen showing the robot; tag THE ANALYST"),
- ('HOOK', 'DIPLOMAT', 'banker', "Technically? A UN office in Jamaica.", 0, None, ['S23', 'S7'],
+ ('HOOK', 'DIPLOMAT', 'banker', "Technically? A UN-backed office in Jamaica.", 0, None, ['S23', 'S7'],
   "diplomat shrugs; small ISA sign 'Kingston, Jamaica'; tag THE DIPLOMAT"),
  ('HOOK', 'ANALYST', 'analyst', "So... that's a yes?", 0, None, [],
   "analyst squints at the camera (sting)"),
@@ -41,9 +41,9 @@ L = [
   "geologist on a research ship holding a nodule, tag POLYMETALLIC NODULE on it; tag THE GEOLOGIST"),
  ('CH1', 'CLERK', 'grad', "And you just pick it up?", 0, None, [],
   "clerk with a clipboard, hopeful; tag THE CLERK"),
- ('CH1', 'GEOLOGIST', 'analyst', "Sure. From three miles down.", 0, None, [],
+ ('CH1', 'GEOLOGIST', 'analyst', "Yeah. From three miles down.", 0, None, [],
   "geologist points over the rail at the dark water (sting)"),
- ('CH1', N, None, "Here's the strange part. They grow a few millimeters every million years.", 1, None, ['S3'],
+ ('CH1', N, None, "Here's the strange part. They grow just millimeters every million years.", 1, None, ['S3'],
   "card; a ruler with a tiny tick and a calendar flipping millions of years (PLANT: growth rate)"),
  ('CH1', N, None, "The one in your hand is older than humans. By millions of years.", 0, None, ['S3'],
   "timeline bar: humans a sliver at the end, the rock's age a long bar"),
@@ -54,7 +54,7 @@ L = [
  ('CH1', N, None, "One country saw it coming years ago.", 0, None, [],
   "cliffhanger: a red flag with yellow stars unfurls on a ship mast"),
  # ---------------- CH2 ----------------
- ('CH2', N, None, "That country is China. In November 2026, it ran what state media called its first big mining trial in international waters.", 0, None, ['S4'],
+ ('CH2', N, None, "That country is China. In November 2026, it ran what reports called its first big mining test in international waters.", 0, None, ['S4'],
   "re-hook: Chinese research ship at night in the Pacific; date tag NOV 2026"),
  ('CH2', N, None, "A winch lowers a collector called Kunpeng, named after a giant fish from Chinese legend.", 0, None, ['S4'],
   "winch drum pays out cable (depth gauge 17,500 ft callback), Kunpeng collector lands on the seabed; China hasn't said how much it collected; small sepia ink drawing of the fish-bird; tag KUNPENG / China Minmetals"),
@@ -66,7 +66,7 @@ L = [
   "screen zooms to a dot inside a small ring (sting)"),
  ('CH2', N, None, "And it almost didn't happen. In 2025, rough seas damaged the machine.", 0, None, ['S6'],
   "flashback: waves slam the ship, the collector swings and dents; date tag OCT 2025"),
- ('CH2', N, None, "China told the UN's seabed authority it'd be back next year. It was.", 0, None, ['S6'],
+ ('CH2', N, None, "China told the UN-backed seabed authority it'd be back next year. It was.", 0, None, ['S6'],
   "a polite letter slides across a desk, stamp POSTPONED, then a calendar flips to 2026"),
  ('CH2', N, None, "China holds five exploration contracts down there. More than any other country.", 0, C(0, 5, 'contracts', 'gold'), ['S7'],
   "seabed chessboard (metaphor 3): five red pieces placed on squares; counter on a contract board"),
@@ -101,24 +101,24 @@ L = [
   "clerk buried in a tower of draft rule books (sting)"),
  ('CH3', N, None, "Two years passed. The rules weren't done. They still aren't.", 0, None, ['S14', 'S7'],
   "timer hits zero; rule book still has blank pages; date tag JULY 2023"),
- ('CH3', N, None, "America never ratified that treaty. So it found another door.", 0, None, ['S9'],
+ ('CH3', N, None, "The US Senate never approved that treaty. So America found another door.", 0, None, ['S9'],
   "a second door opens in the hall wall with a US flag behind it"),
  ('CH3', N, None, "April 2025. President Trump signs an order to fast-track US mining permits. Even in international waters.", 0, None, ['S9'],
   "White House (LOCKED set) at night; pen signs the order; date tag APRIL 2025; lower third 'Donald Trump', 'President of the United States'"),
- ('CH3', N, None, "China called it a violation of international law.", 0, None, ['S10'],
+ ('CH3', N, None, "China said it broke international law.", 0, None, ['S10'],
   "red stamp VIOLATION lands on the order (stamp gold per brand rule)"),
  ('CH3', 'ANALYST', 'analyst', "So everyone says they're following the rules?", 0, None, [],
   "analyst looking at two thick books"),
- ('CH3', 'DIPLOMAT', 'banker', "Sure. Different rule books.", 0, None, [],
+ ('CH3', 'DIPLOMAT', 'banker', "Yep. Different rule books.", 0, None, [],
   "diplomat holds up a UN book and a US book (sting)"),
- ('CH3', N, None, "In January 2026, TMC applied to the US for a commercial mining permit.", 0, None, ['S11'],
+ ('CH3', N, None, "By January 2026, TMC had applied to the US for a commercial mining permit.", 0, None, ['S11'],
   "application folder slams on a NOAA desk; date tag JAN 2026"),
- ('CH3', N, None, "A sign-off is expected by mid-December. The final permit could come next year.", 0, None, ['S11', 'S12'],
+ ('CH3', N, None, "The government's expected to sign off by mid-December. The final permit could come next year.", 0, None, ['S11', 'S12'],
   "calendar with mid-December circled; second page 2027"),
  ('CH3', N, None, "But those rocks might be doing a job nobody knew about.", 0, None, ['S15'],
   "cliffhanger: the rock in the hand, a single bubble forms"),
  # ---------------- TWIST ----------------
- ('TWIST', N, None, "In 2024, scientists measuring that seafloor saw something odd.", 0, None, ['S15'],
+ ('TWIST', N, None, "In 2024, a team of scientists said they'd found something weird down there.", 0, None, ['S15'],
   "lander on the seabed, sensor graph line starts rising; date tag 2024"),
  ('TWIST', N, None, "Oxygen. Rising in the dark. No sunlight. No plants.", 1, None, ['S15'],
   "REVEAL HOLD: music drops; oxygen bubble rises from a rock (metaphor 4); card"),
@@ -132,8 +132,8 @@ L = [
   "scientist hands over a report; tag THE SCIENTIST"),
  ('TWIST', 'EXECUTIVE', 'ceo', "We'd like a second opinion.", 0, None, ['S16'],
   "executive pushes the report back across the desk (sting); tag THE EXECUTIVE"),
- ('TWIST', N, None, "TMC disputed it. So did other scientists. A German team found no oxygen at all.", 0, None, ['S16', 'S17', 'S18'],
-  "three reports stamped DISPUTED; small Germany flag on one"),
+ ('TWIST', N, None, "TMC disputed it. So did other scientists. Some even asked for the paper to be pulled.", 0, None, ['S16', 'S17'],
+  "three reports stamped DISPUTED; tag CALLS TO RETRACT on one"),
  ('TWIST', N, None, "Sweetman's team went back this year. No results yet.", 0, None, ['S19'],
   "lander drops toward the seabed; hourglass"),
  ('TWIST', N, None, "So nobody knows if the rocks breathe. And the permits might come first.", 0, None, [],
@@ -145,7 +145,7 @@ L = [
   "intake sucks up nodules and a tiny sponge clinging to one"),
  ('CH4', N, None, "It kicks up clouds of mud. And it's loud.", 0, None, ['S21'],
   "brown plume billows behind the machine; sound-wave rings"),
- ('CH4', N, None, "More than ninety percent of the species down there have never been named.", 0, C(0, 90, '%', 'orange'), ['S20'],
+ ('CH4', N, None, "About ninety percent of the species down there have never been named.", 0, C(0, 90, '%', 'orange'), ['S20'],
   "specimen cards with blank name lines; counter on a lab monitor"),
  ('CH4', 'SCIENTIST', 'reporter2', "What's this one called?", 0, None, [],
   "scientist holds a jar with a strange see-through creature"),
@@ -184,7 +184,7 @@ L = [
   "chessboard: red piece, blue piece, a small Nauru piece holding a door"),
  ('END', N, None, "So who should get to pick it up?", 1, None, [],
   "final card over the rock; hold"),
- ('END', N, None, "Tell us in the comments.", 0, None, [],
+ ('END', N, None, "Let us know in the comments.", 0, None, [],
   "rock rests on the seabed, fade"),
 ]
 
@@ -202,7 +202,7 @@ doc = {'title': "Why China and the US Are Racing to Mine the Ocean Floor", 'work
                      'feet': 'depth gauge (props_ocean.depth_gauge)', 'race': 'seabed chessboard, China vs US + Nauru piece (props_ocean.chessboard)',
                      'contracts': 'seabed chessboard (props_ocean.chessboard)', 'oxygen': 'oxygen bubble rising from a rock (props_ocean.bubbles)'},
        'lines': lines}
-OUT.joinpath('script.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n')
+OUT.joinpath('script.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 wc = lambda s: len(re.findall(r"[A-Za-z0-9'\-]+", s))
 words = sum(wc(l['text']) for l in lines)
@@ -214,14 +214,14 @@ print('lines', len(lines), 'words', words, 'dialogue', nd, f'{nd/len(lines):.0%}
 
 def ctr(c):
     return f" [COUNTER {c['from']:,}->{c['to']:,} {c['unit']} {c['colour']}]"
-md = [f"# {doc['title']}  [DRAFT - waiting for the owner to lock]", "",
+md = [f"# {doc['title']}  [LOCKED by the owner, 30 Nov 2026; fact fixes 1 Dec 2026]", "",
       "**Angle:** Outline A \"The Rock in Your Phone\" (owner-approved 30 Nov). Told as one continuous story: the hook speaks to the viewer, then the narrator tells the real story.",
       "**Viewer promise:** you'll understand what's on the Pacific floor, why China and the US are racing for it, and why nobody can say yet what it costs the ocean.",
       "**Opening image:** a hand holding a potato-sized black rock. **Ending:** the same rock, now carrying all four metaphors, and the question \"who should get to pick it up?\"",
       f"**Motif:** the rock in your hand ({', '.join(l['id'] for l in lines if 'rock in' in l['shot_hint'] or 'in your hand' in l['text'])}). **Plants -> payoffs:** growth rate (Ch1 -> Ch4), \"common heritage of mankind\" (Ch3 -> END), TMC as sponsor of Nauru (Ch3 -> TWIST funding), the 17,500 ft depth (HOOK -> Ch2 -> Ch4), battery inside the rock (HOOK -> TWIST \"like tiny batteries\").",
       f"**Length:** {words} words = {speech_min:.1f} min of speech; about 6:45-7:00 with the title card, 4 chapter cards and reveal holds (Bitcoin video: 708 words -> 5:57). Optional cuts to reach 6:00 are listed under the script. Dialogue {nd} of {len(lines)} lines ({nd/len(lines):.0%}, all dramatised).",
       "**Title alternatives:** China Just Sent a Robot 3 Miles Under the Pacific · The Rock at the Bottom of the Ocean Everyone Wants · Deep Sea Mining: The Race Nobody's Talking About",
-      "**Title card:** \"THE RACE FOR THE OCEAN FLOOR\" (gold on OCEAN FLOOR). No end screen decided yet (asked at the shot-plan step).", ""]
+      "**Title card:** \"THE RACE FOR THE OCEAN FLOOR\" (gold on OCEAN FLOOR). End screen: YES (owner, 30 Nov 2026), about 20 s after the last line.", ""]
 cur = None
 for l in lines:
     if l['beat'] != cur:
@@ -241,7 +241,7 @@ md += ["", "## Optional cuts to reach about 6:00 (about 110 words; owner's choic
  "3. Ch3: the 'different rule books' dialogue (2 lines).",
  "4. Ch4: the land-mining vs ocean-mining pair (2 lines) - NOT recommended, it's the fairness balance.",
  "5. Ch4: the Jamaica / Washington / Pacific triad (keep only the Pacific line)."]
-OUT.joinpath('script.md').write_text('\n'.join(md) + '\n')
+OUT.joinpath('script.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
 
 vs = ["# Voice script - The Race for the Ocean Floor", "",
       "Narrator = ElevenLabs (the owner records). Calm, curious, a little wonder in the hook; true-crime calm in Ch3-Ch4.",
@@ -260,5 +260,5 @@ vs += ["", "## CHARACTERS (Kokoro, generated by the engine - nothing to record)"
 for l in lines:
     if l['dramatised']:
         vs.append(f"{l['id']}  {l['speaker']} ({l['voice']}): {l['text']}")
-OUT.joinpath('voice_script.md').write_text('\n'.join(vs) + '\n')
-OUT.joinpath('narrator_clean.txt').write_text('\n\n'.join(l['text'] for l in nar) + '\n')
+OUT.joinpath('voice_script.md').write_text('\n'.join(vs) + '\n', encoding='utf-8')
+OUT.joinpath('narrator_clean.txt').write_text('\n\n'.join(l['text'] for l in nar) + '\n', encoding='utf-8')

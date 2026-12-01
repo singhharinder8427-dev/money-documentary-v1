@@ -32,14 +32,14 @@ n004 tons (sonar screen), n005 ft (depth gauge), n031 contracts (contract board)
 - n016 (1.9) ship_deck | geologist lifts a nodule into the floodlight; lower_third THE GEOLOGIST, Research ship, Pacific; tag 4 METALS on the rock.
 - n017 (1.9) ship_deck close-up | clerk leans in, hopeful.
 - n018 (2.0) ship_deck wide | geologist points over the rail at the black water (sting).
-- n019 (4.6) seabed_top -> TEXT stage board | ruler slides across the rocks ("strange part") -> chalk card "A few millimeters every million years" (gold: MILLION).
+- n019 (4.6) seabed_top -> TEXT stage board | ruler slides across the rocks ("strange part") -> chalk card "Just millimeters every million years" (gold: MILLION).
 - n020 (4.0) seabed_low blurred + `hand_rock` -> `age_bar` | **CALLBACK** the rock in your hand -> HUMANS sliver vs THIS ROCK bar grows ("older than humans").
 - n021 (3.5) ship_sea in SEPIA (no flag) | old ship idles ("nobody bothered") -> mini gauge "Too deep" + oversized price tag "Too expensive".
 - n022 (4.6) `products` (EV only) over the night bokeh of the `phone` stage background | EV pops with a glowing battery ("electric cars") -> chessboard pieces flicker onto the battery ("a fight over who controls"). **CALLBACK** chessboard teaser.
 - n023 (2.0) ship_sea | China flag unfurls on the mast (cliffhanger).
 
 ## CH2 - China Got There First (chapter card)
-- n024 (8.5) ship_sea, drift | date_tag NOV 2026 ("November 2026") -> newsroom TV headline (paraphrase) ("state media called it") -> tag INTERNATIONAL WATERS on the ship ("international waters").
+- n024 (8.5) ship_sea, drift | date_tag NOV 2026 ("November 2026") -> newsroom TV headline (paraphrase) ("what was reported as") -> tag INTERNATIONAL WATERS on the ship ("international waters").
 - n025 (5.1) ship_deck + `winch` | drum spins, cable pays out ("A winch lowers") -> `legend_ink` scroll in SEPIA, fish turns into a bird ("giant fish from Chinese legend").
 - n026 (1.0) control_room | engineer taps the screen; lower_third THE ENGINEER, Mining trial ship.
 - n027 (1.6) control_room close-up | second engineer leans in.
@@ -64,9 +64,9 @@ n004 tons (sonar screen), n005 ft (depth gauge), n031 contracts (contract board)
 - n044 (2.7) isa_hall podium | delegate speaks; lower_third THE DELEGATE, Nauru.
 - n045 (2.0) isa_hall floor | clerk behind a wobbling `book_tower` (sting).
 - n046 (3.6) `timer` -> `rule_book` open blank | timer ring empties, turns orange, date_tag JULY 2023 ("Two years passed") -> blank pages ("They still aren't").
-- n047 (3.5) isa_hall back wall + `door` | stamp NOT RATIFIED on a UN book ("never ratified") -> door opens on the US flag ("another door").
+- n047 (3.5) isa_hall back wall + `door` | stamp NEVER APPROVED on a UN book ("never approved") -> door opens on the US flag ("another door").
 - n048 (6.3) white_house -> oval_office | date_tag APRIL 2025 -> Trump signs; lower_third Donald Trump, President of the United States -> `document` order close-up, tag INTERNATIONAL WATERS.
-- n049 (2.3) order close-up | gold stamp VIOLATION (prop_stamp) + China flag beside it ("violation of international law").
+- n049 (2.3) order close-up | gold stamp ILLEGAL? (prop_stamp) + China flag beside it ("broke international law").
 - n050 (2.7) study | analyst holding two rule books.
 - n051 (1.9) study | diplomat lifts the UN book and the US book (sting).
 - n052 (3.9) commerce_hq (NOAA = Commerce Dept) | date_tag JAN 2026, NOAA badge -> `document` application folder slams on the desk.
@@ -74,14 +74,14 @@ n004 tons (sonar screen), n005 ft (depth gauge), n031 contracts (contract board)
 - n054 (3.0) seabed_low blurred + `hand_rock` | **CALLBACK** rock in hand -> a single bubble forms on it (cliffhanger).
 
 ## MIDPOINT TWIST - The Rocks Might Breathe
-- n055 (3.6) seabed wide + `lander` | date_tag 2024, lander lands ("scientists measuring") -> its O2 line starts to climb ("something odd").
+- n055 (3.6) seabed wide + `lander` | date_tag 2024, lander lands ("team of scientists") -> its O2 line starts to climb ("something weird").
 - n056 (3.0) seabed_close + `bubbles` -> TEXT stage black | REVEAL HOLD: music drops, bubbles rise ("Oxygen") -> black card "No sunlight. No plants." with `no_icons`. **CALLBACK** bubble.
 - n057 (3.9) marine_lab, drift | Sweetman at the bench; lower_third Andrew Sweetman, Marine scientist -> monitor graph climbs ("making it").
 - n058 (4.3) `nodule` cracked + `battery` + `bubbles` | **CALLBACK** battery in the rock sparks -> water splits into bubbles, tag DARK OXYGEN.
 - n059 (4.3) TEXT stage cork + `document` funding letter pinned | typed "Part of that research was paid for by The Metals Company" (pause before/after).
 - n060 (1.9) night/office | scientist hands a report across the desk; lower_third THE SCIENTIST.
 - n061 (1.6) night/office close-up | executive (TMC badge) slides it back; lower_third THE EXECUTIVE (sting).
-- n062 (4.8) desk_clean top-down | three `document` reports land, stamp DISPUTED on each ("disputed") -> Germany flag tag on one ("German team").
+- n062 (4.8) desk_clean top-down | three `document` reports land, stamp DISPUTED on each ("disputed") -> tag CALLS TO RETRACT on one ("pulled").
 - n063 (3.0) midwater + `lander` | lander sinks again ("went back") -> `hourglass` flips ("No results yet").
 - n064 (3.9) seabed_low + `bubbles` + `hourglass` | bubble freezes mid-rise ("nobody knows") -> a permit stamp hovers above the rock ("permits might come first").
 

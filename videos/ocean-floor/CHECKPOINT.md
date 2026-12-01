@@ -33,7 +33,7 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 - Length: 5.5 min speech -> about 6:45-7:00 final (Bitcoin ratio). Optional cuts to 6:00 listed at the end of script.md.
 - Correction found while checking: NOAA's mid-December step is a CERTIFICATION; the final permit is expected early 2027.
 
-## Script LOCKED by the owner (30 Nov 2026, "great script"). Still to do: fill the "URL to add" links in sources.md.
+## Script LOCKED by the owner (30 Nov 2026, "great script"). Fact check 1 Dec 2026: 9 wording fixes (n004 n007 n019 n024 n030 n052 n055 n062 n068, owner approved), all source links filled, list in sources.md. Then 6 American-English rewordings (n024 n047 n049 n053 n055 n087), owner approved; stamps in n047 (NEVER APPROVED) + n049 (ILLEGAL?) + n024 headline (MINING TEST) updated. QA re-run 1 Dec on estimate timing: stage check clean, beat check clean (end screen only), changed shots reviewed OK. Shots n019 card + n062 (no Germany flag) + n024 masthead updated; re-run qa on those 3.
 
 ## Assets (step 3) - plan in `asset_plan.md`
 - Batch 1 LOCKED (30 Nov): seabed sets + 4 metaphor props + Kunpeng collector (`assets_preview.py`).
@@ -64,3 +64,12 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 ## Loose files (not part of this video)
 - `videos/backward-hat/` (fact sheet + draft script of the dropped topic) - local only, never committed. Delete or keep
   as a future idea - ask the owner.
+
+## Narration + audio mix (1 Dec 2026)
+- Owner's ElevenLabs narration (5:33) -> `narration.mp3` -> `make_video.py voices` -> 87 clips, all lines matched.
+- Speech-to-text on every clip: OK. Hand fixes in `voices/` (backup of the old list: `voices/clips.before_fix.json`):
+  the end of "waters" (n024) and of n032 had been cut into n025 / n035 and moved back; a 0.05 s click cut from n052.
+  Kokoro said "Sure." like "shore" -> n018 "Yeah. From three miles down.", n051 "Yep. Different rule books." (remade one by one).
+- **Do NOT re-run `make_video.py voices`** while `narration.mp3` is there: it re-cuts the narration and undoes these fixes.
+- `make_video.py audio` -> `out/mix.wav`: 7:29, -14.1 LUFS, peak -1.2 dBFS; `check` transcript match 0.978.
+- Next: QA on the real timing (`make_video.py qa`), then ASK the owner before the render (PC).
