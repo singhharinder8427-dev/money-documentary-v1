@@ -3,7 +3,9 @@
 ## Latest (1 Dec 2026, evening) - branch `style/flat-vector` (NOT merged into main)
 - Owner explored code-only looks (`experiments/style-looks/`) and **LOCKED "flat vector + soft shading"** for places and props,
   with our cast unchanged. Details, files and open items: `experiments/style-looks/STYLE_FLAT_VECTOR.md`.
-- Not used in any video yet; engine and library untouched. Next idea: a ~10 s animation test (needs render OK).
+- Not used in any video yet; engine and library untouched.
+- 1 Dec (later): 6 more situation stills (`flat_5..10.png`, `flat_more.py`). Owner: keep it on this branch only; make ONE FULL NEW
+  VIDEO in this style as the test (cloud render, needs render OK); lock style + instructions on `main` only if that video is good.
 
 ## Earlier (1 Dec 2026)
 - **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +

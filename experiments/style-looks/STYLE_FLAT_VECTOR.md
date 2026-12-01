@@ -23,6 +23,7 @@ new look, on branch `style/flat-vector` only - NOT merged into `main`, NOT used 
 | `flat_assets.py` | **the locked reference**: our cast in flat-vector places + props -> `flat_1..4.png` (CEO office + The Scammer, bank + pawn-shop street + The Agent / The Saver, kitchen with bills + The Retiree, props sheet) |
 | `detailed.py` | the 7-look comparison, one scene (`detail_1..7.png`); `R` renderer with `'vector'` / `'paper'` modes; `office()` scene |
 | `looks.py` | first rough 7-look sketches (`look_1..7.png`) |
+| `flat_more.py` | more situations (1 Dec 2026): busy day street + crowd, sunset sky + birds + rooftop, busy trading floor, cozy rainy living room, airport terminal, interior-elements sheet -> `flat_5..10.png` |
 
 ## Before it is used in a real video (open items)
 - Port the renderer (`R.fill` gradients / `R.glow`) into the engine as a new set look next to `looks.real_night`, and redraw
@@ -31,3 +32,13 @@ new look, on branch `style/flat-vector` only - NOT merged into `main`, NOT used 
   Saver. Needs the owner's OK to render.
 - Fix before real use: the Retiree's hand-on-forehead pose (QA rule: no empty hand at the head); check that the glossy
   outlined cast against outline-free sets reads as a "pop", not a mismatch.
+
+## Owner decision (1 Dec 2026, after flat_5..10)
+- Owner: "mesmerized by the details"; the scenes look perfect.
+- Why the engine looks flatter: `looks.real_night` maps every unlit part onto 4 navies (only 20% real colour kept),
+  adds halftone dots, and CLAUDE.md 3d bans gradients - so small details merge. The new look keeps real colours,
+  soft gradients, glows and many layered parts.
+- **Keep this on the `style/flat-vector` branch only. Do NOT change `main`, CLAUDE.md, BRAND.md or ASSET_LIBRARY.md yet.**
+- Next: make **one full new video** in this style as the test (render in the **cloud**, only after the owner's render OK).
+  If the owner likes the finished video, THEN lock the style and update the standing instructions on `main`.
+- Daytime note: on day scenes the outlined cast pops more than at night - ask the owner if it is OK.
