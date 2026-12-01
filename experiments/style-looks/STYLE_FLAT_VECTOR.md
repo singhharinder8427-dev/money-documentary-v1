@@ -1,0 +1,33 @@
+# Flat vector + soft shading - LOCKED by the owner (1 Dec 2026)
+
+Owner: "it looks fantastic... clean and very appealing", and noticed the extra detail. Status: **locked as the chosen
+new look, on branch `style/flat-vector` only - NOT merged into `main`, NOT used in any video yet.** The live engine,
+`BRAND.md`, `CLAUDE.md` 3d (real-colour night look) and every LOCKED asset in `ASSET_LIBRARY.md` are unchanged.
+
+## The look
+- **Places and props:** clean flat shapes with **soft vertical gradients** (light top -> darker bottom), **no ink outlines**,
+  soft drop shadows under objects, real light sources that **glow** (lamps, screens, neon, windows, moon) and spill light
+  onto nearby surfaces (a light cone, a warm pool on the desk), a dark radial vignette at the edges.
+- **Detail level (keep it):** many small layered parts per place - window mullions + glass reflections, a lit skyline,
+  book spines, a clock with ticks, a framed license with a seal, fridge magnets, brick courses, awning stripes, steam.
+- **Palette:** night scenes on deep navy/indigo/purple (`#0B1230` -> `#3A2E6E` skies, `#2E3770` walls), warm gold/orange
+  lights (`#FCA311`, `#FFC060`, `#FFD58A`), real object colours (wood, paper, brick, money green for cash).
+- **Characters:** our LOCKED cast stays EXACTLY as it is (engine `Actor` / `kit.draw_char`, glossy rectangular heads,
+  thick outlines). The owner chose this mix: cast unchanged, everything else in the new look.
+- Second favourite (not locked): **papercut layers** = the same scene with flat fills, stronger drop shadows and paper grain
+  (`R(c, 'paper')` in `detailed.py`).
+
+## Files (code-only; run with `D:\pyenv\Scripts\python.exe`)
+| File | What it makes |
+|---|---|
+| `flat_assets.py` | **the locked reference**: our cast in flat-vector places + props -> `flat_1..4.png` (CEO office + The Scammer, bank + pawn-shop street + The Agent / The Saver, kitchen with bills + The Retiree, props sheet) |
+| `detailed.py` | the 7-look comparison, one scene (`detail_1..7.png`); `R` renderer with `'vector'` / `'paper'` modes; `office()` scene |
+| `looks.py` | first rough 7-look sketches (`look_1..7.png`) |
+
+## Before it is used in a real video (open items)
+- Port the renderer (`R.fill` gradients / `R.glow`) into the engine as a new set look next to `looks.real_night`, and redraw
+  sets/props there, so shots, camera, QA and render work unchanged.
+- Animation test (owner idea): ~10 s clip - police car pulls up at the pawn shop, siren light washing over the walls and The
+  Saver. Needs the owner's OK to render.
+- Fix before real use: the Retiree's hand-on-forehead pose (QA rule: no empty hand at the head); check that the glossy
+  outlined cast against outline-free sets reads as a "pop", not a mismatch.

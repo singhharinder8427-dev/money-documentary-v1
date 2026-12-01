@@ -1,6 +1,11 @@
 # Checkpoint - 1 Dec 2026 (read this right after START_HERE.md)
 
-## Latest (1 Dec 2026)
+## Latest (1 Dec 2026, evening) - branch `style/flat-vector` (NOT merged into main)
+- Owner explored code-only looks (`experiments/style-looks/`) and **LOCKED "flat vector + soft shading"** for places and props,
+  with our cast unchanged. Details, files and open items: `experiments/style-looks/STYLE_FLAT_VECTOR.md`.
+- Not used in any video yet; engine and library untouched. Next idea: a ~10 s animation test (needs render OK).
+
+## Earlier (1 Dec 2026)
 - **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +
   "$7 TRILLION RACE" thumbnail prompts ready. Owner: best and least repetitive video so far - reuse its recipe.
   Open items (the $7T narration line before upload, etc.): `videos/ocean-floor/CHECKPOINT.md`.
