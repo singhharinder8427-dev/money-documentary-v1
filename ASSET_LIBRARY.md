@@ -401,3 +401,14 @@ Previews + code: `videos/national-debt/assets_preview1.py` (b1), `assets_preview
 | Weather: rain, splashes, puddles, umbrellas, clouds, birds, cherry blossom tree + petals, palm, snow | `assets_preview2.*`, `assets_preview3.b8` | LOCKED (branch) |
 | Jet (side view) | `assets_preview2.jet` | LOCKED (branch) |
 | PENDING: rough logos for Silicon Valley Bank, Alphabet, BNP Paribas (official colours still to check, CLAUDE.md 3b) | - | PENDING |
+
+### Background life, flat-vector (batch 4) - LOCKED by the owner 1 Dec 2026 (branch only). Code: `videos/national-debt/bglife.py`, preview `assets_preview4.py`
+Every function draws one element at time t, so it moves when called each frame: `f(r, x, y, s, t, ...)`.
+| Group | Functions | Status |
+|---|---|---|
+| Street | `lamp_post` (modern / classic, lit), `utility_pole` + `wires` + `bird_on_wire`, `traffic_light` (cycles), `bus_stop`, `bench`, `hydrant`, `mailbox`, `news_box`, `trash_can`, `food_cart` (+`steam`), `barber_pole` (spins) | LOCKED (branch) |
+| People + vehicles | `walker` (cast walk cycle, wraps, both ways; jogger = fast), `dog`, `cyclist`, `balloons`, `vehicle` (car / taxi / bus / truck / scooter, wheels spin) | LOCKED (branch) |
+| Rooftops + sky | `chimney` (smoke), `roof_tank`, `antenna` (blink), `dish`, `pigeon` (peck), `hot_air_balloon`, `kite`, `banner_plane`, `helicopter`, `blimp` | LOCKED (branch) |
+| Nature + seasons | `sway_tree` (spring / summer / autumn / winter), `falling_leaves`, `snowfall`, `butterfly`, `fireflies`, `pond`, `duck`, `fountain` | LOCKED (branch) |
+| Indoor | `ceiling_fan`, `wall_clock` (live hands), `tv` (flicker), `fish_tank`, `cat` (tail + blink), `plant` (sway), `window_drops`, `phone_blink`, `steam` | LOCKED (branch) |
+Sounds for these: not made yet (add with the shot sound pass).
