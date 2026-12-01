@@ -108,7 +108,7 @@ def build(tl):
     # n005: Kunpeng sinks through the water column, gauge to 17,500 ft (metaphor 2)
     def n005(c, t):
         P.collector(c, 900, lerp(380, 760, ease(K(t, 0, D('n005')))), .5, t=t); mini_gauge(c, 17500 * ease_out(K(t, 2.6, 2.0)))
-    add('n005', wide('night/midwater', overlay=n005, t0=at('n005')), zoom=(1.0, 1.1), hud=DT('NOV 2026'), beats=[2.6], sfx=[(0, 'falling'), (2.6, 'tick'), (4.4, 'low_tone')])
+    add('n005', wide('night/midwater', overlay=n005, t0=at('n005')), zoom=(1.0, 1.1), hud=both(DT('NOV 2026'), TAG('KUNPENG COLLECTOR', 460, 300, 1.0), TAG('3.3 MILES DOWN', 460, 860, 4.8)), beats=[1.0, 2.6, 4.8], sfx=[(0, 'falling'), (1.0, 'pop'), (2.6, 'tick'), (4.4, 'low_tone'), (4.8, 'ding')])
     talk('n006', 'analyst', 'night/newsroom', (700, 400), .4, 'The Analyst', 'Dramatised', dict(mouth='flat', brow=.6), ('point', 'down'))
     dip = act('diplomat', 900, 880, .6, face=.3, arms=('shrug', 'shrug'), mouth='smile'); say(dip, 'n007')
     add('n007', wide('night/isa_hq', back=[dip], t0=at('n007'), drift=-1), zoom=(1.05, 1.15), focus=((900, 600), (900, 640)),
@@ -116,8 +116,8 @@ def build(tl):
     talk('n008', 'analyst', 'night/newsroom', (720, 420), .2, expr=dict(mouth='flat', eyes='half', brow=-.3), zoom=(1.15, 1.3))
     def n009(c, t):
         if t > 2.0:
-            k = ease_out(K(t, 2.0, .6)); P.rule_book(c, lerp(1400, 1900, k), 860, .6, 'UN RULES', '#5B92E5', rot=lerp(-6, 30, k))
-            if t > 2.6: kit.line(c, 1600, 700, 1900, 1000, 18, ORANGE)
+            k = ease_out(K(t, 2.0, .6)); P.rule_book(c, lerp(1400, 1600, k), 860, .6, 'UN RULES', '#5B92E5', rot=lerp(-6, 12, k))
+            if t > 2.6: kit.line(c, 1480, 740, 1720, 980, 18, ORANGE)
     add('n009', wide('night/white_house', overlay=n009, t0=at('n009'), drift=1), zoom=(1.0, 1.08), hud=TAG('THE US PLAN', 320, 260, .6), beats=[.6, 2.0],
         sfx=[(0, 'whoosh'), (2.0, 'paper'), (2.6, 'stamp')])
     add('n010', wide('night/seabed_close', overlay=lambda c, t: (P.bubbles(c, 1090, 520, .7, t=max(0, t - 2.0), n=3, spark=K(t, 1.0, .4)) if t > 1.0 else None), t0=at('n010')),
@@ -175,9 +175,9 @@ def build(tl):
                                             zoom=(1.0, 1.08), sfx=[(.1, 'paper')])),
                    (.25, lambda t0, d: dict(draw=wide('night/ship_sea', overlay=lambda c, t: A.flag(c, 'china', 780, 70, 70, 46, t=t), t0=t0), zoom=(1.3, 1.35), focus=((1200, 560), (1250, 560)),
                                             hud=TAG('INTERNATIONAL WATERS', 1300, 300, .2, hang=(1250, 520)), sfx=[(.2, 'pop')]))])
-    multi('n025', [(.5, lambda t0, d: dict(draw=blurred('night/ship_deck', (960, 600), overlay=lambda c, t: (dim(c, 80), P.winch(c, 860, 520, 1.0, t=t, pay=1, cable=420))), zoom=(1.0, 1.06), hud=TAG('HAIWEI GD11000 WINCH', 1500, 230, .3, hang=(1290, 340)), sfx=[(0, 'amb:hum', None)])),
+    multi('n025', [(.5, lambda t0, d: dict(draw=blurred('night/ship_deck', (960, 600), overlay=lambda c, t: (dim(c, 80), P.winch(c, 860, 520, 1.0, t=t, pay=1, cable=420))), zoom=(1.0, 1.06), hud=both(TAG('HAIWEI GD11000 WINCH', 1500, 230, .3, hang=(1290, 340)), TAG('LOWERS TO 17,500 FT', 1500, 820, 1.9)), sfx=[(0, 'amb:hum', None), (1.9, 'pop')])),
                    (.5, lambda t0, d: dict(draw=shots.sepia(shots.plain(lambda c, t: P.legend_ink(c, 960, 520, 1.2, u=K(t, .4, .8)))), zoom=(1.0, 1.05), hud=TAG('KUNPENG', 1450, 860, .6), sfx=[(.4, 'whoosh')]))])
-    talk('n026', 'engineer', 'night/control_room', (640, 520), .3, 'The Engineer', 'Mining trial ship', dict(mouth='flat', brow=.3), ('point', 'down'))
+    talk('n026', 'engineer', 'night/control_room', (640, 520), .3, 'The Engineer', 'Mining test ship', dict(mouth='flat', brow=.3), ('point', 'down'))
     talk('n027', 'engineer2', 'night/control_room', (1280, 520), -.4, 'The Second Engineer', 'Dramatised', dict(mouth='o', eyes='wide', brow=.6))
     def pos_screen(c, t):
         rect(c, 300, 160, 1620, 920, '#1C2028', 8, r=12); c.drawRect(skia.Rect(330, 190, 1590, 890), fp('#5B9BE8'))
@@ -207,7 +207,7 @@ def build(tl):
         if t > 1.6: rect(c, 1150, 760 - 8 * 34 - 40, 1270, 760 - 8 * 34 - 10, '#C8102E', 3)
     add('n032', wide('night/isa_hall', overlay=coins, t0=at('n032')), zoom=(1.0, 1.06), hud=TAG('BIGGEST FUNDER, 2026', 1450, 220, 1.6), beats=[1.6], sfx=[(.2 + i * .2, 'coin') for i in range(5)])
     talk('n033', 'reporter2', 'night/newsroom', (1300, 460), -.3, 'The Reporter', 'Dramatised', dict(mouth='o', brow=.4), ('down', 'gesture'))
-    talk('n034', 'analyst', 'night/newsroom', (700, 400), .4, expr=dict(mouth='flat', eyes='half'), zoom=(1.1, 1.22))
+    talk('n034', 'analyst', 'night/newsroom', (700, 400), .4, 'The Analyst', 'Dramatised', expr=dict(mouth='flat', eyes='half'), zoom=(1.1, 1.22))
     def refscreen(c, t):
         rect(c, 1140, 140, 1740, 470, '#1E2026', 6, r=14); rect(c, 1158, 158, 1722, 452, '#0D1630', 3, r=8)
         Wd.counter(c, 1440, 270, 0, 75, (t - 1.0) / 1.2, unit='', suffix='%', size=110, panel=False, label='world cobalt refining (IEA)')
@@ -225,7 +225,7 @@ def build(tl):
     add('n038', wide('night/seabed_low', overlay=lambda c, t: P.chessboard(c, 960, 1000, 1.0), t0=at('n038')), zoom=(1.0, 1.06), hud=TAG('NO COUNTRY', 960, 300, .6), sfx=[(.6, 'pop')])
     card('n039', 'desk', ['heritage', 'mankind'])
     add('n040', shots.plain(lambda c, t: P.sponsor_chain(c, 960, 520, .85, u=K(t, .2, D('n040') * .8))), zoom=(1.0, 1.04), beats=[1.4, 2.8], sfx=[(.3, 'pop'), (1.4, 'pop'), (2.8, 'pop')])
-    add('n041', wide('night/nauru_air', overlay=lambda c, t: A.flag(c, 'nauru', 1700, 140, 200, 120, t=t), t0=at('n041')), zoom=(1.0, 1.15), hud=PT('Nauru', 'Pacific Ocean'), sfx=[(.1, 'whoosh')])
+    add('n041', wide('night/nauru_air', overlay=lambda c, t: A.flag(c, 'nauru', 1560, 170, 200, 120, t=t), t0=at('n041')), zoom=(1.0, 1.15), hud=PT('Nauru', 'Pacific Ocean'), sfx=[(.1, 'whoosh')])
     def n042(c, t):
         k = ease_out(K(t, .2, .8)); c.save(); c.translate(960, 560); c.scale(.9 + .1 * k, .9 + .1 * k)
         logos.tmc_wordmark(c, -380, 0, 110, WHITE); c.restore()
@@ -248,7 +248,7 @@ def build(tl):
     add('n047', wide('night/isa_hall', overlay=n047, t0=at('n047')), zoom=(1.0, 1.06), beats=[.4, 1.6], shake=shake(.4), sfx=[(.4, 'stamp'), (1.6, 'whoosh')])
     tr = act('trump', 960, 900, .98, face=0, arms=('hold', 'down'), mouth='flat');
     multi('n048', [(.3, lambda t0, d: dict(draw=wide('night/white_house', t0=t0, drift=-1), zoom=(1.0, 1.06), hud=DT('APRIL 2025'))),
-                   (.4, lambda t0, d: dict(draw=wide('night/oval_office', back=[tr], t0=t0), zoom=(1.0, 1.1), hud=LT('Donald Trump', 'President of the United States'))),
+                   (.4, lambda t0, d: dict(draw=wide('night/oval_office', back=[tr], t0=t0), zoom=(1.0, 1.1), hud=both(LT('Donald Trump', 'President of the United States'), TAG('EXECUTIVE ORDER 14285', 1420, 380, 2.0)), sfx=[(2.0, 'pop')])),
                    (.3, lambda t0, d: dict(draw=shots.desk(lambda c, t: P.document(c, 960, 540, 1.1, 'order', rot=-2), 'night/desk_clean'), zoom=(1.05, 1.15),
                                            hud=TAG('INTERNATIONAL WATERS', 1450, 300, .3), sfx=[(.1, 'paper'), (.3, 'pop')]))])
     def n049(c, t):
@@ -259,7 +259,7 @@ def build(tl):
         for side, (title, col) in ((-1, ('UN', '#5B92E5')), (1, ('US', NAVY))):
             hx, hy = kit.hand_pos(760, 1010, 1.0, ('present', 'present'), side)
             if t > (.0 if side < 0 else 1.5): P.rule_book(c, hx, hy - 60, .3, title, col)
-    add('n050', wide('night/study', back=[an], overlay=books2, t0=at('n050')), zoom=(1.0, 1.08), beats=[1.5], sfx=[(1.5, 'pop')])
+    add('n050', wide('night/study', back=[an], overlay=books2, t0=at('n050')), zoom=(1.0, 1.08), hud=LT('The Analyst', 'Dramatised'), beats=[1.5], sfx=[(1.5, 'pop')])
     dp2 = act('diplomat', 1180, 1010, 1.0, face=-.3, arms=('present', 'present'), mouth='smirk'); say(dp2, 'n051')
     def books3(c, t):
         for side, (title, col) in ((-1, ('UN', '#5B92E5')), (1, ('US', NAVY))):

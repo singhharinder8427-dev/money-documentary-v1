@@ -76,7 +76,7 @@ def calendar(c, x, y, t, days_from=45, days_to=0, dur=2.0, label='DAYS LEFT', s=
     k = min(max(t / dur, 0), 1); d = int(round(lerp(days_from, days_to, ease(k))))
     c.save(); c.translate(x, y); c.scale(s, s)
     rect(c, -180, -200, 180, 220, PAPER, 6, r=10); rect(c, -180, -200, 180, -110, ORANGE if d < 10 else NAVY, 6, r=10)
-    Wd.text(c, label, 0, -140, 42, WHITE, F_LABEL, 'center'); Wd.text(c, str(d), 0, 130, 200, NAVY, F_TITLE, 'center')
+    Wd.text(c, label, 0, -140, 42, WHITE, F_LABEL, 'center'); Wd.text(c, str(d), 0, 130 if d < 100 else 100, 200 if d < 100 else 110, NAVY, F_TITLE, 'center')   # years (4 digits) fit inside the card
     for i in range(2): circ(c, -90 + i * 180, -200, 14, GREY, 4)
     ph = (t * 6) % 1.0
     if 0 < k < 1 and ph > .08:                                   # a page flying away (after it has left the pad)

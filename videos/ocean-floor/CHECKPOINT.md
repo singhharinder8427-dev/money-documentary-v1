@@ -72,4 +72,5 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
   Kokoro said "Sure." like "shore" -> n018 "Yeah. From three miles down.", n051 "Yep. Different rule books." (remade one by one).
 - **Do NOT re-run `make_video.py voices`** while `narration.mp3` is there: it re-cuts the narration and undoes these fixes.
 - `make_video.py audio` -> `out/mix.wav`: 7:29, -14.1 LUFS, peak -1.2 dBFS; `check` transcript match 0.978.
-- Next: QA on the real timing (`make_video.py qa`), then ASK the owner before the render (PC).
+- QA on the real timing (1 Dec): 18 sheets reviewed, 8 fixes (calendar years overflowed the card in n030/n053 - fixed in engine/anim.py for all videos; n009 rule book off-frame; n041 flag cropped; analyst name tag on return n034/n050; n026 role "Mining test ship"; extra beats n005/n025/n048_2). Re-checked: clean (only the end screen is thin, by design).
+- Next: ASK the owner before the render (PC).
