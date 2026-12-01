@@ -1,0 +1,1699 @@
+{
+ "title": "Who's Still Lending America $40 Trillion?",
+ "working_title": "The Last Lender",
+ "style": "flat-vector (test video)",
+ "title_after": "n012",
+ "end_screen": null,
+ "narrator_gain": 1.26,
+ "metaphors": {
+  "trillion": "debt water tower that fills (props: debt_tower)",
+  "debt": "debt water tower (props: debt_tower)",
+  "lender": "revolving door at the Treasury (props: revolving_door)",
+  "door": "revolving door at the Treasury (props: revolving_door)",
+  "Fed": "tug-of-war rope Treasury vs Fed (props: tug_rope)",
+  "inflation": "grocery receipt that keeps growing (props: receipt)",
+  "buy less": "grocery receipt that keeps growing (props: receipt)"
+ },
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "August 18, 2026. America's debt rolls past forty trillion dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 40000000000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "OPENING IMAGE: the Treasury building at night, a giant water tower beside it fills past the 40T mark (metaphor 1: debt tower); date tag AUG 18, 2026; counter on the tower gauge"
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "That's about a hundred and seventeen thousand dollars for every person in the country.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S28"
+   ],
+   "shot_hint": "a long line of people at a crosswalk, each gets a $117K tag (day street)"
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And here's the part most people miss. Washington doesn't just owe it. It has to keep borrowing it again.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "a revolving door on the Treasury steps starts turning (metaphor 2: the lender door)"
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "About ten trillion dollars of it comes due within a year.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 10000000000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "IOU envelopes stacked by the door, counter on a lobby screen"
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So every week, someone new has to walk in and lend America the money.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5",
+    "S6"
+   ],
+   "shot_hint": "lenders in coats push through the revolving door, each drops an envelope in a slot"
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "This year, those lenders started asking for more. The thirty-year rate hit its highest since 2007.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "rate chart on a trading screen climbs; tag 30-YEAR RATE; date tag MAY 2026"
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So in August, reporters asked the President what Washington would do about it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "tarmac at dusk, Air Force One-style jet, reporters with mics (no real faces; generic)"
+  },
+  {
+   "id": "n008",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "TRUMP",
+   "voice": "trump",
+   "text": "The ultimate intervention is our military. And if we have to use that, we will.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "REAL QUOTE (verbatim, Aug 2026): Trump character at the mics; lower third 'Donald Trump, President'",
+   "real_quote": true
+  },
+  {
+   "id": "n009",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "TRADER",
+   "voice": "grad",
+   "text": "The military. For bond rates.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "trader at a desk stares at a TV with the clip; tag THE TRADER"
+  },
+  {
+   "id": "n010",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "Tanks don't buy Treasuries.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst sips coffee, deadpan (sting)"
+  },
+  {
+   "id": "n011",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Nobody's sure what he meant. But the question behind it is real.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "revolving door slows down, nobody in the next slot"
+  },
+  {
+   "id": "n012",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Who's still willing to lend America money?",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "card over the empty revolving door; then TITLE CARD"
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "To see why that matters, go back to a Thursday in June 2023.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "re-hook: calendar flips back to THU JUNE 1, 2023 (date tag)"
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "Most people picture the Treasury as a giant vault. It works more like a checking account.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "a big vault door swings open: inside, just a plain checkbook and a bank statement"
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "Taxes come in. Paychecks, Social Security and interest go out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "labelled pipes: TAXES in; PAYCHECKS, SOCIAL SECURITY, INTEREST out"
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "That spring, Congress wouldn't raise the borrowing limit. So the account kept draining.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "Capitol at night, a red DEBT LIMIT bar; the statement balance ticks down"
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "On June 1, it was down to twenty-two point nine billion dollars.",
+   "card": false,
+   "counter": {
+    "from": 300000000000,
+    "to": 22900000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "counter on the bank statement screen, red, falling"
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "CLERK",
+   "voice": "grad",
+   "text": "Billion with a B. That's plenty, right?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "young clerk at a Treasury desk, hopeful; tag THE CLERK"
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "ACCOUNTANT",
+   "voice": "analyst",
+   "text": "For a government that spends seven trillion a year? That's about one day.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S7",
+    "S26"
+   ],
+   "shot_hint": "accountant turns a desk calendar: one page left (sting); tag THE ACCOUNTANT"
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "Congress made a deal with days to spare. The checks kept clearing.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "a pen signs; the balance stops falling"
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "But that close call showed how it really works. Washington runs on borrowed money. Every single week.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "card; the revolving door turns again"
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "In 2025 alone, the Treasury held four hundred forty-four auctions.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 444,
+    "unit": "auctions",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "auction room: a gavel bangs again and again, a tally board counts up"
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "About two trillion was new borrowing. More than nine trillion went to pay off old loans.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "two piles of IOUs: a small NEW one and a huge OLD LOANS one (tags)"
+  },
+  {
+   "id": "n024",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "TRAINEE",
+   "voice": "grad",
+   "text": "Wait. We borrow money to pay back money we borrowed?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "trainee with a clipboard at the auction room door; tag THE TRAINEE"
+  },
+  {
+   "id": "n025",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "OFFICIAL",
+   "voice": "banker",
+   "text": "Every week. It's called rolling it over.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "Treasury official waves the next lender through; tag THE OFFICIAL"
+  },
+  {
+   "id": "n026",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "TRAINEE",
+   "voice": "grad",
+   "text": "And if nobody shows up?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "trainee looks at the empty door"
+  },
+  {
+   "id": "n027",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "OFFICIAL",
+   "voice": "banker",
+   "text": "Somebody always shows up.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "official smiles, too confident (PLANT: 'somebody always shows up' -> pays off in the twist)"
+  },
+  {
+   "id": "n028",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "Those loans come in three sizes. Bills last up to a year. Notes, two to ten. Bonds, twenty or thirty.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "three envelopes slide out with tags BILLS <1 YR, NOTES 2-10 YRS, BONDS 20-30 YRS"
+  },
+  {
+   "id": "n029",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "And the shorter the loan, the faster it comes back through the door.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "a BILLS envelope goes round the revolving door and comes right back"
+  },
+  {
+   "id": "n030",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "For decades, the same big lenders kept walking in.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "four silhouettes queue at the door: FED, BANKS, CHINA, TRUST FUND (labels)"
+  },
+  {
+   "id": "n031",
+   "beat": "CH1",
+   "chapter": "The Revolving Door",
+   "speaker": "NARRATOR",
+   "text": "Then, one by one, they started walking out.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger card; the first silhouette turns away"
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "The biggest lender wasn't a country. It was America's own central bank.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "re-hook: the Federal Reserve building at night; tag LENDER #1: THE FED"
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "During the pandemic, the Federal Reserve bought trillions of dollars in Treasuries.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "Fed vault fills with Treasury envelopes; date tag 2020"
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Then in June 2022, it stopped replacing them. As old bonds came due, it just let them go.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "envelopes slide out of the Fed vault and are not replaced; date tag JUNE 2022"
+  },
+  {
+   "id": "n035",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Lender number one, out the door.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "the FED silhouette exits the revolving door (callback, metaphor 2)"
+  },
+  {
+   "id": "n036",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "So banks were left holding more of the load. Until one bank in California showed what that can cost.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "California office street, a glass bank tower; date tag MARCH 2023"
+  },
+  {
+   "id": "n037",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Silicon Valley Bank had put billions of its customers' deposits into long-term government bonds.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "bank vault: deposit bags turn into long bond envelopes; logo: rough SVB mark in its real colors"
+  },
+  {
+   "id": "n038",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "About the safest thing you can own. With one catch.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "a bond envelope glows under a SAFE tag... then a small crack"
+  },
+  {
+   "id": "n039",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Say you hold a thousand-dollar bond paying two percent. Then rates jump, and new bonds pay five.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S30"
+   ],
+   "shot_hint": "two price tags on a scale: 2% (old) vs 5% (new); the old one sinks"
+  },
+  {
+   "id": "n040",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "BUYER",
+   "voice": "investor",
+   "text": "Why would I want your two percent?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "buyer at a trading counter, arms crossed; tag THE BUYER"
+  },
+  {
+   "id": "n041",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "SELLER",
+   "voice": "banker",
+   "text": "Because I'll sell it to you cheap.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "seller slides the bond across; tag THE SELLER"
+  },
+  {
+   "id": "n042",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "BUYER",
+   "voice": "investor",
+   "text": "How cheap?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "buyer raises an eyebrow"
+  },
+  {
+   "id": "n043",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "SELLER",
+   "voice": "banker",
+   "text": "...Cheaper than I'd like.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "seller sweats (sting)"
+  },
+  {
+   "id": "n044",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "That's what SVB faced. On March 8, 2023, it said it had sold twenty-one billion dollars of bonds at a one point eight billion dollar loss.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1800000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "bank press release on a phone screen; counter on the screen"
+  },
+  {
+   "id": "n045",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "The next day, customers tried to pull out forty-two billion dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "phones buzzing on desks, a line of founders out the door"
+  },
+  {
+   "id": "n046",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "By Friday morning, regulators had shut it down.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "gold stamp CLOSED BY REGULATORS slams on the bank door; date tag MARCH 10, 2023"
+  },
+  {
+   "id": "n047",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "The bonds never defaulted. The bank still died.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "card; hold"
+  },
+  {
+   "id": "n048",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Every bank watching learned the same lesson. Long-term bonds can blow up in your face when rates rise.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "bankers at windows across the street close their blinds"
+  },
+  {
+   "id": "n049",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "Lender number two got a lot more careful.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the BANKS silhouette hesitates at the revolving door; tag LENDER #2: BANKS"
+  },
+  {
+   "id": "n050",
+   "beat": "CH2",
+   "chapter": "The First to Leave",
+   "speaker": "NARRATOR",
+   "text": "And overseas, America's biggest foreign buyer was already heading for the exit.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger card; a red flag with yellow stars by an airport gate"
+  },
+  {
+   "id": "n051",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "For years, China was America's top foreign lender.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "re-hook: Beijing skyline at night; a tall stack of Treasury envelopes; tag LENDER #3: FOREIGN BUYERS"
+  },
+  {
+   "id": "n052",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "By September 2026, its pile was down to five hundred sixty-four billion dollars. The lowest since 2008.",
+   "card": false,
+   "counter": {
+    "from": 1300000000000,
+    "to": 563900000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S10",
+    "S25"
+   ],
+   "shot_hint": "the stack shrinks beside a small China flag; counter on a ticker board; date tag SEPT 2026"
+  },
+  {
+   "id": "n053",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "Part of the reason goes back to 2022, when Western countries froze about three hundred billion dollars of Russia's reserves.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "a vault door with a Russia flag gets padlocked; date tag FEB 2022"
+  },
+  {
+   "id": "n054",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "DIPLOMAT",
+   "voice": "agent",
+   "text": "So if Washington gets angry, our savings get frozen?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "diplomat at a long table, worried; tag THE DIPLOMAT"
+  },
+  {
+   "id": "n055",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "ADVISER",
+   "voice": "analyst",
+   "text": "Moscow found out in a matter of days.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "adviser slides a newspaper: RESERVES FROZEN"
+  },
+  {
+   "id": "n056",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "DIPLOMAT",
+   "voice": "agent",
+   "text": "Then let's own things they can't freeze.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "diplomat looks at a gold bar on the table (sting)"
+  },
+  {
+   "id": "n057",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "Since then, China's central bank has been piling up gold.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S27"
+   ],
+   "shot_hint": "gold bars stack up in a vault as the Treasury stack shrinks beside it"
+  },
+  {
+   "id": "n058",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "Japan is still the biggest foreign holder, at about one point oh six trillion dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Tokyo street at night, a Japan flag; a big stack with tag $1.06T"
+  },
+  {
+   "id": "n059",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "But it trimmed that pile five months in a row while it fought to prop up the yen.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11",
+    "S17"
+   ],
+   "shot_hint": "a yen coin slips on a seesaw-free slope; stack shrinks a little each month (calendar tags)"
+  },
+  {
+   "id": "n060",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "Lender number four sits much closer to home. Social Security's trust fund keeps its savings in Treasuries.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Social Security office; a trust-fund jar full of Treasury envelopes; tag LENDER #4: TRUST FUND"
+  },
+  {
+   "id": "n061",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "But retirees now take out more than workers pay in. The main fund is on track to run dry in late 2032.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "the jar drains; calendar tag Q4 2032 on the jar"
+  },
+  {
+   "id": "n062",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "RETIREE",
+   "voice": "retiree",
+   "text": "Run dry? What happens to my check?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "retiree in a kitchen holding an envelope; tag THE RETIREE"
+  },
+  {
+   "id": "n063",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "Under current law, about seventy-eight cents on the dollar.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "analyst on a video call cuts a paper check, 78% stays (sting)"
+  },
+  {
+   "id": "n064",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "And now every lender has a new rival for its cash. Big Tech.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "data center at night, glowing racks; tag THE NEW BORROWER"
+  },
+  {
+   "id": "n065",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "To build AI data centers, the biggest cloud companies were expected to borrow about four hundred billion dollars this year.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 400000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "server racks fill with money bags; counter on a server screen; tag 'Morgan Stanley estimate'"
+  },
+  {
+   "id": "n066",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "Google's parent even sold a bond that won't be paid back for a hundred years.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "card; a bond certificate with '2126' stamped on it (rough Alphabet mark in its real colors)"
+  },
+  {
+   "id": "n067",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "More borrowers. Fewer lenders. Somebody had to fill the gap.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the revolving door: four silhouettes gone, the slot empty"
+  },
+  {
+   "id": "n068",
+   "beat": "CH3",
+   "chapter": "Walking Out",
+   "speaker": "NARRATOR",
+   "text": "So who did?",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger card"
+  },
+  {
+   "id": "n069",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "Economists at the French bank BNP Paribas went through the Fed's own data to find out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "an economist's desk at night, a printout of Fed tables, a highlighter"
+  },
+  {
+   "id": "n070",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "Since the Fed began backing away, the gap was filled mainly by two groups.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "two empty name cards on the desk"
+  },
+  {
+   "id": "n071",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "Money market funds. And American households.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "the name cards flip: MONEY MARKET FUNDS, HOUSEHOLDS"
+  },
+  {
+   "id": "n072",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "Remember, somebody always shows up.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "PAYOFF of the plant: the official's line, the revolving door turns"
+  },
+  {
+   "id": "n073",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "Turns out, that somebody is your savings.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "MIDPOINT REVEAL: hold + music drop; card; an ordinary saver walks through the revolving door with a piggy bank"
+  },
+  {
+   "id": "n074",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "SAVER",
+   "voice": "saver",
+   "text": "Me? I've never bought a bond in my life.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "saver at a living-room table with a laptop; tag THE SAVER"
+  },
+  {
+   "id": "n075",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "ADVISER",
+   "voice": "analyst",
+   "text": "Got a money market fund? A 401(k)? A bank account?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "adviser counts on fingers; tag THE ADVISER"
+  },
+  {
+   "id": "n076",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "SAVER",
+   "voice": "saver",
+   "text": "...Yeah.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "saver freezes"
+  },
+  {
+   "id": "n077",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "ADVISER",
+   "voice": "analyst",
+   "text": "Then you're probably lending to Washington already.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "a laptop screen shows 'T-BILLS' inside the fund (sting)"
+  },
+  {
+   "id": "n078",
+   "beat": "TWIST",
+   "chapter": "The Last Lender",
+   "speaker": "NARRATOR",
+   "text": "And the Fed quietly came back too. Since December 2025, it's been buying short-term bills again.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "the FED silhouette slips back in through a side door; date tag DEC 2025; tag '$40B a month' on a bag"
+  },
+  {
+   "id": "n079",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "By August 2026, Washington had a problem. Lenders wanted more interest to lock money up for long.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "re-hook: Treasury building at dusk, a rate gauge in the red; date tag AUG 2026"
+  },
+  {
+   "id": "n080",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "So Treasury Secretary Scott Bessent pulled two levers.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "Bessent character in a Treasury office with two big levers; lower third 'Scott Bessent, Treasury Secretary'"
+  },
+  {
+   "id": "n081",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Lever one. Buybacks. Treasury doubled how much of its own long-term debt it would buy back.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "lever 1 pulls: a crane lifts a stack of long bonds back into the Treasury"
+  },
+  {
+   "id": "n082",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "TRADER",
+   "voice": "grad",
+   "text": "Hold on. The government is buying its own debt?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "trading floor, trader spins his chair; tag THE TRADER"
+  },
+  {
+   "id": "n083",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "DESK HEAD",
+   "voice": "reporter2",
+   "text": "Officially, it's 'liquidity support.'",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "desk head with air quotes; tag THE DESK HEAD"
+  },
+  {
+   "id": "n084",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "TRADER",
+   "voice": "grad",
+   "text": "And unofficially?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "trader leans in"
+  },
+  {
+   "id": "n085",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "DESK HEAD",
+   "voice": "reporter2",
+   "text": "It's bidding at its own auction.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "desk head shrugs (sting)"
+  },
+  {
+   "id": "n086",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Lever two. Japan. The two countries stepped in together to prop up the sinking yen. The first joint move like that in fifteen years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "lever 2 pulls: US and Japan flags lift a heavy yen coin; date tag JULY-AUG 2026"
+  },
+  {
+   "id": "n087",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "The logic: if Japan doesn't have to sell Treasuries to defend its currency, US rates stay calmer.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "the Japan Treasury stack stays put instead of being sold (tag 'analysts' view')"
+  },
+  {
+   "id": "n088",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "For a few weeks, it worked. Then rates climbed right back.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17",
+    "S18"
+   ],
+   "shot_hint": "the rate gauge dips, then swings back into the red"
+  },
+  {
+   "id": "n089",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Across town, the new Fed Chair, Kevin Warsh, was pulling the other way.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "tug-of-war rope between the Treasury and the Fed (metaphor 3); lower third 'Kevin Warsh, Fed Chair'"
+  },
+  {
+   "id": "n090",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Inflation was running hot. Markets expected the Fed to raise rates, not cut them.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "a thermometer with a gas price tag climbs on the Fed side"
+  },
+  {
+   "id": "n091",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "OFFICIAL",
+   "voice": "banker",
+   "text": "Lower rates would help the budget.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "official pulls the rope (Treasury side)"
+  },
+  {
+   "id": "n092",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "ECONOMIST",
+   "voice": "reporter",
+   "text": "And higher prices would hurt everybody else.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "economist pulls back (Fed side); tag THE ECONOMIST"
+  },
+  {
+   "id": "n093",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "And if Washington pushes lenders too hard, they can just stop showing up.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "card; the revolving door locks"
+  },
+  {
+   "id": "n094",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Britain found that out in 2022.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "London street at night, red bus, Big Ben-like clock silhouette (generic); date tag SEPT 23, 2022"
+  },
+  {
+   "id": "n095",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Prime Minister Liz Truss announced forty-five billion pounds of tax cuts, with no plan to pay for them.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "Truss character at a podium; lower third 'Liz Truss, UK Prime Minister'"
+  },
+  {
+   "id": "n096",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "LONDON TRADER",
+   "voice": "worker",
+   "text": "Tax cuts. Paid for with what?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "London trader at a screen; tag THE LONDON TRADER"
+  },
+  {
+   "id": "n097",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "SECOND TRADER",
+   "voice": "investor",
+   "text": "With money they want to borrow from us.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "second trader hits SELL (sting)"
+  },
+  {
+   "id": "n098",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Lenders dumped British bonds. Rates shot up so fast that pension funds nearly went under.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "rate chart spikes; a pension building cracks"
+  },
+  {
+   "id": "n099",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "The Bank of England had to rush in. Truss resigned after forty-five days.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "emergency stamp; podium empty; date tag OCT 20, 2022"
+  },
+  {
+   "id": "n100",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "That's the real danger for America. Not that it can't pay. That lenders want more and more to keep coming back.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "back to the US revolving door, lenders holding out their hands"
+  },
+  {
+   "id": "n101",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "And that reaches your kitchen table, because mortgage rates move with the ten-year Treasury.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "kitchen at night (day look ok), a mortgage bill on the table next to a Treasury chart"
+  },
+  {
+   "id": "n102",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "In January 2021, a thirty-year mortgage averaged two point six five percent. By October 2023, seven point seven nine.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "calendar tags JAN 2021 / OCT 2023, rate tags 2.65% -> 7.79%"
+  },
+  {
+   "id": "n103",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "On a four-hundred-thousand-dollar loan, that's about twelve hundred sixty-five dollars more. Every month.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1265,
+    "unit": "$/month",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S22",
+    "S31"
+   ],
+   "shot_hint": "counter on the mortgage bill"
+  },
+  {
+   "id": "n104",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "HOME BUYER",
+   "voice": "saver",
+   "text": "Same house?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "home buyer at an open house; tag THE HOME BUYER"
+  },
+  {
+   "id": "n105",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "REALTOR",
+   "voice": "agent",
+   "text": "Same house. Different lenders.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "realtor hands over the keys (sting); tag THE REALTOR"
+  },
+  {
+   "id": "n106",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "So is there a way out? America found one once before.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "SEPIA FLASHBACK starts: 1946 street with a victory parade; date tag 1946"
+  },
+  {
+   "id": "n107",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "After World War Two, the debt was bigger than the whole economy.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "sepia water tower over a 1940s town, gauge over 100% OF GDP"
+  },
+  {
+   "id": "n108",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Within about fifteen years, that ratio was cut in half.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "sepia: the tower gauge drains to half; calendar 1946 -> 1961"
+  },
+  {
+   "id": "n109",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Growth helped. But so did a trick. For nine years, the Fed kept long-term rates pinned near two and a half percent.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "sepia: a rate needle nailed at 2.5%; date tag 1942-1951"
+  },
+  {
+   "id": "n110",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Even when prices jumped. Savers got paid back in dollars that bought less.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "card; sepia grocery receipt gets longer (metaphor 4 first appearance)"
+  },
+  {
+   "id": "n111",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "That's the quiet way out. And in October 2026, the President said it out loud.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "back to color: Oval-office-style office; date tag OCT 2026"
+  },
+  {
+   "id": "n112",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "TRUMP",
+   "voice": "trump",
+   "text": "Certain levels of inflation will also pay off that debt very rapidly.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "REAL QUOTE (verbatim, TIME, Oct 1, 2026): Trump character; lower third 'Donald Trump, TIME interview'",
+   "real_quote": true
+  },
+  {
+   "id": "n113",
+   "beat": "CH4",
+   "chapter": "Bidding on Itself",
+   "speaker": "NARRATOR",
+   "text": "Lenders still get every dollar back. Those dollars just buy less.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21",
+    "S23"
+   ],
+   "shot_hint": "a dollar bill shrinks while a grocery receipt grows (metaphor 4)"
+  },
+  {
+   "id": "n114",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So go back to that revolving door at the Treasury.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "CALLBACK: the revolving door from the hook, same angle"
+  },
+  {
+   "id": "n115",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Ten trillion dollars a year has to come back through it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "IOU envelopes pile up by the door; the debt tower behind keeps filling"
+  },
+  {
+   "id": "n116",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The Fed stepped back. The banks got scared. China walked out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8",
+    "S9",
+    "S10"
+   ],
+   "shot_hint": "three silhouettes walk away one by one"
+  },
+  {
+   "id": "n117",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And the lender who keeps showing up is the one who never signed up for it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "the saver with the piggy bank pushes through the door"
+  },
+  {
+   "id": "n118",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Your savings. Your 401(k). Your grocery bill.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "piggy bank, a 401(k) statement, the long grocery receipt (metaphor 4 callback)"
+  },
+  {
+   "id": "n119",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "America will pay back every dollar it owes. The question is what a dollar will still buy.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "final card over the revolving door; hold"
+  },
+  {
+   "id": "n120",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So who do you think should pay? Tell us in the comments.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "door keeps turning, fade"
+  }
+ ]
+}

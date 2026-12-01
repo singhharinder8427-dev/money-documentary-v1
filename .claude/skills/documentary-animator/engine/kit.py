@@ -161,6 +161,36 @@ def KALAM_DOLLAR():
     from engine.core import F_TITLE
     return F_TITLE
 
+
+def _star(c, x, y, r, fill, lw):   # 5-point star (police rank stars)
+    p = skia.Path()
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5; rr_ = r if k % 2 == 0 else r * .45
+        (p.moveTo if k == 0 else p.lineTo)(x + rr_ * math.cos(a), y + rr_ * math.sin(a))
+    p.close(); shape(c, p, fill, lw)
+
+def _body_acc(c, spec, lw):
+    """Optional accessories on the torso (flat-vector test, 1 Dec 2026). All default off -> LOCKED looks unchanged."""
+    gold_d = '#B07A0A'
+    if spec.get('rank_stars'):   # police / security epaulettes with rank stars
+        n = int(spec['rank_stars'])
+        for sx in (-1, 1):
+            rect(c, min(sx * 86, sx * 34), BODY_TOP + 2, max(sx * 86, sx * 34), BODY_TOP + 22, spec.get('epaulette', '#1B2340'), lw * .55, r=4)
+            for k in range(n): _star(c, sx * (60 + (k - (n - 1) / 2) * 15), BODY_TOP + 12, 6.5, GOLD, lw * .3)
+    if spec.get('chain'):   # gold neck chain (links) with a small pendant
+        ch = skia.Path(); ch.moveTo(-30, BODY_TOP - 4); ch.quadTo(0, BODY_TOP + 70, 30, BODY_TOP - 4)
+        m = skia.PathMeasure(ch, False); L = m.getLength()
+        for k in range(18):
+            pos, _ = m.getPosTan(L * k / 17); circ(c, pos.x(), pos.y(), 3.6, GOLD, lw * .28, v=gold_d)
+        if spec.get('chain') == 'pendant': circ(c, 0, BODY_TOP + 40, 8, GOLD, lw * .4, v=gold_d)
+    if spec.get('pearls'):   # pearl necklace
+        ch = skia.Path(); ch.moveTo(-32, BODY_TOP - 4); ch.quadTo(0, BODY_TOP + 44, 32, BODY_TOP - 4)
+        m = skia.PathMeasure(ch, False); L = m.getLength()
+        for k in range(15):
+            pos, _ = m.getPosTan(L * k / 14); circ(c, pos.x(), pos.y(), 4.6, '#FBF6EA', lw * .25, v='#9A8E78')
+    if spec.get('tie_clip') and spec.get('tie') and not spec.get('bowtie'):   # gold tie bar across the tie
+        rect(c, -16, BODY_TOP + 56, 16, BODY_TOP + 62, GOLD, lw * .35, r=2, v=gold_d)
+
 def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, brow_tilt=0.0, arms=('down', 'down'),
               tilt=0.0, bob=0.0, squash=0.0, sweat=-1.0, light=-1, rim=None, hat=False, legs=None, pupil=0.0, sparkle=0.0):
     """x,y = feet. s=1 -> head radius 100 px (s=1 wide shot, s~2.15 close-up with feet at y~1390).
@@ -194,6 +224,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             if spec.get('shirt'): cl = skia.Path(); cl.moveTo(-24, BODY_TOP + 2); cl.lineTo(0, BODY_TOP + 22); cl.lineTo(24, BODY_TOP + 2); c.drawPath(cl, ink(lw * .5))
             for yy in (BODY_BOT - 22,): c.drawLine(-80, yy, 80, yy, ink(lw * .5))
         if spec.get('chest'): from engine import logos; logos.badge(c, spec['chest'], 44, BODY_TOP + 70)
+        _body_acc(c, spec, lw)
         c.restore(); c.drawPath(body, ink(lw))
     else:
      if spec.get('wing_collar'):
@@ -213,7 +244,9 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#002B7F', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 57, 54, BODY_TOP + 59), fp('#FFC61E')); circ(c, 39, BODY_TOP + 62, 1.8, '#FFFFFF', 0)
      elif spec.get('pin'):   # small flag lapel pin (viewer's right lapel)
         rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#F4EFE2', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 55, 54, BODY_TOP + 58), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 61, 54, BODY_TOP + 64), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 52, 44, BODY_TOP + 58), fp('#2B4A7A'))
-     if spec.get('hanky'): poly(c, [(30, BODY_TOP+96), (52, BODY_TOP+92), (48, BODY_TOP+76), (40, BODY_TOP+86), (33, BODY_TOP+76)], spec['hanky'], lw * .55)
+     if spec.get('hanky') and spec.get('hanky_style') == 'puff':
+        hp_ = skia.Path(); hp_.moveTo(30, BODY_TOP + 96); hp_.cubicTo(28, BODY_TOP + 72, 40, BODY_TOP + 70, 42, BODY_TOP + 80); hp_.cubicTo(46, BODY_TOP + 68, 58, BODY_TOP + 76, 52, BODY_TOP + 94); hp_.close(); shape(c, hp_, spec['hanky'], lw * .55)
+     elif spec.get('hanky'): poly(c, [(30, BODY_TOP+96), (52, BODY_TOP+92), (48, BODY_TOP+76), (40, BODY_TOP+86), (33, BODY_TOP+76)], spec['hanky'], lw * .55)
      # ---- Nvidia-files outfit pieces (added; every other cast member is untouched)
      if outfit == 'jacket':   # leather jacket: wide folded lapels, centre zip, chest zip pocket, collar band
         for sx in (-1, 1):
@@ -242,6 +275,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
      if spec.get('lanyard'):   # lanyard + ID card
         lp2 = skia.Path(); lp2.moveTo(-26, BODY_TOP - 6); lp2.lineTo(0, BODY_TOP + 108); lp2.lineTo(26, BODY_TOP - 6); c.drawPath(lp2, ink(lw * .7, spec['lanyard']))
         rect(c, -17, BODY_TOP + 104, 17, BODY_TOP + 146, '#F4EFE2', lw * .5, r=4); c.drawRect(skia.Rect(-11, BODY_TOP + 112, 11, BODY_TOP + 124), fp(spec['lanyard']))
+     _body_acc(c, spec, lw)
      c.restore(); c.drawPath(body, ink(lw))
     def _draw_arm(side, a):
         e, h, show = _arm(a); m = 1 if side < 0 else -1
@@ -250,7 +284,20 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         if (a if isinstance(a, str) else a[1]) == 'phone':   # the phone pose ALWAYS holds a phone (QA 22 Nov: never an empty hand at the ear)
             c.save(); c.translate(hx_ + 6 * m, hy_ - 4); c.rotate(-12 * m)
             rect(c, -15, -46, 15, 40, '#1B1D26', lw * .7, r=7); c.drawRect(skia.Rect(-10, -38, 10, 30), fp('#2B4A7A')); c.restore()
-        if show: circ(c, hx_, hy_, 13, spec['skin'], lw * .8)
+        if show:
+            dx_, dy_ = hx_ - ex, hy_ - ey; dl = math.hypot(dx_, dy_) or 1; ux, uy = dx_ / dl, dy_ / dl
+            wx_, wy_ = hx_ - ux * 17, hy_ - uy * 17                       # wrist, just behind the hand
+            if spec.get('cufflinks') and spec.get('outfit', 'suit') in ('suit', 'open'):
+                c.drawLine(wx_ - uy * 11, wy_ + ux * 11, wx_ + uy * 11, wy_ - ux * 11, ink(lw * 1.6, spec.get('shirt', '#FFFFFF')))
+                circ(c, wx_ + ux * 2, wy_ + uy * 2, 3.4, GOLD, lw * .3, v='#B07A0A')
+            if spec.get('watch') and side == spec.get('watch_side', 1):   # wrist watch: strap across the wrist + round face
+                band = '#C99A2E' if spec['watch'] == 'gold' else ('#9AA0B0' if spec['watch'] == 'steel' else '#3A2A20')
+                c.drawLine(wx_ - uy * 12, wy_ + ux * 12, wx_ + uy * 12, wy_ - ux * 12, ink(9, band))
+                circ(c, wx_, wy_, 8.5, '#F4EFE2', lw * .45, v='#5A4A2A' if spec['watch'] != 'steel' else '#4A4E5E')
+                c.drawLine(wx_, wy_, wx_ - uy * 5, wy_ + ux * 5, ink(1.6, '#1A1A1A'))
+            circ(c, hx_, hy_, 13, spec['skin'], lw * .8)
+            if spec.get('ring') and side != spec.get('watch_side', 1):   # gold ring on the hand
+                circ(c, hx_ + ux * 6 - uy * 4, hy_ + uy * 6 + ux * 4, 3.6, GOLD, lw * .3, v='#B07A0A')
     front = [(sd, a) for sd, a in ((-1, arms[0]), (1, arms[1])) if (a if isinstance(a, str) else a[1]) in FRONT_POSES]
     for side, a in ((-1, arms[0]), (1, arms[1])):
         if (side, a) not in front: _draw_arm(side, a)
@@ -275,6 +322,8 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
     if spec.get('gloss', True):
         c.drawOval(skia.Rect(-72, -86, -8, -48), fp((255, 255, 255), 95, blur=7)); c.drawOval(skia.Rect(-60, -80, -34, -64), fp((255, 255, 255), 150, blur=3))
     c.restore()
+    if spec.get('earrings'):   # small gold earrings at the ear line
+        for sx in (-1, 1): circ(c, sx * (R + 2), 46, 5.5, GOLD, lw * .3, v='#B07A0A')
     if hair == 'silver':
         fs = face * 10; hc = spec.get('hair_col', '#E9E9EE'); c.save(); c.clipPath(head, doAntiAlias=True)
         hp = skia.Path(); hp.moveTo(-R - 10, -R - 10); hp.lineTo(R + 10, -R - 10); hp.lineTo(R + 10, -34)

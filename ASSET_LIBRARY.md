@@ -337,3 +337,67 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | "Next year" letter | `props_ocean.document(..., kind='letter')` | to the ISA, RE: COLLECTOR TEST (no Minmetals logo) | LOCKED (30 Nov) |
 | Rock hand to hand | `props_ocean.hands_pass(c, x, y, s, u, t)`; `hand_rock(..., sleeve, skin, rock)` | three different hands pass the rock | LOCKED (30 Nov) |
 | Foreground drift (engine option) | `shots.wide(..., drift=1/-1, near=)` | set 4.8 / characters 10.4 / near plane 16.8 px per s, capped at 6 s, overscan; overlay + HUD never move; OFF by default | LOCKED (30 Nov) |
+
+## FLAT-VECTOR TEST: "Who's Still Lending America $40 Trillion?" (1 Dec 2026) - LOCKED by the owner, branch `style/flat-vector` ONLY
+Look: flat vector + soft shading (`experiments/style-looks/STYLE_FLAT_VECTOR.md`). Not on `main` until the owner approves the finished test video.
+Previews + code: `videos/national-debt/assets_preview1.py` (b1), `assets_preview2.py` (b2), `assets_preview3.py` (b3) -> `videos/national-debt/previews/`.
+
+### Accessories (new optional keys in `kit.draw_char`, default off - every LOCKED look unchanged)
+| Accessory | Key | Status |
+|---|---|---|
+| Wrist watch (gold / steel / leather, one wrist) | `watch`, `watch_side` | LOCKED |
+| Gold neck chain (+ pendant) | `chain=True / 'pendant'` | LOCKED |
+| Tie clip / tie bar | `tie_clip` | LOCKED |
+| Puffed pocket square (existing `hanky`) | `hanky_style='puff'` | LOCKED |
+| Cufflinks | `cufflinks` | LOCKED |
+| Ring | `ring` | LOCKED |
+| Pearl necklace / earrings | `pearls`, `earrings` | LOCKED |
+| Shoulder epaulettes with gold rank stars (police / guard) | `rank_stars=n`, `epaulette` | LOCKED |
+
+### Characters
+| Name (on screen) | Key | Look | Status |
+|---|---|---|---|
+| Scott Bessent (REAL, from public descriptions) | `bessent` | silver side-swept hair, navy suit, light-blue tie, flag pin, tie clip, steel watch, pocket square | LOCKED (branch) |
+| Kevin Warsh (REAL) | `warsh` | dark-brown side part, lean face, charcoal suit, navy tie, cufflinks, watch | LOCKED (branch) |
+| Liz Truss (REAL) | `truss` | blonde bob, royal-blue jacket, pearls, earrings | LOCKED (branch) |
+| The Guard | `guard` (draw with `hat=True`) | navy uniform, peaked cap, 2 gold stars per shoulder, gold badge, watch | LOCKED (branch) |
+| Role variants with accessories (Trader, Analyst, Clerk, Accountant, Official, Buyer, Seller, Diplomat, Retiree, Saver, Economist, Realtor) | `assets_preview1.ROLES` | see b1_1 sheet | LOCKED (branch) |
+| President rule | Trump always with a US flag on a pole (+ seal podium) | `assets_preview1.us_flag`, `podium` | LOCKED (branch) |
+
+### Places (flat-vector, mixed time + weather - owner: day / rain / sunny / spring, not only night)
+| Place | Preview function | Mood | Status |
+|---|---|---|---|
+| Treasury at night + debt water tower + revolving door (hero) | `assets_preview1.b4` | night | LOCKED (branch) |
+| Capitol + DEBT LIMIT bar | `assets_preview2.b1` | rainy day | LOCKED (branch) |
+| Federal Reserve (Eccles) + cherry blossoms | `assets_preview2.b2` | spring morning | LOCKED (branch) |
+| Silicon Valley Bank tower, palms, queue, CLOSED door, guard | `assets_preview2.b3` | sunny California | LOCKED (branch) |
+| Tokyo street, neon, umbrellas, yen screen | `assets_preview2.b4` | rainy neon night | LOCKED (branch) |
+| London terraced street, red bus, phone box, clock tower | `assets_preview2.b5` | grey drizzle evening | LOCKED (branch) |
+| Airport tarmac, jet, podium, flag, reporters | `assets_preview2.b6` | golden sunset | LOCKED (branch) |
+| Treasury cash room (vault + checkbook) | `assets_preview3.b1` | morning light | LOCKED (branch) |
+| Treasury auction room | `assets_preview3.b2` | sunny day | LOCKED (branch) |
+| Fed vault (envelope cages) | `assets_preview3.b3` | cool light | LOCKED (branch) |
+| Fed boardroom | `assets_preview3.b4` | overcast day | LOCKED (branch) |
+| Beijing meeting room (gold bars) | `assets_preview3.b5` | night | LOCKED (branch) |
+| Social Security office (trust-fund jar) | `assets_preview3.b6` | rainy afternoon | LOCKED (branch) |
+| AI data center | `assets_preview3.b7` | night | LOCKED (branch) |
+| Economist's desk, Paris | `assets_preview3.b8` | snowy night | LOCKED (branch) |
+| Bessent's office + two levers | `assets_preview3.b9` | golden hour | LOCKED (branch) |
+| Oval Office (flat-vector) | `assets_preview3.b10` | morning sun | LOCKED (branch) |
+| Open house (suburban) | `assets_preview3.b11` | sunny spring | LOCKED (branch) |
+| 1946 victory parade | `assets_preview3.b12` | sepia | LOCKED (branch) |
+| Supermarket checkout | `assets_preview3.b13` | bright day | LOCKED (branch) |
+| Also reusable: CEO office, bank + pawn street, kitchen, downtown day street, sunset rooftop, trading floor, living room, airport terminal | `experiments/style-looks/flat_*.png` | various | LOCKED (branch) |
+
+### Props + helpers
+| Prop | Function | Status |
+|---|---|---|
+| Debt water tower (fill level, label, sepia) | `assets_preview1.water_tower` | LOCKED (branch) |
+| Revolving door (angle, lit) | `assets_preview1.revolving_door` | LOCKED (branch) |
+| IOU envelopes BILLS / NOTES / BONDS | `assets_preview1.envelope` | LOCKED (branch) |
+| Grocery receipt (length grows) | `assets_preview1.receipt` | LOCKED (branch) |
+| Tug-of-war rope | `assets_preview1.tug_rope` | LOCKED (branch) |
+| US flag on pole, seal podium | `assets_preview1.us_flag`, `podium` | LOCKED (branch) |
+| Weather: rain, splashes, puddles, umbrellas, clouds, birds, cherry blossom tree + petals, palm, snow | `assets_preview2.*`, `assets_preview3.b8` | LOCKED (branch) |
+| Jet (side view) | `assets_preview2.jet` | LOCKED (branch) |
+| PENDING: rough logos for Silicon Valley Bank, Alphabet, BNP Paribas (official colours still to check, CLAUDE.md 3b) | - | PENDING |

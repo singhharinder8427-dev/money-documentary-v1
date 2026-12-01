@@ -7,6 +7,11 @@
 - 1 Dec (later): 6 more situation stills (`flat_5..10.png`, `flat_more.py`). Owner: keep it on this branch only; make ONE FULL NEW
   VIDEO in this style as the test (cloud render, needs render OK); lock style + instructions on `main` only if that video is good.
 
+- 1 Dec (night): TEST VIDEO started on this branch: `videos/national-debt/` - "Who's Still Lending America $40 Trillion?"
+  (English, ~10 min, CLOUD render, Outline B). Script LOCKED. Assets batches 1-3 LOCKED (cast accessories, Bessent / Warsh / Truss /
+  guard in `cast.py`, 20 flat-vector places in mixed weather, metaphor props) - see the branch section at the end of `ASSET_LIBRARY.md`.
+  Next: background-life props (owner idea), company logos (check colours), then `make_video.py beats` -> beats.md -> shots -> QA -> ask before render.
+
 ## Earlier (1 Dec 2026)
 - **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +
   "$7 TRILLION RACE" thumbnail prompts ready. Owner: best and least repetitive video so far - reuse its recipe.

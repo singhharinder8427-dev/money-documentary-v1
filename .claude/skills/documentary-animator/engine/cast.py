@@ -182,3 +182,23 @@ CAST['sweetman'] = REAL['sweetman']; NAMES['sweetman'] = 'ANDREW SWEETMAN'
 # Variants of LOCKED characters for this video (new keys; the locked originals are untouched) - LOCKED by the owner 30 Nov 2026:
 ARCHETYPES['diplomat'] = person('director', lanyard='#5B92E5'); ARCHETYPES['executive'] = person('ceo', chest='tmc')
 CAST.update({k: ARCHETYPES[k] for k in ('diplomat', 'executive')}); NAMES.update({'diplomat': 'THE DIPLOMAT', 'executive': 'THE EXECUTIVE'})
+
+# ---- "Who's Still Lending America $40 Trillion?" (flat-vector test video) - LOCKED by the owner 1 Dec 2026, branch style/flat-vector only.
+# Real people designed from public descriptions (owner's choice, no reference photos); signature traits only, always with a name tag.
+REAL.update({
+ # Scott Bessent (Treasury Secretary): short silver-grey hair swept to the side, navy suit, light-blue tie, flag pin, tie clip, steel watch, white pocket square
+ 'bessent': dict(skin='#F0CDB0', skin_d='#D6AE8E', suit='#1E2A4A', suit_d='#121A30', shirt='#FFFFFF', tie='#5B8BD0', hair='silver', hair_col='#D8D8DE',
+                 face_shape=(1.04, .98), pin=True, tie_clip=True, watch='steel', hanky='#FFFFFF', hanky_style='points'),
+ # Kevin Warsh (Fed Chair): dark-brown side-parted hair, lean face, charcoal suit, navy tie, cufflinks, steel watch
+ 'warsh': dict(skin='#EFC9A8', skin_d='#D3A887', suit='#2E3240', suit_d='#1E212B', shirt='#FFFFFF', tie='#22304F', hair='slick', hair_col='#3E2A1E',
+               hair_part=True, face_shape=(.94, 1.04), cufflinks=True, watch='steel'),
+ # Liz Truss (UK Prime Minister, 2022): chin-length blonde bob, royal-blue jacket, pearl necklace, earrings
+ 'truss': dict(skin='#F4D2BC', skin_d='#DDB49B', suit='#2457B8', suit_d='#183E8A', shirt='#FFFFFF', outfit='open', hair='bob', hair_col='#E2C47E',
+               pearls=True, earrings=True),
+})
+# Security guard (SVB door): uniform, peaked cap (draw with hat=True), 2 gold shoulder stars, gold badge, steel watch
+ARCHETYPES['guard'] = dict(CAST['agent'], suit='#1F2A44', suit_d='#141B30', shirt='#BFD3EA', tie='#141B30', badge=True, rank_stars=2,
+                           hat_style='peaked', hat_col='#1F2A44', watch='steel')
+for _k in ('bessent', 'warsh', 'truss'): CAST[_k] = REAL[_k]
+CAST['guard'] = ARCHETYPES['guard']
+NAMES.update({'bessent': 'SCOTT BESSENT', 'warsh': 'KEVIN WARSH', 'truss': 'LIZ TRUSS', 'guard': 'THE GUARD'})
