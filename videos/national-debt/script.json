@@ -3,7 +3,7 @@
  "working_title": "The Last Lender",
  "style": "flat-vector (test video)",
  "title_after": "n012",
- "end_screen": null,
+ "end_screen": 10.0,
  "narrator_gain": 1.26,
  "metaphors": {
   "trillion": "debt water tower that fills (props: debt_tower)",

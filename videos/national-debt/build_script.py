@@ -267,7 +267,7 @@ for i, (beat, spk, voice, text, card, counter, src, hint) in enumerate(L, 1):
     lines.append(d)
 title_after = [l['id'] for l in lines if l['beat'] == 'HOOK'][-1]
 doc = {'title': "Who's Still Lending America $40 Trillion?", 'working_title': "The Last Lender", 'style': 'flat-vector (test video)',
-       'title_after': title_after, 'end_screen': None, 'narrator_gain': 1.26,
+       'title_after': title_after, 'end_screen': 10.0, 'narrator_gain': 1.26,
        'metaphors': {'trillion': 'debt water tower that fills (props: debt_tower)', 'debt': 'debt water tower (props: debt_tower)',
                      'lender': 'revolving door at the Treasury (props: revolving_door)', 'door': 'revolving door at the Treasury (props: revolving_door)',
                      'Fed': 'tug-of-war rope Treasury vs Fed (props: tug_rope)', 'inflation': 'grocery receipt that keeps growing (props: receipt)',
@@ -292,7 +292,7 @@ md = [f"# {doc['title']}  [LOCKED by the owner, 1 Dec 2026]", "",
       "**Motif:** the revolving door / 'somebody always shows up' (n003, n005, n027 plant, n072-n073 payoff, n114 callback). **Plants -> payoffs:** 'somebody always shows up' (Ch1 -> TWIST); the Fed leaves (Ch2) -> sneaks back (TWIST); 1946 savers paid in cheaper dollars (Ch4) -> grocery receipt (END); ten trillion a year (HOOK -> END).",
       f"**Length:** {words} words = {speech_min:.1f} min of speech; about 10:00-10:30 with the title card, 5 chapter cards and reveal holds. Dialogue {nd} of {len(lines)} lines ({nd/len(lines):.0%}, dramatised) + 2 verbatim Trump quotes.",
       "**Title alternatives:** Who's Actually Paying for America's $40 Trillion Debt? · Nobody Wants to Lend America Money Anymore. So Who Is? · The $40 Trillion Debt Has a New Lender: You",
-      "**Title card:** \"WHO'S STILL LENDING?\" End screen: ask the owner.", ""]
+      "**Title card:** \"WHO'S STILL LENDING?\" End screen: YES, 10 s (owner, 1 Dec 2026).", ""]
 cur = None
 for l in lines:
     if l['beat'] != cur:

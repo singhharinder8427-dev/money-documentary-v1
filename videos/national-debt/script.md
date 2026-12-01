@@ -7,7 +7,7 @@
 **Motif:** the revolving door / 'somebody always shows up' (n003, n005, n027 plant, n072-n073 payoff, n114 callback). **Plants -> payoffs:** 'somebody always shows up' (Ch1 -> TWIST); the Fed leaves (Ch2) -> sneaks back (TWIST); 1946 savers paid in cheaper dollars (Ch4) -> grocery receipt (END); ten trillion a year (HOOK -> END).
 **Length:** 1392 words = 9.0 min of speech; about 10:00-10:30 with the title card, 5 chapter cards and reveal holds. Dialogue 31 of 120 lines (26%, dramatised) + 2 verbatim Trump quotes.
 **Title alternatives:** Who's Actually Paying for America's $40 Trillion Debt? · Nobody Wants to Lend America Money Anymore. So Who Is? · The $40 Trillion Debt Has a New Lender: You
-**Title card:** "WHO'S STILL LENDING?" End screen: ask the owner.
+**Title card:** "WHO'S STILL LENDING?" End screen: YES, 10 s (owner, 1 Dec 2026).
 
 
 ## HOOK

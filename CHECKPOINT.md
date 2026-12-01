@@ -10,7 +10,10 @@
 - 1 Dec (night): TEST VIDEO started on this branch: `videos/national-debt/` - "Who's Still Lending America $40 Trillion?"
   (English, ~10 min, CLOUD render, Outline B). Script LOCKED. Assets batches 1-3 LOCKED (cast accessories, Bessent / Warsh / Truss /
   guard in `cast.py`, 20 flat-vector places in mixed weather, metaphor props) - see the branch section at the end of `ASSET_LIBRARY.md`.
-  Next: background-life props (owner idea), company logos (check colours), then `make_video.py beats` -> beats.md -> shots -> QA -> ask before render.
+  Batch 4 background life LOCKED. beats.md filled + APPROVED (estimated timing: `make_estimate_clips.py` -> voices_estimate/).
+  End screen: 10 s, variant A (Treasury night), ONE video left + subscribe right (owner format) - `end_screens.py`.
+  Next: code shots.py from beats.md (+ small props: top-down desk, price-tag scale, trading counter, London desk, Russia vault door,
+  sepia rate dial; company logos after colour check) -> `VOICES_DIR=voices_estimate make_video.py qa` -> owner narration -> ask before render (cloud).
 
 ## Earlier (1 Dec 2026)
 - **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +
