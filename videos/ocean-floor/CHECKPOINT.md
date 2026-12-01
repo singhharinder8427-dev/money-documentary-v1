@@ -73,4 +73,5 @@ English, US audience, **about 6 minutes**, render on the **owner's PC**, no wall
 - **Do NOT re-run `make_video.py voices`** while `narration.mp3` is there: it re-cuts the narration and undoes these fixes.
 - `make_video.py audio` -> `out/mix.wav`: 7:29, -14.1 LUFS, peak -1.2 dBFS; `check` transcript match 0.978.
 - QA on the real timing (1 Dec): 18 sheets reviewed, 8 fixes (calendar years overflowed the card in n030/n053 - fixed in engine/anim.py for all videos; n009 rule book off-frame; n041 flag cropped; analyst name tag on return n034/n050; n026 role "Mining test ship"; extra beats n005/n025/n048_2). Re-checked: clean (only the end screen is thin, by design).
-- Next: ASK the owner before the render (PC).
+- RENDERED on the owner's PC (1 Dec 2026, owner OK): `out/final.mp4` 7:29, 1920x1080 30 fps ~19 Mbps, 1.1 GB, `out/captions.srt`; 105 shots, 32 min. Frame sheet `out/frames.jpg` checked.
+- Next: owner watches once; then thumbnails (ask for reference thumbnails -> 3 prompts, thumbnail-prompt skill) + youtube.md.
