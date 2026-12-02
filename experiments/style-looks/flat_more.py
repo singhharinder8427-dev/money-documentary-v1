@@ -229,8 +229,8 @@ def flat8():
         for wy in range(int(wy1 - h + 12), wy1 - 6, 20):
             for xx in range(x + 10, x + 80, 16):
                 if rnd.random() < .35: c.drawRect(skia.Rect(xx, wy, xx + 7, wy + 10), P('#FFC85C', a=130))
-    for _ in range(120): x, y = rnd.uniform(wx0, wx1), rnd.uniform(wy0, wy1); c.drawLine(x, y, x - 6, y + 26, P('#BFD7FF', stroke=1.5, a=110))
-    for _ in range(30): x, y = rnd.uniform(wx0, wx1), rnd.uniform(wy0, wy1); c.drawCircle(x, y, rnd.uniform(2, 5), P('#DCEBFF', a=120))
+    for _ in range(0 if MODE.calm else 120): x, y = rnd.uniform(wx0, wx1), rnd.uniform(wy0, wy1); c.drawLine(x, y, x - 6, y + 26, P('#BFD7FF', stroke=1.5, a=110))
+    for _ in range(0 if MODE.calm else 30): x, y = rnd.uniform(wx0, wx1), rnd.uniform(wy0, wy1); c.drawCircle(x, y, rnd.uniform(2, 5), P('#DCEBFF', a=120))
     c.restore(); c.drawRect(skia.Rect(374, wy0, 386, wy1), P('#E9E4D6')); c.drawRect(skia.Rect(wx0, 355, wx1, 365), P('#E9E4D6'))
     for side in (-1, 1):
         x0 = wx0 - 60 if side < 0 else wx1 - 20; cur = skia.Path(); cur.moveTo(x0, 90); cur.lineTo(x0 + 80, 90)

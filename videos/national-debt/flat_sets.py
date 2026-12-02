@@ -17,7 +17,7 @@ W, H = 1920, 1080
 CACHE = REPO / '.cache' / 'flat_sets'; CACHE.mkdir(parents=True, exist_ok=True)
 
 def _scene(fn):
-    MODE.on, MODE.surf, MODE.props = True, None, False
+    MODE.on, MODE.surf, MODE.props, MODE.calm = True, None, False, True
     try: fn()
     finally: MODE.on = False
     s = MODE.surf; MODE.surf = None; return s.makeImageSnapshot()
@@ -44,7 +44,7 @@ def L_treasury(c, t, tower=.86, door=1.0, label='$40T', dusk=False):
     r = R(c, 'vector'); tv = tower(t) if callable(tower) else tower; dv = door(t) if callable(door) else door
     A1.water_tower(r, 1745, 905, .74, tv, label)
     if dv is not None: A1.revolving_door(r, 900, 760, 1.0, dv)
-    for k in range(3): A2.cloud(r, (300 + k * 700 + 12 * t) % 2300 - 200, 120 + k * 40, .5, '#3A3878', '#24224E')
+    # (no moving clouds here: they passed in front of the flag on the roof - owner QA 2 Dec 2026)
 def L_rain(c, t, n=600, col='#E6EEFF', a=120, y0=0, y1=H, ang=-.12, splash=(850, H)):
     rnd = random.Random(int(t * 30))
     A2.rain(c, rnd, n, ang, col, a, y0, y1)
@@ -81,20 +81,20 @@ ambience.FX['flatlife'] = lambda c, t, fn, **kw: fn(c, t, **kw)
 #   name             scene function            fg            life          vignette (k, inner)   spots
 SPECS = {
  'flat/treasury':  (A1.b4,  None,         None,         (.55, .5)),   # life passed per shot (tower level, door angle)
- 'flat/capitol':   (A2.b1,  None,         L_capitol,    (.4, .5)),
- 'flat/fed':       (A2.b2,  None,         L_fed,        (.3, .5)),
+ 'flat/capitol':   (A2.b1,  None,         L_birds,    (.4, .5)),
+ 'flat/fed':       (A2.b2,  None,         L_birds,        (.3, .5)),
  'flat/svb':       (A2.b3,  None,         L_birds,      (.3, .5)),
- 'flat/tokyo':     (A2.b4,  None,         L_tokyo,      (.55, .5)),
- 'flat/london':    (A2.b5,  None,         L_london,     (.45, .5)),
+ 'flat/tokyo':     (A2.b4,  None,         None,      (.55, .5)),
+ 'flat/london':    (A2.b5,  None,         None,     (.45, .5)),
  'flat/tarmac':    (A2.b6,  fg_tarmac,    L_tarmac,     (.45, .5)),
  'flat/cash_room': (A3.b1,  None,         None,         (.35, .5)),
  'flat/auction':   (A3.b2,  fg_auction,   None,         (.35, .5)),
  'flat/fed_vault': (A3.b3,  None,         None,         (.45, .5)),
  'flat/fed_board': (A3.b4,  fg_fedboard,  None,         (.35, .5)),
  'flat/beijing':   (A3.b5,  fg_beijing,   None,         (.55, .5)),
- 'flat/ss_office': (A3.b6,  None,         L_ss,         (.35, .5)),
+ 'flat/ss_office': (A3.b6,  None,         None,         (.35, .5)),
  'flat/datacenter':(A3.b7,  None,         L_datacenter, (.55, .5)),
- 'flat/paris':     (A3.b8,  None,         L_paris,      (.55, .5)),
+ 'flat/paris':     (A3.b8,  None,         None,      (.55, .5)),
  'flat/bessent':   (A3.b9,  None,         None,         (.45, .5)),
  'flat/oval':      (A3.b10, fg_oval,      None,         (.3, .5)),
  'flat/open_house':(A3.b11, None,         L_open,       (.25, .5)),
@@ -102,7 +102,7 @@ SPECS = {
  'flat/checkout':  (A3.b13, None,         None,         (.25, .5)),
  'flat/street_day':(FM.flat5, None,       L_street,     (.25, .5)),
  'flat/trading':   (FM.flat7, None,       None,         (.5, .5)),
- 'flat/living':    (FM.flat8, None,       L_living,     (.5, .5)),
+ 'flat/living':    (FM.flat8, None,       None,     (.5, .5)),
  'flat/airport':   (FM.flat9, None,       None,         (.45, .5)),
  'flat/kitchen':   (FA.flat3, None,       L_kitchen,    (.45, .5)),
 }

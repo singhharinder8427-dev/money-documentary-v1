@@ -36,6 +36,7 @@ def blossom_tree(r, x, y, s, rnd, petals=True):
     for bx, by in ((-60, -200), (70, -190), (0, -230)): c.drawLine(x, y - 140 * s, x + bx * s, y + by * s, P('#5A3A2E', stroke=9 * s))
     p = skia.Path()
     for dx, dy, rad in ((0, -250, 80), (-70, -210, 64), (74, -205, 66), (-30, -300, 56), (40, -290, 58), (-110, -170, 40), (115, -168, 42)): p.addCircle(x + dx * s, y + dy * s, rad * s)
+    if MODE.calm: r.fill(p, '#5EAE5E', '#2E6B40', .8); return
     r.fill(p, '#FFD3E2', '#F29BBB', .8)
     for _ in range(40): c.drawCircle(x + rnd.uniform(-130, 130) * s, y + rnd.uniform(-330, -150) * s, rnd.uniform(4, 8) * s, P('#FFFFFF', a=rnd.randint(90, 180)))
     if petals:
@@ -61,8 +62,13 @@ def tag(c, x, y, t):
 # ------------------------------------------------------------------ 1 Capitol, rainy day
 def b1():
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(1)
-    grad(c, skia.Rect(0, 0, W, 760), ['#8A93A8', '#B4BCCC', '#C9CFDA'])
-    for (x, y, sc) in ((240, 120, 1.4), (800, 80, 1.6), (1400, 140, 1.5), (1800, 90, 1.2)): cloud(r, x, y, sc, '#9AA2B6', '#6E768C')
+    if MODE.calm:
+        grad(c, skia.Rect(0, 0, W, 760), ['#5FA8E8', '#9CCBF2', '#DCEEFA'])
+        for (x, y, sc) in ((300, 120, .8), (1500, 100, .7)): cloud(r, x, y, sc)
+        grad(c, skia.Rect(0, 700, W, H), ['#C9CDD8', '#AEB3C0'])   # plaza behind the steps (no black gap)
+    else:
+        grad(c, skia.Rect(0, 0, W, 760), ['#8A93A8', '#B4BCCC', '#C9CFDA'])
+        for (x, y, sc) in ((240, 120, 1.4), (800, 80, 1.6), (1400, 140, 1.5), (1800, 90, 1.2)): cloud(r, x, y, sc, '#9AA2B6', '#6E768C')
     # Capitol: wings, dome, drum, statue
     cx = 960; base = 760
     r.fill(rect(260, 520, 1660, base), '#EEF0F4', '#C4C8D4', 1)
@@ -79,12 +85,12 @@ def b1():
     if not MODE.on: r.fill(rr(330, 600, 1590, 650, 10), '#C0392B', '#8E2A20', 1); text(c, 'DEBT LIMIT  $31.4 TRILLION', cx, 637, font('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
     # wet lawn + plaza with puddles
     grad(c, skia.Rect(0, 840, W, H), ['#5E7A5E', '#3E5A44']); grad(c, skia.Rect(0, 832, W, 880), ['#9A9EAC', '#7A7E8C'])
-    for (x, y, w) in ((300, 900, 120), (900, 960, 180), (1500, 920, 140), (1200, 1040, 110)): puddle(c, x, y, w)
+    for (x, y, w) in (() if MODE.calm else ((300, 900, 120), (900, 960, 180), (1500, 920, 140), (1200, 1040, 110))): puddle(c, x, y, w)
     # people with umbrellas
     for (who, x, y, sc, ucol) in [('reporter2', 520, 960, .5, '#C0392B'), ('analyst', 1340, 990, .55, '#2F5D8C'), ('saver', 1640, 940, .48, '#FCA311')]:
         shadow(c, x, y, 60, 70); act(CAST[who] if who != 'saver' else ROLES['SAVER'][0], x, y, sc, ('down', 'hold'), face=.3, mouth='flat').draw(c, 1.0); umbrella(r, x + 70 * sc, y - 660 * sc, sc * 2.3, ucol, 450 * sc, x + 120 * sc)
     rain(c, rnd, 700, -.12, '#E6EEFF', 120); splashes(c, rnd, 850, H)
-    c.drawRect(skia.Rect(0, 0, W, H), P('#1A2040', a=30))
+    if not MODE.calm: c.drawRect(skia.Rect(0, 0, W, H), P('#1A2040', a=30))
     label(c, '1  CAPITOL  -  RAINY DAY (debt-limit fight, June 2023)'); save(s, 1)
 
 # ------------------------------------------------------------------ 2 Federal Reserve, spring morning
@@ -182,8 +188,13 @@ def b4():
 # ------------------------------------------------------------------ 5 London, grey drizzle evening
 def b5():
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(5)
-    grad(c, skia.Rect(0, 0, W, 760), ['#5A6280', '#8A90A6', '#B4B0B8'])
-    for (x, y, sc) in ((300, 110, 1.6), (950, 70, 1.8), (1600, 120, 1.5)): cloud(r, x, y, sc, '#7A8098', '#565C74')
+    if MODE.calm:
+        grad(c, skia.Rect(0, 0, W, 760), ['#0B1230', '#1E2452', '#2E3470'])
+        for _ in range(70): c.drawCircle(rnd.uniform(0, W), rnd.uniform(0, 300), rnd.uniform(.8, 2), P('#FFFFFF', a=rnd.randint(80, 200)))
+        c.drawCircle(300, 120, 40, P('#FFEFC8')); r.glow(300, 120, 100, '#FFD98A', 60)
+    else:
+        grad(c, skia.Rect(0, 0, W, 760), ['#5A6280', '#8A90A6', '#B4B0B8'])
+        for (x, y, sc) in ((300, 110, 1.6), (950, 70, 1.8), (1600, 120, 1.5)): cloud(r, x, y, sc, '#7A8098', '#565C74')
     # clock tower silhouette (generic Gothic tower) + terraced townhouses
     r.fill(rect(1560, 200, 1680, 760), '#4A4E66', '#33374E', .8); r.fill(poly([(1550, 200), (1620, 80), (1690, 200)]), '#3A3E56', depth=0)
     c.drawCircle(1620, 270, 40, P('#FFE9A8')); r.glow(1620, 270, 70, '#FFD27A', 100); c.drawCircle(1620, 270, 40, P('#33374E', stroke=5)); c.drawLine(1620, 270, 1620, 244, P('#1A1A22', stroke=4)); c.drawLine(1620, 270, 1640, 280, P('#1A1A22', stroke=3))
@@ -207,7 +218,7 @@ def b5():
     r.fill(rr(110, 600, 210, 860, 8), '#D8262E', '#A01820', 1); r.fill(rect(126, 640, 194, 800), '#FFE2A0', '#E6B54A', 0)
     text(c, 'TELEPHONE', 160, 628, font('BarlowCondensed-Bold.ttf', 16), '#FFFFFF', 'center')
     shadow(c, 420, 920, 70, 70); act(CAST['worker'], 420, 920, .55, ('down', 'hold'), face=.4, mouth='o', brow=.5).draw(c, 1.0); umbrella(r, 420 + 70 * .55, 920 - 660 * .55, .55 * 2.3, '#14213D', 450 * .55, 420 + 120 * .55)
-    rain(c, rnd, 380, -.15, '#E6EEFF', 80, length=(10, 20)); c.drawRect(skia.Rect(0, 0, W, H), P('#2A3048', a=40))
+    if not MODE.calm: rain(c, rnd, 380, -.15, '#E6EEFF', 80, length=(10, 20)); c.drawRect(skia.Rect(0, 0, W, H), P('#2A3048', a=40))
     label(c, '5  LONDON  -  GREY DRIZZLE EVENING (Sept 2022)'); save(s, 5)
 
 # ------------------------------------------------------------------ 6 Tarmac, golden sunset
@@ -223,10 +234,15 @@ def jet(r, x, y, s):
     for wx in (-300, 200): c.drawLine(X(wx), Y(10), X(wx), Y(60), P('#2A2A33', stroke=8 * s)); c.drawCircle(X(wx), Y(68), 16 * s, P('#1A1A22'))
 def b6():
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(6)
-    grad(c, skia.Rect(0, 0, W, 760), ['#3A3478', '#B8507A', '#F37A2B', '#FFC060'], [0, .4, .75, 1])
-    r.glow(1500, 650, 420, '#FFB347', 160, 1.5, .7); c.drawCircle(1500, 650, 90, P('#FFF0C0'))
-    for (x, y, sc) in ((420, 260, 1.1), (1100, 200, .9)): cloud(r, x, y, sc, '#F7A06A', '#7A3E78')
-    for i in range(7): bird(c, 700 + i * 34, 330 + abs(i - 3) * 14, .9, .6 + (i % 3) * .2, '#3A1E3A')
+    if MODE.calm:
+        grad(c, skia.Rect(0, 0, W, 760), ['#0B1230', '#1E2452', '#34306A'])
+        for _ in range(90): c.drawCircle(rnd.uniform(0, W), rnd.uniform(0, 400), rnd.uniform(.8, 2.2), P('#FFFFFF', a=rnd.randint(80, 220)))
+        c.drawCircle(1500, 160, 44, P('#FFEFC8')); r.glow(1500, 160, 110, '#FFD98A', 70)
+    else:
+        grad(c, skia.Rect(0, 0, W, 760), ['#3A3478', '#B8507A', '#F37A2B', '#FFC060'], [0, .4, .75, 1])
+        r.glow(1500, 650, 420, '#FFB347', 160, 1.5, .7); c.drawCircle(1500, 650, 90, P('#FFF0C0'))
+        for (x, y, sc) in ((420, 260, 1.1), (1100, 200, .9)): cloud(r, x, y, sc, '#F7A06A', '#7A3E78')
+    for i in range(0 if MODE.calm else 7): bird(c, 700 + i * 34, 330 + abs(i - 3) * 14, .9, .6 + (i % 3) * .2, '#3A1E3A')
     grad(c, skia.Rect(0, 700, W, H), ['#5A4E6E', '#2A2440']);
     for x in range(0, W, 200): c.drawRect(skia.Rect(x, 760, x + 100, 768), P('#FFD34E', a=160))
     jet(r, 760, 700, .95)

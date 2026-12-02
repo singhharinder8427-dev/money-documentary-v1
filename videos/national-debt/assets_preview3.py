@@ -92,9 +92,9 @@ def b3():   # Fed vault, cool light
 def b4():   # Fed boardroom, overcast day + Warsh
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(4)
     grad(c, skia.Rect(0, 0, W, 760), ['#E9E1D0', '#C9BFA8'])
-    for x in (120, 700, 1280): window(r, x, 120, x + 480, 560, ('#A8B0C4', '#D9DCE6'), '#F3EEE2', 2, beam=False)
+    for x in (120, 700, 1280): window(r, x, 120, x + 480, 560, ('#7FC0F0', '#DCEEFA') if MODE.calm else ('#A8B0C4', '#D9DCE6'), '#F3EEE2', 2, beam=False)
     for x in (120, 700, 1280):
-        for (cx, cy, sc) in ((x + 140, 220, .45), (x + 360, 300, .4)): c.save(); c.clipRect(skia.Rect(x, 120, x + 480, 560)); cloud(r, cx, cy, sc, '#C4C8D4', '#9AA0B4'); c.restore()
+        for (cx, cy, sc) in (() if MODE.calm else ((x + 140, 220, .45), (x + 360, 300, .4))): c.save(); c.clipRect(skia.Rect(x, 120, x + 480, 560)); cloud(r, cx, cy, sc, '#C4C8D4', '#9AA0B4'); c.restore()
     seal(c, 960, 640, 70, '#C9A86A', '#2E3A56', 'FED')
     floor(c, 760, '#3E5A8C', '#24385E', '#2E4670')
     shadow(c, 960, 900, 90); act(REALP['warsh'], 960, 900, .72, ('down', 'cross'), face=0, mouth='flat', brow=-.2).draw(c, 1.0)
@@ -130,8 +130,8 @@ def b5():   # Beijing meeting room, night
 def b6():   # Social Security office, rainy afternoon
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(6)
     grad(c, skia.Rect(0, 0, W, 760), ['#C9D2E0', '#A8B4C8'])
-    window(r, 1240, 120, 1800, 560, ('#7A8498', '#A8B0C4'), '#E6E8EE', 2, beam=False)
-    c.save(); c.clipRect(skia.Rect(1240, 120, 1800, 560)); rain(c, rnd, 160, -.1, '#E6EEFF', 120); c.restore()
+    window(r, 1240, 120, 1800, 560, ('#7FC0F0', '#DCEEFA') if MODE.calm else ('#7A8498', '#A8B0C4'), '#E6E8EE', 2, beam=False)
+    if not MODE.calm: c.save(); c.clipRect(skia.Rect(1240, 120, 1800, 560)); rain(c, rnd, 160, -.1, '#E6EEFF', 120); c.restore()
     r.fill(rr(160, 140, 1120, 230, 10), '#2F5D8C', '#1E3E66', .8); text(c, 'SOCIAL SECURITY ADMINISTRATION', 640, 200, F('AlfaSlabOne-Regular.ttf', 32), '#FFFFFF', 'center')
     # trust fund jar on a shelf, draining
     jar = rr(240, 300, 520, 640, 30); r.fill(jar, '#DCEBFF', '#9FB8D8', 1)
@@ -175,7 +175,7 @@ def b8():   # economist's desk in Paris, snowy night
     tw = poly([(1560, 640), (1640, 640), (1612, 420), (1604, 260), (1596, 420)]); r.fill(tw, '#4A4E7A', depth=0)   # generic iron tower silhouette
     r.glow(1600, 300, 30, '#FFD27A', 160)
     for _ in range(0 if MODE.on else 220): c.drawCircle(rnd.uniform(980, 1820), rnd.uniform(110, 640), rnd.uniform(1.5, 4), P('#FFFFFF', a=rnd.randint(120, 230)))
-    r.fill(rect(980, 600, 1820, 640), '#F3F6FF', depth=0); c.restore()
+    (r.fill(rect(980, 600, 1820, 640), '#F3F6FF', depth=0) if not MODE.calm else None); c.restore()
     floor(c, 800, '#5A3A2E', '#3A241A', '#4A2E22')
     r.glow(420, 700, 360, '#FFC060', 120, 1.3, .6)
     table(r, 120, 1000, 740, 80, ('#7A4E30', '#5E3A22'))
@@ -190,9 +190,9 @@ def b8():   # economist's desk in Paris, snowy night
 def b9():   # Bessent's office, golden hour, two levers
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector')
     grad(c, skia.Rect(0, 0, W, 780), ['#3E4A7A', '#2A3462'])
-    window(r, 140, 120, 760, 620, ('#F7A06A', '#FFE0A0'), '#C9A86A', 2)
-    c.save(); c.clipRect(skia.Rect(140, 120, 760, 620)); c.drawCircle(560, 520, 70, P('#FFF0C0')); r.fill(poly([(140, 560), (300, 500), (420, 540), (600, 480), (760, 540), (760, 620), (140, 620)]), '#7A4A5E', depth=0); c.restore()
-    c.drawPath(poly([(140, 620), (760, 620), (1100, H), (300, H)]), P('#FFC060', a=40))
+    window(r, 140, 120, 760, 620, ('#7FC0F0', '#DCEEFA') if MODE.calm else ('#F7A06A', '#FFE0A0'), '#C9A86A', 2)
+    c.save(); c.clipRect(skia.Rect(140, 120, 760, 620)); (c.drawCircle(560, 520, 70, P('#FFF0C0')) if not MODE.calm else None); r.fill(poly([(140, 560), (300, 500), (420, 540), (600, 480), (760, 540), (760, 620), (140, 620)]), '#7A4A5E', depth=0); c.restore()
+    c.drawPath(poly([(140, 620), (760, 620), (1100, H), (300, H)]), P('#FFF2C8' if MODE.calm else '#FFC060', a=40))
     seal(c, 1240, 260, 90, '#C9A86A', '#1E2A6E', 'TREASURY')
     us_flag(c, 1600, 780, 560, 170)
     floor(c, 780, '#3E4E7E', '#24305A', '#2E3A68')

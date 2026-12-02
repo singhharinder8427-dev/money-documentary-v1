@@ -53,11 +53,12 @@ def build(tl):
         S.append(dict(name=marker.replace(':', ''), dur=d, draw=draw, hud=hud, **kw))
     def say(a, lid): a.say(tl, lid, mouths); return a
     def wide(set_name, back=(), front=(), overlay=None, t0=0.0, amb=(), drift=0, near=None):
-        return shots.wide(set_name, back, front, overlay=overlay, t0=t0, amb=amb, drift=drift, near=near)
+        d_ = shots.wide(set_name, back, front, overlay=overlay, t0=t0, amb=amb, drift=0, near=near); d_.kind = 'scene'; return d_   # no side drift: it doubled the picture at scene joins (camera moves stay)
     def treasury(t0, back=(), front=(), overlay=None, tower=.86, door=None, drift=0, near=None, label='$40T'):
         door = door if door is not None else (lambda T: T * .9)
         return wide('flat/treasury', back, front, overlay=overlay, t0=t0, amb=[('flatlife', dict(fn=FS.L_treasury, tower=tower, door=door, label=label))], drift=drift, near=near)
-    def blurred(set_name, focus, overlay=None, t0=0.0, zoom=1.5): return shots.closeup(set_name, _Nobody(), focus=focus, overlay=overlay, t0=t0, zoom=zoom)
+    def blurred(set_name, focus, overlay=None, t0=0.0, zoom=1.5):
+        d_ = shots.closeup(set_name, _Nobody(), focus=focus, overlay=overlay, t0=t0, zoom=zoom); d_.kind = 'scene'; return d_
     def both(*fs): return lambda c, t: [f(c, t) for f in fs if f]
     LT = lambda name, role, t0=.3: (lambda c, t: Wd.lower_third(c, name, role, (t - t0) / .5))
     PT = lambda place, sub=None, t0=.2: (lambda c, t: Wd.place_tag(c, place, (t - t0) / .4, sub))
@@ -86,7 +87,7 @@ def build(tl):
         for k, x in enumerate((180, 460, 760, 1060, 1360, 1660)):
             if t > .6 + k * .5: Wd.tag(c, '$117K', x, 640, (t - .6 - k * .5) / .3, rot=-4, size=34)
     add('n002', wide('flat/street_day', overlay=n002, t0=at('n002'), drift=1), zoom=(1.0, 1.05), beats=[.6, 1.6, 2.6, 3.6], sfx=[(.6 + k * .5, 'pop') for k in range(6)])
-    add('n003', treasury(at('n003'), door=lambda T: (T - at('n003')) * 1.6), zoom=(1.25, 1.35), focus=(900, 640), hud=TAG('ROLLOVER', 1240, 380, 2.4, hang=(1000, 560)),
+    add('n003', treasury(at('n003'), door=lambda T: (T - at('n003')) * 1.6), zoom=(1.2, 1.3), focus=(900, 600), hud=TAG('ROLLOVER', 1240, 380, 2.4, hang=(1000, 560)),
         beats=[.4, 2.4, 5.0], sfx=[(.4, 'whoosh'), (2.4, 'pop')])
     def n004(c, t):
         r = R_(c); r.fill(N.rr(1180, 140, 1780, 460, 16), '#14183A', depth=1.2)
@@ -103,8 +104,8 @@ def build(tl):
     add('n005', treasury(at('n005'), front=lenders, near=n005_near, drift=-1), zoom=(1.0, 1.05), beats=[.2, 1.4, 2.6, 3.8], sfx=[(.2 + k * 1.2, 'footstep') for k in range(3)] + [(1.4, 'paper')])
     def n006(c, t):
         r = R_(c); r.fill(N.rr(560, 120, 1360, 470, 12), '#0E1A2E', depth=0)
-        k = K(t, .3, 2.6); pts = [(600 + i * 36, 420 - (i ** 1.25) * 9 * k) for i in range(21)]
-        p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, N.P('#F37A2B', stroke=6))
+        k = K(t, .3, 2.6); pts = [(600 + i * 36, 440 - (i ** 1.25) * 6.5 * k) for i in range(21)]
+        c.save(); c.clipRect(skia.Rect(566, 126, 1354, 464)); p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, N.P('#F37A2B', stroke=6)); c.restore()
         T_(c, '30-YEAR RATE', 600, 170, F_('BarlowCondensed-Bold.ttf', 40), '#BFD7FF')
     add('n006', wide('flat/trading', overlay=n006, t0=at('n006')), zoom=(1.0, 1.08), focus=(960, 400), hud=both(DT('MAY 2026', 2.8), TAG('HIGHEST SINCE 2007', 1200, 520, 3.4)), beats=[.3, 2.8, 3.4], sfx=[(.3, 'tick'), (2.8, 'pop'), (3.4, 'pop')])
     reps = [act(w, x, 1040, .62, face=.5 if x < 1400 else -.5, arms=('down', 'point') if x < 1400 else ('point', 'down'), rim='#FFB86A', mouth='o',
@@ -134,7 +135,7 @@ def build(tl):
     add('n015', wide('flat/cash_room', overlay=n015, t0=at('n015'), drift=1), zoom=(1.0, 1.04), beats=[.3, 1.1, 1.9, 2.7], sfx=[(.3 + k * .8, 'pop') for k in range(4)])
     def n016(c, t):
         if t > 1.4: k = ease_out(K(t, 1.4, .4)); r = R_(c); r.fill(N.rr(lerp(-1300, 330, k), 600, lerp(-40, 1590, k), 650, 10), '#C0392B', '#8E2A20', 1); T_(c, 'DEBT LIMIT  $31.4 TRILLION', lerp(-670, 960, k), 637, F_('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
-    add('n016', wide('flat/capitol', overlay=n016, t0=at('n016'), drift=-1), zoom=(1.0, 1.06), beats=[.3, 1.4, 3.6], sfx=[(0, 'amb:rain', None), (1.4, 'stamp')], shake=shake_(1.4))
+    add('n016', wide('flat/capitol', overlay=n016, t0=at('n016'), drift=-1), zoom=(1.0, 1.06), beats=[.3, 1.4, 3.6], sfx=[(1.4, 'stamp')], shake=shake_(1.4))
     def n017(c, t):
         r = R_(c); r.fill(N.rr(820, 220, 1340, 600, 12), '#FBF8EE', '#E6E0CC', 1); T_(c, 'TREASURY CHECKING ACCOUNT', 1080, 290, F_('BarlowCondensed-Bold.ttf', 36), '#3A3A48', 'center')
         Wd.counter(c, 1080, 430, 300, 22.9, K(t, .3, 2.6), suffix=' BILLION', loss=True, size=64, panel=False, decimals=1)
@@ -255,7 +256,7 @@ def build(tl):
         N.stack(c, 640, 960, max(3, 10 - int(K(t, .3, 3.4) * 7)), 'BONDS', .9, 'china')
         for k in range(min(12, int(K(t, .3, 3.4) * 12))): Wd.gold_bar(c, 1200 + (k % 4) * 110, 940 - (k // 4) * 50, 1.6)
     add('n057', blurred('flat/fed_vault', (960, 540), overlay=lambda c, t: (dim(c, 70), n057(c, t)), t0=at('n057'), zoom=1.15), zoom=(1.0, 1.05), hud=TAG('GOLD', 1400, 560, 1.4), beats=[.3, 1.4, 2.6], sfx=[(.3 + k * .3, 'coin') for k in range(8)])
-    add('n058', wide('flat/tokyo', near=lambda c, t: N.stack(c, 960, 1000, 11, 'BONDS', .8, 'japan'), t0=at('n058'), drift=1), zoom=(1.0, 1.06), hud=both(PT('Tokyo'), TAG('JAPAN: $1.06 TRILLION', 960, 300, 2.4)), beats=[.2, 2.4, 4.4], sfx=[(0, 'amb:rain', None), (2.4, 'pop')])
+    add('n058', wide('flat/tokyo', near=lambda c, t: N.stack(c, 960, 1000, 11, 'BONDS', .8, 'japan'), t0=at('n058'), drift=1), zoom=(1.0, 1.06), hud=both(PT('Tokyo'), TAG('JAPAN: $1.06 TRILLION', 960, 300, 2.4)), beats=[.2, 2.4, 4.4], sfx=[(2.4, 'pop')])
     def n059(c, t):
         N.stack(c, 960, 960, 11 - min(5, int(K(t, 1.2, 3.2) * 5)), 'BONDS', .8, 'japan')
         for k in range(5):
@@ -268,7 +269,7 @@ def build(tl):
             for k in range(int(5 * v + .5)): A1.envelope(r, 300 + (k % 5) * 50, 600 - (k // 5) * 40 - (k % 2) * 20, 60, 'BONDS')
             c.restore()
         return f
-    add('n060', wide('flat/ss_office', overlay=jar(lambda t: .9), t0=at('n060')), zoom=(1.0, 1.06), hud=both(PT('Social Security'), TAG('LENDER #4: TRUST FUND', 380, 260, 2.6)), beats=[.2, 2.6, 4.6], sfx=[(0, 'amb:rain', None), (2.6, 'pop')])
+    add('n060', wide('flat/ss_office', overlay=jar(lambda t: .9), t0=at('n060')), zoom=(1.0, 1.06), hud=both(PT('Social Security'), TAG('LENDER #4: TRUST FUND', 380, 260, 2.6)), beats=[.2, 2.6, 4.6], sfx=[(2.6, 'pop')])
     add('n061', wide('flat/ss_office', overlay=jar(lambda t: .9 - .8 * K(t, .8, 5.0)), t0=at('n061')), zoom=(1.0, 1.12), focus=((960, 540), (380, 470)), hud=TAG('RUNS DRY: LATE 2032', 700, 300, 6.0), beats=[.8, 3.4, 6.0], sfx=[(.8, 'falling'), (6.0, 'pop')])
     talk('n062', 'retiree', 'flat/kitchen', (900, 600), .3, 'The Retiree', spec=SP('RETIREE'), expr=dict(mouth='o', brow=.6), pose=('down', 'hold'), react=(1.8, dict(mouth='flat', brow=.8, sweat=0), ('down', 'chin')))
     talk('n063', 'analyst', 'flat/ss_office', (1300, 500), -.2, spec=SP('ANALYST'), expr=dict(mouth='flat'), pose=('down', 'present'),
@@ -291,7 +292,7 @@ def build(tl):
     add('n070', blurred('flat/paris', (660, 700), overlay=lambda c, t: (dim(c, 60), N.name_card(c, 640, 640, 1.0, '', K(t, .4, .4)), N.name_card(c, 1280, 640, 1.0, '', K(t, 1.4, .4))), t0=at('n070'), zoom=1.3),
         zoom=(1.0, 1.05), beats=[.4, 1.4, 3.2], sfx=[(.4, 'pop'), (1.4, 'pop')])
     card('n071', 'blur', ['Money', 'market', 'funds.', 'American', 'households.'], 'flat/paris')
-    add('n072', wide('flat/auction', back=[act('banker', 960, 760, .5, face=0, arms=('hip', 'present'), spec=SP('OFFICIAL'), mouth='smirk')], t0=at('n072')), zoom=(1.15, 1.25), focus=(960, 560), sfx=[(.2, 'whoosh')])
+    add('n072', wide('flat/auction', back=[act('banker', 960, 760, .5, face=0, arms=('hip', 'present'), spec=SP('OFFICIAL'), mouth='smirk')], t0=at('n072')), zoom=(1.1, 1.2), focus=(960, 470), sfx=[(.2, 'whoosh')])
     saver_door = act('saver', 500, 960, .55, face=.5, arms=('down', 'hold'), spec=SP('SAVER'), mouth='smile'); saver_door.walk_to(.4, 2.6, 860)
     add('n073', treasury(at('n073'), front=[saver_door], near=lambda c, t: N.piggy(c, saver_door.x + 60 if t < .4 else lerp(560, 920, K(t, .4, 2.2)), 830, .7), overlay=lambda c, t: dim(c, int(40 * (1 - K(t, 0, .6))))),
         zoom=(1.0, 1.12), focus=(860, 620), hud=lambda c, t: Wd.text(c, 'that somebody is your savings', 470, 150, 54, GOLD, align='center', stroke=10) if t > .3 else None, beats=[.3, .4, 2.6], sfx=[(0, 'boom'), (.4, 'footstep'), (2.6, 'whoosh')])
@@ -320,7 +321,7 @@ def build(tl):
     def n081(c, t): N.crane_lift(c, 1420, 760, .6, K(t, 2.0, 3.0)) if t > 1.6 else None
     add('n081', wide('flat/bessent', back=[bes2], near=lambda c, t: (levers(lambda t: K(t, .4, .5), lambda t: 0)(c, t), n081(c, t)), t0=at('n081')), zoom=(1.0, 1.06),
         hud=TAG('BUYBACKS DOUBLED', 1000, 560, 1.0), beats=[.4, 1.0, 2.0], sfx=[(.4, 'stamp'), (1.0, 'pop'), (2.0, 'whoosh')])
-    talk('n082', 'grad', 'flat/trading', (700, 500), .4, spec=SP('TRADER'), expr=dict(mouth='o', brow=.6), pose=('down', 'point'), react=(2.2, dict(mouth='o', brow=.8, eyes='wide'), ('facepalm', 'down')))
+    talk('n082', 'grad', 'flat/trading', (700, 500), .4, spec=SP('TRADER'), expr=dict(mouth='o', brow=.6), pose=('down', 'point'), react=(2.2, dict(mouth='o', brow=.8, eyes='wide'), ('shrug', 'shrug')))
     talk('n083', 'reporter2', 'flat/trading', (1200, 500), -.3, 'The Desk Head', spec=dict(FS.A1.CAST['reporter2'], watch='gold', lanyard=None), expr=dict(mouth='smirk'), pose=('count', 'count'))
     talk('n084', 'grad', 'flat/trading', (700, 520), .3, spec=SP('TRADER'), expr=dict(mouth='flat', brow=.3), pose=('down', 'chin'), zoom=(1.1, 1.16))
     talk('n085', 'reporter2', 'flat/trading', (1200, 520), -.3, spec=dict(FS.A1.CAST['reporter2'], watch='gold', lanyard=None), expr=dict(mouth='smile'), pose=('shrug', 'shrug'), zoom=(1.1, 1.18))
@@ -341,7 +342,7 @@ def build(tl):
     talk('n091', 'banker', 'flat/fed_board', (500, 500), .3, spec=SP('OFFICIAL'), expr=dict(mouth='mid'), pose=('push', 'push'), overlay=lambda c, t: rope(c, t, -.6 * K(t, .2, .6), 110), beats=[.2], sfx=[(.2, 'whoosh')])
     talk('n092', 'reporter2', 'flat/fed_board', (1400, 500), -.3, 'The Economist', spec=SP('ECONOMIST'), expr=dict(mouth='flat', brow=.3), pose=('push', 'push'), overlay=lambda c, t: rope(c, t, .6 * K(t, .2, .6), 110), beats=[.2], sfx=[(.2, 'whoosh')])
     card('n093', 'monitor', ['stop', 'showing', 'up.'])
-    add('n094', wide('flat/london', t0=at('n094'), drift=-1), zoom=(1.0, 1.05), hud=both(PT('London'), DT('SEPT 23, 2022', .3)), beats=[.2, .3], sfx=[(0, 'amb:rain', None)])
+    add('n094', wide('flat/london', t0=at('n094'), drift=-1), zoom=(1.0, 1.05), hud=both(PT('London'), DT('SEPT 23, 2022', .3)), beats=[.2, .3], sfx=[(.2, 'whoosh')])
     def n095(c, t):
         N.lectern(c, 480, 860, 1.0); N.flag(c, 'uk', 640, 470, 170, t)
         if t > 2.6: Wd.tag(c, '£45 BILLION TAX CUTS', 1000, 300, (t - 2.6) / .4)
@@ -353,7 +354,7 @@ def build(tl):
          overlay=lambda c, t: Wd.stamp(c, 'SELL', 1500, 360, t - .8, size=80) if t > .8 else None, beats=[.8], shake=shake_(.8), sfx=[(.8, 'stamp')])
     def n098(c, t):
         r = R_(c); r.fill(N.rr(560, 160, 1360, 520, 12), '#0E1A2E', depth=1); k = K(t, .3, 2.2)
-        pts = [(600 + i * 36, 480 - (2 if i < 14 else (i - 13) ** 2.2) * 6 * k) for i in range(21)]; p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, N.P('#F37A2B', stroke=6))
+        pts = [(600 + i * 36, 490 - (2 if i < 14 else (i - 13) ** 2.2) * 3.6 * k) for i in range(21)]; c.save(); c.clipRect(skia.Rect(566, 166, 1354, 514)); p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, N.P('#F37A2B', stroke=6)); c.restore()
         T_(c, 'UK 30-YEAR RATE', 600, 210, F_('BarlowCondensed-Bold.ttf', 40), '#BFD7FF')
         if t > 3.4: Wd.tag(c, 'PENSION FUNDS HIT', 960, 640, (t - 3.4) / .4)
     add('n098', wide('flat/london', overlay=n098, t0=at('n098')), zoom=(1.0, 1.06), beats=[.3, 2.2, 3.4], sfx=[(.3, 'tick'), (2.2, 'low_tone'), (3.4, 'pop')])
@@ -398,7 +399,7 @@ def build(tl):
     add('n113', shots.desk(n113, 'flat/cash_room'), zoom=(1.0, 1.05), beats=[.4, 2.0, 3.4], sfx=[(.4, 'paper'), (2.0, 'paper')])
 
     # ===================================== CALLBACK ENDING =====================================
-    add('n114', treasury(at('n114'), door=lambda T: (T - at('n114')) * 1.6), zoom=(1.25, 1.35), focus=(900, 640), beats=[.4, 2.4], sfx=[(.4, 'whoosh')])
+    add('n114', treasury(at('n114'), door=lambda T: (T - at('n114')) * 1.6), zoom=(1.2, 1.3), focus=(900, 600), beats=[.4, 2.4], sfx=[(.4, 'whoosh')])
     def n115_near(c, t):
         r = R_(c)
         for k in range(min(8, int(K(t, .3, 2.6) * 8))): A1.envelope(r, 1060 + (k % 4) * 30, 880 - (k // 4) * 28 - (k % 4) * 6, 90, ['BILLS', 'NOTES', 'BONDS'][k % 3])
@@ -423,4 +424,61 @@ def build(tl):
                   zoom=(1.08, 1.08), sfx=[(.3, 'pop'), (1.7, 'pickup'), (1.8, 'ding')]))
     def endscreen(c, t): ES.draw_a(c, t)
     S.append(dict(name='endscreen', dur=tl.dur('endscreen', 'end'), draw=endscreen, zoom=(1, 1)))
-    return S
+    return merge_scenes(S)
+
+
+# ---------------- fewer, longer shots (owner, 2 Dec 2026): consecutive lines in the SAME place become one continuous scene.
+# Each part keeps its own camera move, done inside the draw; at every join the next part dissolves in over XF s (no hard cut).
+XF = 0.6
+def _camv(x, u):
+    from engine.kit import ease, lerp
+    z0, z1 = x.get('zoom', (1.0, 1.07)); f = x.get('focus', (960, 540)); e = ease(min(max(u, 0), 1)); z = lerp(z0, z1, e)
+    if isinstance(f[0], (tuple, list)): fx, fy = lerp(f[0][0], f[1][0], e), lerp(f[0][1], f[1][1], e)
+    else: fx, fy = f
+    return z, fx, fy
+def _apply(c, z, fx, fy):
+    hx, hy = W / (2 * z), H / (2 * z); fx, fy = min(max(fx, hx), W - hx), min(max(fy, hy), H - hy)
+    c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-fx, -fy)
+def _cam(c, x, u): _apply(c, *_camv(x, u))
+def merge_scenes(S):
+    def key(x):
+        d = x['draw']; a = getattr(d, 'amb_sound', None)
+        if getattr(d, 'kind', None) != 'scene' or not a or 'rot' in x or x['name'] in ('title', 'outro') or x['name'].startswith('chapter'): return None
+        return (a[0], getattr(d, 'grade', None))
+    out = []
+    for x in S:
+        if out and key(x) is not None and key(out[-1]['parts'][-1] if 'parts' in out[-1] else out[-1]) == key(x):
+            prev = out[-1]
+            if 'parts' not in prev: prev = out[-1] = {'parts': [prev]}
+            prev['parts'].append(x)
+        else: out.append(x)
+    res = []
+    for g in out:
+        if 'parts' not in g: res.append(g); continue
+        P = g['parts']; starts = []; t = 0.0
+        for x in P: starts.append(t); t += x['dur']
+        tot = t
+        def part(t, P=P, starts=starts):
+            k = max([0] + [i for i, s0 in enumerate(starts) if t >= s0 - 1e-6]); return k, t - starts[k]
+        def draw(c, t, P=P, starts=starts, part=part):
+            k, lt = part(t)
+            left = starts[k + 1] - t if k + 1 < len(P) else 1e9
+            if left >= XF:
+                c.save(); _cam(c, P[k], lt / P[k]['dur']); P[k]['draw'](c, lt); c.restore(); return
+            # join: ONE camera glides from this part's end framing to the next part's start framing; both parts use it, so the
+            # dissolve shows the same place at the same framing (no double image)
+            w = ease(1 - left / XF); a = _camv(P[k], lt / P[k]['dur']); b = _camv(P[k + 1], 0.0); cam = [lerp(a[i], b[i], w) for i in range(3)]
+            c.save(); _apply(c, *cam); P[k]['draw'](c, lt); c.restore()
+            c.saveLayerAlpha(None, int(255 * w)); _apply(c, *cam); P[k + 1]['draw'](c, 0.0); c.restore()
+        def hud(c, t, P=P, part=part):
+            k, lt = part(t); h = P[k].get('hud')
+            if h: h(c, lt)
+        def shake(t, P=P, part=part):
+            k, lt = part(t); sh = P[k].get('shake'); return sh(lt) if sh else (0, 0)
+        d0 = P[0]['draw']
+        for a in ('vignette', 'vignette_inner', 'grade', 'amb_sound'):
+            if hasattr(d0, a): setattr(draw, a, getattr(d0, a))
+        sfx = [(s0 + e[0],) + tuple(e[1:]) for x, s0 in zip(P, starts) for e in x.get('sfx', [])]
+        beats = [s0 + b for x, s0 in zip(P, starts) for b in x.get('beats', [])] + starts[1:]
+        res.append(dict(name=P[0]['name'], dur=tot, draw=draw, hud=hud, shake=shake, zoom=(1.0, 1.0), sfx=sfx, beats=beats, merged=[x['name'] for x in P]))
+    return res

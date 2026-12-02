@@ -31,7 +31,7 @@ def from_np(arr):
     return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
 def save_img(img, n): img.save(os.path.join(HERE, f'detail_{n}.png'), skia.kPNG); print('saved detail', n)
 class _Mode:   # set mode (engine sets for videos): no labels / characters / story props; default off = previews unchanged
-    on = False; surf = None; props = True
+    on = False; surf = None; props = True; calm = False   # calm: no rain / snow / blossoms / sunset (owner, 2 Dec 2026: night + day only)
 MODE = _Mode()
 def label(c, s, dark=False):
     if MODE.on: return
