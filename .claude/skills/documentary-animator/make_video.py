@@ -133,11 +133,22 @@ def cmd_final():
     from engine.captions import srt
     print(f, render.frame_sheet(f, str(OUT / 'frames.jpg')), srt(tl, str(OUT / 'captions.srt')))
 
-def _beat_check(sh):
-    """Owner rule (30 Nov 2026): a new visual element about every 3-3.5 s. Lists thin shots in out/qa_beats.txt."""
+def _beat_check(sh, frozen=False):
+    """Owner rule (30 Nov 2026): a new visual element about every 3-3.5 s. Engine upgrade 3: gaps inside a shot, places that come
+    back within 60 s, and (QA_FROZEN=1) a real picture-change measurement. Everything goes to out/qa_beats.txt."""
     from engine import beats as B
-    out = B.check(sh); (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
-    print(f'beat check: {len(out)} thin shot(s) -> out/qa_beats.txt' if out else 'beat check: ok')
+    out = B.check(sh) + B.set_repeats(sh)
+    if frozen: out += B.frozen(sh, _small_frame)
+    (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
+    print(f'beat check: {len(out)} finding(s) -> out/qa_beats.txt' if out else 'beat check: ok')
+
+def _small_frame(x, t):
+    """192x108 greyscale picture of a shot's world + HUD labels at time t (camera still, no captions) for the frozen-picture check."""
+    import skia
+    from engine import camera as CM
+    CM.NOW.update(z=1.0, fx=960.0, fy=540.0); s = skia.Surface(192, 108); c = s.getCanvas(); c.clear(skia.ColorBLACK); c.scale(.1, .1); x['draw'](c, t)
+    if x.get('hud'): x['hud'](c, t)
+    return s.makeImageSnapshot().toarray()[..., :3].mean(axis=2)
 
 def stage_repeats(sh, gap=60.0):
     """Owner rule (30 Nov 2026): the same text/graphic stage (framed, black, desk, cork, board, monitor, phone, blur) must not
@@ -161,7 +172,7 @@ def cmd_qa():
     HUD and captions, on compact sheets (out/qa_sheet_N.jpg, 6 shots per sheet, labelled). Review every shot, fix, re-run on changed shots:
     QA_ONLY=n012,n013 python make_video.py qa"""
     from PIL import Image, ImageDraw
-    tl, allsh = shot_list(); stage_repeats(allsh); _beat_check(allsh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(',')))
+    tl, allsh = shot_list(); stage_repeats(allsh); _beat_check(allsh, os.environ.get('QA_FROZEN') == '1'); only = set(filter(None, os.environ.get('QA_ONLY', '').split(',')))
     idx = {id(x): i for i, x in enumerate(allsh)}; sh = [x for x in allsh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
     for si in range(0, len(sh), per):

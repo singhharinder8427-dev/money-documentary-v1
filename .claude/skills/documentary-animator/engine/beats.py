@@ -74,18 +74,53 @@ def write(script, cues, lib_path, out):
     pathlib.Path(out).write_text('\n'.join(md), encoding='utf-8'); return out, len(rows), total
 
 def check(shots, every=3.5):
-    """QA: shots longer than `every` seconds must declare enough beats (shot['beats'] = times of new elements).
-    Without 'beats' the shot's sfx times are used as a fallback (an action usually has a sound)."""
+    """QA: shots longer than `every` seconds must declare enough beats (shot['beats'] = times of new elements), AND no stretch
+    inside a shot may go longer than `every` without one (engine upgrade 3: three beats crammed into the first second no
+    longer pass). Without 'beats' the shot's sfx times are used as a fallback (an action usually has a sound)."""
     out = []
     for x in shots:
         need = max(1, math.ceil(x['dur'] / every))
-        if 'beats' in x: have, src = 1 + len([b for b in x['beats'] if 0 < b < x['dur']]), ''
-        else: have, src = 1 + len({round(s[0], 1) for s in x.get('sfx', []) if 0 < s[0] < x['dur']}), ' (from sfx)'
-        if have < need: out.append(f"FEW BEATS {x['name']}: {x['dur']:.1f}s has {have} beat(s){src}, needs {need}")
+        if 'beats' in x: ts, src = [b for b in x['beats'] if 0 < b < x['dur']], ''
+        else: ts, src = sorted({round(s[0], 1) for s in x.get('sfx', []) if 0 < s[0] < x['dur']}), ' (from sfx)'
+        have = 1 + len(ts)
+        if have < need: out.append(f"FEW BEATS {x['name']}: {x['dur']:.1f}s has {have} beat(s){src}, needs {need}"); continue
+        pts = [0.0] + sorted(ts) + [x['dur']]; gaps = [(b - a, a) for a, b in zip(pts, pts[1:])]; g, at = max(gaps)
+        if g > every + .25: out.append(f"BEAT GAP {x['name']}: {g:.1f}s with nothing new from {at:.1f}s{src} (max {every:.1f}s)")
+    return out
+
+def frozen(shots, frame_fn, every=3.5, step=.5, min_change=.6):
+    """QA (engine upgrade 3): measure how much the picture REALLY changes. frame_fn(shot, t) -> small greyscale numpy frame of
+    the world + labels / tags (no camera, no captions). Flags any stretch longer than `every` s where no half-second step changes the picture
+    by at least `min_change` (mean 0-255 difference) - small background life alone does not count as a new element."""
+    import numpy as np
+    out = []
+    for x in shots:
+        if x['dur'] <= every: continue
+        ts = [i * step for i in range(int(x['dur'] / step) + 1)]; prev = None; quiet_from = 0.0; worst = (0, 0)
+        for t in ts:
+            f = frame_fn(x, t).astype(np.float32)
+            if prev is not None and np.abs(f - prev).mean() >= min_change: quiet_from = t
+            worst = max(worst, (t - quiet_from, quiet_from)); prev = f
+        if worst[0] > every: out.append(f"FROZEN {x['name']}: {worst[0]:.1f}s of almost the same picture from {worst[1]:.1f}s")
+    return out
+
+def set_repeats(shots, gap=60.0, away=20.0):
+    """QA (engine upgrade 3): a place (set) that comes BACK within `gap` s after the story left it for at least `away` s.
+    Staying in one place, or a quick cutaway and back (A-B-A editing), is fine; leaving and returning soon feels like repetition.
+    Planned callbacks (a metaphor object coming back changed) can be marked shot['callback'] = True."""
+    out, last, cur, t = [], {}, None, 0.0
+    for x in shots:
+        a = getattr(x['draw'], 'amb_sound', None); st = a[0] if a else None
+        if st and st != cur:
+            if st in last and away <= t - last[st][0] < gap and not x.get('callback'): out.append(f"PLACE AGAIN {st}: left after {last[st][1]} ({last[st][0]:.0f}s), back at {x['name']} ({t:.0f}s)")
+        if st: cur = st
+        if st: last[st] = (t + x['dur'], x['name'])
+        t += x['dur']
     return out
 
 if __name__ == '__main__':   # self-check
     m, d, n, t = keywords('Last week, the Justice Department moved $15 billion on June 1, 2023.')
     assert '$15 billion' in m and any('June 1, 2023' in x for x in d) and '2023' not in m and 'Justice' in n, (m, d, n)
     assert check([dict(name='a', dur=7.5, beats=[2.5])]) and not check([dict(name='b', dur=7.5, beats=[2.5, 5.0])])
+    assert check([dict(name='c', dur=7.5, beats=[.3, .6, 1.0])])   # crammed at the start: gap flagged
     print('beats self-check ok')

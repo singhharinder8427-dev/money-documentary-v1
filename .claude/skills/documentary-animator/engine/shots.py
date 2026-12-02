@@ -4,7 +4,7 @@ title card | chart | counter over a set | polaroid ending."""
 import skia
 from engine.core import W, H
 from engine.sets import get_set
-from engine import widgets as Wd, ambience, stages as ST
+from engine import widgets as Wd, ambience, stages as ST, depth as DP, foreground as FG
 
 VIGNETTE = 0.78   # owner: cinematic vignette on every scene shot (framed stage + cards have their own look)
 def _v(f, k=VIGNETTE, inner=.42):
@@ -29,23 +29,31 @@ def rack_at(rack, t):
         break
     return b
 
-def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None):
+def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None, depth=None, fore=None):
     """Set + actors (back = behind desks/tables, front = in front). overlay(c, t) draws graphics on top. t0 = shot start (absolute).
     amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor).
     drift = 0 (off) | 1 (planes slide right) | -1 (slide left): foreground drift, see DRIFT_SPEEDS.
     near(c, t) = story props on the NEAR plane (drift fastest); without drift it is drawn just before overlay.
     rack = rack focus (engine upgrade 1, opt-in): [(t, blur_px), ...] e.g. [(0, 0), (2.0, 9)] - the room (set + living
-    background) softens while the characters, the set's front props (podiums, desks, tables), near props and overlay stay sharp; [(0, 9), (1.5, 0)] pulls focus back."""
-    st = get_set(set_name)
+    background) softens while the characters, the set's front props (podiums, desks, tables), near props and overlay stay sharp; [(0, 9), (1.5, 0)] pulls focus back.
+    depth = engine upgrade 3 (opt-in): True or dict(far=, near=, fore=) - layers move with the CAMERA (engine/depth.py): the room
+    moves less than the characters, near props and foreground pieces more. Use with a moving camera ('cam' keys); replaces drift.
+    fore = foreground pieces close to the lens, soft focus (engine/foreground.py), e.g. [('plant', dict(side=-1))]."""
+    st = get_set(set_name); dp = DP.depths(depth); pieces = fore
     def draw(c, t):
-        if rack and not drift:
-            b = rack_at(rack, t); bp = skia.Paint()
+        if (rack or dp or pieces) and not drift:
+            kf = dp['far'] if dp else 0
+            b = rack_at(rack, t) if rack else 0; bp = skia.Paint()
             if b > .3: bp.setImageFilter(skia.ImageFilters.Blur(b, b, skia.TileMode.kClamp))
-            c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
+            with DP.layer(c, kf, DP.OVERSCAN if kf else 0):
+                c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
             for a in back_actors: a.draw(c, t, t0 + t)
             if st.fg is not None: c.drawImage(st.fg, 0, 0)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
             for a in front_actors: a.draw(c, t, t0 + t)
-            if near: near(c, t)
+            if near:
+                with DP.layer(c, dp['near'] if dp else 0): near(c, t)
+            if pieces:
+                with DP.layer(c, dp['fore'] if dp else DP.DEPTHS['fore']): FG.draw(c, t0 + t, pieces)
         elif not drift:
             st.draw(c, [lambda c: ambience.draw(c, t0 + t, set_name, amb)] + [lambda c, a=a: a.draw(c, t, t0 + t) for a in back_actors],
                     [lambda c, a=a: a.draw(c, t, t0 + t) for a in front_actors])

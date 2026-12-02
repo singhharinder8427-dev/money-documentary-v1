@@ -217,8 +217,30 @@ def loss_flicker(c, t, a=40):
     """A slow orange pulse over the whole frame for loss moments (orange = losses only)."""
     c.drawRect(skia.Rect(0, 0, W, H), fp(ORANGE, a * (.5 + .5 * math.sin(t * 4)), blend=skia.BlendMode.kPlus))
 
+# ---------------------------------------------------------------- light + air (engine upgrade 3, Dec 2026)
+def beam(c, t, x=1300, top=0, w0=160, w1=520, bottom=H, v='#F8EDD3', a=26, n=30, ang=0.0):
+    """A soft shaft of light (window, skylight, lamp) with dust drifting inside it. ang = sideways lean of the bottom."""
+    p = skia.Path(); p.moveTo(x - w0 / 2, top); p.lineTo(x + w0 / 2, top); p.lineTo(x + ang + w1 / 2, bottom); p.lineTo(x + ang - w1 / 2, bottom); p.close()
+    sh = skia.GradientShader.MakeLinear([(x, top), (x, bottom)], [col(v, a * (1 + .12 * math.sin(t * .7))), col(v, 0)])
+    pt = skia.Paint(AntiAlias=True); pt.setShader(sh); pt.setBlendMode(skia.BlendMode.kPlus); c.drawPath(p, pt)
+    c.save(); c.clipPath(p, doAntiAlias=True); dust(c, t, (x - w1 / 2 + ang, top, x + w1 / 2 + ang, bottom), n); c.restore()
+
+def flicker(c, t, rect, v='#FFE7B0', a=22, rate=1.0):
+    """A light (lamp, sign, screen) breathing softly - never a strobe."""
+    l, tp, r, b = rect; k = .5 + .3 * math.sin(t * 2.3 * rate) + .2 * math.sin(t * 7.1 * rate + 1.3)
+    _glow(c, (l + r) / 2, (tp + b) / 2, max(r - l, b - tp) * .7, v, a * k)
+
+def sweep(c, t, rect, period=7.0, v='#FFFFFF', a=40, slant=.35):
+    """A slow band of light gliding across glass (windows, screens, glass doors), once every `period` s."""
+    l, tp, r, b = rect; u = (t % period) / period
+    if u > .5: return
+    x = l - 200 + (r - l + 400) * (u / .5); wd = (r - l) * .12 + 40
+    c.save(); c.clipRect(skia.Rect(l, tp, r, b)); p = skia.Path(); sl = (b - tp) * slant
+    p.moveTo(x, tp); p.lineTo(x + wd, tp); p.lineTo(x + wd - sl, b); p.lineTo(x - sl, b); p.close()
+    pt = skia.Paint(AntiAlias=True); pt.setColor(col(v, a)); pt.setBlendMode(skia.BlendMode.kPlus); c.drawPath(p, pt); c.restore()
+
 FX = {f.__name__: f for f in (silhouettes, birds, clouds, stars, plane, rain, cars, window_lights, moths, flag, screen, ticker,
-                              clock, steam, blinds, phone_blink, papers, leds, fan, dust, flashes, gold_dust, loss_flicker)}
+                              clock, steam, blinds, phone_blink, papers, leds, fan, dust, flashes, gold_dust, loss_flicker, beam, flicker, sweep)}
 
 # set name -> layers drawn automatically whenever that set is used (filled per set, after the owner approves each one)
 AMBIENCE = {}
@@ -267,7 +289,8 @@ if __name__ == '__main__':          # self-check: every effect draws at a few ti
     demo = {'silhouettes': dict(y=900, clip=(200, 300, 1700, 950), glass=.6), 'screen': dict(rect=(100, 100, 500, 350)), 'ticker': dict(rect=(0, 0, W, 60), down=('NVDA',)),
             'clock': dict(x=300, y=300, r=60), 'steam': dict(x=500, y=600), 'blinds': dict(rect=(0, 0, 900, 600)), 'phone_blink': dict(x=10, y=10),
             'cars': dict(y=900), 'window_lights': dict(rects=[(10, 10, 60, 60)]), 'moths': dict(x=400, y=300), 'flag': dict(x=100, y=100),
-            'leds': dict(rect=(0, 0, 300, 600)), 'fan': dict(x=200, y=200, r=50), 'dust': dict(rect=(0, 0, 600, 600))}
+            'leds': dict(rect=(0, 0, 300, 600)), 'fan': dict(x=200, y=200, r=50), 'dust': dict(rect=(0, 0, 600, 600)),
+            'flicker': dict(rect=(100, 100, 300, 300)), 'sweep': dict(rect=(0, 0, 900, 600), period=2.0)}
     def frame(tt):
         cv.clear(skia.ColorBLACK)
         for nm, f in FX.items(): f(cv, tt, **demo.get(nm, {}))
