@@ -20,14 +20,33 @@ DRIFT_SPEEDS, DRIFT_CAP = (4.8, 10.4, 16.8), 6.0
 def _overscan(c, shift, anchor_y):
     k = 1 + 2 * (abs(shift) + 2) / W; c.translate(W / 2, anchor_y); c.scale(k, k); c.translate(-W / 2, -anchor_y)
 
-def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None):
+def rack_at(rack, t):
+    """Background blur (px) at shot time t from keys [(t, blur), ...], smooth between keys (engine upgrade 1)."""
+    ks = sorted(rack); b = ks[0][1]
+    for (ta, ba), (tb, bb) in zip(ks, ks[1:]):
+        if t >= tb: b = bb; continue
+        if t > ta: u = (t - ta) / max(tb - ta, 1e-3); b = ba + (bb - ba) * u * u * (3 - 2 * u)
+        break
+    return b
+
+def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None):
     """Set + actors (back = behind desks/tables, front = in front). overlay(c, t) draws graphics on top. t0 = shot start (absolute).
     amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor).
     drift = 0 (off) | 1 (planes slide right) | -1 (slide left): foreground drift, see DRIFT_SPEEDS.
-    near(c, t) = story props on the NEAR plane (drift fastest); without drift it is drawn just before overlay."""
+    near(c, t) = story props on the NEAR plane (drift fastest); without drift it is drawn just before overlay.
+    rack = rack focus (engine upgrade 1, opt-in): [(t, blur_px), ...] e.g. [(0, 0), (2.0, 9)] - the room (set + living
+    background) softens while the characters, the set's front props (podiums, desks, tables), near props and overlay stay sharp; [(0, 9), (1.5, 0)] pulls focus back."""
     st = get_set(set_name)
     def draw(c, t):
-        if not drift:
+        if rack and not drift:
+            b = rack_at(rack, t); bp = skia.Paint()
+            if b > .3: bp.setImageFilter(skia.ImageFilters.Blur(b, b, skia.TileMode.kClamp))
+            c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
+            for a in back_actors: a.draw(c, t, t0 + t)
+            if st.fg is not None: c.drawImage(st.fg, 0, 0)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
+            for a in front_actors: a.draw(c, t, t0 + t)
+            if near: near(c, t)
+        elif not drift:
             st.draw(c, [lambda c: ambience.draw(c, t0 + t, set_name, amb)] + [lambda c, a=a: a.draw(c, t, t0 + t) for a in back_actors],
                     [lambda c, a=a: a.draw(c, t, t0 + t) for a in front_actors])
             if near: near(c, t)

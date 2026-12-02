@@ -7,6 +7,7 @@ import skia
 from engine import widgets as Wd
 from engine.core import W, H, FPS, VIDEO_BITRATE
 from engine.kit import ease, lerp, C, vignette as _vignette
+from engine import camera as CM, transitions as TR
 
 def _enc_args():
     enc = os.environ.get('DOCANIM_ENCODER', 'libx264')
@@ -37,28 +38,64 @@ def _grade(surf, c, draw):
     if not g: return
     img = surf.makeImageSnapshot(); p = skia.Paint(); p.setColorFilter(GRADES[g]); c.drawImage(img, 0, 0, skia.SamplingOptions(), p)
 
-def render_shot(out, dur, draw, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), whip_in=False, whip_out=False, shake=None, hud=None):
+def _cam(t, u, dur, cs):
+    """Camera at shot time t (u = progress 0..1 used by the legacy eased zoom/pan). cs = the shot's camera settings."""
+    if cs.get('cam'):
+        z, foc = CM.keyed(cs['cam'], t, dur, cs.get('cam_drift', CM.DRIFT))
+    else:
+        e = ease(u); z = lerp(cs['zoom'][0], cs['zoom'][1], e); foc = _focus(cs['focus'], e)
+    r = lerp(cs['rot'][0], cs['rot'][1], ease(u)); hx, hy, hr = CM.handheld(t, cs.get('cam_float', 0), cs.get('seed', 0))
+    return z, foc, r + hr, hx, hy
+
+def _scene(surf, draw, t, u, dur, cs, hud, wx=0.0):
+    """One finished picture of a shot (world through the camera, mat, vignette, grade, HUD) - no captions."""
+    c = surf.getCanvas(); dx, dy = cs['shake'](t) if cs.get('shake') else (0, 0); z, foc, r, hx, hy = _cam(t, u, dur, cs)
+    c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + wx + dx + hx, H / 2 + dy + hy); k = z * _rot_cover(r); c.scale(k, k)
+    fx, fy = _clamp(foc, z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
+    if getattr(draw, 'framed', False): Wd.framed_mat(c)
+    if getattr(draw, 'vignette', 0):
+        _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
+    _grade(surf, c, draw)
+    if hud: hud(c, t)
+
+def camset(zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), shake=None, cam=None, cam_float=0, cam_drift=None, seed=0.0):
+    d = dict(zoom=zoom, focus=focus, rot=rot, shake=shake, cam=cam, cam_float=cam_float, seed=seed)
+    if cam_drift is not None: d['cam_drift'] = cam_drift
+    return d
+
+def _frame(surf, f, n, draw, dur, cs, hud, caps=None, trans=None, prev=None, wx=0.0, aux=None):
+    """Frame f of n: the shot itself, blended with the previous shot (prev = dict(draw, dur, cs, hud)) while a transition
+    runs (engine/transitions.py), then the captions on top. u for the legacy camera = f / (n - 1)."""
+    t = f / FPS; u = f / max(n - 1, 1); c = surf.getCanvas()
+    _scene(surf, draw, t, u, dur, cs, hud, wx)
+    nt = TR.frames(trans) if prev else 0
+    if f < nt:
+        b = surf.makeImageSnapshot(); aux = aux or skia.Surface(W, H); pd = prev['dur']; pn = max(1, round(pd * FPS))
+        _scene(aux, prev['draw'], pd + t, (pn - 1 + f) / max(pn - 1, 1), pd, prev['cs'], prev.get('hud'))
+        TR.blend(c, aux.makeImageSnapshot(), b, (f + 1) / (nt + 1), trans)
+    if caps: caps(c, t)
+    return aux
+
+def render_shot(out, dur, draw, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), whip_in=False, whip_out=False, shake=None, hud=None,
+                cam=None, cam_float=0, cam_drift=None, trans=None, prev=None, caps=None, seed=0.0):
     """Render one shot to `out` (mp4).
     draw(c, t): draws the frame at local time t (seconds) in 1920x1080 world space.
     zoom: camera push-in from zoom[0] to zoom[1] with ease-in-out (every shot moves 5-10%). focus: world point kept centred.
     rot: small camera rotation in degrees (top-down desk shots). whip_in/out: horizontal whip-blur transition.
     shake(t) -> (dx, dy) optional camera shake (e.g. from widgets.stamp).
-    hud(c, t): drawn on top in SCREEN space (name tags, place tags, labels) so the camera never crops them."""
+    hud(c, t): drawn on top in SCREEN space (name tags, place tags, labels) so the camera never crops them.
+    Engine upgrade 1 (all optional, off = identical to before): cam = keyed camera (engine/camera.py, replaces zoom/focus),
+    cam_float = handheld breathing, trans + prev = transition in from the previous shot (engine/transitions.py),
+    caps(c, t) = captions drawn once on top of everything."""
     n = max(1, round(dur * FPS)); surf = skia.Surface(W, H); c = surf.getCanvas(); tmp = out + '.tmp.mp4'
+    cs = camset(zoom, focus, rot, shake, cam, cam_float, cam_drift, seed); aux = None
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           *_enc_args(), '-r', str(FPS), tmp], stdin=subprocess.PIPE)
     for f in range(n):
-        t = f / FPS; e = ease(f / max(n - 1, 1)); wx = sig = 0
+        wx = sig = 0
         if whip_out and n - f <= 5: wx = -((6 - (n - f)) ** 2) * 34; sig = (6 - (n - f)) * 16
         if whip_in and f < 4: wx = (4 - f) ** 2 * 52; sig = (4 - f) * 18
-        dx, dy = shake(t) if shake else (0, 0)
-        c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + wx + dx, H / 2 + dy); z = lerp(zoom[0], zoom[1], e); r = lerp(rot[0], rot[1], e); c.scale(z * _rot_cover(r), z * _rot_cover(r))
-        fx, fy = _clamp(_focus(focus, e), z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
-        if getattr(draw, 'framed', False): Wd.framed_mat(c)
-        if getattr(draw, 'vignette', 0):
-            _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
-        _grade(surf, c, draw)
-        if hud: hud(c, t)
+        aux = _frame(surf, f, n, draw, dur, cs, hud, caps, trans, prev, wx, aux)
         if sig:
             img = surf.makeImageSnapshot(); c.clear(C((0, 0, 0))); bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(sig, 0.01, skia.TileMode.kClamp))
             c.drawImage(img, 0, 0, skia.SamplingOptions(), bp)
@@ -107,13 +144,10 @@ def render_parallel(jobs, workers=None):
 def _call(job): fn, args = job; return fn(*args)
 
 
-def frame_at(draw, t, dur, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), shake=None, hud=None):
-    """QA frame: EXACTLY what render_shot draws at local time t (same camera zoom / pan / rotation / shake / vignette / hud)."""
-    surf = skia.Surface(W, H); c = surf.getCanvas(); e = ease(min(max(t / max(dur, 1e-3), 0), 1)); dx, dy = shake(t) if shake else (0, 0)
-    c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + dx, H / 2 + dy); z = lerp(zoom[0], zoom[1], e); r = lerp(rot[0], rot[1], e); c.scale(z * _rot_cover(r), z * _rot_cover(r))
-    fx, fy = _clamp(_focus(focus, e), z); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
-    if getattr(draw, 'framed', False): Wd.framed_mat(c)
-    if getattr(draw, 'vignette', 0): _vignette(c, draw.vignette, getattr(draw, 'vignette_inner', .42))
-    _grade(surf, c, draw)
-    if hud: hud(c, t)
+def frame_at(draw, t, dur, zoom=(1.0, 1.07), focus=(960, 540), rot=(0.0, 0.0), shake=None, hud=None, cam=None, cam_float=0, cam_drift=None,
+             trans=None, prev=None, caps=None, seed=0.0):
+    """QA frame: EXACTLY what render_shot draws at local time t (same camera, transition blend, vignette, hud, captions)."""
+    surf = skia.Surface(W, H); n = max(1, round(dur * FPS)); f = min(int(round(t * FPS)), n - 1)
+    cs = camset(zoom, focus, rot, shake, cam, cam_float, cam_drift, seed)
+    _frame(surf, f, n, draw, dur, cs, hud, caps, trans, prev)
     return surf.makeImageSnapshot()

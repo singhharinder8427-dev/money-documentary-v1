@@ -27,7 +27,25 @@ def timeline():
 def shot_list():
     tl = timeline(); sh = shots_mod().build(tl); t = 0.0
     for i, x in enumerate(sh): x.setdefault('name', f'{i:03d}'); x['t0'] = t; t += x['dur']
+    if getattr(shots_mod(), 'TRANSITIONS', None) == 'auto':   # engine upgrade 1: smooth joins (engine/transitions.py), opt-in per video
+        from engine import transitions as TR; TR.auto(sh)
     return tl, sh
+
+def _caps(tl, x):
+    """Small burned-in captions only (absolute time = shot start + t). CAPTIONS=0 turns them off."""
+    if os.environ.get('CAPTIONS', '1') == '0': return None
+    from engine.captions import Captions
+    cap = Captions(tl); t0 = x['t0']; cy = getattr(x['draw'], 'cap_y', None)
+    return lambda c, t: cap.draw(c, t0 + t, cy)
+def _cam_kw(x, i=0):
+    """Camera settings of a shot for render.render_shot / frame_at (keyed camera + handheld are opt-in per shot)."""
+    return dict(zoom=x.get('zoom', (1.0, 1.07)), focus=x.get('focus', (960, 540)), rot=x.get('rot', (0, 0)), shake=x.get('shake'),
+                cam=x.get('cam'), cam_float=x.get('cam_float', 0), cam_drift=x.get('cam_drift'), seed=float(i % 7))
+def _prev(sh, i):
+    """The outgoing shot, for a transition into shot i (None = hard cut)."""
+    if i == 0 or not sh[i].get('trans'): return None
+    from engine import render as R_
+    a = sh[i - 1]; return dict(draw=a['draw'], dur=a['dur'], hud=a.get('hud'), cs=R_.camset(**_cam_kw(a, i - 1)))
 
 def cmd_voices():
     from engine import voices as Vc
@@ -62,8 +80,10 @@ def _with_captions(tl, x):
 def _render_one(i):
     tl, sh = shot_list(); x = sh[i]; f = str(OUT / f"shot_{x['name']}.mp4")
     if os.path.exists(f) and not os.environ.get('FORCE'): return f
-    return render.render_shot(f, x['dur'], x['draw'], x.get('zoom', (1.0, 1.07)), x.get('focus', (960, 540)), x.get('rot', (0, 0)),
-                              x.get('whip_in', False), x.get('whip_out', False), x.get('shake'), _with_captions(tl, x))
+    k = _cam_kw(x, i)
+    return render.render_shot(f, x['dur'], x['draw'], k['zoom'], k['focus'], k['rot'], x.get('whip_in', False), x.get('whip_out', False), k['shake'],
+                              x.get('hud'), cam=k['cam'], cam_float=k['cam_float'], cam_drift=k['cam_drift'], seed=k['seed'],
+                              trans=x.get('trans'), prev=_prev(sh, i), caps=_caps(tl, x))
 def cmd_render():
     tl, sh = shot_list(); print(f'{len(sh)} shots, {sum(x["dur"] for x in sh):.1f} s')
     from concurrent.futures import ProcessPoolExecutor
@@ -141,15 +161,16 @@ def cmd_qa():
     HUD and captions, on compact sheets (out/qa_sheet_N.jpg, 6 shots per sheet, labelled). Review every shot, fix, re-run on changed shots:
     QA_ONLY=n012,n013 python make_video.py qa"""
     from PIL import Image, ImageDraw
-    tl, sh = shot_list(); stage_repeats(sh); _beat_check(sh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(','))); sh = [x for x in sh if not only or x['name'] in only]
+    tl, allsh = shot_list(); stage_repeats(allsh); _beat_check(allsh); only = set(filter(None, os.environ.get('QA_ONLY', '').split(',')))
+    idx = {id(x): i for i, x in enumerate(allsh)}; sh = [x for x in allsh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
     for si in range(0, len(sh), per):
         grp = sh[si:si + per]; S = Image.new('RGB', (cw * 3 + 150, chh * len(grp)), (12, 18, 36)); d = ImageDraw.Draw(S)
         for r, x in enumerate(grp):
-            hud = _with_captions(tl, x); dur = x['dur']
-            d.text((8, r * chh + 8), f"{x['name']}\n{dur:.1f}s", fill=(252, 163, 17))
-            for k, tt in enumerate((min(.25, dur * .2), dur / 2, max(dur - .25, dur * .8))):
-                img = render.frame_at(x['draw'], tt, dur, x.get('zoom', (1.0, 1.07)), x.get('focus', (960, 540)), x.get('rot', (0, 0)), x.get('shake'), hud)
+            i = idx[id(x)]; dur = x['dur']; tr = x.get('trans'); kw = _cam_kw(x, i)
+            d.text((8, r * chh + 8), f"{x['name']}\n{dur:.1f}s" + (f"\nin: {tr if isinstance(tr, str) else tr[0]}" if tr else ''), fill=(252, 163, 17))
+            for k, tt in enumerate((min(.25, dur * .2), dur / 2, max(dur - .25, dur * .8))):   # first frame lands inside the transition when there is one
+                img = render.frame_at(x['draw'], tt, dur, hud=x.get('hud'), trans=tr, prev=_prev(allsh, i), caps=_caps(tl, x), **kw)
                 tmp = str(OUT / '_qa.png'); img.save(tmp, __import__('skia').kPNG); S.paste(Image.open(tmp).convert('RGB').resize((cw, chh)), (150 + k * cw, r * chh))
         p = OUT / f'qa_sheet_{si // per + 1}.jpg'; S.save(p, quality=86); print(p)
 
