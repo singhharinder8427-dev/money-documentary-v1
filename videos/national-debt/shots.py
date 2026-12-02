@@ -422,7 +422,8 @@ def build(tl):
     S.append(dict(name='outro', dur=tl.dur('outro', 'endscreen'), draw=treasury(at('outro'), overlay=lambda c, t: dim(c, 120)),
                   hud=lambda c, t: PI.subscribe_button(c, 1490, 570, 1.25, u=K(t, .3, .5), click=K(t, 1.6, .8)),
                   zoom=(1.08, 1.08), sfx=[(.3, 'pop'), (1.7, 'pickup'), (1.8, 'ding')]))
-    sys.path.insert(0, str(HERE.parents[1] / 'branding')); import end_screens as CH_ES   # CHANNEL end screen A (LOCKED by the owner 2 Dec 2026)
+    import importlib.util as _ilu; _sp = _ilu.spec_from_file_location('channel_end_screens', HERE.parents[1] / 'branding' / 'end_screens.py')
+    CH_ES = _ilu.module_from_spec(_sp); sys.path.insert(0, str(HERE.parents[1] / 'branding')); _sp.loader.exec_module(CH_ES)   # CHANNEL end screen A (LOCKED 2 Dec 2026)
     def endscreen(c, t): CH_ES.draw_a(c, t)
     S.append(dict(name='endscreen', dur=tl.dur('endscreen', 'end'), draw=endscreen, zoom=(1, 1)))
     return merge_scenes(S)
