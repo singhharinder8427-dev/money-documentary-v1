@@ -6,17 +6,21 @@ Run: python videos/national-debt/assets_preview2.py [n ...] -> previews/b2_<n>.p
 import sys, math, random, pathlib
 import skia
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-from assets_preview1 import (W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES, GUARD, REALP,
+from assets_preview1 import (MODE, W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES, GUARD, REALP,
                              us_flag, podium, water_tower)
 OUT = HERE / 'previews'
-def save(s, n): s.makeImageSnapshot().save(str(OUT / f'b2_{n}.png'), skia.kPNG); print('saved b2', n)
+def save(s, n):
+    if MODE.on: MODE.surf = s; return
+    s.makeImageSnapshot().save(str(OUT / f'b2_{n}.png'), skia.kPNG); print('saved b2', n)
 
 # ------------------------------------------------------------------ weather + nature helpers
 def rain(c, rnd, n=500, ang=-.18, col='#CFE0FF', a=110, y0=0, y1=H, length=(18, 34)):
+    if MODE.on and not MODE.props: return
     for _ in range(n):
         x, y = rnd.uniform(-100, W + 100), rnd.uniform(y0, y1); L = rnd.uniform(*length)
         c.drawLine(x, y, x + L * ang, y + L, P(col, stroke=rnd.uniform(1.2, 2.2), a=rnd.randint(a // 2, a)))
 def splashes(c, rnd, y0, y1, n=60, col='#DCEBFF'):
+    if MODE.on and not MODE.props: return
     for _ in range(n):
         x, y = rnd.uniform(0, W), rnd.uniform(y0, y1); w = rnd.uniform(6, 14)
         c.drawOval(skia.Rect(x - w, y - w * .25, x + w, y + w * .25), P(col, stroke=1.5, a=110))
@@ -44,12 +48,15 @@ def palm(r, x, y, s):
         lf.moveTo(bx, by); lf.quadTo(bx + 90 * s * math.cos(a), by - 60 * s, bx + 170 * s * math.cos(a), by + 40 * s * (1 - abs(math.sin(a))) + 30 * s)
         lf.quadTo(bx + 80 * s * math.cos(a), by - 10 * s, bx, by); r.fill(lf, '#4E9A5E', '#2E6B40', .4)
 def umbrella(r, x, y, s, col, handle=90, hx_=None):
+    if MODE.on: return
     c = r.c; p = skia.Path(); p.moveTo(x - 70 * s, y); p.quadTo(x, y - 70 * s, x + 70 * s, y)
     for k in range(4, -1, -1): p.quadTo(x - 70 * s + (k + .5) * 28 * s, y - 12 * s, x - 70 * s + k * 28 * s, y)
     p.close(); r.fill(p, col, col, .3); c.drawLine(x, y, x if hx_ is None else hx_, y + handle, P('#2A2A33', stroke=4 * s))
 def puddle(c, x, y, w, col='#9FB8F0', a=60):
     c.drawOval(skia.Rect(x - w, y - w * .12, x + w, y + w * .12), P(col, a=a)); c.drawOval(skia.Rect(x - w * .7, y - w * .06, x + w * .2, y + w * .03), P('#FFFFFF', a=a // 2))
-def tag(c, x, y, t): text(c, t, x, y, font('BarlowCondensed-Bold.ttf', 24), '#FFFFFF', 'center')
+def tag(c, x, y, t):
+    if MODE.on: return
+    text(c, t, x, y, font('BarlowCondensed-Bold.ttf', 24), '#FFFFFF', 'center')
 
 # ------------------------------------------------------------------ 1 Capitol, rainy day
 def b1():
@@ -69,7 +76,7 @@ def b1():
     r.fill(rect(cx - 30, 120, cx + 30, 160), '#F2F3F7', depth=.4); r.fill(poly([(cx - 8, 120), (cx + 8, 120), (cx + 4, 80), (cx - 4, 80)]), '#7A8098', depth=0)
     for k in range(6): r.fill(rect(500 - k * 20, base - 10 + k * 12, 1420 + k * 20, base + 2 + k * 12), '#E6E8EE', '#C4C8D4', 0)
     # red DEBT LIMIT bar across the building (metaphor beat)
-    r.fill(rr(330, 600, 1590, 650, 10), '#C0392B', '#8E2A20', 1); text(c, 'DEBT LIMIT  $31.4 TRILLION', cx, 637, font('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
+    if not MODE.on: r.fill(rr(330, 600, 1590, 650, 10), '#C0392B', '#8E2A20', 1); text(c, 'DEBT LIMIT  $31.4 TRILLION', cx, 637, font('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
     # wet lawn + plaza with puddles
     grad(c, skia.Rect(0, 840, W, H), ['#5E7A5E', '#3E5A44']); grad(c, skia.Rect(0, 832, W, 880), ['#9A9EAC', '#7A7E8C'])
     for (x, y, w) in ((300, 900, 120), (900, 960, 180), (1500, 920, 140), (1200, 1040, 110)): puddle(c, x, y, w)
@@ -124,8 +131,8 @@ def b3():
     r.fill(rect(tx0 - 30, 420, tx1 + 30, 470), '#1E3A5E', depth=.6); text(c, 'SILICON VALLEY BANK', (tx0 + tx1) / 2, 458, font('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
     r.fill(rect(960, 680, 1120, 820), '#BFE0F5', '#7FA8CC', .6); c.drawLine(1040, 680, 1040, 820, P('#1E3A5E', stroke=5))
     # gold CLOSED stamp on the door
-    c.save(); c.rotate(-10, 1040, 750); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#14213D', stroke=10)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#FCA311', stroke=5))
-    text(c, 'CLOSED', 1040, 766, font('AlfaSlabOne-Regular.ttf', 40), '#FCA311', 'center'); c.restore()
+    if not MODE.on: c.save(); c.rotate(-10, 1040, 750); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#14213D', stroke=10)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#FCA311', stroke=5))
+    if not MODE.on: text(c, 'CLOSED', 1040, 766, font('AlfaSlabOne-Regular.ttf', 40), '#FCA311', 'center'); c.restore()
     # low office buildings + palms
     for (x0, x1, col) in ((0, 700, '#E9D3B0'), (1380, W, '#D9CFC0')):
         r.fill(rect(x0, 520, x1, 820), col, '#B4A894', 1)
@@ -224,7 +231,7 @@ def b6():
     jet(r, 760, 700, .95)
     for k in range(8): c.drawCircle(80 + k * 240, 720, 5, P('#FF6B5A')); r.glow(80 + k * 240, 720, 16, '#FF6B5A', 140)
     # podium + flag + Trump, reporters with mics
-    us_flag(c, 1210, 960, 560, 190); act(CAST['trump'], 1400, 960, .78, ('present', 'down'), face=-.25, rim='#FFB86A', mouth='mid').draw(c, 1.0); podium(c, r, 1400, 965)
+    us_flag(c, 1210, 960, 560, 190); act(CAST['trump'], 1400, 960, .78, ('present', 'down'), face=-.25, rim='#FFB86A', mouth='mid').draw(c, 1.0); (podium(c, r, 1400, 965) if not MODE.on else None)
     for k, (who, x) in enumerate([('reporter2', 980), ('grad', 860), ('analyst', 1760), ('investor', 1640)]):
         sp_ = dict(CAST[who]); sp_['lanyard'] = '#C0392B'
         shadow(c, x, 1040, 70, 80); act(sp_, x, 1040, .66, ('down', 'point') if x < 1400 else ('point', 'down'), face=.5 if x < 1400 else -.5, rim='#FFB86A', mouth='o').draw(c, 1.0)

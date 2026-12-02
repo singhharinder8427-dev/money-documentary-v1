@@ -14,6 +14,10 @@
   End screen: 10 s, variant A (Treasury night), ONE video left + subscribe right (owner format) - `end_screens.py`.
   Next: code shots.py from beats.md (+ small props: top-down desk, price-tag scale, trading counter, London desk, Russia vault door,
   sepia rate dial; company logos after colour check) -> `VOICES_DIR=voices_estimate make_video.py qa` -> owner narration -> ask before render (cloud).
+  2 Dec: shots.py CODED (128 shots) on flat_sets.py (25 flat-vector engine sets + moving life) + nd_props.py. QA on estimated timing:
+  22 sheets reviewed, 18 findings fixed + re-checked (stage check clean, beat check: end screen only). kit.py: accessory + watch fixes;
+  audio.py: 'rain' room tone. NEXT: owner sends narration (voice_script.md, NARRATOR lines only) -> narration.mp3 in videos/national-debt
+  -> make_video.py voices -> check -> qa -> ask before cloud render. Logos (SVB, Alphabet, BNP Paribas) still PENDING colour check.
 
 ## Earlier (1 Dec 2026)
 - **The Race for the Ocean Floor** (English, 7:29, PC render, end screen) is DONE and CLOSED: rendered, youtube.md +

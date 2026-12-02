@@ -4,15 +4,20 @@ import sys, os, math, random, pathlib
 import skia
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / '.claude' / 'skills' / 'documentary-animator'))
-from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, office, cash_stack
+from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, office, cash_stack, MODE
 from engine.actor import Actor
 
-def save(s, n): s.makeImageSnapshot().save(str(HERE / f'flat_{n}.png'), skia.kPNG); print('saved flat', n)
+def save(s, n):
+    if MODE.on: MODE.surf = s; return
+    s.makeImageSnapshot().save(str(HERE / f'flat_{n}.png'), skia.kPNG); print('saved flat', n)
 def grad(c, r_, top, bot, vertical=True):
     pts = [(r_.left(), r_.top()), (r_.left(), r_.bottom())] if vertical else [(r_.left(), r_.top()), (r_.right(), r_.top())]
     c.drawRect(r_, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(pts, [hx(top), hx(bot)])))
 def vignette(c): c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1150, [hx('#000000', 0), hx('#000000', 0), hx('#050818', 150)], [0, .55, 1])))
+class _Nob:
+    def draw(self, *a, **k): pass
 def actor(who, x, y, s, arms=('down', 'down'), face=.3, **e):
+    if MODE.on: return _Nob()
     a = Actor(who, x, y, s, face=face, rim='#9FB8F0'); a.pose(0, arms); a.expression(0, **e); return a
 
 # ---------------------------------------------------------------------------------------------------------- 1 office

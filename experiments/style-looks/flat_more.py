@@ -8,15 +8,20 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(REPO / '.claude' / 'skills' / 'documentary-animator'))
 import detailed
 detailed.FONTS = str(REPO / 'fonts')
-from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label
+from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, MODE
 from engine.actor import Actor
 
-def save(s, n): s.makeImageSnapshot().save(str(HERE / f'flat_{n}.png'), skia.kPNG); print('saved flat', n)
+def save(s, n):
+    if MODE.on: MODE.surf = s; return
+    s.makeImageSnapshot().save(str(HERE / f'flat_{n}.png'), skia.kPNG); print('saved flat', n)
 def grad(c, r_, cols, pos=None, vertical=True):
     pts = [(r_.left(), r_.top()), (r_.left(), r_.bottom())] if vertical else [(r_.left(), r_.top()), (r_.right(), r_.top())]
     c.drawRect(r_, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear(pts, [hx(x) for x in cols], pos)))
 def vignette(c, a=150, col='#050818'): c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1150, [hx('#000000', 0), hx('#000000', 0), hx(col, a)], [0, .55, 1])))
+class _Nob:
+    def draw(self, *a, **k): pass
 def actor(who, x, y, s, arms=('down', 'down'), face=.3, rim='#9FB8F0', **e):
+    if MODE.on: return _Nob()
     a = Actor(who, x, y, s, face=face, rim=rim); a.pose(0, arms); a.expression(0, **e); return a
 def shadow(c, x, y, w, a=110): c.drawOval(skia.Rect(x - w, y - w * .12, x + w, y + w * .12), P('#000000', blur=w * .12 + 4, a=a))
 def cloud(r, x, y, s, top='#FFFFFF', bot='#C9CFE8'):

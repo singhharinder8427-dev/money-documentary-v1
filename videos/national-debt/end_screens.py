@@ -17,15 +17,15 @@ def slots(c, r, style='glow', t=2.0):
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), 18, 18), P('#FCA311' if style != 'tv' else '#2B2E3A', stroke=8))
         text(c, 'WATCH NEXT', (x0 + x1) / 2, y0 - 24, font('BarlowCondensed-Bold.ttf', 44), '#FFFFFF', 'center')
     x, y, rad = SUB; c.drawCircle(x, y, rad + 12, P('#FCA311', stroke=10)); text(c, 'SUBSCRIBE', x, y + rad + 70, font('AlfaSlabOne-Regular.ttf', 44), '#FCA311', 'center')
-def e1():   # A: Treasury at night continues, door still turning
-    t = 2.0; s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(1)
+def e1(): s = skia.Surface(W, H); draw_a(s.getCanvas(), 2.0); label(s.getCanvas(), 'END A  -  TREASURY NIGHT (door keeps turning)'); save(s, 1)
+def draw_a(c, t):   # A: Treasury at night continues, door still turning (LOCKED end screen, owner 1 Dec 2026)
+    r = R(c, 'vector'); rnd = random.Random(1)
     grad(c, skia.Rect(0, 0, W, H), ['#0B1230', '#2A2860', '#4A3A78'], [0, .6, 1])
     for _ in range(90): c.drawCircle(rnd.uniform(0, W), rnd.uniform(0, 280), rnd.uniform(.8, 2.2), P('#FFFFFF', a=rnd.randint(80, 220)))
     r.fill(rect(0, 760, W, H), '#262A44', depth=0); revolving_door(r, 1490, 1060, .55, t * .8); water_tower(r, 1830, 1060, .42, .9, '$40T')
     B.lamp_post(r, 120, 1060, .8, t, style='classic'); B.lamp_post(r, 1200, 1060, .8, t, style='classic')
     c.drawRect(skia.Rect(0, 0, W, H), P('#0B1230', a=90)); slots(c, r, 'glow', t)
     text(c, "WHO'S STILL LENDING?", 960, 150, font('AlfaSlabOne-Regular.ttf', 64), '#F3EEE2', 'center')
-    label(c, 'END A  -  TREASURY NIGHT (door keeps turning)'); save(s, 1)
 def e2():   # B: sunny street, saver and official point at the slots
     t = 2.0; s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector')
     grad(c, skia.Rect(0, 0, W, H), ['#5FB0F0', '#CFE8FA']); r.glow(1760, 110, 180, '#FFF2C8', 140); c.drawCircle(1760, 110, 46, P('#FFF8E0'))

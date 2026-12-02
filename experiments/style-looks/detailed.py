@@ -30,7 +30,11 @@ def from_np(arr):
     a = np.clip(arr, 0, 255).astype(np.uint8); rgba = np.dstack([a, np.full(a.shape[:2], 255, np.uint8)]).copy()
     return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
 def save_img(img, n): img.save(os.path.join(HERE, f'detail_{n}.png'), skia.kPNG); print('saved detail', n)
+class _Mode:   # set mode (engine sets for videos): no labels / characters / story props; default off = previews unchanged
+    on = False; surf = None; props = True
+MODE = _Mode()
 def label(c, s, dark=False):
+    if MODE.on: return
     f = font('BarlowCondensed-Bold.ttf', 40); w = f.measureText(s)
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(40, 34, 40 + w + 40, 96), 10, 10), P('#000000' if not dark else '#FFFFFF', a=150))
     text(c, s, 60, 80, f, '#FFFFFF' if not dark else '#14213D')

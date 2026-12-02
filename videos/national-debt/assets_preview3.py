@@ -7,11 +7,13 @@ Run: python videos/national-debt/assets_preview3.py [n ...] -> previews/b3_<n>.p
 import sys, math, random, pathlib
 import numpy as np, skia
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
-from assets_preview1 import (W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES, GUARD, REALP,
+from assets_preview1 import (MODE, W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES, GUARD, REALP,
                              us_flag, water_tower, envelope, receipt)
 from assets_preview2 import rain, cloud, bird, blossom_tree, umbrella
 OUT = HERE / 'previews'
-def save(s, n): s.makeImageSnapshot().save(str(OUT / f'b3_{n}.png'), skia.kPNG); print('saved b3', n)
+def save(s, n):
+    if MODE.on: MODE.surf = s; return
+    s.makeImageSnapshot().save(str(OUT / f'b3_{n}.png'), skia.kPNG); print('saved b3', n)
 F = lambda n, sz: font(n, sz)
 def window(r, x0, y0, x1, y1, sky=('#9ED2F8', '#FFF0DA'), frame='#E9E4D6', mull=2, beam=True):
     c = r.c; r.fill(rect(x0 - 16, y0 - 16, x1 + 16, y1 + 16), frame, '#BDB6A4', 1); grad(c, skia.Rect(x0, y0, x1, y1), list(sky))
@@ -27,6 +29,7 @@ def seal(c, x, y, rad, ring='#E6B54A', fill='#1E2A6E', txt=''):
     c.drawCircle(x, y, rad, P(fill)); c.drawCircle(x, y, rad, P(ring, stroke=rad * .09)); c.drawCircle(x, y, rad * .76, P(ring, stroke=rad * .03))
     if txt: text(c, txt, x, y + rad * .12, F('AlfaSlabOne-Regular.ttf', rad * min(.34, 1.25 / max(len(txt), 1))), ring, 'center')
 def tagline(c, n, s_): label(c, f'{n}  {s_}')
+def _fin(s): MODE.surf = s
 
 def b1():   # Treasury cash room: vault door open on a plain checkbook
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector')
@@ -40,9 +43,9 @@ def b1():   # Treasury cash room: vault door open on a plain checkbook
     # inside: just a checkbook + bank statement
     r.fill(rr(950, 470, 1210, 560, 8), '#2F5D8C', '#1E3E66', .8); text(c, 'TREASURY GENERAL ACCOUNT', 1080, 525, F('BarlowCondensed-Bold.ttf', 24), '#F3EEE2', 'center')
     r.fill(rr(980, 300, 1180, 450, 6), '#FBF8EE', '#E6E0CC', .6); text(c, 'BALANCE', 1080, 340, F('BarlowCondensed-Bold.ttf', 26), '#3A3A48', 'center')
-    text(c, '$22.9B', 1080, 410, F('AlfaSlabOne-Regular.ttf', 48), '#C0392B', 'center')
+    if not MODE.on: text(c, '$22.9B', 1080, 410, F('AlfaSlabOne-Regular.ttf', 48), '#C0392B', 'center')
     floor(c, 800, '#B89A70', '#8A6E48', '#9A7E58')
-    for (x, lbl, col) in ((300, 'TAXES  IN', '#3E9A5E'), (1700, 'PAYCHECKS  OUT', '#C0392B')):
+    for (x, lbl, col) in (() if MODE.on else ((300, 'TAXES  IN', '#3E9A5E'), (1700, 'PAYCHECKS  OUT', '#C0392B'))):
         r.fill(rr(x - 110, 860, x + 110, 910, 10), col, col, .6); text(c, lbl, x, 896, F('BarlowCondensed-Bold.ttf', 30), '#FFFFFF', 'center')
     shadow(c, 720, 1000, 80); act(sp('grad', lanyard='#2B4A7A', outfit='suit', tie='#2B4A7A'), 720, 1000, .62, ('present', 'down'), face=.4, mouth='smile').draw(c, 1.0)
     tagline(c, 1, 'TREASURY CASH ROOM  -  MORNING LIGHT (the "checking account", June 1, 2023)'); save(s, 1)
@@ -55,10 +58,11 @@ def b2():   # auction room, sunny
     text(c, 'TREASURY AUCTION', 960, 150, F('AlfaSlabOne-Regular.ttf', 40), '#FCA311', 'center')
     for k, (t_, v) in enumerate([('10-YEAR NOTE', '$42B'), ('30-YEAR BOND', '$25B'), ('13-WEEK BILL', '$80B')]):
         y = 220 + k * 72; c.drawRect(skia.Rect(600, y - 40, 1320, y + 14), P('#1E2448')); text(c, t_, 620, y, F('BarlowCondensed-Bold.ttf', 36), '#F3EEE2'); text(c, v, 1300, y, F('BarlowCondensed-Bold.ttf', 36), '#3EE07A', 'right')
-    text(c, 'AUCTIONS IN 2025:  444', 960, 448, F('BarlowCondensed-Bold.ttf', 30), '#BFD7FF', 'center')
+    if not MODE.on: text(c, 'AUCTIONS IN 2025:  444', 960, 448, F('BarlowCondensed-Bold.ttf', 30), '#BFD7FF', 'center')
     floor(c, 760, '#7A2E3B', '#4E1A26', '#5E2230')
     # auctioneer podium with gavel
     act(ROLES['OFFICIAL'][0], 960, 760, .5, ('down', 'count'), face=0, mouth='mid').draw(c, 1.0)
+    if MODE.on: return _fin(s)
     r.fill(poly([(860, 640), (1060, 640), (1040, 880), (880, 880)]), '#7A4E30', '#4A2E1C', 1.2); r.fill(rr(840, 620, 1080, 650, 6), '#8A5E3A', depth=.6)
     seal(c, 960, 760, 50, txt='USA')
     c.save(); c.rotate(-30, 1040, 610); r.fill(rr(1000, 596, 1080, 624, 8), '#5A3A24', depth=.4); r.fill(rect(1036, 624, 1046, 680), '#5A3A24', depth=.3); c.restore()
@@ -78,7 +82,7 @@ def b3():   # Fed vault, cool light
         x0 = 80 + k * 360; r.fill(rect(x0, 160, x0 + 320, 860), '#2E3A56', '#1E2840', 1)
         for sy in (300, 450, 600, 750):
             r.fill(rect(x0 + 10, sy, x0 + 310, sy + 12), '#8A90A8', depth=.3)
-            for j in range(6 if k != 2 else 2): envelope(r, x0 + 40 + j * 48, sy - 40, 60, ['BILLS', 'NOTES', 'BONDS'][(j + k) % 3])
+            for j in range(0 if MODE.on else (6 if k != 2 else 2)): envelope(r, x0 + 40 + j * 48, sy - 40, 60, ['BILLS', 'NOTES', 'BONDS'][(j + k) % 3])
         for bx in range(x0, x0 + 330, 40): c.drawLine(bx, 160, bx, 860, P('#9AA0B4', stroke=3, a=150))
     seal(c, 960, 110, 50, '#C9A86A', '#2E3A56', 'FED')
     floor(c, 860, '#5A6078', '#3A4058', '#4A5068')
@@ -94,6 +98,7 @@ def b4():   # Fed boardroom, overcast day + Warsh
     seal(c, 960, 640, 70, '#C9A86A', '#2E3A56', 'FED')
     floor(c, 760, '#3E5A8C', '#24385E', '#2E4670')
     shadow(c, 960, 900, 90); act(REALP['warsh'], 960, 900, .72, ('down', 'cross'), face=0, mouth='flat', brow=-.2).draw(c, 1.0)
+    if MODE.on: return _fin(s)
     table(r, 260, 1660, 860, 90, ('#8A5E3A', '#5E3A22'))
     for x in (420, 640, 1280, 1500): r.fill(rr(x - 60, 760, x + 60, 870, 18), '#2A2A33', depth=.6)
     for x in (560, 1360): r.fill(rr(x - 40, 880, x + 40, 900, 4), '#F3EEE2', depth=.2)
@@ -115,6 +120,7 @@ def b5():   # Beijing meeting room, night
     floor(c, 760, '#6E2A2E', '#3A1218', '#5A2024')
     shadow(c, 700, 880, 80); act(CAST['agent'] if False else ROLES['DIPLOMAT'][0], 700, 880, .7, ('down', 'chin'), face=.3, mouth='flat', brow=.4).draw(c, 1.0)
     shadow(c, 1220, 880, 80); act(ROLES['ADVISER'][0] if 'ADVISER' in ROLES else ROLES['ANALYST'][0], 1220, 880, .7, ('present', 'down'), face=-.3, mouth='mid').draw(c, 1.0)
+    if MODE.on: return _fin(s)
     table(r, 200, 1720, 840, 100, ('#5A2E1E', '#3A1A10'))
     for k in range(3): r.fill(poly([(900 + k * 50, 900), (950 + k * 50, 900), (960 + k * 50, 920), (890 + k * 50, 920)]), '#FCD34E', '#C9A227', .5)   # gold bars
     r.glow(950, 905, 120, '#FFD34E', 80)
@@ -129,8 +135,8 @@ def b6():   # Social Security office, rainy afternoon
     r.fill(rr(160, 140, 1120, 230, 10), '#2F5D8C', '#1E3E66', .8); text(c, 'SOCIAL SECURITY ADMINISTRATION', 640, 200, F('AlfaSlabOne-Regular.ttf', 32), '#FFFFFF', 'center')
     # trust fund jar on a shelf, draining
     jar = rr(240, 300, 520, 640, 30); r.fill(jar, '#DCEBFF', '#9FB8D8', 1)
-    c.save(); c.clipPath(jar, True); r.fill(rect(240, 520, 520, 640), '#E2C28A', '#B8964E', 0)
-    for k in range(5): envelope(r, 300 + k * 50, 600 - (k % 2) * 30, 60, 'BONDS')
+    c.save(); c.clipPath(jar, True); (r.fill(rect(240, 520, 520, 640), '#E2C28A', '#B8964E', 0) if not MODE.on else None)
+    for k in range(0 if MODE.on else 5): envelope(r, 300 + k * 50, 600 - (k % 2) * 30, 60, 'BONDS')
     c.restore(); r.fill(rr(220, 280, 540, 310, 8), '#8A5E3A', depth=.4); text(c, 'TRUST FUND', 380, 690, F('BarlowCondensed-Bold.ttf', 32), '#14213D', 'center')
     r.fill(rr(600, 330, 1100, 640, 12), '#FBF8EE', '#E6E0CC', .8); text(c, 'NOW SERVING', 850, 400, F('BarlowCondensed-Bold.ttf', 34), '#3A3A48', 'center'); text(c, 'A-117', 850, 520, F('AlfaSlabOne-Regular.ttf', 96), '#C0392B', 'center')
     floor(c, 760, '#9AA0B4', '#7A8098', '#8A90A4')
@@ -154,7 +160,7 @@ def b7():   # data center, night
                 for q in range(3): u = .2 + q * .25; px_ = x0 + (x1 - x0) * u; py_ = ya + (yb - ya) * u; c.drawCircle(px_, py_, 3 * (1 - t0 * .6), P(rnd.choice(['#4FA3FF', '#3EE07A', '#FCA311']), a=220))
     r.glow(960, 500, 300, '#4FA3FF', 50)
     floor(c, 640, '#2A3050', '#141A30', '#3A4268')
-    for k in range(4): r.fill(rr(560 + k * 70, 940, 620 + k * 70, 990, 10), '#C9A66A', depth=.4); text(c, '$', 590 + k * 70, 980, F('AlfaSlabOne-Regular.ttf', 26), '#5A3E14', 'center')
+    for k in range(0 if MODE.on else 4): r.fill(rr(560 + k * 70, 940, 620 + k * 70, 990, 10), '#C9A66A', depth=.4); text(c, '$', 590 + k * 70, 980, F('AlfaSlabOne-Regular.ttf', 26), '#5A3E14', 'center')
     shadow(c, 960, 1000, 80); act(sp('grad', headset=True, lanyard='#4FA3FF'), 960, 1000, .6, ('down', 'present'), face=0, rim='#7FC0FF', mouth='smile').draw(c, 1.0)
     tagline(c, 7, 'AI DATA CENTER  -  NIGHT'); save(s, 7)
 
@@ -168,7 +174,7 @@ def b8():   # economist's desk in Paris, snowy night
         for wy in range(int(640 - h_ + 14), 630, 26): c.drawRect(skia.Rect(x + 14, wy, x + 30, wy + 16), P('#FFC85C', a=150)); c.drawRect(skia.Rect(x + 52, wy, x + 68, wy + 16), P('#FFC85C', a=90))
     tw = poly([(1560, 640), (1640, 640), (1612, 420), (1604, 260), (1596, 420)]); r.fill(tw, '#4A4E7A', depth=0)   # generic iron tower silhouette
     r.glow(1600, 300, 30, '#FFD27A', 160)
-    for _ in range(220): c.drawCircle(rnd.uniform(980, 1820), rnd.uniform(110, 640), rnd.uniform(1.5, 4), P('#FFFFFF', a=rnd.randint(120, 230)))
+    for _ in range(0 if MODE.on else 220): c.drawCircle(rnd.uniform(980, 1820), rnd.uniform(110, 640), rnd.uniform(1.5, 4), P('#FFFFFF', a=rnd.randint(120, 230)))
     r.fill(rect(980, 600, 1820, 640), '#F3F6FF', depth=0); c.restore()
     floor(c, 800, '#5A3A2E', '#3A241A', '#4A2E22')
     r.glow(420, 700, 360, '#FFC060', 120, 1.3, .6)
@@ -190,7 +196,7 @@ def b9():   # Bessent's office, golden hour, two levers
     seal(c, 1240, 260, 90, '#C9A86A', '#1E2A6E', 'TREASURY')
     us_flag(c, 1600, 780, 560, 170)
     floor(c, 780, '#3E4E7E', '#24305A', '#2E3A68')
-    for k, (x, lbl, col) in enumerate(((1000, 'BUYBACKS', '#FCA311'), (1420, 'YEN', '#C0392B'))):   # two big levers
+    for k, (x, lbl, col) in enumerate(() if MODE.on else ((1000, 'BUYBACKS', '#FCA311'), (1420, 'YEN', '#C0392B'))):   # two big levers
         r.fill(rr(x - 60, 880, x + 60, 960, 12), '#3A3E50', '#22252F', 1); c.save(); c.rotate(-24 if k == 0 else 18, x, 900)
         c.drawLine(x, 900, x, 640, P('#9AA0B4', stroke=18)); r.fill(skia.Path().addCircle(x, 630, 32), col, col, .6); c.restore()
         text(c, lbl, x, 1000, F('AlfaSlabOne-Regular.ttf', 30), col, 'center')
@@ -245,7 +251,7 @@ def b12():   # 1946 parade, sepia
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); rnd = random.Random(12)
     grad(c, skia.Rect(0, 0, W, 700), ['#BFD8F0', '#F0E8D8'])
     for (x, y, sc) in ((300, 120, .9), (1300, 90, .8)): cloud(r, x, y, sc)
-    water_tower(r, 1700, 640, .55, .95, '106%')
+    if not MODE.on: water_tower(r, 1700, 640, .55, .95, '106%')
     for i in range(7):
         x0 = -20 + i * 260; h_ = 260 + (i % 3) * 60; col = ['#B85C3A', '#C9B48C', '#8A4A3A', '#D9CFC0', '#A8643A', '#C4B49C', '#9A5A3A'][i]
         r.fill(rect(x0, 700 - h_, x0 + 250, 820), col, col, 1)
@@ -258,6 +264,7 @@ def b12():   # 1946 parade, sepia
     for _ in range(160): c.save(); x, y = rnd.uniform(0, W), rnd.uniform(0, H); c.rotate(rnd.uniform(0, 90), x, y); c.drawRect(skia.Rect(x, y, x + 10, y + 6), P(rnd.choice(['#FFFFFF', '#B22234', '#3C3B6E', '#E6B54A']))); c.restore()
     for (who, x, y, sc, arms) in [('worker', 400, 980, .6, ('cheer', 'down')), ('saver', 700, 1000, .58, ('wave', 'down')), ('retiree', 1250, 990, .6, ('cheer', 'cheer')), ('banker', 1550, 1000, .6, ('down', 'wave'))]:
         shadow(c, x, y, 70, 70); act(CAST[who] if who != 'saver' else ROLES['SAVER'][0], x, y, sc, arms, face=.2, mouth='open', hat=(who == 'worker')).draw(c, 1.0)
+    if MODE.on: return _fin(s)
     out = skia.Surface(W, H); oc = out.getCanvas(); oc.drawImage(sepia_grade(s), 0, 0)
     label(oc, '12  1946 VICTORY PARADE  -  SEPIA FLASHBACK (debt 106% of GDP tower)'); save(out, 12)
 
@@ -280,7 +287,7 @@ def b13():   # supermarket checkout, bright day
     r.fill(rect(300, 760, 1700, 900), '#3A3E50', '#22252F', 1.2); r.fill(rect(320, 740, 1300, 770), '#1A1A22', depth=0)
     for k in range(6): r.fill(rr(380 + k * 140, 680, 470 + k * 140, 742, 8), ['#F4C430', '#C0392B', '#F3EEE2', '#3E9A5E', '#FCA311', '#2F5D8C'][k], depth=.4)
     r.fill(rr(1380, 620, 1600, 760, 10), '#2B2E3A', '#16181F', 1); c.drawRect(skia.Rect(1400, 640, 1580, 700), P('#0E1A2E')); text(c, '$187.43', 1490, 684, F('BarlowCondensed-Bold.ttf', 40), '#3EE07A', 'center')
-    receipt(r, 1640, 640, 420, .8)
+    if not MODE.on: receipt(r, 1640, 640, 420, .8)
     shadow(c, 1000, 1060, 90); act(ROLES['SAVER'][0], 1000, 1060, .66, ('down', 'facepalm'), face=.3, rim='#FFFFFF', mouth='o', brow=.6).draw(c, 1.0)
     tagline(c, 13, 'SUPERMARKET CHECKOUT  -  BRIGHT DAY (the grocery-receipt payoff)'); save(s, 13)
 

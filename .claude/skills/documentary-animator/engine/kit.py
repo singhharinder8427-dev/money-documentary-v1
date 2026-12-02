@@ -286,15 +286,14 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             rect(c, -15, -46, 15, 40, '#1B1D26', lw * .7, r=7); c.drawRect(skia.Rect(-10, -38, 10, 30), fp('#2B4A7A')); c.restore()
         if show:
             dx_, dy_ = hx_ - ex, hy_ - ey; dl = math.hypot(dx_, dy_) or 1; ux, uy = dx_ / dl, dy_ / dl
-            wx_, wy_ = hx_ - ux * 17, hy_ - uy * 17                       # wrist, just behind the hand
+            wx_, wy_ = hx_ - ux * 26, hy_ - uy * 26                       # wrist, just behind the hand
             if spec.get('cufflinks') and spec.get('outfit', 'suit') in ('suit', 'open'):
-                c.drawLine(wx_ - uy * 11, wy_ + ux * 11, wx_ + uy * 11, wy_ - ux * 11, ink(lw * 1.6, spec.get('shirt', '#FFFFFF')))
-                circ(c, wx_ + ux * 2, wy_ + uy * 2, 3.4, GOLD, lw * .3, v='#B07A0A')
+                circ(c, wx_ + ux * 4, wy_ + uy * 4, 3.0, GOLD, lw * .25, v='#B07A0A')
             if spec.get('watch') and side == spec.get('watch_side', 1):   # wrist watch: strap across the wrist + round face
                 band = '#C99A2E' if spec['watch'] == 'gold' else ('#9AA0B0' if spec['watch'] == 'steel' else '#3A2A20')
-                c.drawLine(wx_ - uy * 12, wy_ + ux * 12, wx_ + uy * 12, wy_ - ux * 12, ink(9, band))
-                circ(c, wx_, wy_, 8.5, '#F4EFE2', lw * .45, v='#5A4A2A' if spec['watch'] != 'steel' else '#4A4E5E')
-                c.drawLine(wx_, wy_, wx_ - uy * 5, wy_ + ux * 5, ink(1.6, '#1A1A1A'))
+                c.drawLine(wx_ - uy * 9, wy_ + ux * 9, wx_ + uy * 9, wy_ - ux * 9, ink(6, band))
+                circ(c, wx_, wy_, 6.0, '#F4EFE2', lw * .45, v='#5A4A2A' if spec['watch'] != 'steel' else '#4A4E5E')
+                c.drawLine(wx_, wy_, wx_ - uy * 3.5, wy_ + ux * 3.5, ink(1.2, '#1A1A1A'))
             circ(c, hx_, hy_, 13, spec['skin'], lw * .8)
             if spec.get('ring') and side != spec.get('watch_side', 1):   # gold ring on the hand
                 circ(c, hx_ + ux * 6 - uy * 4, hy_ + uy * 6 + ux * 4, 3.6, GOLD, lw * .3, v='#B07A0A')

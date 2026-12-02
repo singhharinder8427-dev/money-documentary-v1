@@ -92,7 +92,7 @@ n022 444 (tally board), n044 $1.8B (phone alert), n052 China $1.3T -> $564B (tic
 - n067 (4.2) treasury_night door | 4 silhouettes gone, the slot empty ("Fewer lenders").
 - n068 (1.5) TEXT stage framed | "So who did?" (cliffhanger).
 
-## MIDPOINT TWIST - The Last Lender (chapter card)
+## MIDPOINT TWIST - The Last Lender (no chapter card: the engine adds cards for CH1-CH4 only; the reveal carries the beat)
 - n069 (6.5) paris_snow | snow over the roofs -> desk lamp, highlighter runs over Fed tables ("went through the Fed's own data").
 - n070 (5.8) paris_snow desk | two blank name cards ("two groups").
 - n071 (2.7) TEXT stage blur (paris_snow) | cards flip: MONEY MARKET FUNDS... AMERICAN HOUSEHOLDS.

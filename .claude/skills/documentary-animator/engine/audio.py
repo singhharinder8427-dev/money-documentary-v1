@@ -211,6 +211,7 @@ def room_tone(kind, dur):   # ambience beds: 'hum' data center, 'murmur' restaur
     if kind == 'hum': x = (np.sin(2 * np.pi * 60 * tt) * .25 + np.sin(2 * np.pi * 120 * tt) * .12 + lp(noise(n), 400) * .3) * .5
     elif kind == 'murmur': x = bp(noise(n), 250, 1400) * (.6 + .4 * np.sin(2 * np.pi * .7 * tt) ** 2) * .5
     elif kind == 'rumble': x = (lp(noise(n), 160) * .8 + np.sin(2 * np.pi * 45 * tt) * .2) * (1 + .3 * np.sin(2 * np.pi * 2 * tt)) * .5
+    elif kind == 'rain': x = (bp(noise(n), 900, 6000) * .32 + hp(noise(n), 4000) * .08) * (.85 + .15 * np.sin(2 * np.pi * .3 * tt))   # rain bed (flat-vector test, 1 Dec 2026)
     else: x = hp(noise(n), 3000) * .12 * (.7 + .3 * np.sin(2 * np.pi * 11 * tt))
     fade = np.minimum(1, np.minimum(tt / .3, (dur - tt) / .3)); return x * fade
 

@@ -8,20 +8,26 @@ HERE = pathlib.Path(__file__).resolve().parent; REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / 'experiments' / 'style-looks')); sys.path.insert(0, str(REPO / '.claude' / 'skills' / 'documentary-animator'))
 import detailed
 detailed.FONTS = str(REPO / 'fonts')
-from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label
+from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, MODE
 from engine.actor import Actor
 from engine.cast import CAST
 OUT = HERE / 'previews'; OUT.mkdir(exist_ok=True)
 
-def save(s, n): s.makeImageSnapshot().save(str(OUT / f'b1_{n}.png'), skia.kPNG); print('saved b1', n)
+def save(s, n):
+    if MODE.on: MODE.surf = s; return
+    s.makeImageSnapshot().save(str(OUT / f'b1_{n}.png'), skia.kPNG); print('saved b1', n)
 def grad(c, r_, cols, pos=None):
     c.drawRect(r_, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(r_.left(), r_.top()), (r_.left(), r_.bottom())], [hx(x) for x in cols], pos)))
 def vignette(c, a=150): c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1150, [hx('#000000', 0), hx('#000000', 0), hx('#050818', a)], [0, .55, 1])))
 def shadow(c, x, y, w, a=110): c.drawOval(skia.Rect(x - w, y - w * .12, x + w, y + w * .12), P('#000000', blur=w * .12 + 4, a=a))
 def sp(base, **kw): d = dict(CAST[base]); d.update(kw); return d
+class _Nob:
+    def draw(self, *a, **k): pass
 def act(spec, x, y, s, arms=('down', 'down'), face=.2, hat=False, **e):
+    if MODE.on: return _Nob()
     a = Actor('x', x, y, s, face=face, rim='#9FB8F0', hat=hat, spec=spec); a.pose(0, arms); a.expression(0, **e); return a
 def tag(c, x, y, t1, t2=''):
+    if MODE.on: return
     text(c, t1, x, y, font('BarlowCondensed-Bold.ttf', 26), '#FFFFFF', 'center')
     if t2: text(c, t2, x, y + 26, font('BarlowCondensed-SemiBold.ttf', 19), '#C9D2F0', 'center')
 
@@ -137,9 +143,12 @@ def revolving_door(r, x, base, s=1.0, angle=0.35, lit=True):
     else: grad(c, skia.Rect(X(-140), Y(300), X(140), Y(0)), ['#2A2E50', '#1A1E3A'])
     for k in range(4):   # 4 glass wings seen from the front: x = sin(angle + k*90deg)
         a = angle + k * math.pi / 2; wx = 135 * math.sin(a); depth_ = math.cos(a)
-        col = '#9FC8F0' if depth_ > 0 else '#6E8EB8'
-        r.fill(poly([(X(0), Y(292)), (X(wx), Y(292)), (X(wx), Y(4)), (X(0), Y(4))]), col, col, 0) if abs(wx) > 3 else None
-        c.drawLine(X(wx), Y(292), X(wx), Y(4), P('#C9A227', stroke=6 * s))
+        col = ('#BFE0FA' if k % 2 == 0 else '#5E86B8') if depth_ > 0 else ('#7FA4CC' if k % 2 == 0 else '#3E5E8C')
+        if abs(wx) > 3:
+            r.fill(poly([(X(0), Y(292)), (X(wx), Y(292)), (X(wx), Y(4)), (X(0), Y(4))]), col, col, 0)
+            c.drawLine(X(wx * .15), Y(150), X(wx * .85), Y(150), P('#C9A227', stroke=7 * s))   # push bar
+            c.drawPath(poly([(X(wx * .2), Y(292)), (X(wx * .45), Y(292)), (X(wx * .3), Y(4)), (X(wx * .05), Y(4))]), P('#FFFFFF', a=int(70 * max(depth_, 0))))
+        c.drawLine(X(wx), Y(292), X(wx), Y(4), P('#C9A227', stroke=8 * s))
     c.drawPath(poly([(X(-140), Y(300)), (X(-60), Y(300)), (X(-130), Y(0)), (X(-140), Y(0))]), P('#FFFFFF', a=50))
     c.restore()
     c.drawLine(X(0), Y(300), X(0), Y(0), P('#C9A227', stroke=10 * s))
@@ -202,7 +211,7 @@ def b4():
     for k in range(7): c.drawRect(skia.Rect(904, top - 118 + k * 8, 984, top - 110 + k * 8), P('#B22234' if k % 2 == 0 else '#FFFFFF'))
     c.drawRect(skia.Rect(904, top - 118, 936, top - 86), P('#3C3B6E'))
     # the revolving door at the entrance (metaphor 2)
-    revolving_door(r, 900, base - 60, 1.0, .5)
+    if not MODE.on: revolving_door(r, 900, base - 60, 1.0, .5)
     # lamps
     for lx in (380, 1420):
         c.drawLine(lx, 900, lx, 640, P('#2B2E44', stroke=10)); r.glow(lx, 630, 110, '#FFD27A', 120); r.fill(rr(lx - 22, 612, lx + 22, 648, 8), '#FCA311', depth=0)
@@ -211,13 +220,13 @@ def b4():
     for x in range(-200, W + 200, 140): c.drawLine(x, H, 960 + (x - 960) * .45, 820, P('#3A3F60', stroke=2))
     r.glow(900, 860, 300, '#FFC060', 60, 1.6, .3)
     # debt water tower (metaphor 1) behind the right wing
-    water_tower(r, 1745, 905, .74, .86, '$40T')
+    if not MODE.on: water_tower(r, 1745, 905, .74, .86, '$40T')
     # IOU envelopes stacked by the door + lenders
-    for k in range(4): envelope(r, 1100 + k * 14, 860 - k * 18, 90, ['BILLS', 'NOTES', 'BONDS', 'BILLS'][k])
+    for k in range(0 if MODE.on else 4): envelope(r, 1100 + k * 14, 860 - k * 18, 90, ['BILLS', 'NOTES', 'BONDS', 'BILLS'][k])
     for (who, x, y, sc, f) in [('analyst', 760, 905, .5, .5), ('investor', 640, 930, .52, .5), ('banker', 520, 950, .55, .5)]:
         shadow(c, x, y, 60); act(CAST[who], x, y, sc, ('down', 'hold'), face=f, mouth='flat').draw(c, 1.0)
     shadow(c, 1260, 1000, 70); act(ROLES['SAVER'][0], 1260, 1000, .6, ('down', 'down'), face=-.4, mouth='o').draw(c, 1.0)
-    r.fill(skia.Path().addOval(skia.Rect(1290, 860, 1350, 905)), '#F4A6B8', '#C97A8E', .4); c.drawCircle(1338, 872, 5, P('#3A2416'))   # piggy bank
+    if not MODE.on: r.fill(skia.Path().addOval(skia.Rect(1290, 860, 1350, 905)), '#F4A6B8', '#C97A8E', .4); c.drawCircle(1338, 872, 5, P('#3A2416'))   # piggy bank
     vignette(c); label(c, 'HERO SET  -  TREASURY AT NIGHT + DEBT WATER TOWER + REVOLVING DOOR'); save(s, 4)
 
 # ------------------------------------------------------------------ 5 metaphor props
