@@ -10,6 +10,20 @@
 - Still open: owner liked the style; "make flat-vector the standard look" not said yet. Next-video upgrades (transitions,
   camera, character motion, more elements + script checklist) to propose at the start of the next video.
 
+### NEXT VIDEO - owner's notes (2 Dec 2026), propose these first, change nothing until the owner says
+- Engine: smooth transitions (match cut / push / wipe / dissolve - today hard cuts via concat copy), camera that follows
+  the action (pan to the speaker, push in on a new prop at beat times, rack focus), better character motion (blended
+  poses with wind-up/settle, head turns to the speaker, word-timed gestures, better walk), more elements (living sets,
+  foreground parallax, stricter 3 s beat check). Test on 2-3 shots, show stills. Order: camera + transitions, motion, elements.
+- Script checklist: hook opens on a concrete object/number; conflict + players + one mystery before the title card;
+  no >40 s of rules/filings without money/power/everyday impact; tie every big topic to the viewer's paycheck, savings or
+  prices early and often; one-line spoken transition at every new country/company/time jump; pattern interrupt (quote card,
+  map zoom, comparison chart) on technical parts; end on a strong summary line (no "that's it", no slow-down); narrator
+  names one specific Dirty Dollar video on the end screen; no silent padding past the 10 s end screen.
+- Topic lanes (owner's outlier report, Sept-Nov 2026): "who funds the system" mechanism stories (debt / who's lending,
+  up to 8.6x); resource & infrastructure chokepoints (mining, energy, data-center water/power, 17.7x); AI money (Nvidia,
+  Anthropic IPO, 44x). Small channels win with ONE concrete hook, not a broad summary. Still show search evidence first.
+
 ### Render on the PC (PowerShell, one command at a time)
 ```
 cd D:\money-documentary-v1
