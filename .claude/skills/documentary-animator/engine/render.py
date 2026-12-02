@@ -49,7 +49,7 @@ def _cam(t, u, dur, cs):
 
 def _scene(surf, draw, t, u, dur, cs, hud, wx=0.0):
     """One finished picture of a shot (world through the camera, mat, vignette, grade, HUD) - no captions."""
-    c = surf.getCanvas(); dx, dy = cs['shake'](t) if cs.get('shake') else (0, 0); z, foc, r, hx, hy = _cam(t, u, dur, cs)
+    c = surf.getCanvas(); dx, dy = cs['shake'](t) if cs.get('shake') else (0, 0); z, foc, r, hx, hy = _cam(t, u, dur, cs); CM.NOW['t'] = t
     c.clear(C((0, 0, 0))); c.save(); c.translate(W / 2 + wx + dx + hx, H / 2 + dy + hy); k = z * _rot_cover(r); c.scale(k, k)
     fx, fy = _clamp(foc, z); CM.NOW.update(z=z, fx=fx, fy=fy); c.rotate(r); c.translate(-fx, -fy); draw(c, t); c.restore()
     if getattr(draw, 'framed', False): Wd.framed_mat(c)

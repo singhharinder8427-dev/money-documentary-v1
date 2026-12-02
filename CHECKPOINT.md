@@ -1,6 +1,18 @@
 # Checkpoint - 1 Dec 2026 (read this right after START_HERE.md)
 
-## LATEST (2 Dec 2026) - flat-vector test video DONE in the cloud, merged into main, owner renders the final on the PC
+## LATEST (2 Dec 2026, evening) - ENGINE UPGRADES 1-4 DONE (owner-approved, tested on National Debt shots in the cloud)
+Branch `claude/practical-hawking-6eiz33` (not merged into main yet - ask the owner). All opt-in; National Debt is untouched.
+1. Camera + transitions (`engine/camera.py`, `engine/transitions.py`, rack focus in `shots.wide`) - owner: "looks awesome".
+2. Character motion (`engine/motion.py`, `engine/actor.py`) - owner: "everything on point".
+3. Depth that follows the camera, foreground pieces, light + air, stricter QA beat checks, flat-vector bridge
+   (`engine/depth.py`, `engine/foreground.py`, `engine/ambience.py`, `engine/beats.py`, `engine/flatlib.py`).
+4. Live graphics (`engine/live.py`, `Wd.LIVE = True`): LED chapter titles, typed cards with self-underlining gold words, rolling
+   LED counters, split-flap date tags, swinging tags, live charts.
+How to switch them on: `.claude/skills/documentary-animator/SKILL.md`, "Engine upgrades 1-4". Owner feedback: FIXES.md 45-48.
+Open: chapter titles ~4 s in the next video (confirm); flat-vector as the standard look not decided yet; the script
+checklist + topic lanes below still apply to the next video.
+
+## EARLIER (2 Dec 2026) - flat-vector test video DONE in the cloud, merged into main, owner renders the final on the PC
 - `videos/national-debt/` "Who's Still Lending America $40 Trillion?" (English, 10:55, flat vector + soft shading look).
   v2 = owner feedback applied: night + day only (no rain / snow / blossoms / sunset, no rain sound), no clouds over the flag,
   charts inside their screens, fewer longer shots (same-place lines merged, smooth joins), channel end screen A.

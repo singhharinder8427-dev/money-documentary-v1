@@ -178,14 +178,60 @@ Work in `videos/<slug>/` (the video folder). The runner is `make_video.py` in th
 | `actor` | `Actor(who, x, y, s, face=, light=, rim=)` with `.pose(t, arms)`, `.expression(t, ...)`, `.walk_to(t0, t1, x1)`, `.say(tl, id, mouths)`; idle bob, blink, squash, overshoot built in |
 | `widgets` | `framed_bg` (owner's framed stage), `paper_card`, `big_label`, `arrow`, `text_card`, `chapter_card`, `title_card`, `counter`, `stamp` (returns shake), `pop_label`, `lower_third`, `place_tag`, `sticky`, `document`, `bar_chart`, `line_chart`, `bill`, `coin`, `cash_stack`, `gold_bar`, `falling_money`, `polaroid` |
 | `anim` | story animations: `hand_slam` (cash / paper / sticky, returns shake), `pyramid` (Ponzi diagram), `calendar` (tear-off countdown), `map_route`, `handcuffs`, `newspaper` (spin-in), `phone_ring`, `ledger`, `envelope`, `prison_bars`, `sleeve`, `police_car`, `phone_screen`, `coin_rain`, `queue` (line of people waiting at a door; `worried=`, `phones=`, `cast=`), `held` (cash / glowing phone in the queue's hands, as overlay), `stamp_shake(hit)` (camera shake for a stamp hit), `outro`, `end_screen` |
-| `shots` | `wide(set, back, front, overlay, t0)`, `closeup(set, actor, focus)` (actor s~2.15, feet y~1390), `card(kind, dur, ...)`, `desk(overlay)`, `plain(overlay)` (framed stage by default) |
-| `render` | `render_shot` (24 Mbps), `still`, `contact_sheet`, `join`, `mux`, `frame_sheet` |
+| `shots` | `wide(set, back, front, overlay, t0, rack=, depth=, fore=)`, `closeup(set, actor, focus)` (actor s~2.15, feet y~1390), `card(kind, dur, ...)`, `desk(overlay)`, `plain(overlay)` (framed stage by default) |
+| `camera` | upgrade 1: `Cam` keyed camera (`push`, `pan`, `pull`, `hold`), `keyed`, `handheld`, `follow_speakers`, `punch_on_beats`, `NOW` (current camera + shot time) |
+| `transitions` | upgrade 1: `match` `dissolve` `push` `wipe` `zoom` blended over the next shot's first frames; `auto(shots)` |
+| `motion` | upgrade 2: motion curves for `actor` (wind-up / settle, eased walk, idle, word timing, stressed-word beats) |
+| `depth` | upgrade 3: `layer(c, k)` - parallax that follows the camera; `DEPTHS` |
+| `foreground` | upgrade 3: soft pieces at the lens + `FORE_PRESETS` per kind of place |
+| `flatlib` | upgrade 3: bridge to the flat-vector sets / background life / props (files stay in `videos/national-debt`) |
+| `live` | upgrade 4: live chapter titles, text cards, counters, tags, date tags, line + bar charts (`Wd.LIVE = True`) |
+| `beats` | beats plan (`make_video.py beats`) + QA checks: `check` (count + gaps), `set_repeats`, `frozen` |
+| `render` | `render_shot` (24 Mbps; `cam`, `cam_float`, `trans` + `prev`, `caps`), `frame_at` (QA, identical to render), `still`, `contact_sheet`, `join`, `mux`, `frame_sheet` |
 | `audio` | mood music (`suspense`, `twist`, `lesson`, `ending`), SFX set (`SFX`), `sound_logo`, `voice_chain`, `mix` (-14 LUFS). Real tracks can replace a mood: put `music_<mood>.wav` in the video folder |
 | `voices` | Kokoro character lines (`CHARACTER_VOICES`, picked in the first test render, then fixed), narration splitting, transcript check |
 | `timeline` | `build(lines, clips, ...)`, `tl.at(marker)`, `tl.dur(a, b)`, `tl.mood_segments()`, `tl.voice_track()`, `tl.mouths()` |
 
 Character scale guide: wide shot s 0.9-1.1 (feet y 950-1070), street s 0.5-0.6, close-up s 2.15 (feet y 1390).
 Use the set's `rim` and `light` for its actors (night: blue rim, key from the left; day: warm rim, key from the right).
+
+## Engine upgrades 1-4 (owner-approved 2 Dec 2026) - switch them ON in every new video
+
+All four are opt-in, so older videos render exactly as before. A new video's `shots.py` turns them on at the top:
+
+```python
+from engine import actor as AC, widgets as Wd
+from engine.camera import Cam
+TRANSITIONS = 'auto'      # 1. smooth joins between shots
+AC.MOTION = True          # 2. natural character motion
+Wd.LIVE = True            # 4. live graphics
+```
+
+1. **Camera + transitions** (`camera`, `transitions`). Per shot: `cam=Cam(1.0, (960, 540)).push(t, zoom, (x, y)).pan(t, (x, y)).pull(t).keys`
+   (each key is REACHED at its time, so a push lands on the beat), `cam_float=1` (gentle handheld). `follow_speakers(...)` and
+   `punch_on_beats(...)` build keys for dialogue and new props. `TRANSITIONS = 'auto'` picks per join: same place = `match`,
+   new place = `push` (left / right alternate), into / out of a card or stage = gold `wipe`, after chapter / title and into the
+   ending = `dissolve`; hard cut kept for whips, stamp shakes and very short shots. Override with a shot's `'trans'`
+   (`'zoom'` = going deeper). `shots.wide(..., rack=[(t, blur)])` = rack focus: only the room behind the characters softens;
+   characters, podiums / desks / tables (set front layer) and text stay sharp (owner QA).
+2. **Character motion** (`motion`, `actor`): poses wind up, lean and settle; brows blend; `a.look_at(t, other_or_x)`,
+   `a.listen_to(speaker)`, `a.gesture_on(line_id, 'word', 'point' | 'nod' | 'shake', side=1)` (lands ON the word),
+   automatic talking hands, question head tilt; eased walk with lean, arm swing, feet locked to the ground, settle step;
+   `a.step_times()` for footstep SFX; breathing + weight shift per character. Real people: body language only, never words.
+3. **Depth + elements** (`depth`, `foreground`, `ambience`, `flatlib`): `shots.wide(..., depth=True)` - layers move with the
+   CAMERA (room 6 %, near props more, foreground most; feet never slide); `fore=[('lamp', dict(x=120))]` soft pieces at the
+   lens (`plant railing lamp monitor passerby rope mics mullion`, presets in `foreground.FORE_PRESETS`; one or two per shot,
+   passer-by stays small and quick). Light + air layers: `beam`, `flicker`, `sweep` (plus the older `dust`, `steam`...).
+   Flat-vector places / background life by their current names: `from engine import flatlib as FL; FL.living()`.
+4. **Live graphics** (`live`, switched by `Wd.LIVE`): LED chapter titles with dropping letters + gold glint; text cards with
+   gold words that punch in and underline themselves; LED counters with unlit segments, rolling digits, lock flash, glow +
+   scanline while holding (always centred); split-flap date tags; swinging tags; charts with a glowing pen tip, popping
+   points, counting bars. Shot code does not change. Line charts can show a value on the tip: `fmt=lambda v: f'{v:.1f}%'`
+   (call `engine.live.line_chart` directly for that).
+
+QA with the upgrades: `make_video.py qa` now also flags beat GAPS inside a shot and places that come back after 20-60 s away;
+`QA_FROZEN=1 make_video.py qa` measures the real picture change (flags > 3.5 s of almost the same picture). Fix every finding.
+Chapter titles: plan about 4 s each (`chapter_dur` in the timeline) so the live title has a long readable hold - confirm with the owner.
 
 ## Speed
 

@@ -7,6 +7,9 @@ import skia
 from engine.core import W, H, NAVY, NAVY2, NAVY3, BLACK, WHITE, GREY, GOLD, GOLD_D, ORANGE, PAPER, F_COUNTER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2
 from engine.kit import fp, ink, hx, rect, circ, poly, shape, pop, back, ease, ease_out, lerp, K, INK, mw, ds, _rf
 
+LIVE = False   # engine upgrade 4: a video's shots.py sets Wd.LIVE = True -> live graphics (engine/live.py), same arguments
+def _live(): from engine import live; return live
+
 def _font(tf, size): return skia.Font(tf, size)
 def text(c, s, x, y, size, color, tf=F_LABEL, align='left', stroke=0, stroke_col=INK, alpha=255):
     f = _font(tf, size); w = mw(f, s); ox = {'left': 0, 'center': -w / 2, 'right': -w}[align]
@@ -97,6 +100,7 @@ def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, b
     """Typed text card: Special Elite, revealed LETTER BY LETTER at a typewriter pace (type_times), gold block cursor.
     t = seconds into the card, dur = the voice line length. First letter visible on frame 1. Max ~12 words.
     box/tf/gold: type inside a stage's area (engine/stages.py) - text shrinks to fit the box; bg=None draws no background."""
+    if LIVE: return _live().text_card(c, s, t, gold_words, bg, size, color, dur, box, tf, gold)
     if bg: c.drawRect(skia.Rect(0, 0, W, H), fp(bg))
     words = s.split(); bw, bh = box[2] - box[0], box[3] - box[1]; maxw = min(1500, bw - 60)
     lines = wrap(words, tf, size, maxw)
@@ -127,6 +131,7 @@ def chapter_fade(c, n, title, u):
     """Cinematic chapter card (owner, 24 Nov 2026), drawn OVER the moving scene, never a hard cut: the picture dims to navy,
     'CHAPTER n' + title fade in, then fade out while the next scene rises underneath. u = 0..1 over the fade.
     Use it as a screen-space overlay spanning the end of one shot and the start of the next."""
+    if LIVE: return _live().chapter_fade(c, n, title, u)
     dim = ease(K(u, 0, .3)) * (1 - ease(K(u, .65, .35))); c.drawRect(skia.Rect(0, 0, W, H), fp(NAVY, int(215 * dim)))
     a = ease(K(u, .15, .25)) * (1 - ease(K(u, .6, .25)))
     if a <= 0: return
@@ -150,6 +155,7 @@ def money_str(v, unit='$', decimals=0):
 def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel=True, suffix='', decimals=0):
     """Digital counter (DSEG digits, Barlow $ , and commas). Gold for money; loss=True -> orange with a minus and
     a down arrow. (x, y) = centre of the panel. u 0..1 counts with ease-out."""
+    if LIVE: return _live().counter(c, x, y, v0, v1, u, unit, loss, size, label, panel, suffix, decimals)
     v = lerp(v0, v1, ease_out(min(max(u, 0), 1))); col = ORANGE if loss else GOLD
     groups = money_str(v, unit, decimals).split(','); fd = _font(F_COUNTER, size); fb = _font(F_LABEL, size * 1.12)
     parts = ([('-', fb)] if loss else []) + ([(unit, _rf(fb) if unit == '₹' else fb)] if unit else [])
@@ -210,6 +216,7 @@ def place_tag(c, place, u, sub=None, y=120):
 def tag(c, s, x, y, u, rot=-6, hang=None, size=40, color=NAVY):
     """Small paper label on a prop (owner, 30 Nov 2026: label every story object - TAXES, 30 YEARS, SEIZED...).
     (x, y) = tag centre; hang=(hx, hy) draws the string to the prop. Pops in with a small swing."""
+    if LIVE: return _live().tag(c, s, x, y, u, rot, hang, size, color)
     k = pop(u)
     if k <= 0: return
     f = _font(F_LABEL, size); w = f.measureText(s.upper()) + 70; h = size * 1.5
@@ -227,6 +234,7 @@ def _poly_path(pts):
 def date_tag(c, s, u, x=W - 80, y=70):
     """Date sticker top-RIGHT (place_tag owns top-left): white paper strip + gold tape, navy Barlow, e.g. 'THU 1 JUN 2023'.
     Use on every time jump; put it in the shot's hud so the camera never crops it."""
+    if LIVE: return _live().date_tag(c, s, u, x, y)
     k = back(min(max(u / .35, 0), 1))
     if k <= 0: return
     f = _font(F_LABEL, 46); w = f.measureText(s.upper()) + 60
@@ -260,6 +268,7 @@ def document(c, x, y, title, lines, u, w=560, h=700, rot=-3, stamp_txt=None, sta
 # ---------------- charts
 def bar_chart(c, x0, y0, x1, y1, values, labels, u, colors=None, fmt=lambda v: f'${v:,.0f}', dark=True, title=None):
     """Bars grow in one after another. colors: list of GOLD / ORANGE (loss) / NAVY3. Axis + labels in white (dark bg) or navy."""
+    if LIVE: return _live().bar_chart(c, x0, y0, x1, y1, values, labels, u, colors, fmt, dark, title)
     tc = WHITE if dark else NAVY; n = len(values); vmax = max(values) or 1; bw = (x1 - x0) / n
     c.drawLine(x0, y1, x1, y1, ink(6, tc))
     if title: text(c, title.upper(), x0, y0 - 30, 50, tc, F_LABEL)
@@ -271,6 +280,7 @@ def bar_chart(c, x0, y0, x1, y1, values, labels, u, colors=None, fmt=lambda v: f
 
 def line_chart(c, x0, y0, x1, y1, values, u, color=GOLD, dark=True, labels=None, area=True):
     """Line draws on left to right with a glowing dot at the head. Use ORANGE only for a falling (loss) line."""
+    if LIVE: return _live().line_chart(c, x0, y0, x1, y1, values, u, color, dark, labels, area)
     tc = WHITE if dark else NAVY; c.drawLine(x0, y1, x1, y1, ink(5, tc)); c.drawLine(x0, y1, x0, y0, ink(5, tc))
     lo, hi = min(values), max(values); rng = (hi - lo) or 1; n = len(values)
     pts = [(x0 + (x1 - x0) * i / (n - 1), y1 - 30 - (y1 - y0 - 60) * (v - lo) / rng) for i, v in enumerate(values)]

@@ -11,7 +11,7 @@ Helpers: follow_speakers(...) pans to whoever talks, punch_on_beats(...) pushes 
 Rack focus lives in shots.wide(rack=...) (the set softens while the characters stay sharp)."""
 import math
 
-NOW = dict(z=1.0, fx=960.0, fy=540.0)   # camera of the frame being drawn (set by render; engine/depth.py reads it)
+NOW = dict(z=1.0, fx=960.0, fy=540.0, t=0.0)   # camera + shot time of the frame being drawn (set by render; depth.py + live.py read it)
 MOVE = 0.7          # default seconds per camera move
 DRIFT = 0.03        # slow push under every keyed shot (owner rule: every shot moves)
 

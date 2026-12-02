@@ -129,6 +129,16 @@ for thumbnail review. The production rules are in `CLAUDE.md` §4a and the revie
 43. **Pad the digital counters.** Center the orange number inside its border and keep clear space on all sides.
 44. **Act out the dialogue.** Match expressions to emotional changes and time subtle hand and body movements to the line.
 
+45. **Engine upgrades 1-4 approved (2 Dec 2026).** Camera that leads and tracks with subtle push-ins ("looks awesome"),
+    smooth transitions, natural character motion ("everything on point"), depth + foreground, live graphics. Use them in every
+    new video (SKILL.md, "Engine upgrades 1-4").
+46. **Rack focus never blurs the podium.** Props that stand with the characters (podiums, desks, tables) stay sharp; only the
+    room behind them softens.
+47. **Foreground passer-by: small, see-through, quick.** A full-size dark figure read as a black bar over the subject; it now
+    crosses in about 1.3 s as a soft head-and-shoulders shadow. One or two foreground pieces per shot, at the edges.
+48. **Counters land exactly and stay centred.** A rolling counter must land on the exact final value (22.9, not 22.8) and the
+    number stays centred in its panel while it rolls.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.

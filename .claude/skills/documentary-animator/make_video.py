@@ -146,7 +146,7 @@ def _small_frame(x, t):
     """192x108 greyscale picture of a shot's world + HUD labels at time t (camera still, no captions) for the frozen-picture check."""
     import skia
     from engine import camera as CM
-    CM.NOW.update(z=1.0, fx=960.0, fy=540.0); s = skia.Surface(192, 108); c = s.getCanvas(); c.clear(skia.ColorBLACK); c.scale(.1, .1); x['draw'](c, t)
+    CM.NOW.update(z=1.0, fx=960.0, fy=540.0, t=t); s = skia.Surface(192, 108); c = s.getCanvas(); c.clear(skia.ColorBLACK); c.scale(.1, .1); x['draw'](c, t)
     if x.get('hud'): x['hud'](c, t)
     return s.makeImageSnapshot().toarray()[..., :3].mean(axis=2)
 
