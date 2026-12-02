@@ -202,3 +202,9 @@ or down arrow; gains in navy ink with an up arrow (no green); small handwriting 
 
 ## Not decided yet
 - nothing - all brand decisions are locked.
+
+## End screen (LOCKED by the owner, 2 Dec 2026) - every video, 10 s
+Style **A "The Coin"** (`branding/end_screens.py draw_a`, still `branding/end_screen_a.png`): dotted navy print background, the
+spinning Dirty Dollar coin + "DIRTY DOLLAR - True money stories" wordmark top right, a few gold coins drifting (never over the
+slots), ONE 16:9 'watch next' video slot LEFT (130,300 - 1090,840) and the subscribe circle RIGHT (centre 1490,570, r 150).
+Slots stay empty: the owner places the real YouTube end-screen elements on them in YouTube Studio. Same layout every video.

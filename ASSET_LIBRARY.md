@@ -419,3 +419,8 @@ Sounds for these: not made yet (add with the shot sound pass).
 | Silicon Valley Bank | `svb_logo` (white chevron in a two-blue square + SVB) | #00A1E4 + #005B7F | LOCKED (branch) |
 | Alphabet | `alphabet_logo` (red rounded A + Alphabet) | #ED1C24 | LOCKED (branch) |
 | BNP Paribas | `bnp_logo` (green square, 4 rising white stars + BNP PARIBAS) | #008859 | LOCKED (branch) |
+
+### Channel end screen - LOCKED by the owner 2 Dec 2026
+| Name | Function | Notes | Status |
+|---|---|---|---|
+| End screen A "The Coin" | `branding/end_screens.py draw_a(c, t)` | 10 s; one video left + subscribe right; spinning brand coin, drifting coins. B (Vault) and C (Case File) kept as unused options | LOCKED (all videos) |
