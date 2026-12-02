@@ -152,9 +152,9 @@ FRONT_POSES = ('facepalm', 'phone')
 HAIR_STYLES = ('bald', 'slick', 'silver', 'bob', 'curly', 'buzz', 'bun', 'long', 'quiff', 'swoop', None)
 OUTFITS = ('suit', 'open', 'sweater', 'hoodie', 'jacket', 'vest')   # suit = jacket+tie (locked default); open = jacket, open collar, no tie
 
-def _arm(spec):  # 'name' or ('from', 'to', k) blended with overshoot
+def _arm(spec):  # 'name' or ('from', 'to', k) blended with overshoot; ('from', 'to', k, 'raw') = k already shaped (engine/motion.py)
     if isinstance(spec, str): return ARM[spec]
-    a, b, k = spec; k = back(k, 1.6); ea, ha, sa = ARM[a]; eb, hb, sb = ARM[b]
+    a, b, k = spec[:3]; k = k if len(spec) > 3 else back(k, 1.6); ea, ha, sa = ARM[a]; eb, hb, sb = ARM[b]
     return (lerp(ea[0], eb[0], k), lerp(ea[1], eb[1], k)), (lerp(ha[0], hb[0], k), lerp(ha[1], hb[1], k)), (sb if k > .5 else sa)
 
 def KALAM_DOLLAR():
