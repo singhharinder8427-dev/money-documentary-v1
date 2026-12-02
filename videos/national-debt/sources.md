@@ -38,6 +38,8 @@ leads ONLY; every fact below was re-checked, nothing copied. Their errors we fix
 | S30 | Bond price math (illustration, not a real trade): a 2% bond falls in price when new bonds pay 5% | n038 |
 | S31 | Math: 30-yr fixed on $400,000 - 2.65% = $1,611.86/mo; 7.79% = $2,876.71/mo; difference = $1,264.85 | n103 |
 
+| S32 | Company colours (CLAUDE.md 3b) - no official hex published by any of the three; most-cited values, owner-approved 2 Dec 2026: SVB #00A1E4 + #005B7F (https://brandpalettes.com/silicon-valley-bank-logo-colors/; logo = white chevron in a two-blue square, SVB trademark https://trademarks.justia.com/882/12/svb-silicon-valley-88212213.html); Alphabet #ED1C24 / PMS 485 C (https://www.designpieces.com/palette/alphabet-color-palette-hex-and-rgb/); BNP Paribas #008859 (https://brandfetch.com/bnpparibas.fr) | logos n036-n046, n044, n066, n069 |
+
 ## Not checked / uncertain (show the owner; fix before locking)
 1. S12 Russia freeze: amount (~$300B) and "a matter of days" wording - confirm with a primary source.
 2. S25 China's peak (~$1.3T) used as the counter start - confirm the exact TIC peak.

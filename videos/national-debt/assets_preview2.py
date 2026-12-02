@@ -129,6 +129,7 @@ def b3():
     for x in range(tx0 + 70, tx1, 70): c.drawLine(x, 160, x, 820, P('#2E5A86', stroke=2))
     for k in range(4): c.drawPath(poly([(tx0 + 60 + k * 130, 160), (tx0 + 120 + k * 130, 160), (tx0 + k * 130 - 40, 820), (tx0 + k * 130 - 100, 820)]), P('#FFFFFF', a=40))
     r.fill(rect(tx0 - 30, 420, tx1 + 30, 470), '#1E3A5E', depth=.6); text(c, 'SILICON VALLEY BANK', (tx0 + tx1) / 2, 458, font('AlfaSlabOne-Regular.ttf', 34), '#FFFFFF', 'center')
+    import nd_props as _N; _N.svb_logo(c, 995, 330, .9, word=False)   # company mark (CLAUDE.md 3b)
     r.fill(rect(960, 680, 1120, 820), '#BFE0F5', '#7FA8CC', .6); c.drawLine(1040, 680, 1040, 820, P('#1E3A5E', stroke=5))
     # gold CLOSED stamp on the door
     if not MODE.on: c.save(); c.rotate(-10, 1040, 750); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#14213D', stroke=10)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#FCA311', stroke=5))

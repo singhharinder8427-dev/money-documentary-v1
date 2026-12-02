@@ -412,3 +412,10 @@ Every function draws one element at time t, so it moves when called each frame: 
 | Nature + seasons | `sway_tree` (spring / summer / autumn / winter), `falling_leaves`, `snowfall`, `butterfly`, `fireflies`, `pond`, `duck`, `fountain` | LOCKED (branch) |
 | Indoor | `ceiling_fan`, `wall_clock` (live hands), `tv` (flicker), `fish_tank`, `cat` (tail + blink), `plant` (sway), `window_drops`, `phone_blink`, `steam` | LOCKED (branch) |
 Sounds for these: not made yet (add with the shot sound pass).
+
+### Company marks (flat-vector test, 2 Dec 2026) - LOCKED by the owner (branch only). `videos/national-debt/nd_props.py`, preview `previews/logos.png`
+| Company | Function | Colours (most-cited; none officially published) | Status |
+|---|---|---|---|
+| Silicon Valley Bank | `svb_logo` (white chevron in a two-blue square + SVB) | #00A1E4 + #005B7F | LOCKED (branch) |
+| Alphabet | `alphabet_logo` (red rounded A + Alphabet) | #ED1C24 | LOCKED (branch) |
+| BNP Paribas | `bnp_logo` (green square, 4 rising white stars + BNP PARIBAS) | #008859 | LOCKED (branch) |

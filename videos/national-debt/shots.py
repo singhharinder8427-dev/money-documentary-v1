@@ -208,7 +208,8 @@ def build(tl):
     talk('n043', 'scammer', 'flat/trading', (1300, 500), -.3, spec=SP('SELLER'), expr=dict(mouth='flat', eyes='half', sweat=0), pose=('down', 'chin'), zoom=(1.12, 1.2))
     def n044(c, t):
         r = R_(c); r.fill(N.rr(700, 120, 1220, 960, 40), '#15151C', depth=1); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(730, 160, 1190, 920), 24, 24), N.P('#0E1A36'))
-        T_(c, 'SVB ANNOUNCEMENT', 960, 240, F_('BarlowCondensed-Bold.ttf', 40), '#BFD7FF', 'center'); T_(c, 'MARCH 8, 2023', 960, 290, F_('BarlowCondensed-Bold.ttf', 32), '#8EA4C8', 'center')
+        N.svb_logo(c, 800, 230, .45)
+        T_(c, 'ANNOUNCEMENT', 1060, 240, F_('BarlowCondensed-Bold.ttf', 40), '#BFD7FF', 'center'); T_(c, 'MARCH 8, 2023', 960, 290, F_('BarlowCondensed-Bold.ttf', 32), '#8EA4C8', 'center')
         if t > 1.0: T_(c, 'BONDS SOLD: $21 BILLION', 960, 420, F_('BarlowCondensed-Bold.ttf', 46), '#FFFFFF', 'center')
         if t > 3.4: T_(c, 'LOSS', 960, 560, F_('BarlowCondensed-Bold.ttf', 40), '#F37A2B', 'center'); Wd.counter(c, 960, 660, 0, 1.8, K(t, 3.4, 2.4), suffix=' BILLION', loss=True, size=60, panel=False, decimals=1)
     add('n044', blurred('flat/svb', (1040, 600), overlay=n044, t0=at('n044'), zoom=1.4), zoom=(1.0, 1.06), beats=[.2, 1.0, 3.4, 6.0], sfx=[(.2, 'buzz'), (1.0, 'pop'), (3.4, 'tick'), (5.8, 'low_tone')])
@@ -279,14 +280,14 @@ def build(tl):
         r = R_(c); r.fill(N.rr(700, 160, 1220, 400, 14), '#0E1A2E', depth=1); Wd.counter(c, 960, 260, 0, 400, K(t, 2.2, 3.0), suffix=' BILLION', size=64, panel=False)
         T_(c, 'AI BORROWING, 2026 (MORGAN STANLEY EST.)', 960, 360, F_('BarlowCondensed-Bold.ttf', 30), '#BFD7FF', 'center')
     add('n065', wide('flat/datacenter', overlay=n065, t0=at('n065')), zoom=(1.0, 1.05), beats=[.3, 1.5, 2.2, 5.2], sfx=[(.3 + k * .4, 'cash') for k in range(8)] + [(2.2, 'tick'), (5.2, 'ding')])
-    card('n066', 'black', ['hundred', 'years.'])
+    card('n066', 'black', ['hundred', 'years.']); S[-1]['hud'] = lambda c, t, d_=S[-1]['dur']: N.certificate(c, 1560, 880, .55, K(t, d_ * .55, .4)) if t > d_ * .55 else None
     add('n067', treasury(at('n067'), door=lambda T: T * .3), zoom=(1.2, 1.3), focus=(900, 640), hud=TAG('EMPTY', 1200, 420, 2.0, hang=(960, 560)), beats=[.3, 2.0], sfx=[(2.0, 'low_tone')])
     add('n068', shots.plain(lambda c, t: Wd.big_label(c, 'So who did?', 960, 560, K(t, .1, .4), color=GOLD, size=150, maxw=1400), framed=True), zoom=(1.0, 1.05), beats=[.1], sfx=[(.1, 'boom')])
 
     # ===================================== TWIST - The Last Lender =====================================
     def n069(c, t):
         if t > 2.0: kk = K(t, 2.0, 2.4); c.drawRect(skia.Rect(560, 735, lerp(560, 760, kk), 746), N.P('#FFE14A', a=200))
-    add('n069', wide('flat/paris', overlay=n069, t0=at('n069')), zoom=(1.0, 1.15), focus=((960, 540), (660, 700)), hud=both(PT('Paris'), LT('BNP Paribas economists', 'Research on Fed data', 3.0)), beats=[.2, 2.0, 3.0], sfx=[(2.0, 'paper'), (3.0, 'pop')])
+    add('n069', wide('flat/paris', overlay=lambda c, t: (R_(c).fill(N.rr(170, 300, 740, 420, 12), '#F3EEE2', '#DCD5C4', .8), N.bnp_logo(c, 200, 360, .9), n069(c, t)), t0=at('n069')), zoom=(1.0, 1.15), focus=((960, 540), (660, 700)), hud=both(PT('Paris'), LT('BNP Paribas economists', 'Research on Fed data', 3.0)), beats=[.2, 2.0, 3.0], sfx=[(2.0, 'paper'), (3.0, 'pop')])
     add('n070', blurred('flat/paris', (660, 700), overlay=lambda c, t: (dim(c, 60), N.name_card(c, 640, 640, 1.0, '', K(t, .4, .4)), N.name_card(c, 1280, 640, 1.0, '', K(t, 1.4, .4))), t0=at('n070'), zoom=1.3),
         zoom=(1.0, 1.05), beats=[.4, 1.4, 3.2], sfx=[(.4, 'pop'), (1.4, 'pop')])
     card('n071', 'blur', ['Money', 'market', 'funds.', 'American', 'households.'], 'flat/paris')

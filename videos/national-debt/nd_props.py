@@ -107,7 +107,7 @@ def gauge(c, x, y, s=1.0, v=0.5, label='RATES'):
 def certificate(c, x, y, s=1.0, k=1.0):
     r = R(c, 'vector'); c.saveLayerAlpha(None, int(255 * min(1, k * 2)))
     r.fill(rr(x - 300 * s, y - 190 * s, x + 300 * s, y + 190 * s, 10 * s), '#FBF4DC', '#E6D8AE', 1); c.drawRect(skia.Rect(x - 280 * s, y - 170 * s, x + 280 * s, y + 170 * s), P('#B8892E', stroke=5 * s))
-    text(c, 'ALPHABET INC.', x, y - 90 * s, font(FA, 50 * s), '#3A2E1A', 'center'); text(c, '100-YEAR BOND', x, y - 30 * s, font(FB, 46 * s), '#3A2E1A', 'center')
+    alphabet_logo(c, x - 22 * s, y - 138 * s, .48 * s, word=False); text(c, 'ALPHABET INC.', x, y - 64 * s, font(FA, 44 * s), '#3A2E1A', 'center'); text(c, '100-YEAR BOND', x, y + 0 * s, font(FB, 46 * s), '#3A2E1A', 'center')
     text(c, 'MATURES 2126', x, y + 110 * s, font(FA, 44 * s), '#C0392B', 'center'); c.restore()
 
 def lectern(c, x, base, s=1.0):
@@ -121,3 +121,32 @@ def keys(c, x, y, s=1.0):
     for k, a in enumerate((-.5, .4)):
         ex, ey = x + 50 * s * math.cos(a), y + 50 * s * math.sin(a) + 20 * s; c.drawLine(x + 10 * s, y + 6 * s, ex, ey, P('#E6B54A', stroke=9 * s))
         for j in range(3): c.drawRect(skia.Rect(ex - 6 * s + j * 5 * s, ey, ex - 3 * s + j * 5 * s, ey + 8 * s), P('#E6B54A'))
+
+# ---------------- company marks (CLAUDE.md 3b: rough 2D versions drawn fresh in our flat style, real colours - most-cited
+# values, no official hex published; owner-approved 2 Dec 2026, listed in sources.md)
+SVB_LIGHT, SVB_DARK = '#00A1E4', '#005B7F'; ALPHABET_RED = '#ED1C24'; BNP_GREEN = '#008859'
+def svb_logo(c, x, y, s=1.0, word=True):
+    """Silicon Valley Bank: white right-pointing chevron in a two-blue square (+ wordmark)."""
+    r = R(c, 'vector'); h = 90 * s
+    r.fill(rr(x, y - h / 2, x + h, y + h / 2, 10 * s), SVB_DARK, SVB_DARK, .3); c.drawRect(skia.Rect(x + h * .12, y - h * .38, x + h * .88, y + h * .38), P(SVB_LIGHT))
+    c.drawPath(poly([(x + h * .32, y - h * .28), (x + h * .7, y), (x + h * .32, y + h * .28), (x + h * .44, y)]), P('#FFFFFF'))
+    if word: text(c, 'SVB', x + h * 1.2, y + 20 * s, font(FA, 56 * s), SVB_DARK, 'left')
+def alphabet_logo(c, x, y, s=1.0, word=True):
+    """Alphabet: red rounded 'A' mark (+ wordmark)."""
+    r = R(c, 'vector'); h = 90 * s
+    r.fill(rr(x, y - h / 2, x + h, y + h / 2, 22 * s), ALPHABET_RED, ALPHABET_RED, .3)
+    c.drawPath(poly([(x + h * .5, y - h * .3), (x + h * .76, y + h * .3), (x + h * .62, y + h * .3), (x + h * .5, y - h * .02), (x + h * .38, y + h * .3), (x + h * .24, y + h * .3)]), P('#FFFFFF'))
+    c.drawRect(skia.Rect(x + h * .38, y + h * .1, x + h * .62, y + h * .18), P('#FFFFFF'))
+    if word: text(c, 'Alphabet', x + h * 1.2, y + 20 * s, font('BarlowCondensed-Bold.ttf', 64 * s), '#3A3A48', 'left')
+def bnp_logo(c, x, y, s=1.0, word=True):
+    """BNP Paribas: green square with four white stars rising like birds (+ wordmark)."""
+    r = R(c, 'vector'); h = 90 * s
+    r.fill(rr(x, y - h / 2, x + h, y + h / 2, 8 * s), BNP_GREEN, BNP_GREEN, .3)
+    def star(cx, cy, rad):
+        p = skia.Path()
+        for k in range(10):
+            a = -math.pi / 2 + k * math.pi / 5; q = rad if k % 2 == 0 else rad * .45
+            (p.moveTo if k == 0 else p.lineTo)(cx + q * math.cos(a), cy + q * math.sin(a))
+        p.close(); c.drawPath(p, P('#FFFFFF'))
+    for k, (dx, dy, rad) in enumerate(((.22, .26, .07), (.4, .08, .09), (.58, -.12, .11), (.78, -.3, .13))): star(x + h * dx, y + h * dy, h * rad)
+    if word: text(c, 'BNP PARIBAS', x + h * 1.2, y + 20 * s, font(FA, 48 * s), BNP_GREEN, 'left')
