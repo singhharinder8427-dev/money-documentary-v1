@@ -424,3 +424,19 @@ Sounds for these: not made yet (add with the shot sound pass).
 | Name | Function | Notes | Status |
 |---|---|---|---|
 | End screen A "The Coin" | `branding/end_screens.py draw_a(c, t)` | 10 s; one video left + subscribe right; spinning brand coin, drifting coins. B (Vault) and C (Case File) kept as unused options | LOCKED (all videos) |
+
+## Infographic kit (`engine/infographics.py`, engine upgrade 5) - LOCKED by the owner 2 Dec 2026 ("brilliant")
+Drawn fully in code (no outside graphics). Each is f(c, t, ...), t = seconds since the graphic started; dark=True for dark stages,
+dark=False for paper stages. Numbers always from the video's sources.md. Test: scratch demo of all 8 (illustrative numbers).
+| Name | Key | What it does | Status |
+|---|---|---|---|
+| Timeline | `infographics.timeline` | line draws, dates pop in alternating above / below, gold marker glides to each | LOCKED |
+| U.S. map | `infographics.us_map` | rough flat U.S. outline draws itself, pins drop (16 cities in `CITIES` or lon/lat; label side right / left / below), arcs carry coins | LOCKED |
+| Money flow | `infographics.money_flow` | boxes pop in, arrows draw with amounts (two-way pairs sit side by side), coins keep flowing; '-' label = orange loss | LOCKED |
+| Donut | `infographics.donut` | segments sweep in, main share counts up in the middle, labels pop | LOCKED |
+| Icon count | `infographics.icon_count` | rows of people, `hi` of them light up gold (orange for losses): "3 IN 10 AMERICANS" | LOCKED |
+| Size comparison | `infographics.size_compare` | cash stacks grow to true scale side by side, values count, biggest glows | LOCKED |
+| Ranking | `infographics.ranking` | countdown list, rows slide in from last place, bars fill, #1 glows and shines | LOCKED |
+| Connection board | `infographics.connection_board` | cards pin onto cork, red string pulls tight between them with labels | LOCKED (QA: string labels must not touch cards) |
+World map: not built yet (needs real country outline data) - add the first time a story needs it.
+
