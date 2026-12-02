@@ -1071,7 +1071,8 @@
    "counter": null,
    "dramatised": true,
    "sources": [],
-   "shot_hint": "adviser counts on fingers; tag THE ADVISER"
+   "shot_hint": "adviser counts on fingers; tag THE ADVISER",
+   "say": "Got a money market fund? A four oh one K? A bank account?"
   },
   {
    "id": "n076",
@@ -1183,7 +1184,8 @@
    "sources": [
     "S16"
    ],
-   "shot_hint": "desk head with air quotes; tag THE DESK HEAD"
+   "shot_hint": "desk head with air quotes; tag THE DESK HEAD",
+   "say": "Officially, it's liquidity support."
   },
   {
    "id": "n084",

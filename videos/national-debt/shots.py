@@ -202,7 +202,7 @@ def build(tl):
     add('n038', shots.desk(n038, 'flat/cash_room'), zoom=(1.0, 1.06), beats=[.3, 2.2], sfx=[(.3, 'pop'), (2.2, 'stamp')], shake=shake_(2.2))
     add('n039', blurred('flat/trading', (960, 500), overlay=lambda c, t: (dim(c, 80), N.price_scale(c, 960, 440, 1.0, tilt=K(t, 3.4, 1.0), new=K(t, 2.8, .5))), t0=at('n039'), zoom=1.2),
         zoom=(1.0, 1.05), beats=[.3, 2.8, 3.4], sfx=[(.3, 'pop'), (2.8, 'pop'), (3.4, 'falling')])
-    talk('n040', 'investor', 'flat/trading', (600, 500), .3, 'The Buyer', spec=SP('BUYER'), expr=dict(mouth='flat', brow=-.3), pose=('cross', 'cross'), react=(1.8, dict(mouth='smirk', brow=-.5), ('cross', 'shrug')))
+    talk('n040', 'investor', 'flat/trading', (600, 500), .3, 'The Buyer', spec=SP('BUYER'), expr=dict(mouth='flat', brow=-.3), pose=('cross', 'cross'), react=(1.2, dict(mouth='smirk', brow=-.5), ('cross', 'shrug')))
     talk('n041', 'scammer', 'flat/trading', (1300, 500), -.3, 'The Seller', spec=SP('SELLER'), expr=dict(mouth='smile'), pose=('present', 'down'), react=(1.8, dict(mouth='smile', brow=.3), ('present', 'count')))
     talk('n042', 'investor', 'flat/trading', (600, 500), .3, spec=SP('BUYER'), expr=dict(mouth='flat', brow=.5, brow_tilt=.3), pose=('cross', 'cross'), zoom=(1.1, 1.16))
     talk('n043', 'scammer', 'flat/trading', (1300, 500), -.3, spec=SP('SELLER'), expr=dict(mouth='flat', eyes='half', sweat=0), pose=('down', 'chin'), zoom=(1.12, 1.2))
@@ -257,10 +257,10 @@ def build(tl):
     add('n057', blurred('flat/fed_vault', (960, 540), overlay=lambda c, t: (dim(c, 70), n057(c, t)), t0=at('n057'), zoom=1.15), zoom=(1.0, 1.05), hud=TAG('GOLD', 1400, 560, 1.4), beats=[.3, 1.4, 2.6], sfx=[(.3 + k * .3, 'coin') for k in range(8)])
     add('n058', wide('flat/tokyo', near=lambda c, t: N.stack(c, 960, 1000, 11, 'BONDS', .8, 'japan'), t0=at('n058'), drift=1), zoom=(1.0, 1.06), hud=both(PT('Tokyo'), TAG('JAPAN: $1.06 TRILLION', 960, 300, 2.4)), beats=[.2, 2.4, 4.4], sfx=[(0, 'amb:rain', None), (2.4, 'pop')])
     def n059(c, t):
-        N.stack(c, 960, 960, 11 - min(5, int(K(t, 2.4, 4.0) * 5)), 'BONDS', .8, 'japan')
+        N.stack(c, 960, 960, 11 - min(5, int(K(t, 1.2, 3.2) * 5)), 'BONDS', .8, 'japan')
         for k in range(5):
-            if t > 2.4 + k * .8: Wd.tag(c, ['MAY', 'JUN', 'JUL', 'AUG', 'SEP'][k], 300 + k * 330, 560, (t - 2.4 - k * .8) / .3, rot=0, size=30)
-    add('n059', wide('flat/tokyo', near=n059, t0=at('n059')), zoom=(1.0, 1.1), focus=(960, 500), beats=[.4, 2.4, 4.0, 5.6], sfx=[(2.4 + k * .8, 'pop') for k in range(5)])
+            if t > 1.2 + k * .65: Wd.tag(c, ['MAY', 'JUN', 'JUL', 'AUG', 'SEP'][k], 300 + k * 330, 560, (t - 1.2 - k * .65) / .3, rot=0, size=30)
+    add('n059', wide('flat/tokyo', near=n059, t0=at('n059')), zoom=(1.0, 1.1), focus=(960, 500), beats=[.4, 1.2, 2.5, 3.8], sfx=[(1.2 + k * .65, 'pop') for k in range(5)])
     def jar(level):
         def f(c, t):
             r = R_(c); v = level(t); c.save(); c.clipPath(N.rr(240, 300, 520, 640, 30), True); top = lerp(640, 330, v)
@@ -295,7 +295,7 @@ def build(tl):
     saver_door = act('saver', 500, 960, .55, face=.5, arms=('down', 'hold'), spec=SP('SAVER'), mouth='smile'); saver_door.walk_to(.4, 2.6, 860)
     add('n073', treasury(at('n073'), front=[saver_door], near=lambda c, t: N.piggy(c, saver_door.x + 60 if t < .4 else lerp(560, 920, K(t, .4, 2.2)), 830, .7), overlay=lambda c, t: dim(c, int(40 * (1 - K(t, 0, .6))))),
         zoom=(1.0, 1.12), focus=(860, 620), hud=lambda c, t: Wd.text(c, 'that somebody is your savings', 470, 150, 54, GOLD, align='center', stroke=10) if t > .3 else None, beats=[.3, .4, 2.6], sfx=[(0, 'boom'), (.4, 'footstep'), (2.6, 'whoosh')])
-    talk('n074', 'saver', 'flat/living', (980, 640), .3, 'The Saver', spec=SP('SAVER'), expr=dict(mouth='o', brow=.4), pose=('down', 'present'), rim=DAYR, react=(2.2, dict(mouth='smile', brow=-.2), ('shrug', 'shrug')))
+    talk('n074', 'saver', 'flat/living', (980, 640), .3, 'The Saver', spec=SP('SAVER'), expr=dict(mouth='o', brow=.4), pose=('down', 'present'), rim=DAYR, react=(1.5, dict(mouth='smile', brow=-.2), ('shrug', 'shrug')))
     talk('n075', 'analyst', 'flat/living', (1300, 600), -.3, 'The Adviser', spec=SP('ANALYST'), expr=dict(mouth='mid'), pose=('down', 'count'), rim=DAYR,
          overlay=lambda c, t: [Wd.tag(c, lbl, 1520, 300 + k * 110, (t - .4 - k * 1.1) / .3, rot=0, size=36) for k, lbl in enumerate(('MONEY MARKET FUND', '401(k)', 'BANK ACCOUNT')) if t > .4 + k * 1.1],
          beats=[.4, 1.5, 2.6], sfx=[(.4 + k * 1.1, 'pop') for k in range(3)])
@@ -401,7 +401,7 @@ def build(tl):
     add('n114', treasury(at('n114'), door=lambda T: (T - at('n114')) * 1.6), zoom=(1.25, 1.35), focus=(900, 640), beats=[.4, 2.4], sfx=[(.4, 'whoosh')])
     def n115_near(c, t):
         r = R_(c)
-        for k in range(min(8, int(K(t, .3, 3.2) * 8))): A1.envelope(r, 1060 + (k % 4) * 30, 880 - (k // 4) * 28 - (k % 4) * 6, 90, ['BILLS', 'NOTES', 'BONDS'][k % 3])
+        for k in range(min(8, int(K(t, .3, 2.6) * 8))): A1.envelope(r, 1060 + (k % 4) * 30, 880 - (k // 4) * 28 - (k % 4) * 6, 90, ['BILLS', 'NOTES', 'BONDS'][k % 3])
     add('n115', treasury(at('n115'), tower=lambda T: .86 + .1 * K(T - at('n115'), .4, 3.6), near=n115_near, label='$40T+'), zoom=(1.0, 1.08), focus=((960, 540), (1300, 560)), beats=[.3, 1.6, 2.9], sfx=[(.3 + k * .4, 'paper') for k in range(8)])
     walkers = [act(w, 760, 960, .5, face=-.5, arms=('down', 'down'), mouth='flat') for w in ('agent', 'banker', 'investor')]
     for k, a in enumerate(walkers): a.walk_to(.2 + k * 1.3, 1.6 + k * 1.3, -200)

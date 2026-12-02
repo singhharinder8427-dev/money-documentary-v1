@@ -257,6 +257,7 @@ L = [
   "door keeps turning, fade"),
 ]
 
+SAY = {'n075': 'Got a money market fund? A four oh one K? A bank account?', 'n083': "Officially, it's liquidity support."}
 CH = {'CH1': 'The Revolving Door', 'CH2': 'The First to Leave', 'CH3': 'Walking Out', 'TWIST': 'The Last Lender', 'CH4': 'Bidding on Itself'}
 lines = []
 for i, (beat, spk, voice, text, card, counter, src, hint) in enumerate(L, 1):
@@ -264,6 +265,7 @@ for i, (beat, spk, voice, text, card, counter, src, hint) in enumerate(L, 1):
     if voice: d['voice'] = voice
     d.update({'text': text, 'card': bool(card), 'counter': counter, 'dramatised': spk not in REAL and spk != N, 'sources': src, 'shot_hint': hint})
     if spk in REAL: d['real_quote'] = True
+    if d['id'] in SAY: d['say'] = SAY[d['id']]   # spoken form for Kokoro (captions keep 'text')
     lines.append(d)
 title_after = [l['id'] for l in lines if l['beat'] == 'HOOK'][-1]
 doc = {'title': "Who's Still Lending America $40 Trillion?", 'working_title': "The Last Lender", 'style': 'flat-vector (test video)',
