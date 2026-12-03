@@ -18,7 +18,7 @@ all engine and video code, the sound code (`engine/audio.py`, `engine/voices.py`
 (`assets/sfx`, `assets/icons`). No skipping, no answering before it is done.**
 Before answering anything, read the whole repo so no context has to be repeated. Read, in this order:
 1. `START_HERE.md`, `BRAND.md`, `README.md`, this file.
-2. Every `.claude/skills/*/SKILL.md` and `documentary-animator/FIXES.md` (owner feedback history 1-54).
+2. Every `.claude/skills/*/SKILL.md` and `documentary-animator/FIXES.md` (owner feedback history 1-55).
 3. The engine: `.claude/skills/documentary-animator/make_video.py`, all `engine/*.py` (`core kit cast actor sets looks
    widgets anim shots timeline render audio voices captions`), `engine/sets_src/*.py`, `template/`.
 4. Past videos, especially `videos/ponzi-full/` (`script.md`, `script.json`, `shots.py`, `voice_script.md`,

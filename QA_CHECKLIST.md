@@ -80,6 +80,8 @@ fix them all, re-check the changed shots, then report.
   Pick the stage that fits the line (a scam text -> phone, evidence -> cork, a money total -> monitor, a question -> board).
 
 ## 7. Props and assets
+- [ ] **Shadows sit under the feet** (owner, 3 Dec 2026): every character's floor shadow is directly under its feet, never beside
+      them. A set with a shadow baked into the floor gets the character placed on it, or the shadow is removed. Same for props.
 - Every new prop the story needs is BUILT as a proper prop in `engine/props.py` (not drawn ad hoc inside a shot),
   given one clear name, previewed to the owner, and listed in `ASSET_LIBRARY.md` (rule 3c).
 - Every NEW place / office / street / company building / prop scene uses the real-colour night look (CLAUDE.md 3d):

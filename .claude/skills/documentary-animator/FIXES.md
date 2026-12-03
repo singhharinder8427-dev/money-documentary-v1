@@ -152,6 +152,8 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     nothing showed "due" or "borrow again". Every scene must make sense with the sound off.
 54. **Counter digits touched the border** (0:04) and sat off-centre in the vault box (0:21), again and again through the video,
     although rule 43 already existed. Fixed in `widgets.counter` (ink-centred, padding, `box=`) and checked by `qa`.
+55. **Floor shadow beside the feet** (owner, 3 Dec 2026, preview `still8_2`): the Saver's shadow sat to the side of her feet,
+    so she looked like she was floating. A shadow always sits directly under the feet (QA_CHECKLIST section 7). Never repeat this.
 
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
