@@ -105,6 +105,12 @@ Never change it per video; a new paper, colour or font only when the owner asks.
 - 3D icons only when a shot really needs one - never as decoration. Never the old print sets (`day/*`, `night/*`) for these scenes.
 - New props are built only from the `engine/paper.py` helpers, so they match the approved 20.
 
+## Brand vignette (LOCKED by the owner, 3 Dec 2026) - `engine/brandvig.py`
+Every flat-vector illustration scene: the background (set, living background, desks and tables) fades into brand navy `#0B1230`
+at the edges, centred on the subject, with a soft brand-gold `#FCA311` light behind the subject. ONLY the background - never over
+characters, paper props, cards, counters, tags, captions or graphics. It replaces the old black full-frame vignette on flat sets.
+Values: navy 0.78 at the edge, clear zone 0.30, gold 0.18. Preview `experiments/asset-showcase/still8_1..5.png`.
+
 ## Fonts (locked) - `type/`
 | Use | Font |
 |---|---|

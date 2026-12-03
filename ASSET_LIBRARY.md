@@ -467,6 +467,10 @@ a matching exit. Test: scratch demo clips on flat sets with generic characters.
 | Motion bits | `spin_ring` `star_burst` `speed_dashes` `chevrons` | accents that point at or punctuate a moment |
 | Transitions (9) | `'circle' 'shutter' 'split' 'slash2' 'box' 'blob' 'tiles' 'iris' 'edges'` | new shot joins (shot['trans']) |
 
+## Brand vignette (LOCKED by the owner 3 Dec 2026) - `engine/brandvig.py`
+Automatic in `shots.wide` / `shots.closeup` on every `flat/*` set: background-only navy edges + gold touch around the subject.
+`subject=(x, y)` on `shots.wide` moves the centre (default: the characters' upper bodies); `brandvig.ON = False` turns it off for a video.
+
 ## Paper props (LOCKED by the owner 3 Dec 2026) - `engine/paper.py`, `from engine import paper`; draw `paper.<key>(c, x, y, rot=...)` centred at (x, y)
 Style is fixed (see BRAND.md "Paper props"); words and numbers change per story. Catalogue `experiments/asset-showcase/props_1..4.png`,
 scene tests in the flat-vector sets with the cast `still6_1..5.png` (`showcase6.py`). New paper props are built only from `card / sheet / T / bars / stamp / squiggle`.

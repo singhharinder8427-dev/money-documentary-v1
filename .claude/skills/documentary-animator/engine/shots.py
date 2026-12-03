@@ -5,6 +5,7 @@ import skia
 from engine.core import W, H
 from engine.sets import get_set
 from engine import widgets as Wd, ambience, stages as ST, depth as DP, foreground as FG
+from engine import brandvig as BV   # background-only brand vignette on flat sets (owner, 3 Dec 2026)
 
 VIGNETTE = 0.78   # owner: cinematic vignette on every scene shot (framed stage + cards have their own look)
 def _v(f, k=VIGNETTE, inner=.42):
@@ -29,7 +30,7 @@ def rack_at(rack, t):
         break
     return b
 
-def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None, depth=None, fore=None):
+def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None, depth=None, fore=None, subject=None):
     """Set + actors (back = behind desks/tables, front = in front). overlay(c, t) draws graphics on top. t0 = shot start (absolute).
     amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor).
     drift = 0 (off) | 1 (planes slide right) | -1 (slide left): foreground drift, see DRIFT_SPEEDS.
@@ -38,22 +39,33 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
     background) softens while the characters, the set's front props (podiums, desks, tables), near props and overlay stay sharp; [(0, 9), (1.5, 0)] pulls focus back.
     depth = engine upgrade 3 (opt-in): True or dict(far=, near=, fore=) - layers move with the CAMERA (engine/depth.py): the room
     moves less than the characters, near props and foreground pieces more. Use with a moving camera ('cam' keys); replaces drift.
-    fore = foreground pieces close to the lens, soft focus (engine/foreground.py), e.g. [('plant', dict(side=-1))]."""
+    fore = foreground pieces close to the lens, soft focus (engine/foreground.py), e.g. [('plant', dict(side=-1))].
+    subject = (x, y) the brand vignette centres on (flat sets, engine/brandvig.py); default = the characters' upper bodies."""
     st = get_set(set_name); dp = DP.depths(depth); pieces = fore
+    bv = BV.wants(set_name); foc = subject or BV.subject_of(list(back_actors) + list(front_actors))   # background-only brand vignette (owner, 3 Dec 2026)
+    def fgimg(c): BV.layer(c, st.fg, *foc) if bv else c.drawImage(st.fg, 0, 0)
     def draw(c, t):
         if (rack or dp or pieces) and not drift:
             kf = dp['far'] if dp else 0
             b = rack_at(rack, t) if rack else 0; bp = skia.Paint()
             if b > .3: bp.setImageFilter(skia.ImageFilters.Blur(b, b, skia.TileMode.kClamp))
             with DP.layer(c, kf, DP.OVERSCAN if kf else 0):
-                c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
+                c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb)
+                if bv: BV.paint(c, *foc)
+                c.restore()
             for a in back_actors: a.draw(c, t, t0 + t)
-            if st.fg is not None: c.drawImage(st.fg, 0, 0)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
+            if st.fg is not None: fgimg(c)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
             for a in front_actors: a.draw(c, t, t0 + t)
             if near:
                 with DP.layer(c, dp['near'] if dp else 0): near(c, t)
             if pieces:
                 with DP.layer(c, dp['fore'] if dp else DP.DEPTHS['fore']): FG.draw(c, t0 + t, pieces)
+        elif not drift and bv:
+            BV.layer(c, st.base, *foc, extra=lambda c: ambience.draw(c, t0 + t, set_name, amb))
+            for a in back_actors: a.draw(c, t, t0 + t)
+            if st.fg is not None: fgimg(c)
+            for a in front_actors: a.draw(c, t, t0 + t)
+            if near: near(c, t)
         elif not drift:
             st.draw(c, [lambda c: ambience.draw(c, t0 + t, set_name, amb)] + [lambda c, a=a: a.draw(c, t, t0 + t) for a in back_actors],
                     [lambda c, a=a: a.draw(c, t, t0 + t) for a in front_actors])
@@ -61,18 +73,22 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
         else:
             tt = min(max(t, 0.0), DRIFT_CAP); rear, mid, fore = (v * tt * drift for v in DRIFT_SPEEDS)
             full = DRIFT_SPEEDS[0] * DRIFT_CAP
-            c.save(); c.translate(rear, 0); _overscan(c, full, H / 2); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb); c.restore()
+            c.save(); c.translate(rear, 0); _overscan(c, full, H / 2)
+            if bv: BV.layer(c, st.base, *foc, extra=lambda c: ambience.draw(c, t0 + t, set_name, amb))
+            else: c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb)
+            c.restore()
             c.save(); c.translate(mid, 0)
             for a in back_actors: a.draw(c, t, t0 + t)
             c.restore()
             c.save(); c.translate(fore, 0)
-            if st.fg is not None: c.save(); _overscan(c, DRIFT_SPEEDS[2] * DRIFT_CAP, H); c.drawImage(st.fg, 0, 0); c.restore()
+            if st.fg is not None: c.save(); _overscan(c, DRIFT_SPEEDS[2] * DRIFT_CAP, H); fgimg(c); c.restore()
             if near: near(c, t)
             for a in front_actors: a.draw(c, t, t0 + t)
             c.restore()
         if overlay: overlay(c, t)
     draw.amb_sound = (set_name, amb, t0)                                # living-background sounds (make_video audio)
     draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
+    if bv: return _v(draw, 0)   # brand vignette is in the background itself; no full-frame black vignette over characters / graphics
     return _v(draw, *st.vignette) if st.vignette else _v(draw)
 
 _BLUR = {}
@@ -88,16 +104,18 @@ def closeup(set_name, actor, focus=(960, 540), overlay=None, t0=0.0, blur=13, zo
         c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.Color(10, 16, 36, 70))); _BLUR[key] = s.makeImageSnapshot()
     img = _BLUR[key]
     bp = skia.Paint(); bp.setImageFilter(skia.ImageFilters.Blur(blur, blur))
+    bv = BV.wants(set_name); foc = (getattr(actor, 'x', W / 2), H * .45)
     def draw(c, t):
         c.drawImage(img, 0, 0)
         if ambience.ENABLED and (ambience.AMBIENCE.get(set_name) or amb):
             c.saveLayer(None, bp); c.translate(W / 2, H / 2); c.scale(zoom, zoom); c.translate(-focus[0], -focus[1])
             ambience.draw(c, t0 + t, set_name, amb); c.restore()
+        if bv: BV.paint(c, *foc, atop=False)          # the blurred room fills the frame: plain overlay = background only
         actor.draw(c, t, t0 + t)
         if overlay: overlay(c, t)
     draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
     draw.amb_sound = (set_name, amb, t0)
-    return _v(draw, .85)
+    return _v(draw, 0 if bv else .85)
 
 def sepia(draw):
     """History flashback mood (owner, 30 Nov 2026): the whole picture in sepia, HUD stays in brand colours. Pair with date_tag."""

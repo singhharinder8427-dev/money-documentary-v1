@@ -109,7 +109,10 @@ this look (notes + reference stills: `experiments/style-looks/STYLE_FLAT_VECTOR.
    **no ink outlines** on places and props, soft drop shadows under objects. Drawn fresh in code - never a traced or pasted
    photo. Company logos as the rough 2D version from rule 3b.
 2. **Light and detail:** real light sources glow (lamps, screens, neon, windows, moon) and spill light onto nearby surfaces;
-   a dark vignette at the edges; **many small layered details** per place (window mullions + glass reflections, lit
+   the **brand vignette** (LOCKED 3 Dec 2026, `engine/brandvig.py`, automatic on every `flat/*` set): the BACKGROUND only fades
+   into brand navy `#0B1230` at the edges around the subject, with a soft touch of brand gold `#FCA311` light behind the subject;
+   characters, paper props, cards, counters, tags and every graphic stay untouched on top (centre it with `subject=(x, y)` when
+   the subject is not the characters); **many small layered details** per place (window mullions + glass reflections, lit
    skyline, book spines, clock ticks, framed licence, brick courses, awning stripes, steam). Night scenes on deep
    navy / indigo / purple skies (`#0B1230` -> `#3A2E6E`, walls `#2E3770`) with warm gold lights (`#FCA311` `#FFC060` `#FFD58A`);
    day scenes for ordinary life (owner, 2 Dec 2026: night + day only - no rain, snow, blossoms or sunset weather).
