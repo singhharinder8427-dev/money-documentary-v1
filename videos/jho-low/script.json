@@ -1,0 +1,1642 @@
+{
+ "title": "The $4.5 Billion Heist That Paid for The Wolf of Wall Street",
+ "working_title": "Who Is Jho Low?",
+ "title_after": "n013",
+ "end_screen": 10.0,
+ "narrator_gain": 1.26,
+ "metaphors": {
+  "movie": "the film reel + premiere ticket (new prop)",
+  "fund": "the empty 1MDB vault + blueprint of what was never built (new prop)",
+  "bonds": "the Goldman IOU bond stack, later DUE on a family table (paper.py)",
+  "yacht": "the Equanimity yacht, later seized + half-price tag (new prop)"
+ },
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "December 2013. A red carpet in New York.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "OPENING IMAGE: premiere night, red carpet, camera flashes, marquee 'THE WOLF OF WALL STREET' (metaphor 1: the film reel); date tag DEC 2013"
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The movie is The Wolf of Wall Street. It's about a guy who steals from the people who trust him.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "film reel spins, frames show a broker grabbing cash from a crowd of investors"
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And according to the US Justice Department, the money that paid for it was stolen.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "card; a movie ticket flips over, back side stamped STOLEN FUNDS - ALLEGED (gold stamp)"
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Not from Wall Street. From a whole country.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "camera whips from the New York skyline to the Kuala Lumpur skyline (Petronas towers at night)"
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "AGENT",
+   "voice": "agent",
+   "text": "We followed the money for the movie.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "FBI agent at a desk, a red string runs from the film reel on the cork board; tag THE AGENT"
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "Back to where?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst leans in; tag THE ANALYST"
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "AGENT",
+   "voice": "agent",
+   "text": "A fund that was supposed to build up Malaysia.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "string ends on a vault door labeled 1MDB with the Malaysian flag (sting)"
+  },
+  {
+   "id": "n008",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "More than four and a half billion dollars went missing from that fund.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 4500000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "vault door swings open: shelves empty; counter $ orange on the vault's own display"
+  },
+  {
+   "id": "n009",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "That's more than it cost to build two new NFL stadiums.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "two stadiums drop in beside the vault, both fit inside the missing pile outline"
+  },
+  {
+   "id": "n010",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And one of the banks in the middle of it might be sitting in your 401(k) right now.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "a US kitchen table: a 401(k) statement, one line glows with a bank tower icon (money tie, early)"
+  },
+  {
+   "id": "n011",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say one man was behind it. Not a banker. Not a politician.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "silhouette steps out; a banker figure and a politician figure cross out one by one"
+  },
+  {
+   "id": "n012",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "A twenty-seven-year-old with no official job at the fund.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S19"
+   ],
+   "shot_hint": "silhouette lights up: young Jho Low (REAL cast), round face, glasses; ID card on him reads TITLE: NONE"
+  },
+  {
+   "id": "n013",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And today, nobody can find him.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "card; Low fades from the frame, a WANTED poster is left behind; then TITLE CARD"
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Casinos have a name for gamblers who bet millions. Whales.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "Las Vegas casino floor, a giant whale shadow glides over the tables (fresh beat after the title)"
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "A casino executive later testified that this one bet about eighty-seven million dollars at a single Las Vegas casino.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 87000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "baccarat table, chip stacks pile up; counter $ orange on the chip tray; a hand pushes it all in"
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "PIT BOSS",
+   "voice": "banker",
+   "text": "How much is he down?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "pit boss with an earpiece watching the table; tag THE PIT BOSS"
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "DEALER",
+   "voice": "grad",
+   "text": "Tonight? Or this hour?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "dealer slides another tower of chips across (sting); tag THE DEALER"
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "His name is Low Taek Jho. Everyone calls him Jho Low.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "Jho Low full figure, lower-third 'Jho Low' / 'Malaysian financier, accused'"
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "He grew up in Penang, Malaysia. His family had money. Not crazy money. Just money.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "day look: Penang shophouse street, a family car, a modest money bag on a scale"
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "He went to a fancy boarding school in London. Then Wharton, in Philadelphia.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "two school crests stamp onto a passport: London -> Philadelphia; date tags"
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "And there, he figured something out. Rich people love hanging out with other rich people.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "party room, Low hands a bill to a waiter, guests turn to look (PLANT: he always pays)"
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Big tabs. Big parties. Just like in the movie.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "motif: a film-reel frame border wraps the party shot for a beat"
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "GUEST",
+   "voice": "saver",
+   "text": "Who's paying for all this?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "guest with a drink, eyebrows up; tag THE GUEST"
+  },
+  {
+   "id": "n024",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "FRIEND",
+   "voice": "grad",
+   "text": "Jho. He always pays.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "friend shrugs, Low waves a card behind him (sting)"
+  },
+  {
+   "id": "n025",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Back home, he got close to the family of a man about to run the country.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "Low shaking hands at a garden party; a portrait frame in the back shows a politician"
+  },
+  {
+   "id": "n026",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "In 2009, Najib Razak becomes Prime Minister. And a new fund is born. 1MDB.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S7"
+   ],
+   "shot_hint": "Najib (REAL cast) at a podium, lower-third 'Najib Razak' / 'Prime Minister of Malaysia, 2009-2018'; a sign 1MDB is unveiled"
+  },
+  {
+   "id": "n027",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Its job? Borrow money, invest it, and build up the country. Power plants. Jobs.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "blueprint on a desk: power plant, office towers, workers (metaphor 2: the empty building site, still a plan)"
+  },
+  {
+   "id": "n028",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "And if the fund couldn't pay, the country would. Every Malaysian taxpayer was on the hook.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "a big IOU with the Malaysian flag; a line of everyday people (teacher, driver, shop owner) each holds a corner of it"
+  },
+  {
+   "id": "n029",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "On paper, Jho Low had no job there. But prosecutors say he called the shots.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "org chart board: Low's name not on it, but strings from every box run to him off the edge"
+  },
+  {
+   "id": "n030",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "BANKER",
+   "voice": "banker",
+   "text": "Who signs off on this deal?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker with a contract; tag THE BANKER"
+  },
+  {
+   "id": "n031",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "CLERK",
+   "voice": "grad",
+   "text": "Officially? Nobody named Jho.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "clerk at a filing cabinet; tag THE CLERK"
+  },
+  {
+   "id": "n032",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "BANKER",
+   "voice": "banker",
+   "text": "And unofficially?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker leans closer"
+  },
+  {
+   "id": "n033",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "CLERK",
+   "voice": "grad",
+   "text": "Jho.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "clerk points at a phone that's ringing, caller ID 'JHO' (sting)"
+  },
+  {
+   "id": "n034",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "The fund's first big deal is with a Saudi oil company called PetroSaudi.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "oil rig in the desert, PetroSaudi sign (rough 2D logo), date tag 2009"
+  },
+  {
+   "id": "n035",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "1MDB puts in one billion dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "a wire slip moves across the desk to the oil company; counter $ gold on the wire slip"
+  },
+  {
+   "id": "n036",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "The Justice Department says seven hundred million of it went to a company Jho Low controlled.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 700000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "the slip splits: a big chunk peels off into a side pipe; counter $ orange on the side pipe meter"
+  },
+  {
+   "id": "n037",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Its name? Good Star.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "card; a shell company mailbox labeled GOOD STAR, a gold star sticker on it (dry joke)"
+  },
+  {
+   "id": "n038",
+   "beat": "CH1",
+   "chapter": "The Kid From Penang",
+   "speaker": "NARRATOR",
+   "text": "Nobody stopped it. So the next question was simple. How much more could they borrow?",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger: the vault door, a bigger empty shelf glows"
+  },
+  {
+   "id": "n039",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "Seven hundred million dollars gone, and nobody blinked. So they went bigger.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "re-hook: the side pipe from Ch1 still dripping, the vault door, a 'NEXT' arrow points to New York"
+  },
+  {
+   "id": "n040",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "To borrow big, you need a big bank. Enter Goldman Sachs.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "New York, Goldman Sachs tower (company colors, rough logo); lower-third 'Goldman Sachs' / 'Wall Street bank'"
+  },
+  {
+   "id": "n041",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "In 2012 and 2013, Goldman helped the fund raise six and a half billion dollars in bonds.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 6500000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S5",
+    "S10"
+   ],
+   "shot_hint": "a stack of bond certificates slams on a desk (metaphor 3: the IOU); counter $ gold on the top bond"
+  },
+  {
+   "id": "n042",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "A bond is basically an IOU. Investors hand over cash. The fund promises to pay it back with interest.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "IOU passes one way, cash passes the other, an interest arrow loops back"
+  },
+  {
+   "id": "n043",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "For that, Goldman made about six hundred million dollars in fees.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "fee check slides out of the bond stack, tag on it: $600M FEES"
+  },
+  {
+   "id": "n044",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "INVESTOR",
+   "voice": "investor",
+   "text": "Six hundred million? For paperwork?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "investor holds the check up to the light; tag THE INVESTOR"
+  },
+  {
+   "id": "n045",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "BANKER",
+   "voice": "banker",
+   "text": "Very important paperwork.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker straightens his tie (sting)"
+  },
+  {
+   "id": "n046",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "Two Goldman bankers were deep in it. Tim Leissner later pleaded guilty. Roger Ng was convicted by a jury.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "shot_hint": "two banker figures, lower-thirds 'Tim Leissner' / 'ex-Goldman banker, pleaded guilty' and 'Roger Ng' / 'ex-Goldman banker, convicted'"
+  },
+  {
+   "id": "n047",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say bribes went to officials in Malaysia and Abu Dhabi to keep the deals moving.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "map: envelopes fly from New York to Kuala Lumpur and Abu Dhabi"
+  },
+  {
+   "id": "n048",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "And once the money landed, a lot of it didn't stay put.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "bond cash lands in a bank tray, then the tray tips toward a pipe"
+  },
+  {
+   "id": "n049",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "One shell company even copied the name of a real Abu Dhabi fund. Same name. Different owner.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "two identical name plates side by side; one flips around: owner box reads 'NOT THE FUND'"
+  },
+  {
+   "id": "n050",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "So the money went to their partner?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst points at the name plate"
+  },
+  {
+   "id": "n051",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "AGENT",
+   "voice": "agent",
+   "text": "To a company with their partner's name. Not the same thing.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "agent taps the 'NOT THE FUND' box (sting)"
+  },
+  {
+   "id": "n052",
+   "beat": "CH2",
+   "chapter": "Borrowed Billions",
+   "speaker": "NARRATOR",
+   "text": "From there, prosecutors say, the money went wherever Jho Low wanted to go.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "cliffhanger: the pipe ends at a glowing Las Vegas sign"
+  },
+  {
+   "id": "n053",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "Billions borrowed in Malaysia's name. Prosecutors say it was time to spend it.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "re-hook card over the bond stack; the top bond peels off and becomes a party invitation"
+  },
+  {
+   "id": "n054",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "November 2012. Las Vegas. The Palazzo hotel.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "flat Las Vegas Strip at night, neon, date tag NOV 2012"
+  },
+  {
+   "id": "n055",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "It's Jho Low's thirty-first birthday.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "ballroom, a banner HAPPY BIRTHDAY JHO, Low at the center table (callback: he always pays)"
+  },
+  {
+   "id": "n056",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "A giant cake rolls onto the stage. And Britney Spears pops out of it.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "card; giant cake on stage, the top bursts, confetti and a spotlight (performer drawn as a generic singer silhouette)"
+  },
+  {
+   "id": "n057",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "Just like in the movie. Except prosecutors say this party was paid for with a country's money.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S15"
+   ],
+   "shot_hint": "motif: the party shot shrinks into a frame on the film reel, the vault behind it"
+  },
+  {
+   "id": "n058",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "Kanye West and Jamie Foxx perform. Leonardo DiCaprio is in the crowd.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "stage lights sweep a crowd of silhouettes; small name tags on three of them"
+  },
+  {
+   "id": "n059",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "GUEST",
+   "voice": "saver",
+   "text": "Who is this guy?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "guest at the bar; tag THE GUEST"
+  },
+  {
+   "id": "n060",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "BARTENDER",
+   "voice": "worker",
+   "text": "No idea. But the drinks are free.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "bartender slides a drink (sting); tag THE BARTENDER"
+  },
+  {
+   "id": "n061",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say fund money also bought mansions in Beverly Hills and New York. A private jet. Paintings by Monet and Van Gogh.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "shopping list pins on the cork board one by one: mansion, jet, two framed paintings"
+  },
+  {
+   "id": "n062",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "And a three-hundred-foot superyacht. Its name was Equanimity. It means calm.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "the yacht glides across a night sea, name on the hull (metaphor 4: the yacht, PLANT)"
+  },
+  {
+   "id": "n063",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "He gave gifts, too. DiCaprio got a Picasso, a Basquiat, and an Oscar that once belonged to Marlon Brando.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "gift boxes open: a painting, a second painting, a gold statuette"
+  },
+  {
+   "id": "n064",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "He later handed all of it over to the government.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "boxes close and slide onto an FBI evidence cart"
+  },
+  {
+   "id": "n065",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "Model Miranda Kerr got about eight million dollars in diamonds. She turned them over, too. Neither was accused of anything.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 8000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "jewelry case opens, diamond pendant sparkles; counter $ gold on the case's price tag; then the case goes on the evidence cart"
+  },
+  {
+   "id": "n066",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "And then there was the movie. Red Granite Pictures made The Wolf of Wall Street.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "back to the film reel (callback metaphor 1), Red Granite sign on a studio gate"
+  },
+  {
+   "id": "n067",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "It was co-founded by the Prime Minister's stepson. Prosecutors say 1MDB money paid for it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "family-tree card: Najib -> stepson -> studio, a money line runs from the vault to the reel"
+  },
+  {
+   "id": "n068",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "So the movie about a fraud...",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst at the cork board"
+  },
+  {
+   "id": "n069",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "AGENT",
+   "voice": "agent",
+   "text": "If we're right? Was paid for by one.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "agent pins the reel next to the vault (sting)"
+  },
+  {
+   "id": "n070",
+   "beat": "CH3",
+   "chapter": "Party Money",
+   "speaker": "NARRATOR",
+   "text": "But some of that money ended up in the last place anyone expected.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "cliffhanger: the money line keeps going, off the board, toward a government building"
+  },
+  {
+   "id": "n071",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "July 2015. The Wall Street Journal runs a story.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "newspaper spins in, headline area blurred, date tag JUL 2015"
+  },
+  {
+   "id": "n072",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "Investigators had traced six hundred eighty-one million dollars into one personal bank account.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 681000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "bank statement on a desk, a long deposit line highlighted; counter $ orange on the statement's balance box"
+  },
+  {
+   "id": "n073",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "The account belonged to the Prime Minister of Malaysia.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "card; HOLD + music drop; the statement's name box reveals 'NAJIB RAZAK'"
+  },
+  {
+   "id": "n074",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "His explanation? It was a gift. From a Saudi royal. And most of it was sent back.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4",
+    "S22"
+   ],
+   "shot_hint": "a gift box with a bow appears on the statement, then a smaller box goes back"
+  },
+  {
+   "id": "n075",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "REPORTER",
+   "voice": "reporter",
+   "text": "A gift? Of six hundred eighty-one million dollars?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "reporter with a mic; tag THE REPORTER"
+  },
+  {
+   "id": "n076",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "SPOKESMAN",
+   "voice": "ceo",
+   "text": "Very generous people.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "spokesman at a podium, deadpan (sting); tag THE SPOKESMAN"
+  },
+  {
+   "id": "n077",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "Malaysia's attorney general cleared him. Case closed.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "a CLOSED stamp hits a case file (gold stamp)"
+  },
+  {
+   "id": "n078",
+   "beat": "TWIST",
+   "chapter": "The Gift",
+   "speaker": "NARRATOR",
+   "text": "But in America, the FBI was already reading the bank records.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "the same file, now on an FBI desk, a hand flips it back open"
+  },
+  {
+   "id": "n079",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "At home, the Prime Minister was in the clear. But the money had moved through American banks. In US dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "re-hook: the money line on the map passes through a New York bank, a US dollar sign lights up on it"
+  },
+  {
+   "id": "n080",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "And that made it America's case.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "card; an FBI case folder slams shut with a US seal (gold stamp)"
+  },
+  {
+   "id": "n081",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "In 2016, the Justice Department filed its biggest case ever to seize things bought with stolen money.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "DOJ building, a thick lawsuit lands on a desk, date tag 2016"
+  },
+  {
+   "id": "n082",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "It went after the stuff, not just the people. The mansions. The paintings. The jet. Even the movie.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "the cork-board pins get red SEIZED tags one by one: mansion, painting, jet, film reel"
+  },
+  {
+   "id": "n083",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "In 2018, Red Granite agreed to pay sixty million dollars. It didn't admit to doing anything wrong.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 60000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "studio gate, a settlement check slides under it; counter $ gold on the check"
+  },
+  {
+   "id": "n084",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "February 2018. Police in Bali board the Equanimity.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "callback metaphor 4: the yacht docked, police boats around it, date tag FEB 2018"
+  },
+  {
+   "id": "n085",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Calm, it turns out, was a bad name.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "close on the hull name, a police tape flaps across it (dry joke)"
+  },
+  {
+   "id": "n086",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Malaysia later sold it to a casino company for a hundred twenty-six million dollars. About half what it cost.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "price tag on the yacht: $250M crossed out, $126M written under it"
+  },
+  {
+   "id": "n087",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "May 2018. Malaysians vote. And for the first time since independence, Najib's side loses.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "day look: voting line outside a school, ballot box, results board flips"
+  },
+  {
+   "id": "n088",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Police raid homes linked to his family. They find hundreds of designer handbags, boxes of jewelry, and piles of cash.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "police open closets: rows of handbags, jewelry trays, cash stacks on a bed"
+  },
+  {
+   "id": "n089",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "COP",
+   "voice": "worker",
+   "text": "How many handbags?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "cop with a clipboard; tag THE OFFICER"
+  },
+  {
+   "id": "n090",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "COP 2",
+   "voice": "retiree",
+   "text": "We're still counting.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "second cop buried behind a wall of boxes (sting)"
+  },
+  {
+   "id": "n091",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "November 2018. The US charges Jho Low. Just like in the movie, the feds come knocking. But this time, nobody's home.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S16"
+   ],
+   "shot_hint": "card; indictment lands on the desk, the chair behind it is empty, a passport is missing from a drawer"
+  },
+  {
+   "id": "n092",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "In 2019, Jho Low agreed to give up more than seven hundred million dollars in assets. He didn't admit to anything.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "a long list of assets on a DOJ form, signature box signed by a lawyer, tag on the list: $700M+ ASSETS"
+  },
+  {
+   "id": "n093",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Then Goldman got its bill. In 2020, it agreed to pay the US more than two point nine billion dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 2900000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "Goldman tower, a giant invoice rolls down its front; counter $ orange on the invoice total"
+  },
+  {
+   "id": "n094",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Its Malaysian arm pleaded guilty. And Goldman settled with Malaysia for three point nine billion more.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5",
+    "S6"
+   ],
+   "shot_hint": "second invoice under the first, a 'GUILTY PLEA' stamp on a smaller office sign"
+  },
+  {
+   "id": "n095",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "BANKER",
+   "voice": "banker",
+   "text": "Remember those fees?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker staring at the old $600M fee check"
+  },
+  {
+   "id": "n096",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "INVESTOR",
+   "voice": "investor",
+   "text": "Worst six hundred million you ever made.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "investor drops the check into a shredder (sting)"
+  },
+  {
+   "id": "n097",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Roger Ng got ten years. Tim Leissner got two. He'd helped prosecutors.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "shot_hint": "two prison doors close, timers above them read 10 YRS and 2 YRS"
+  },
+  {
+   "id": "n098",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Pras Michel from the Fugees got fourteen years, for a scheme that funneled Jho Low's money into US politics.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "lower-third 'Pras Michel' / 'rapper, Fugees - convicted'; Capitol in the back, a door closes, date tag NOV 2025"
+  },
+  {
+   "id": "n099",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "And Najib? December 2025. Guilty. Abuse of power. Money laundering.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "card; courtroom, judge's gavel (gold stamp sound), Najib in the dock, date tag DEC 2025"
+  },
+  {
+   "id": "n100",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Fifteen more years in prison. And about two point eight billion dollars in fines.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 2800000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "a fine notice handed across the bench; counter $ orange on the notice"
+  },
+  {
+   "id": "n101",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "He was already serving time from an earlier 1MDB case.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "prison calendar: an earlier sentence bar, the new one stacks after it"
+  },
+  {
+   "id": "n102",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "Back home, Malaysia's government took on the fund's debts. Taxpayers are still paying off those IOUs.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6",
+    "S23"
+   ],
+   "shot_hint": "callback metaphor 3: the bond IOUs now land on a Malaysian family's kitchen table, DUE stamps hit them"
+  },
+  {
+   "id": "n103",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "And Goldman's bill? That came out of its shareholders. If you've got a 401(k) or an index fund, that might include you.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "the invoice shrinks onto a 401(k) statement in a US kitchen, a tiny Goldman line on it"
+  },
+  {
+   "id": "n104",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "SAVER",
+   "voice": "saver",
+   "text": "Wait. I helped pay Goldman's fine?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "saver holding her 401(k) statement; tag THE SAVER"
+  },
+  {
+   "id": "n105",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "ANALYST",
+   "voice": "analyst",
+   "text": "A very, very small piece of it.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "analyst holds up a coin the size of a crumb (sting)"
+  },
+  {
+   "id": "n106",
+   "beat": "CH4",
+   "chapter": "Nobody Can Find Him",
+   "speaker": "NARRATOR",
+   "text": "So almost everyone paid. Except one guy.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "row of figures each holding a bill; one empty spot at the end"
+  },
+  {
+   "id": "n107",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say a fund meant to build up Malaysia ended up paying for a movie, a yacht, and a birthday party.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "callback metaphor 2: the old blueprint unrolls, but the drawings turn into a film reel, a yacht and a cake"
+  },
+  {
+   "id": "n108",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So where is Jho Low?",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "callback: the WANTED poster from the hook, wind flaps it"
+  },
+  {
+   "id": "n109",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Nobody can say for sure. Reports have placed him in China. China has denied it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "map: question marks over Shanghai and Macau, a 'DENIED' stamp"
+  },
+  {
+   "id": "n110",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "In 2026, he asked the US for a pardon. As of November, it's still listed as pending.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "pardon form on a desk, status box 'PENDING' blinks, date tag NOV 2026"
+  },
+  {
+   "id": "n111",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "He's always said he did nothing wrong.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "Low's empty chair, a statement sheet on it"
+  },
+  {
+   "id": "n112",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The wolf in the movie went to prison.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S24"
+   ],
+   "shot_hint": "callback metaphor 1: the film reel's last frame, a cell door closes on the movie character silhouette"
+  },
+  {
+   "id": "n113",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The man accused of paying for it has never spent a day in court.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S16"
+   ],
+   "shot_hint": "final card over the film reel and the empty chair; hold; end screen"
+  },
+  {
+   "id": "n114",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Want to see where this kind of con got its name? Watch how Charles Ponzi fooled all of Boston, right here.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "END SCREEN (style A 'The Coin', 10 s): the Ponzi video tile on the left lights up as it's named"
+  }
+ ]
+}
