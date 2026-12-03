@@ -202,3 +202,45 @@ ARCHETYPES['guard'] = dict(CAST['agent'], suit='#1F2A44', suit_d='#141B30', shir
 for _k in ('bessent', 'warsh', 'truss'): CAST[_k] = REAL[_k]
 CAST['guard'] = ARCHETYPES['guard']
 NAMES.update({'bessent': 'SCOTT BESSENT', 'warsh': 'KEVIN WARSH', 'truss': 'LIZ TRUSS', 'guard': 'THE GUARD'})
+
+# ---- "The $4.5 Billion Heist That Paid for The Wolf of Wall Street" (Jho Low, 3 Dec 2026) - PENDING the owner's OK.
+# Real people designed from public descriptions (owner's choice: "do it yourself", no reference photos); signature traits only, never a
+# photo likeness, always with a name tag. Jho Low is CHARGED, NOT CONVICTED: tag 'Jho Low', 'Malaysian financier - charged, denies wrongdoing'.
+REAL.update({
+ # Jho Low (Low Taek Jho): round full face, chubby build, thin rectangular glasses, short neat black hair with a side part, dark suit,
+ # white shirt open at the collar (no tie), gold watch (the big spender).
+ 'jholow': dict(skin='#EEC9A2', skin_d='#D2AA82', suit='#1E2433', suit_d='#141824', lapel='#2A3146', shirt='#FFFFFF', tie=None,
+                hair='slick', hair_col='#121116', hair_part=True, glasses=True, glasses_style='rect', face_shape=(1.14, .95),
+                brow_col='#121116', watch='gold'),
+ # Najib Razak (PM 2009-2018; convicted): combed-back grey-black hair with a side part, trimmed dark moustache, broad face, dark suit,
+ # white shirt, dark-red tie; songkok (black velvet cap) for official scenes: Actor(..., hat=True).
+ 'najib': dict(skin='#D8A87E', skin_d='#BB8B62', suit='#22252E', suit_d='#16181F', shirt='#FFFFFF', tie='#6E1F2A',
+               hair='slick', hair_col='#4A4A52', hair_part=True, moustache=True, moustache_style='pencil', moustache_col='#2A2A30',
+               face_shape=(1.08, .98), brow_col='#2A2A30', hat_style='songkok', hat_col='#15141A'),
+ # Tim Leissner (ex-Goldman banker, pleaded guilty): tall, tanned, swept-back sandy-grey hair, navy suit, white shirt, light-blue tie.
+ 'leissner': dict(skin='#E8B890', skin_d='#CC9A70', suit='#1E2A4A', suit_d='#121A30', shirt='#FFFFFF', tie='#7FA6D8',
+                  hair='slick', hair_col='#B9A27A', face_shape=(.95, 1.05), brow_col='#8A7450', cufflinks=True),
+ # Roger Ng (ex-Goldman banker, convicted): short black hair, round face, glasses, grey suit, navy tie.
+ 'rogerng': dict(skin='#EBC49C', skin_d='#CFA67E', suit='#4A4F5C', suit_d='#363A44', shirt='#FFFFFF', tie='#1F2E52',
+                 hair='buzz', hair_col='#15141A', glasses=True, face_shape=(1.06, .97)),
+ # Pras Michel (Fugees rapper, convicted): tall, dark skin, short beard, close-cropped hair, black suit, open collar, gold chain.
+ 'pras': dict(skin='#6E4430', skin_d='#55321F', suit='#1A1A20', suit_d='#0F0F14', shirt='#2A2A33', tie=None, outfit='open',
+              hair='buzz', hair_col='#0E0E12', beard=True, beard_col='#16141A', chain=True, face_shape=(.96, 1.05)),
+})
+# Role characters (generic, dramatised) - PENDING
+ARCHETYPES.update({
+ 'pitboss':   dict(skin='#E2B48C', skin_d='#C49468', suit='#17171C', suit_d='#0E0E12', shirt='#FFFFFF', tie='#17171C', hair='slick', hair_col='#2A2622',
+                  lanyard=GOLD),                                      # casino floor manager: black suit, gold ID badge
+ 'dealer':    dict(skin='#B97A50', skin_d='#9A6038', suit='#FFFFFF', suit_d='#E2E2E6', shirt='#FFFFFF', tie='#7E1C24', bowtie=True, outfit='vest',
+                  vest_col='#7E1C24', vest_stripes=False, pants='#17171C', hair='buzz', hair_col='#15141A'),                         # white shirt, burgundy vest + bow tie
+ 'bartender': dict(skin='#F0CDA4', skin_d='#D2AC80', suit='#FFFFFF', suit_d='#E2E2E6', shirt='#FFFFFF', tie='#17171C', bowtie=True, outfit='vest',
+                  vest_col='#17171C', vest_stripes=False, pants='#17171C', hair='curly', hair_col='#3A2414', apron='#2A2A33'),          # white shirt, black vest, bow tie, apron
+ 'mypolice':  dict(skin='#C98E62', skin_d='#A8714A', suit='#1B2A55', suit_d='#121D3E', shirt='#1B2A55', tie='#0E1424', hair='buzz', hair_col='#121212',
+                  badge=True, rank_stars=2, epaulette='#121D3E', hat_style='peaked', hat_col='#1B2A55', hat_band='#0E1424'),   # Royal Malaysia Police dark blue (hat=True)
+ 'spokesman': dict(skin='#D8A87E', skin_d='#BB8B62', suit='#2E3240', suit_d='#1E212B', shirt='#FFFFFF', tie='#22304F', hair='slick', hair_col='#15141A',
+                  glasses=True, glasses_style='rect'),
+})
+for _k in ('jholow', 'najib', 'leissner', 'rogerng', 'pras'): CAST[_k] = REAL[_k]
+for _k in ('pitboss', 'dealer', 'bartender', 'mypolice', 'spokesman'): CAST[_k] = ARCHETYPES[_k]
+NAMES.update({'jholow': 'JHO LOW', 'najib': 'NAJIB RAZAK', 'leissner': 'TIM LEISSNER', 'rogerng': 'ROGER NG', 'pras': 'PRAS MICHEL',
+              'pitboss': 'THE PIT BOSS', 'dealer': 'THE DEALER', 'bartender': 'THE BARTENDER', 'mypolice': 'THE OFFICER', 'spokesman': 'THE SPOKESMAN'})

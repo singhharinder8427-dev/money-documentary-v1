@@ -263,7 +263,8 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
      if outfit == 'vest':   # hi-vis vest (gold) with grey reflective stripes
         for sx in (-1, 1):
             poly(c, [(sx * 10, BODY_TOP + 4), (sx * 62, BODY_TOP + 4), (sx * 86, BODY_BOT), (sx * 10, BODY_BOT)], spec.get('vest_col', '#FCA311'), lw * .8)
-            for yy in (BODY_TOP + 118, BODY_TOP + 146): c.drawLine(sx * 12, yy, sx * 84, yy, ink(lw * 1.5, '#D9DCE4'))
+            if spec.get('vest_stripes', True):   # hi-vis stripes (off for a waistcoat, Jho Low video 3 Dec 2026)
+                for yy in (BODY_TOP + 118, BODY_TOP + 146): c.drawLine(sx * 12, yy, sx * 84, yy, ink(lw * 1.5, '#D9DCE4'))
         c.drawLine(0, BODY_TOP + 20, 0, BODY_BOT, ink(lw * .6))
      if spec.get('apron'):   # shop apron with a pocket and neck strap
         c.drawLine(-30, BODY_TOP + 4, -40, BODY_TOP + 60, ink(lw * .6, spec['apron'])); c.drawLine(30, BODY_TOP + 4, 40, BODY_TOP + 60, ink(lw * .6, spec['apron']))
@@ -406,6 +407,10 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         shape(c, dome, spec.get('hat_col', '#FCA311'), lw)
         rd = skia.Path(); rd.addRRect(skia.RRect.MakeRectXY(skia.Rect(-14, -R - 50, 14, -62), 10, 10)); shape(c, rd, spec.get('hat_band', '#D68408'), lw * .6)
         oval(c, -R - 26, -72, R + 26, -50, spec.get('hat_col', '#FCA311'), lw)
+    elif hat and spec.get('hat_style') == 'songkok':   # Malaysian songkok (Jho Low video, 3 Dec 2026): black velvet oval cap, flat top, straight sides
+        sk = skia.Path(); sk.moveTo(-R + 2, -58); sk.lineTo(-R + 10, -R - 34); sk.quadTo(0, -R - 44, R - 10, -R - 34); sk.lineTo(R - 2, -58); sk.quadTo(0, -48, -R + 2, -58); sk.close()
+        shape(c, sk, spec.get('hat_col', '#15141A'), lw)
+        c.save(); c.clipPath(sk, doAntiAlias=True); c.drawRect(skia.Rect(-R + 14, -R - 40, -R + 34, -60), fp((255, 255, 255), 40, blur=6)); c.restore()
     elif hat:
         crown = skia.Path(); crown.moveTo(-R + 6, -56); crown.cubicTo(-R - 2, -R - 82, R + 2, -R - 82, R - 6, -56); crown.close()
         shape(c, crown, spec.get('hat_col', '#2E2E38'), lw); c.save(); c.clipPath(crown, doAntiAlias=True)

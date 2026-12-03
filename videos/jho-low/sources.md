@@ -36,3 +36,12 @@
 5. Najib appeal status on the Dec 2025 verdict - not mentioned in the script.
 6. Yacht price "$250M" on the price tag (shot hint only) - confirm original price.
 7. Pardon status: "pending" as of Nov 10, 2026 (tracker) - re-check before upload.
+
+## Company brand colours + flags (CLAUDE.md 3b, checked 3 Dec 2026)
+| Company | Colour used | Check |
+|---|---|---|
+| Goldman Sachs | `#6B96C3` light blue square, white serif name | No official hex is published (design.gs.com documents the system, not the logo hex). Unofficial palettes agree on ~#6B96C3-#7399C6: https://brandpalettes.com/goldman-sachs-logo-colors/ , https://www.designpieces.com/palette/goldman-sachs-color-palette-hex-and-rgb/ |
+| Red Granite Pictures | `#C8102E` red painted circle + red wordmark, small PICTURES | Logo described at https://www.avid.wiki/Red_Granite_Pictures (company dissolved 2018); exact red not verified |
+| 1MDB | plain navy wordmark + Malaysia flag accent | **NOT verified** - no source found for the real logo colours; check the logo (Wikipedia infobox) before render |
+| PetroSaudi | neutral navy + sand, invented drop mark | **NOT verified** - company defunct; check a period photo of its sign before render |
+Flags drawn in their real colours: Malaysia, UAE, Saudi Arabia (script band simplified to abstract strokes - no real text), Indonesia, USA, China.
