@@ -20,6 +20,15 @@ English, US audience, 8-10 min (~9:45 with cards + 10 s end screen), render on t
   estimates (`make_estimate_clips.py` -> `voices_estimate/`, 155 wpm).
 - Fix: skia's `Image.save` won't overwrite an existing file - `jl_sets.make` now deletes the cached PNG first.
 
+## Shots + QA (3 Dec 2026, later)
+- `shots.py` codes all 114 lines + title, chapters 1-4, outro, end screen (TRANSITIONS auto, AC.MOTION, Wd.LIVE, Cam, FL.living).
+- Batch-2 props `jl_props2.py` (passport, org chart, family tree, prison calendar, cell door, stadium, silhouette, mansion photo, results board,
+  401(k), banner, police tape, gavel, money bag, whale shadow, reel last frame + NEW: `wire_check`, `pm_statement`, `iou_card`) - LOCKED (owner OK 3 Dec 2026).
+- `make_video.py qa` (VOICES_DIR=voices_estimate): beat + stage checks CLEAN. All 21 contact sheets reviewed by eye; ~25 findings fixed
+  (Ponzi cheque / Uncle Sam IOU / generic invoice replaced by wire slips + 1MDB IOU, numbers moved onto their objects, overlapping tags, hidden text,
+  empty-board shots given props, silhouettes under celebrity tags).
+- Known/accepted: n109 China map labels touch; n112 uses jl_court + reel_last_frame (no separate theater-screen prop); n004 Goldman/NYC beat is a phone card.
+
 ## Next (wait for the owner)
 1. Owner reviews character sheets, place sheets, prop sheets and `beats.md` -> changes -> approval -> lock (cast/sets/props
    comments -> LOCKED + rows in `ASSET_LIBRARY.md`).

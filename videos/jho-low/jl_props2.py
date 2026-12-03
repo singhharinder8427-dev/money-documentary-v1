@@ -1,6 +1,6 @@
 """Jho Low video - extra props needed by the shot list (batch 2, 3 Dec 2026, owner: "make whichever new assets are needed").
 Same rules as jl_props.py: paper props use engine/paper.py helpers (CLAUDE.md 3e), physical props are flat vector + soft shading, no outlines (3d).
-Every prop: fn(c, x, y, ..., k=anim 0..1) centred at (x, y) unless it says base. PENDING the owner's OK (not locked).
+Every prop: fn(c, x, y, ..., k=anim 0..1) centred at (x, y) unless it says base. LOCKED by the owner (3 Dec 2026).
 Preview: python videos/jho-low/jl_props2.py -> previews/props2_1.jpg"""
 import sys, math, pathlib
 import skia
@@ -13,6 +13,30 @@ from engine.kit import FONT_HAND
 from detailed import R, P, poly, rr, rect
 
 def _ease(u): u = min(max(u, 0.0), 1.0); return u * u * (3 - 2 * u)
+
+# ---------------------------------------------------------------- wire slip + IOU (replace the generic Ponzi cheque / Uncle Sam IOU)
+def wire_check(c, x, y, rot=0, payee='PETROSAUDI', amount='', memo='', frm='1MDB'):
+    """Bank wire slip, 640x280 centred at (x, y). amount='' leaves the big amount field empty for a counter (rot=0 -> counter centre (x, y+35))."""
+    card(c, x, y, 640, 280, rot, '#EAF4FC', '#D9EBF8')
+    T(c, 'WIRE TRANSFER', 30, 52, 34, BLUE, F_TITLE); T(c, 'FROM: ' + frm, 610, 48, 22, INK, F_TYPE, 'right')
+    T(c, 'PAY TO', 30, 112, 26, GREY); T(c, payee, 150, 112, 34, INK, F_TYPE)
+    c.drawLine(140, 120, 610, 120, skia.Paint(Color=skia.Color(27, 35, 64, 255), StrokeWidth=2, Style=skia.Paint.kStroke_Style))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(30, 140, 610, 230), 10, 10), P('#FFFFFF'))
+    if amount: T(c, amount, 320, 208, 62, INK, F_TITLE, 'center')
+    if memo: T(c, memo, 30, 258, 26, GREY, F_TYPE)
+    squiggle(c, 400, 262, 190); c.restore()
+def pm_statement(c, x, y, rot=-2):
+    """Personal account statement of the Prime Minister (n072): big transfers in, balance field left empty for a counter (rot=0 -> counter centre (x, y+220))."""
+    card(c, x, y, 520, 600, rot)
+    c.drawRect(skia.Rect(0, 0, 520, 90), P(BLUE)); T(c, 'PERSONAL ACCOUNT', 30, 58, 34, '#FFFFFF', F_TITLE)
+    for i, (d, t) in enumerate((('07/11', 'TRANSFER IN'), ('07/12', 'TRANSFER IN'), ('07/13', 'TRANSFER IN'))):
+        yy = 150 + i * 60; T(c, d, 30, yy, 28, GREY, F_TYPE); T(c, t, 140, yy, 28, INK, F_TYPE); T(c, 'MYR', 490, yy, 28, BLUE, F_TYPE, 'right')
+        c.drawLine(30, yy + 20, 490, yy + 20, P('#E3E9F1', stroke=1.5))
+    T(c, 'BALANCE', 30, 400, 38, INK, F_TITLE); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(30, 430, 490, 560), 10, 10), P('#F4F7FB', stroke=3)); c.restore()
+def iou_card(c, x, y, rot=3, what='1MDB BONDS', sign='- Malaysia'):
+    card(c, x, y, 480, 320, rot, kind='lined')
+    T(c, 'I.O.U.', 240, 120, 80, INK, FONT_HAND, 'center'); T(c, what, 240, 210, 56, CORAL, FONT_HAND, 'center')
+    T(c, sign, 430, 280, 40, INK, FONT_HAND, 'right'); c.restore()
 
 # ---------------------------------------------------------------- passport (n020): UK stamp then US stamp
 def passport(c, x, y, rot=-4, uk=0.0, us=0.0):
@@ -56,7 +80,7 @@ def family_tree(c, x, y, k=1.0, money=0.0):
         kk = _ease(k * 3 - i)
         if kk <= 0: continue
         c.save(); c.translate(bx, by); c.scale(kk, kk); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-130, -70, 130, 70), 10, 10), P('#FFFFFF')); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-130, -70, 130, 70), 10, 10), P(INK, stroke=3))
-        T(c, a, 0, -6, 34, INK, F_TITLE, 'center'); T(c, b, 0, 34, 26, GREY, F_LABEL, 'center'); c.restore()
+        T(c, a, 0, -6, 34 if len(a) < 8 else 26, INK, F_TITLE, 'center'); T(c, b, 0, 34, 26, GREY, F_LABEL, 'center'); c.restore()
     for i in range(2):
         kk = _ease(k * 3 - i - 1)
         if kk > 0: c.drawLine(pts[i][0] + 130, 250, pts[i][0] + 130 + 80 * kk, 250, P(INK, stroke=5))
