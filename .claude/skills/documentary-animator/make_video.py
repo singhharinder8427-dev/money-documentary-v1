@@ -117,7 +117,8 @@ def cmd_final():
 def _beat_check(sh):
     """Owner rule (30 Nov 2026): a new visual element about every 3-3.5 s. Lists thin shots in out/qa_beats.txt."""
     from engine import beats as B
-    out = B.check(sh); (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
+    out = B.check(sh) + B.opening(sh) + B.counter_boxes((V / 'shots.py').read_text(encoding='utf-8'))   # + opening pace, counter boxes (owner, 3 Dec 2026)
+    (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
     print(f'beat check: {len(out)} thin shot(s) -> out/qa_beats.txt' if out else 'beat check: ok')
 
 def stage_repeats(sh, gap=60.0):

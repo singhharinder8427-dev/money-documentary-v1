@@ -5,6 +5,8 @@ description: "Writes detailed AI-image prompts for the money documentary channel
 
 # Thumbnails (locked style)
 
+**Step 0 (hard rule, owner 3 Dec 2026):** before anything else, read ALL the files in the repo - every `.md` file, every script, all code, the sound code and the asset folder lists - exactly as `CLAUDE.md` section 1 says. No answer before that.
+
 
 **Headline words (owner, 30 Nov 2026):** thumbnail text is 2-4 common American words people actually say or search
 ("WRONG NUMBER?", "$60,000 GONE", "WHERE'S MY MONEY?") - never stiff or formal words. See `documentary-script` SKILL.md, "Titles".

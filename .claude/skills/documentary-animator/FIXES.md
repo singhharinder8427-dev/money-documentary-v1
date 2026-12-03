@@ -129,6 +129,20 @@ for thumbnail review. The production rules are in `CLAUDE.md` §4a and the revie
 43. **Pad the digital counters.** Center the orange number inside its border and keep clear space on all sides.
 44. **Act out the dialogue.** Match expressions to emotional changes and time subtle hand and body movements to the line.
 
+## National debt video review (owner, 3 Dec 2026) - rule `CLAUDE.md` 4c "Watch on mute"
+Owner: "you have given animation everywhere, the overall scenes look good, but there is no logic in most of the scenes."
+Checked against `videos/national-debt/out/final.mp4` - all true.
+45. **Slow opening.** 0:00-0:06.6 and 0:12.3-0:20 were the same Treasury building (14 of the first 20 s). First 6 s: new
+    element every 1-1.5 s; no place longer than 3 s before 0:20. Every word should feel like it happens on screen.
+46. **Too much in one frame.** Revolving doors + counter + date + $40T water tower (same number twice) in one frame confuses.
+    One idea per frame, in sequence: calendar, rising graph, counter.
+47. **Floating numbers.** 0:07-0:12 "$117K per person" hung as tags on shop signs. A number sits on the thing it belongs to.
+48. **Odd labels.** A "ROLLOVER" tag on the Treasury door (0:13-0:20). Never label our own metaphor; never this kind of thing.
+49. **Picture must explain the line.** 0:20 "ten trillion comes due within a year" = a vault room and a navy box counting. Muted,
+    nothing showed "due" or "borrow again". Every scene must make sense with the sound off.
+50. **Counter digits touched the border** (0:04) and sat off-centre in the vault box (0:21), again and again through the video,
+    although rule 43 already existed. Fixed in `widgets.counter` (ink-centred, padding, `box=`) and checked by `qa`.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.
