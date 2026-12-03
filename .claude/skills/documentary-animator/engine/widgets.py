@@ -152,22 +152,38 @@ def title_card(c, title, u, gold_word=None, sub=None):
 # ---------------- counters
 def money_str(v, unit='$', decimals=0):
     s = f'{abs(v):,.{decimals}f}'; return s
-def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel=True, suffix='', decimals=0):
-    """Digital counter (DSEG digits, Barlow $ , and commas). Gold for money; loss=True -> orange with a minus and
-    a down arrow. (x, y) = centre of the panel. u 0..1 counts with ease-out."""
-    if LIVE: return _live().counter(c, x, y, v0, v1, u, unit, loss, size, label, panel, suffix, decimals)
-    v = lerp(v0, v1, ease_out(min(max(u, 0), 1))); col = ORANGE if loss else GOLD
+def _counter_layout(v, unit, loss, size, suffix, decimals):
+    """Parts + real ink extent of one counter value: (parts, fd, wd, gap, aw, full_width, ink_top, ink_bottom), y relative to the baseline."""
     groups = money_str(v, unit, decimals).split(','); fd = _font(F_COUNTER, size); fb = _font(F_LABEL, size * 1.12)
     parts = ([('-', fb)] if loss else []) + ([(unit, _rf(fb) if unit == '₹' else fb)] if unit else [])
     for i, g in enumerate(groups): parts += [(g, fd)] + ([(',', fb)] if i < len(groups) - 1 else [])
     if suffix: parts.append((suffix, fb))
     def wd(t, f):                                                       # DSEG '1' sits on the right of a full cell: narrow it (owner QA, 30 Nov)
         return sum(f.measureText(ch) * (.58 if ch == '1' else 1) for ch in t) if f is fd else f.measureText(t)
-    gap = size * .06; tw = sum(wd(t, f) for t, f in parts) + gap * (len(parts) - 1); aw = size * .7 if loss else 0
+    gap = size * .06; aw = size * .7 if loss else 0
+    full = sum(wd(t, f) for t, f in parts) + gap * (len(parts) - 1) + (gap + aw * .8 if loss else 0)   # arrow drawn up to xx + .8 aw
+    top, bot = (-size * .58, -size * .06) if loss else (0, 0)
+    for t, f in parts:
+        r = skia.Rect(); f.measureText(t.strip() or t, skia.TextEncoding.kUTF8, r)
+        if t.strip(): top, bot = min(top, r.top()), max(bot, r.bottom())
+    return parts, fd, wd, gap, aw, full, top, bot
+
+def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel=True, suffix='', decimals=0, box=None):
+    """Digital counter (DSEG digits, Barlow $ , and commas). Gold for money; loss=True -> orange with a minus and
+    a down arrow. (x, y) = centre of the panel. u 0..1 counts with ease-out.
+    Owner, 3 Dec 2026 (digits touched the border): the value is centred on its real ink, the panel keeps clear padding, and
+    box=(l, t, r, b) = a screen / frame the shot draws itself - the counter centres in it and shrinks so the widest value fits."""
+    if box:   # size from the widest value, so it never jumps during the count
+        l, t_, r, b = box; fw = max(_counter_layout(vv, unit, loss, size, suffix, decimals)[5] for vv in (v0, v1))
+        _, _, _, _, _, _, tp, bt = _counter_layout(v1, unit, loss, size, suffix, decimals)
+        size *= min(1.0, (r - l) * .84 / fw, (b - t_) * .62 / (bt - tp)); x, y = (l + r) / 2, (t_ + b) / 2
+    if LIVE: return _live().counter(c, x, y, v0, v1, u, unit, loss, size, label, panel, suffix, decimals)
+    v = lerp(v0, v1, ease_out(min(max(u, 0), 1))); col = ORANGE if loss else GOLD
+    parts, fd, wd, gap, aw, full, top, bot = _counter_layout(v, unit, loss, size, suffix, decimals)
     if panel:
-        pw, ph = tw + aw + size * .9, size * 1.45
+        pw, ph = full + size * 1.1, (bot - top) + size * .8
         rect(c, x - pw / 2, y - ph / 2, x + pw / 2, y + ph / 2, NAVY, 6, r=14); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - pw / 2 + 8, y - ph / 2 + 8, x + pw / 2 - 8, y + ph / 2 - 8), 10, 10), ink(3, col))
-    xx = x - (tw + aw) / 2; yy = y + size * .38
+    xx = x - full / 2; yy = y - (top + bot) / 2
     for t, f in parts:
         if f is fd:
             x0 = xx
@@ -175,7 +191,7 @@ def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel
                 cw = f.measureText(ch); c.drawString(ch, x0 - (cw * .42 if ch == '1' else 0), yy, f, fp(col)); x0 += cw * (.58 if ch == '1' else 1)
         else: c.drawString(t, xx, yy, f, fp(col))
         xx += wd(t, f) + gap
-    if loss: ax = xx + aw * .45; poly(c, [(ax - aw * .35, y - size * .2), (ax + aw * .35, y - size * .2), (ax, y + size * .32)], ORANGE, 0)
+    if loss: ax = xx + aw * .45; poly(c, [(ax - aw * .35, yy - size * .58), (ax + aw * .35, yy - size * .58), (ax, yy - size * .06)], ORANGE, 0)
     if label: text(c, label.upper(), x, y + size * 1.3, size * .5, WHITE, F_LABEL, 'center', stroke=8)
 
 # ---------------- stamps, labels, tags
@@ -226,6 +242,23 @@ def tag(c, s, x, y, u, rot=-6, hang=None, size=40, color=NAVY):
     pts = [(-w / 2 + 20, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2 + 20, h / 2), (-w / 2, 0)]
     c.drawPath(_poly_path([(px + 5, py + 7) for px, py in pts]), fp((0, 0, 0), 70, blur=6)); poly(c, pts, PAPER, 4)
     circ(c, -w / 2 + 22, 0, 6, '#C9B98F', 2); text(c, s.upper(), 12, size * .36, size, color, F_LABEL, 'center')
+    c.restore()
+
+_ICONS = {}
+def icon(c, name, x, y, u, size=160, rot=0, pack='3d-premium', alpha=255):
+    """Library icon (assets/icons/<pack>/<name>.png, see ASSET_LIBRARY.md) centred at (x, y), pops in with u.
+    Use small: on screens, phones, desks, next to tags - glossy 3D renders, not scene props."""
+    k = pop(u)
+    if k <= 0: return
+    key = (pack, name)
+    if key not in _ICONS:
+        from engine.core import REPO
+        p = REPO / 'assets' / 'icons' / pack / f'{name}.png'
+        if not p.exists(): raise FileNotFoundError(f'icon {name!r} not in {p.parent} - see ASSET_LIBRARY.md Icons')
+        _ICONS[key] = skia.Image.open(str(p))
+    img = _ICONS[key]; s = size / img.width() * k
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    c.drawImage(img, -img.width() / 2, -img.height() / 2, skia.SamplingOptions(skia.FilterMode.kLinear), fp(WHITE, alpha))
     c.restore()
 
 def _poly_path(pts):

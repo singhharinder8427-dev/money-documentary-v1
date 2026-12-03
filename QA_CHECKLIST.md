@@ -6,6 +6,15 @@ Run it on the QA sheets (`make_video.py qa`, 3 frames per shot with the real cam
 pulled from the finished video, plus a speech-to-text pass over every voice clip. Log every finding in a numbered list,
 fix them all, re-check the changed shots, then report.
 
+## 0. Watch on mute (owner, 3 Dec 2026 - `CLAUDE.md` 4c) - do this FIRST
+- [ ] Read only the frames, no script: can you tell what happens, what each number means, and how it links to the shot before?
+      Write the "muted, the viewer understands ___" line per beat and compare it with the script line. Any mismatch = fail.
+- [ ] First 6 s: something new every 1-1.5 s. Before 0:20: no place on screen longer than 3 s (`qa_beats.txt` SLOW OPENING / SLOW HOOK).
+- [ ] One idea per frame; no number shown twice in one frame.
+- [ ] No floating numbers: every amount sits on the object it belongs to.
+- [ ] No labels that explain our own metaphor or a technical idea.
+- [ ] Every counter centred with clear padding (`qa_beats.txt` COUNTER NO BOX = fail).
+
 ## 1. Does the picture show what the line SAYS? (read every line next to its frame)
 - Every object or action the line mentions is visible: "on the phone" -> a phone IN the hand; "boxes" -> boxes;
   "map / route / Malaysia" -> a real map, not empty ovals; a name tag -> that person is on screen.

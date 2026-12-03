@@ -72,6 +72,7 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
             c.restore()
         if overlay: overlay(c, t)
     draw.amb_sound = (set_name, amb, t0)                                # living-background sounds (make_video audio)
+    draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
     return _v(draw, *st.vignette) if st.vignette else _v(draw)
 
 _BLUR = {}
@@ -94,6 +95,7 @@ def closeup(set_name, actor, focus=(960, 540), overlay=None, t0=0.0, blur=13, zo
             ambience.draw(c, t0 + t, set_name, amb); c.restore()
         actor.draw(c, t, t0 + t)
         if overlay: overlay(c, t)
+    draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
     draw.amb_sound = (set_name, amb, t0)
     return _v(draw, .85)
 
@@ -119,6 +121,7 @@ def desk(overlay, set_name='night/desk'):
     """Top-down desk (documents, cash, hands). overlay(c, t) slides documents / stamps in."""
     st = get_set(set_name)
     def draw(c, t): c.drawImage(st.base, 0, 0); overlay(c, t)
+    draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
     return _v(draw)
 
 def plain(overlay, bg='#14213D', framed=True, stage=None, set_name=None):

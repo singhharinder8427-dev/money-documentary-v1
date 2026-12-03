@@ -6,6 +6,7 @@ __pycache__/
 videos/*/out/
 videos/*/voices/
 !branding/*.png
+!assets/**/*.png
 !videos/*/thumbnails/*.png
 videos/*/previews/
 videos/*/voices_estimate/

@@ -229,6 +229,20 @@ def jet(dur=6.0):   # distant plane rumble, slow swell
 SFX = dict(page=page_flip, buzz=phone_buzz, pickup=pickup, footstep=footstep, type_key=type_key, ding_carriage=carriage_ding, stamp=stamp_thud, tick=tick, ding=ding, low_tone=low_tone, falling=falling_tone, whoosh=whoosh,
            paper=paper_slide, coin=coin, cash=cash, pop=pop, shutter=shutter, boom=boom, logo=sound_logo, car_pass=car_pass, chirp=chirp, jet=jet)
 
+SFX_LIB = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', '..', '..', 'assets', 'sfx')
+_LIB = {}
+def lib(name, dur=None):
+    """Owner's recorded SFX: assets/sfx/<category>/<name>.flac (names in ASSET_LIBRARY.md "Sound effects").
+    In shots: (t, 'lib:<name>') or (t, 'lib:<name>', dur) to cut long loops/beds, with a short fade-out."""
+    if name not in _LIB:
+        hits = _glob.glob(_os.path.join(SFX_LIB, '*', name + '.flac'))
+        if not hits: raise FileNotFoundError(f'sound {name!r} not in {_os.path.abspath(SFX_LIB)} - see ASSET_LIBRARY.md Sound effects')
+        _LIB[name] = load(hits[0])
+    y = _LIB[name]
+    if dur is not None and dur * SR < len(y):
+        y = y[:int(dur * SR)].copy(); f = min(len(y), int(.08 * SR)); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
 # ======================= voices
 def load(path):
     y, sr = sf.read(path); y = y.mean(1) if y.ndim > 1 else y

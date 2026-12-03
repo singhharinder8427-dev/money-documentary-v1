@@ -5,6 +5,9 @@ description: "Turns a finished documentary script (from the documentary-script s
 
 # Documentary animator (house style, locked)
 
+**Step 0 (hard rule, owner 3 Dec 2026):** before anything else, read ALL the files in the repo - every `.md` file, every script, all code, the sound code and the asset folder lists - exactly as `CLAUDE.md` section 1 says. No answer before that.
+**Every shot follows `CLAUDE.md` 4c "Watch on mute"** (owner, 3 Dec 2026): each picture must explain its line with the sound off.
+
 Makes the finished video from a script. Everything is drawn in code (skia-python), rendered with ffmpeg, music and
 sound effects are generated in code. The look is LOCKED in `BRAND.md` (repo root): never change colours, cast,
 fonts, sets or looks without the owner's say-so.

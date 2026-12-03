@@ -5,6 +5,7 @@ build(tl) returns a list of shots, in order. Each shot:
   zoom     (start, end) push-in, default (1.0, 1.07); focus (x, y); rot (deg start, end) for desk shots
   whip_in / whip_out  transitions; shake = function(t) -> (dx, dy) (e.g. from a stamp)
   sfx      [(t_in_shot, name)], names from engine.audio.SFX: stamp, coin, cash, pop, paper, whoosh, falling, shutter, ding, low_tone
+           or 'lib:<name>' for the owner's recorded SFX (assets/sfx, ASSET_LIBRARY.md): (t, 'lib:whoosh-deep'), (t, 'lib:typing-mac', dur, gain)
 Night sets for the story parts, day sets for the lesson part (Ch5). Always the locked cast / fonts / colours."""
 from engine import shots, widgets as Wd
 from engine.actor import Actor

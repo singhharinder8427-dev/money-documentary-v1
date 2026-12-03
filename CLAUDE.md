@@ -11,16 +11,21 @@ have to repeat them. Details of the look live in `BRAND.md`; the handover is `ST
 - Still never save / commit / push without the owner's OK: after every change ask **"save now or later?"**
 
 ## 1. FIRST STEP, every time the repo or a skill is called: read everything
+**Hard rule (owner, 3 Dec 2026): whenever ANY skill here (`documentary-animator`, `documentary-script`, `thumbnail-prompt`) or
+this repo is called, the very first action is to read ALL the files in the repo - every `.md` file in every folder (including
+every `videos/*/` and `experiments/*/` doc), every script (`script.md`, `script.json`, `voice_script.md`, `beats.md`, `shots.py`),
+all engine and video code, the sound code (`engine/audio.py`, `engine/voices.py`) and the file lists of the asset folders
+(`assets/sfx`, `assets/icons`). No skipping, no answering before it is done.**
 Before answering anything, read the whole repo so no context has to be repeated. Read, in this order:
 1. `START_HERE.md`, `BRAND.md`, `README.md`, this file.
-2. Every `.claude/skills/*/SKILL.md` and `documentary-animator/FIXES.md` (owner feedback history 1-38).
+2. Every `.claude/skills/*/SKILL.md` and `documentary-animator/FIXES.md` (owner feedback history 1-54).
 3. The engine: `.claude/skills/documentary-animator/make_video.py`, all `engine/*.py` (`core kit cast actor sets looks
    widgets anim shots timeline render audio voices captions`), `engine/sets_src/*.py`, `template/`.
 4. Past videos, especially `videos/ponzi-full/` (`script.md`, `script.json`, `shots.py`, `voice_script.md`,
    `sources.md`, `youtube.md`, `thumbnails/make_thumb.py`) and `videos/ponzi-test/`: how the script is written, how
    shots are planned and how clips are handled.
 5. The look-development folders (`characters/`, `environments/`, `daytime/`, `branding/`, `type/`) - code and docs only.
-Skip binaries (images, fonts, audio, video). Then continue; do not summarise all of it back to the owner.
+Binaries (images, fonts, audio, video) cannot be read as text: list their file names so you know what exists. Then continue; do not summarise all of it back to the owner.
 
 ## 2. New project - start by asking (use the question tool, one message)
 1. **Script:** "Do you already have a script, should I research and write one, or do you want me to find the idea first?"
@@ -119,6 +124,12 @@ this look (notes + reference stills: `experiments/style-looks/STYLE_FLAT_VECTOR.
 night look (`looks.real_night`, Nvidia Files / Bitcoin / Ocean Floor sets). New assets use the flat-vector look only
 (history flashbacks may still use sepia, 4a). Thumbnails are a separate rule: painted in ChatGPT (section 6).
 
+## 3e. Paper props style (hard rule, owner-locked 3 Dec 2026)
+Every paper prop (document, chart card, receipt, note, form, ticket...) is drawn with `engine/paper.py` in its fixed look
+(BRAND.md "Paper props"): same colours, papers, fonts, shadow and stamps every time; only words and numbers change per story.
+New props are built from its helpers so they match. Scenes with them use the flat-vector places from `videos/national-debt/flat_sets.py`,
+not the old print sets. 3D icons only when a shot really needs one. Never change this look without the owner asking.
+
 ## 4. Shot plan (the "Ponzi standard")
 Plan the shot list like `videos/ponzi-full`: a hook that starts mid-action, frequent visual changes, a visual beat
 (card / counter / stamp / chart / dialogue / place jump) every 20-30 s, moving camera, varied angles (no repeated wides),
@@ -167,6 +178,28 @@ record it in the shot hint. Never skip it and never wait for the owner to ask.
   padding around the full value, including signs and symbols, throughout the count and at the final value.
 - **Character acting.** Match facial expressions and body language to each spoken line and update them as the emotion
   shifts. Time subtle movements such as a hand raise, head turn, or change of posture to the dialogue and reactions.
+
+## 4c. "Watch on mute" - every picture must explain itself (hard rule, owner-set 3 Dec 2026)
+From the owner's review of the national-debt video ("animation everywhere, but no logic in most scenes"). A viewer with the
+sound OFF must understand what is happening, what each number means and how it connects to the scene before. Movement is not
+enough; every visual has to SHOW what the line says, at the moment it is said.
+1. **Fast opening.** First 6 s: something new every 1-1.5 s. Until 0:20 no place (set) stays on screen longer than 3 s.
+   Every key word (date, amount, place, action) gets its own picture on that word.
+2. **One idea per frame.** Never stack counter + date + amount + moving set pieces in one frame. Show them one after another
+   (calendar flips -> line rises -> counter runs). Never the same number twice in one frame.
+3. **A number never floats.** Every amount sits on the thing it belongs to (a bill in a person's hand, a bond, a check, a chart,
+   a pile of cash, a meter). Ask "what is this number OF?" and show that. ($117K "per person" goes on a person, not on shop signs.)
+4. **Mute line per beat.** In `beats.md` every beat gets "muted, the viewer understands ___", filled from the picture alone.
+   If it can't be filled, redesign the beat before coding. A picture shows who / what + what happens + the result.
+5. **No odd labels.** Tags only name story things a viewer needs, in plain words; never label my own metaphor or a technical
+   idea (no "ROLLOVER" tag on a revolving door).
+6. **Scenes connect.** Each scene follows from the one before (cause -> effect): the same object, a character's reaction or the
+   money moving carries over. A metaphor must show the relation itself (debt "coming due" = IOUs stamped DUE landing on a desk
+   while a calendar flips; not a safe in an empty room with a number on navy).
+7. **Counters fit.** `widgets.counter` centres the value on its real ink with clear padding; a counter on the shot's own screen
+   or frame gets `box=(l, t, r, b)` so it centres and fits there.
+`make_video.py qa` enforces 1 and 7 (`out/qa_beats.txt`: SLOW OPENING, SLOW HOOK, COUNTER NO BOX); 2-6 are checked by eye
+with the sound off (QA_CHECKLIST section 0). Fix everything before asking to render.
 
 ## 4b. Quality check BEFORE any render (hard rule, owner-set 22 Nov 2026)
 After the shots are coded and before asking to render: run `make_video.py qa` (3 frames per shot, real camera), review every sheet against SKILL.md step 5, fix, re-check changed shots, and tell the owner what was found.

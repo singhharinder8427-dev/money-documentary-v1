@@ -70,7 +70,7 @@ def write(script, cues, lib_path, out):
         if p['tools']: md.append('- widgets: ' + '; '.join(p['tools']))
         if p['callbacks']: md.append('- CALLBACK: ' + '; '.join(p['callbacks']))
         if p['reuse']: md.append('- reuse from library: ' + '; '.join(p['reuse']))
-        md += [f'- beat {i + 1}: ' for i in range(p['need'])] + ['']
+        md += [f'- beat {i + 1}: ' for i in range(p['need'])] + ['- muted, the viewer understands: ', '']   # CLAUDE.md 4c (owner, 3 Dec 2026)
     pathlib.Path(out).write_text('\n'.join(md), encoding='utf-8'); return out, len(rows), total
 
 def check(shots, every=3.5):
@@ -118,7 +118,37 @@ def set_repeats(shots, gap=60.0, away=20.0):
         t += x['dur']
     return out
 
+def opening(shots, hook=20.0, hold=3.0, first=6.0, gap=1.5):
+    """QA, owner 3 Dec 2026 ("same Treasury building for 8 s, who will stay"): before `hook` s no place (set) may stay on screen
+    longer than `hold` s in a row, and in the first `first` s something new must arrive at least every `gap` s."""
+    out, t, run = [], 0.0, None   # run = [set, start, first shot]
+    events = []
+    for x in shots:
+        sn = getattr(x['draw'], 'set_name', None)
+        if run and sn and sn == run[0]: pass
+        else:
+            if run and run[1] < hook and t - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s (max {hold:.0f}s before {hook:.0f}s)")
+            run = [sn, t, x['name']] if sn else None
+        events += [t] + [t + b for b in x.get('beats', [s[0] for s in x.get('sfx', [])]) if 0 < b < x['dur']]
+        t += x['dur']
+    if run and run[1] < hook and t - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s")
+    ev = sorted(e for e in set(round(e, 2) for e in events) if e < first) + [first]
+    for a, b in zip(ev, ev[1:]):
+        if b - a > gap: out.append(f"SLOW HOOK: nothing new from {a:.1f}s to {b:.1f}s (max {gap}s in the first {first:.0f}s)")
+    return out
+
+def counter_boxes(src):
+    """QA, owner 3 Dec 2026 (digits touching the border): a counter without its own panel must get box=(l, t, r, b) of the
+    screen / frame it sits in, so widgets.counter can centre and fit it. Returns the offending lines of shots.py."""
+    return [f"COUNTER NO BOX line {i}: {ln.strip()[:90]}" for i, ln in enumerate(src.splitlines(), 1)
+            if 'counter(' in ln and 'panel=False' in ln and 'box=' not in ln]
+
 if __name__ == '__main__':   # self-check
+    class _D: pass
+    def _sh(n, d, sn, **k): f = _D(); f.set_name = sn; return dict(name=n, dur=d, draw=f, **k)
+    assert opening([_sh('a', 6, 'x', beats=[1, 2, 3, 4, 5]), _sh('b', 8, 'x', beats=[1, 2])])                           # one place for 14 s
+    assert not opening([_sh('a', 3, 'x', beats=[1, 2]), _sh('b', 3, 'y', beats=[1.5]), _sh('c', 3, 'z', beats=[1.5])])
+    assert counter_boxes("W.counter(c, 1, 2, 0, 9, u, panel=False)") and not counter_boxes("W.counter(c, 1, 2, 0, 9, u, panel=False, box=(0, 0, 9, 9))")
     m, d, n, t = keywords('Last week, the Justice Department moved $15 billion on June 1, 2023.')
     assert '$15 billion' in m and any('June 1, 2023' in x for x in d) and '2023' not in m and 'Justice' in n, (m, d, n)
     assert check([dict(name='a', dur=7.5, beats=[2.5])]) and not check([dict(name='b', dur=7.5, beats=[2.5, 5.0])])

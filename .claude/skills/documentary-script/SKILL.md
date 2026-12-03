@@ -5,6 +5,8 @@ description: "Writes researched, fact-checked scripts for long-form 16:9 animate
 
 # Documentary script (Template A)
 
+**Step 0 (hard rule, owner 3 Dec 2026):** before anything else, read ALL the files in the repo - every `.md` file, every script, all code, the sound code and the asset folder lists - exactly as `CLAUDE.md` section 1 says. No answer before that.
+
 Use Template A for money stories, corruption, scams, rackets, fraud, and business scandals. Ask the owner for
 runtime and language. Tell the story through a calm narrator and short character scenes. Use American English
 for the US channel and follow the Hindi workflow in `CLAUDE.md` for the Hindi channel.

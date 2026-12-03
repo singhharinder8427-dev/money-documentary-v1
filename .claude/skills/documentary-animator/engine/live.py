@@ -126,10 +126,12 @@ def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel
     tw = parts_w + sum(cw + gap * .3 if k == 'd' else fb.measureText(k) + gap * .3 for k, _ in cells); aw = size * .7 if loss else 0
     shud = 3.5 * math.sin(t * 47) * (1 - uu) if loss and 0 < uu < 1 else 0
     if panel:
-        pw, ph = tw + aw + size * .9, size * 1.45
+        pw, ph = tw + aw + size * 1.1, size * 1.75
         rect(c, x - pw / 2, y - ph / 2, x + pw / 2, y + ph / 2, NAVY, 6, r=14)
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - pw / 2 + 8, y - ph / 2 + 8, x + pw / 2 - 8, y + ph / 2 - 8), 10, 10), ink(3, col))
-    xx = x - (tw + aw) / 2 + shud; yy = y + size * .38
+    r8, rb = skia.Rect(), skia.Rect(); fd.measureText('8', skia.TextEncoding.kUTF8, r8); fb.measureText(suffix or unit or '$', skia.TextEncoding.kUTF8, rb)
+    ink_t, ink_b = min(r8.top(), rb.top()), max(r8.bottom(), rb.bottom())               # real ink height: centre on it (owner, 3 Dec 2026)
+    xx = x - (tw + aw) / 2 + shud; yy = y - (ink_t + ink_b) / 2
     on = K(u, 0, .12); rnd = random.Random(int(t * 30)); flick = 1 if on >= 1 else on * (.35 + .65 * (rnd.random() > .4))
     lock = max(0.0, 1 - abs(uu - .985) / .03) if uu > .95 else 0                        # quick flash as the count locks
     pulse = .5 + .5 * math.sin(t * 2.6) if uu >= 1 else 0
@@ -161,7 +163,7 @@ def counter(c, x, y, v0, v1, u, unit='$', loss=False, size=96, label=None, panel
     if suffix: xx += gap; c.drawString(suffix, xx, yy, fb, fp(col, A)); xx += fb.measureText(suffix)
     if loss: ax = xx + aw * .45 + gap; poly(c, [(ax - aw * .35, y - size * .2), (ax + aw * .35, y - size * .2), (ax, y + size * .32)], ORANGE, 0)
     if panel:
-        pw, ph = tw + aw + size * .9, size * 1.45; l, r_, tp, b = x - pw / 2 + 8, x + pw / 2 - 8, y - ph / 2 + 8, y + ph / 2 - 8
+        pw, ph = tw + aw + size * 1.1, size * 1.75; l, r_, tp, b = x - pw / 2 + 8, x + pw / 2 - 8, y - ph / 2 + 8, y + ph / 2 - 8
         c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect(l, tp, r_, b), 10, 10), True)
         sy = tp + ((t * 90) % (b - tp + 40)) - 20; c.drawRect(skia.Rect(l, sy, r_, sy + 10), fp(WHITE, 14))   # scanline shimmer
         if lock: c.drawRect(skia.Rect(l, tp, r_, b), fp(WHITE, 90 * lock))

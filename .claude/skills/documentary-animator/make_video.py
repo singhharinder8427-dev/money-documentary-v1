@@ -105,6 +105,7 @@ def cmd_audio():
             elif name == 'ring': A.add(sfx, A.phone_ring(d), x['t0'] + tr, .3)   # owner 22 Nov: ring was too loud
             elif name == 'steps': A.add(sfx, A.footsteps(d), x['t0'] + tr, .8)
             elif name.startswith('amb:'): A.add(sfx, A.room_tone(name[4:], d or x['dur']), x['t0'] + tr, .55)
+            elif name.startswith('lib:'): A.add(sfx, A.lib(name[4:], d), x['t0'] + tr, ev[3] if len(ev) > 3 else 1.0)   # owner's recorded SFX (assets/sfx)
             else: A.add(sfx, A.SFX[name]() if callable(A.SFX[name]) else A.SFX[name], x['t0'] + tr)
         if x.get('whip_out'): A.add(sfx, A.whoosh(), x['t0'] + x['dur'] - .2, .8)
         if getattr(x['draw'], 'amb_sound', None):                                    # living-background sounds, synced to the pictures
@@ -137,7 +138,7 @@ def _beat_check(sh, frozen=False):
     """Owner rule (30 Nov 2026): a new visual element about every 3-3.5 s. Engine upgrade 3: gaps inside a shot, places that come
     back within 60 s, and (QA_FROZEN=1) a real picture-change measurement. Everything goes to out/qa_beats.txt."""
     from engine import beats as B
-    out = B.check(sh) + B.set_repeats(sh)
+    out = B.check(sh) + B.set_repeats(sh) + B.opening(sh) + B.counter_boxes((V / 'shots.py').read_text(encoding='utf-8'))   # + opening pace, counter boxes (owner, 3 Dec 2026)
     if frozen: out += B.frozen(sh, _small_frame)
     (OUT / 'qa_beats.txt').write_text(chr(10).join(out) or 'every shot has enough beats', encoding='utf-8')
     print(f'beat check: {len(out)} finding(s) -> out/qa_beats.txt' if out else 'beat check: ok')

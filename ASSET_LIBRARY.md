@@ -467,3 +467,64 @@ a matching exit. Test: scratch demo clips on flat sets with generic characters.
 | Motion bits | `spin_ring` `star_burst` `speed_dashes` `chevrons` | accents that point at or punctuate a moment |
 | Transitions (9) | `'circle' 'shutter' 'split' 'slash2' 'box' 'blob' 'tiles' 'iris' 'edges'` | new shot joins (shot['trans']) |
 
+## Paper props (LOCKED by the owner 3 Dec 2026) - `engine/paper.py`, `from engine import paper`; draw `paper.<key>(c, x, y, rot=...)` centred at (x, y)
+Style is fixed (see BRAND.md "Paper props"); words and numbers change per story. Catalogue `experiments/asset-showcase/props_1..4.png`,
+scene tests in the flat-vector sets with the cast `still6_1..5.png` (`showcase6.py`). New paper props are built only from `card / sheet / T / bars / stamp / squiggle`.
+
+| Key | What it is |
+|---|---|
+| `bank_check` | pale-blue bank check: bank, payee, amount, words line, signature |
+| `invoice` | invoice with line items, coral DUE total, UNPAID stamp |
+| `bank_statement` | blue-header statement, dated rows, coral negative balance |
+| `final_notice` | cream envelope with FINAL NOTICE stamp |
+| `sticky_note` | yellow sticky note, taped, handwritten (`text=` 3 lines) |
+| `newspaper_clip` | torn newspaper clipping (`head=`), auto-fit headline |
+| `pie_card` | graph-paper pie chart with legend (`parts=`) |
+| `price_tag` | string price tag, old price struck, new price coral (`old=`, `new=`) |
+| `calendar_page` | tear-off calendar page (`mon=`, `day=`, `dow=`) |
+| `contract` | agreement with signature and gold seal |
+| `iou_note` | handwritten I.O.U. on ruled paper |
+| `ticker_tape` | stock ticker strip, coral falls / blue gains (`items=`) |
+| `tax_form` | tax return form with boxes and checkboxes |
+| `coupon` | dashed-border coupon with fine print |
+| `eviction_notice` | coral-header notice to vacate, "30 DAYS" |
+| `debt_meter` | gauge blue-gold-coral, needle (`level=`, `label=`) |
+| `bond_certificate` | cream treasury bond with gold borders and seal |
+| `loan_letter` | loan decision letter with DENIED stamp |
+| `budget_list` | handwritten budget, zero lines struck in coral |
+| `compare_card` | two-line chart, PRICES (coral) vs PAY (blue) |
+| `chart_card` | pinned graph-paper card: big number + line, rising blue / falling coral (`big, sub, up=`) |
+| `bar_card` | dotted-paper bar chart (`title, bars=[(label, frac, colour)]`) |
+| `receipt` | torn typed receipt, items, coral total, stamp (`title, items, total, stamp_txt`) |
+
+## Icons (imported 3 Dec 2026 - LOCKED by the owner 3 Dec 2026) - `assets/icons/<pack>/<name>.png`, drawn with `widgets.icon(c, name, x, y, u, size=160, rot=0)`
+Owner's icon packs, copied in and shrunk to 512 px PNG with a see-through background. They're glossy 3D renders, so use them small: on screens,
+phones, desks, next to tags or in counters, never as big scene props. More packs are coming; each one gets its own folder under `assets/icons/`.
+
+| Pack | Folder / key | What it is | Status |
+|---|---|---|---|
+| 3D Premium (black + gold) | `3d-premium` (default) | 122 icons, matches our navy/gold palette | LOCKED |
+
+**3d-premium names (122):** `3d-coin`, `3d`, `at`, `axe`, `back`, `backward`, `bag`, `battery`, `bell`, `blender`, `bookmark-fav`, `bookmark`, `boy`, `brush`, `bucket`, `bulb`, `calculator`, `calender`, `call-end`, `call-in`, `call-missed`, `call-only`, `call-out`, `call-ringing`, `camera`, `can`, `chart`, `chat-bubble`, `chat-text`, `chat`, `chess`, `circle`, `clock`, `colour-palette`, `computer`, `copy`, `credit-card`, `crown`, `cube`, `cup`, `dollar`, `eth`, `euro`, `explorer`, `eyedropper`, `figma`, `file-fav`, `file-new`, `file-text`, `file`, `fire`, `flag`, `flash`, `folder-fav`, `folder-new`, `folder`, `forward`, `gift`, `girl`, `glass`, `gym`, `hash`, `headphone`, `heart`, `key`, `lab`, `link`, `location`, `lock`, `locker`, `magic-trick`, `mail`, `map-pin`, `medal`, `megaphone`, `mic`, `minecraft`, `mobile`, `money-bag`, `money`, `moon`, `music`, `next`, `notebook`, `notify-heart`, `painting-brush`, `painting-kit`, `pause`, `pencil`, `picture`, `pin`, `play`, `plus`, `pound`, `puzzle`, `rocket`, `roll-brush`, `rupee`, `scissor`, `setting`, `shield`, `sphere`, `star`, `sun`, `takeway-cup`, `target`, `tea-cup`, `text`, `thumb-down`, `thumb-up`, `tick`, `toggle`, `tools`, `trash-can`, `travel`, `trophy`, `umbrella`, `video-cam`, `wallet`, `wifi`, `yuan`, `zoom`
+
+## Sound effects (imported 3 Dec 2026 - LOCKED by the owner 3 Dec 2026) - `assets/sfx/<category>/<name>.flac`, used in shots as `(t, 'lib:<name>')`
+The owner's 71-file SFX pack, with the duplicate copies removed, converted to mono 48 kHz FLAC (lossless, about half the size of WAV).
+In a shot's `sfx`: `(t, 'lib:whoosh-deep')`, or `(t, 'lib:typing-mac', dur, gain)` to cut a long loop to `dur` seconds with a fade.
+The code-made SFX (`audio.SFX`: stamp, coin, cash, whoosh...) still work as before. Every new pack gets its own category folder.
+Left out on purpose: the Mario coin sound (Nintendo) and the Windows XP error sound (Microsoft); both are copyrighted and get Content ID claims.
+`bass-drop` came from a YouTube rip with no known source, so treat it as "check before use".
+
+| Category | Names | Status |
+|---|---|---|
+| camera | `camera-shutter`, `camera`, `shutter-2`, `shutter` | LOCKED |
+| clock | `clock-ticking-fast`, `clock-ticking` | LOCKED |
+| counter | `digital-counting-short`, `digital-counting`, `display-digits-1`, `display-digits-2`, `display-digits-3`, `display-digits-4` | LOCKED |
+| impact | `bass-drop`, `boom-cinematic`, `boxing-bell`, `braaam-easy`, `braaam-swell`, `piano-hit-muffled`, `punch`, `thud-heavy` | LOCKED |
+| money | `cash-register-kaching`, `cash-register-purchase`, `cash-register`, `chaching`, `money` | LOCKED |
+| music | `podcast-talk-bed` | LOCKED |
+| paper | `highlighter`, `paper-crumple`, `paper-flip`, `paper-pack`, `paper-slide`, `pencil`, `writing-1`, `writing-2` | LOCKED |
+| reaction | `awww`, `crowd-shocked`, `fart`, `hmmm`, `kids-yay`, `party-horn` | LOCKED |
+| riser | `ascending`, `riser-reverse`, `riser-suction`, `riser-suspense` | LOCKED |
+| typing | `key-press`, `typing-digital`, `typing-keyboard-1min`, `typing-keyboard`, `typing-mac`, `typing-phone` | LOCKED |
+| ui | `bell-ding`, `censor-beep`, `click-mouse-2`, `click-mouse`, `click-pop-hard`, `click-transition`, `click`, `correct-2`, `correct`, `data-loading`, `glitch`, `good-idea`, `hacking`, `menu-select`, `message`, `notification-idea`, `ping`, `pop-2`, `pop-bubble`, `pop-suction`, `pop-up`, `pop`, `scifi-pack`, `scifi-ui`, `walkie-beep`, `wrong-2`, `wrong` | LOCKED |
+| whoosh | `lens-flare`, `swipes`, `swish-cutscene`, `swish-jump`, `whoosh-building`, `whoosh-clean`, `whoosh-deep`, `whoosh-echo`, `whoosh-fast-2`, `whoosh-fast`, `whoosh-long`, `whoosh-memory`, `whoosh-pack`, `whoosh-plain`, `whoosh-short`, `whoosh-simple`, `whoosh-wind-transition`, `whoosh-wind` | LOCKED |
