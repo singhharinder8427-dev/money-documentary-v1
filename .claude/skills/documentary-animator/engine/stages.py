@@ -4,7 +4,7 @@ same navy frame every time. Rule: never reuse a stage within ~60 s (make_video.p
     AREA[name]                -> where text / graphics go: box (x0, y0, x1, y1), ink colour, font, gold colour
 Stages: 'desk' (paper on a night desk, top-down), 'cork' (index card on a corkboard), 'board' (chalkboard),
 'monitor' (computer screen in a dark office), 'phone' (phone in a hand, chat bubble), 'blur' (the story's own set blurred
-behind a frosted card - pass set_name). The old 'framed' navy stage and the 'black' typed card still exist; use them sparingly."""
+behind a frosted card - pass set_name), 'img:<pack>/<name>' (a library background from assets/bg, e.g. 'img:bg2/j51'). The old 'framed' navy stage and the 'black' typed card still exist; use them sparingly."""
 import math, random
 import skia
 from engine.core import W, H, NAVY, NAVY2, NAVY3, WHITE, GOLD, PAPER, F_TYPE, F_LABEL, F_LABEL2
@@ -144,8 +144,23 @@ def _blur_set(set_name, blur=16):
         _CACHE[key] = s.makeImageSnapshot()
     return _CACHE[key]
 
+def _img_stage(name):
+    """'img:<pack>/<name>' = a library background (assets/bg/<pack>/<name>.jpg, recoloured to our palette) behind the
+    same frosted navy card as 'blur', so text always reads. Each image counts as its own stage for the 60 s repeat rule."""
+    if name not in _CACHE:
+        from engine.core import REPO
+        p = REPO / 'assets' / 'bg' / f'{name[4:]}.jpg'
+        if not p.exists(): raise FileNotFoundError(f'background {name!r} not found at {p} - see ASSET_LIBRARY.md Backgrounds')
+        s = skia.Surface(W, H); cc = s.getCanvas(); img = skia.Image.open(str(p))
+        cc.drawImageRect(img, skia.Rect(0, 0, W, H), skia.SamplingOptions(skia.FilterMode.kLinear))
+        b = AREA['blur']['box']; r = skia.RRect.MakeRectXY(skia.Rect(b[0] - 50, b[1] - 50, b[2] + 50, b[3] + 50), 30, 30)
+        cc.drawRRect(r, fp((0, 0, 0), 120, blur=24)); cc.drawRRect(r, fp('#14213D', 205)); cc.drawRRect(r, ink(5, GOLD))
+        _CACHE[name] = s.makeImageSnapshot()
+    return _CACHE[name]
+
 def bg(c, name, t=0.0, set_name=None):
-    if name == 'blur':
+    if name.startswith('img:'): c.drawImage(_img_stage(name), 0, 0)
+    elif name == 'blur':
         if not set_name: raise ValueError("stage 'blur' needs set_name= (the story set to blur behind the card)")
         c.drawImage(_blur_set(set_name), 0, 0)
     else: c.drawImage(_static(name), 0, 0)
@@ -163,7 +178,7 @@ def bubble(c, s, size=64):
 def text(c, name, s, t, gold_words=(), dur=3.0, set_name=None):
     """A typed text card on a stage (typing + typewriter sound timing identical to the black card)."""
     from engine.widgets import text_card
-    a = AREA[name]; bg(c, name, t, set_name); box = a['box']
+    a = AREA['blur' if name.startswith('img:') else name]; bg(c, name, t, set_name); box = a['box']
     if name == 'phone':
         box = bubble(c, s); c.save(); c.translate(960, 560); c.rotate(-4); c.translate(-960, -560)
     text_card(c, s, t, gold_words, bg=None, size=SIZE.get(name, 78), color=a['color'], dur=dur, box=box, tf=a['tf'], gold=a['gold'])

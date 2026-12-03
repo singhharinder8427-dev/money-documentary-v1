@@ -456,3 +456,23 @@ Left out on purpose: the Mario coin sound (Nintendo) and the Windows XP error so
 | typing | `key-press`, `typing-digital`, `typing-keyboard-1min`, `typing-keyboard`, `typing-mac`, `typing-phone` | PENDING |
 | ui | `bell-ding`, `censor-beep`, `click-mouse-2`, `click-mouse`, `click-pop-hard`, `click-transition`, `click`, `correct-2`, `correct`, `data-loading`, `glitch`, `good-idea`, `hacking`, `menu-select`, `message`, `notification-idea`, `ping`, `pop-2`, `pop-bubble`, `pop-suction`, `pop-up`, `pop`, `scifi-pack`, `scifi-ui`, `walkie-beep`, `wrong-2`, `wrong` | PENDING |
 | whoosh | `lens-flare`, `swipes`, `swish-cutscene`, `swish-jump`, `whoosh-building`, `whoosh-clean`, `whoosh-deep`, `whoosh-echo`, `whoosh-fast-2`, `whoosh-fast`, `whoosh-long`, `whoosh-memory`, `whoosh-pack`, `whoosh-plain`, `whoosh-short`, `whoosh-simple`, `whoosh-wind-transition`, `whoosh-wind` | PENDING |
+
+## Backgrounds (imported 3 Dec 2026 - PENDING) - `assets/bg/<pack>/<name>.jpg`, used as the text stage `'img:<pack>/<name>'`
+The owner's background packs, recoloured into the flat-vector palette (luminance -> `#0B1230` navy, `#2E3770`, `#3A2E6E` indigo, `#D68408`
+-> `#FFD58A` gold, soft edge vignette), all 1920x1080 JPG. Use them with `stages.text(c, 'img:bg2/j51', ...)` or `stages.bg(c, 'img:abstract/039')`:
+the picture is drawn behind the same frosted navy card as the `blur` stage, so the text always reads. Each image counts as its own stage
+for the 60 s repeat rule. The recolour recipe is in `assets/bg/recolor.py`, so new packs come out the same way.
+
+| Pack | Names | What it is | Status |
+|---|---|---|---|
+| abstract | `001`-`100` | 1-43 gold shapes and lines on navy (title / quote cards); 44-100 textures: fluid, low-poly, stripes, mesh | PENDING |
+| bg2 | `j01`-`j80`, `j01e`, `p01`-`p21` | mostly comic sunbursts, speed lines, explosion bubbles, cloud frames, torn paper; some dark textures | PENDING |
+
+Weak ones: `abstract/024` and `030` are blank, `095` repeats `051`, `084` is close to `025`; `abstract/023`, `031`, `055`, `094` are mostly bright gold.
+Low-res originals (soft when full screen, fine behind the frosted card): bg2 `j01`, `j01e`, `j28`-`j80` (most were 626 px wide).
+
+## Transitions (imported 3 Dec 2026 - PENDING, the engine cannot play video clips yet)
+| Pack | Files | What it is | Status |
+|---|---|---|---|
+| wipe | `assets/transitions/wipe/wipe-01`..`41.webm` | ~2 s grey stone / paint texture wipes with alpha (VP9), 1920x1080 30 fps; recolour to navy when used | PENDING |
+| burn | `assets/transitions/burn/burn-01`..`10.mp4` + `burn-NN-mask.mp4` | real fire burn-away with a matching matte, VERTICAL 1080x1920 25 fps (Shorts; crop or rotate for 16:9) | PENDING |
