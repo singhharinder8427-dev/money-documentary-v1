@@ -221,6 +221,23 @@ def tag(c, s, x, y, u, rot=-6, hang=None, size=40, color=NAVY):
     circ(c, -w / 2 + 22, 0, 6, '#C9B98F', 2); text(c, s.upper(), 12, size * .36, size, color, F_LABEL, 'center')
     c.restore()
 
+_ICONS = {}
+def icon(c, name, x, y, u, size=160, rot=0, pack='3d-premium', alpha=255):
+    """Library icon (assets/icons/<pack>/<name>.png, see ASSET_LIBRARY.md) centred at (x, y), pops in with u.
+    Use small: on screens, phones, desks, next to tags - glossy 3D renders, not scene props."""
+    k = pop(u)
+    if k <= 0: return
+    key = (pack, name)
+    if key not in _ICONS:
+        from engine.core import REPO
+        p = REPO / 'assets' / 'icons' / pack / f'{name}.png'
+        if not p.exists(): raise FileNotFoundError(f'icon {name!r} not in {p.parent} - see ASSET_LIBRARY.md Icons')
+        _ICONS[key] = skia.Image.open(str(p))
+    img = _ICONS[key]; s = size / img.width() * k
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
+    c.drawImage(img, -img.width() / 2, -img.height() / 2, skia.SamplingOptions(skia.FilterMode.kLinear), fp(WHITE, alpha))
+    c.restore()
+
 def _poly_path(pts):
     p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; p.close(); return p
 

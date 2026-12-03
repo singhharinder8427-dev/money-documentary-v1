@@ -424,3 +424,13 @@ Sounds for these: not made yet (add with the shot sound pass).
 | Name | Function | Notes | Status |
 |---|---|---|---|
 | End screen A "The Coin" | `branding/end_screens.py draw_a(c, t)` | 10 s; one video left + subscribe right; spinning brand coin, drifting coins. B (Vault) and C (Case File) kept as unused options | LOCKED (all videos) |
+
+## Icons (imported 3 Dec 2026 - PENDING) - `assets/icons/<pack>/<name>.png`, drawn with `widgets.icon(c, name, x, y, u, size=160, rot=0)`
+Owner's icon packs, copied in and shrunk to 512 px PNG with a see-through background. They're glossy 3D renders, so use them small: on screens,
+phones, desks, next to tags or in counters, never as big scene props. More packs are coming; each one gets its own folder under `assets/icons/`.
+
+| Pack | Folder / key | What it is | Status |
+|---|---|---|---|
+| 3D Premium (black + gold) | `3d-premium` (default) | 122 icons, matches our navy/gold palette | PENDING |
+
+**3d-premium names (122):** `3d-coin`, `3d`, `at`, `axe`, `back`, `backward`, `bag`, `battery`, `bell`, `blender`, `bookmark-fav`, `bookmark`, `boy`, `brush`, `bucket`, `bulb`, `calculator`, `calender`, `call-end`, `call-in`, `call-missed`, `call-only`, `call-out`, `call-ringing`, `camera`, `can`, `chart`, `chat-bubble`, `chat-text`, `chat`, `chess`, `circle`, `clock`, `colour-palette`, `computer`, `copy`, `credit-card`, `crown`, `cube`, `cup`, `dollar`, `eth`, `euro`, `explorer`, `eyedropper`, `figma`, `file-fav`, `file-new`, `file-text`, `file`, `fire`, `flag`, `flash`, `folder-fav`, `folder-new`, `folder`, `forward`, `gift`, `girl`, `glass`, `gym`, `hash`, `headphone`, `heart`, `key`, `lab`, `link`, `location`, `lock`, `locker`, `magic-trick`, `mail`, `map-pin`, `medal`, `megaphone`, `mic`, `minecraft`, `mobile`, `money-bag`, `money`, `moon`, `music`, `next`, `notebook`, `notify-heart`, `painting-brush`, `painting-kit`, `pause`, `pencil`, `picture`, `pin`, `play`, `plus`, `pound`, `puzzle`, `rocket`, `roll-brush`, `rupee`, `scissor`, `setting`, `shield`, `sphere`, `star`, `sun`, `takeway-cup`, `target`, `tea-cup`, `text`, `thumb-down`, `thumb-up`, `tick`, `toggle`, `tools`, `trash-can`, `travel`, `trophy`, `umbrella`, `video-cam`, `wallet`, `wifi`, `yuan`, `zoom`
