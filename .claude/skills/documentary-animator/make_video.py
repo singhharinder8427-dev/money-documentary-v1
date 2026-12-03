@@ -85,6 +85,7 @@ def cmd_audio():
             elif name == 'ring': A.add(sfx, A.phone_ring(d), x['t0'] + tr, .3)   # owner 22 Nov: ring was too loud
             elif name == 'steps': A.add(sfx, A.footsteps(d), x['t0'] + tr, .8)
             elif name.startswith('amb:'): A.add(sfx, A.room_tone(name[4:], d or x['dur']), x['t0'] + tr, .55)
+            elif name.startswith('lib:'): A.add(sfx, A.lib(name[4:], d), x['t0'] + tr, ev[3] if len(ev) > 3 else 1.0)   # owner's recorded SFX (assets/sfx)
             else: A.add(sfx, A.SFX[name]() if callable(A.SFX[name]) else A.SFX[name], x['t0'] + tr)
         if x.get('whip_out'): A.add(sfx, A.whoosh(), x['t0'] + x['dur'] - .2, .8)
         if getattr(x['draw'], 'amb_sound', None):                                    # living-background sounds, synced to the pictures

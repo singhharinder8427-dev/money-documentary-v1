@@ -434,3 +434,25 @@ phones, desks, next to tags or in counters, never as big scene props. More packs
 | 3D Premium (black + gold) | `3d-premium` (default) | 122 icons, matches our navy/gold palette | PENDING |
 
 **3d-premium names (122):** `3d-coin`, `3d`, `at`, `axe`, `back`, `backward`, `bag`, `battery`, `bell`, `blender`, `bookmark-fav`, `bookmark`, `boy`, `brush`, `bucket`, `bulb`, `calculator`, `calender`, `call-end`, `call-in`, `call-missed`, `call-only`, `call-out`, `call-ringing`, `camera`, `can`, `chart`, `chat-bubble`, `chat-text`, `chat`, `chess`, `circle`, `clock`, `colour-palette`, `computer`, `copy`, `credit-card`, `crown`, `cube`, `cup`, `dollar`, `eth`, `euro`, `explorer`, `eyedropper`, `figma`, `file-fav`, `file-new`, `file-text`, `file`, `fire`, `flag`, `flash`, `folder-fav`, `folder-new`, `folder`, `forward`, `gift`, `girl`, `glass`, `gym`, `hash`, `headphone`, `heart`, `key`, `lab`, `link`, `location`, `lock`, `locker`, `magic-trick`, `mail`, `map-pin`, `medal`, `megaphone`, `mic`, `minecraft`, `mobile`, `money-bag`, `money`, `moon`, `music`, `next`, `notebook`, `notify-heart`, `painting-brush`, `painting-kit`, `pause`, `pencil`, `picture`, `pin`, `play`, `plus`, `pound`, `puzzle`, `rocket`, `roll-brush`, `rupee`, `scissor`, `setting`, `shield`, `sphere`, `star`, `sun`, `takeway-cup`, `target`, `tea-cup`, `text`, `thumb-down`, `thumb-up`, `tick`, `toggle`, `tools`, `trash-can`, `travel`, `trophy`, `umbrella`, `video-cam`, `wallet`, `wifi`, `yuan`, `zoom`
+
+## Sound effects (imported 3 Dec 2026 - PENDING) - `assets/sfx/<category>/<name>.flac`, used in shots as `(t, 'lib:<name>')`
+The owner's 71-file SFX pack, with the duplicate copies removed, converted to mono 48 kHz FLAC (lossless, about half the size of WAV).
+In a shot's `sfx`: `(t, 'lib:whoosh-deep')`, or `(t, 'lib:typing-mac', dur, gain)` to cut a long loop to `dur` seconds with a fade.
+The code-made SFX (`audio.SFX`: stamp, coin, cash, whoosh...) still work as before. Every new pack gets its own category folder.
+Left out on purpose: the Mario coin sound (Nintendo) and the Windows XP error sound (Microsoft); both are copyrighted and get Content ID claims.
+`bass-drop` came from a YouTube rip with no known source, so treat it as "check before use".
+
+| Category | Names | Status |
+|---|---|---|
+| camera | `camera-shutter`, `camera`, `shutter-2`, `shutter` | PENDING |
+| clock | `clock-ticking-fast`, `clock-ticking` | PENDING |
+| counter | `digital-counting-short`, `digital-counting`, `display-digits-1`, `display-digits-2`, `display-digits-3`, `display-digits-4` | PENDING |
+| impact | `bass-drop`, `boom-cinematic`, `boxing-bell`, `braaam-easy`, `braaam-swell`, `piano-hit-muffled`, `punch`, `thud-heavy` | PENDING |
+| money | `cash-register-kaching`, `cash-register-purchase`, `cash-register`, `chaching`, `money` | PENDING |
+| music | `podcast-talk-bed` | PENDING |
+| paper | `highlighter`, `paper-crumple`, `paper-flip`, `paper-pack`, `paper-slide`, `pencil`, `writing-1`, `writing-2` | PENDING |
+| reaction | `awww`, `crowd-shocked`, `fart`, `hmmm`, `kids-yay`, `party-horn` | PENDING |
+| riser | `ascending`, `riser-reverse`, `riser-suction`, `riser-suspense` | PENDING |
+| typing | `key-press`, `typing-digital`, `typing-keyboard-1min`, `typing-keyboard`, `typing-mac`, `typing-phone` | PENDING |
+| ui | `bell-ding`, `censor-beep`, `click-mouse-2`, `click-mouse`, `click-pop-hard`, `click-transition`, `click`, `correct-2`, `correct`, `data-loading`, `glitch`, `good-idea`, `hacking`, `menu-select`, `message`, `notification-idea`, `ping`, `pop-2`, `pop-bubble`, `pop-suction`, `pop-up`, `pop`, `scifi-pack`, `scifi-ui`, `walkie-beep`, `wrong-2`, `wrong` | PENDING |
+| whoosh | `lens-flare`, `swipes`, `swish-cutscene`, `swish-jump`, `whoosh-building`, `whoosh-clean`, `whoosh-deep`, `whoosh-echo`, `whoosh-fast-2`, `whoosh-fast`, `whoosh-long`, `whoosh-memory`, `whoosh-pack`, `whoosh-plain`, `whoosh-short`, `whoosh-simple`, `whoosh-wind-transition`, `whoosh-wind` | PENDING |
