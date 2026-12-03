@@ -15,7 +15,7 @@ have to repeat them. Details of the look live in `BRAND.md`; the handover is `ST
 this repo is called, the very first action is to read ALL the files in the repo - every `.md` file in every folder (including
 every `videos/*/` and `experiments/*/` doc), every script (`script.md`, `script.json`, `voice_script.md`, `beats.md`, `shots.py`),
 all engine and video code, the sound code (`engine/audio.py`, `engine/voices.py`) and the file lists of the asset folders
-(`assets/sfx`, `assets/icons`, `assets/bg`, `assets/transitions`). No skipping, no answering before it is done.**
+(`assets/sfx`, `assets/icons`). No skipping, no answering before it is done.**
 Before answering anything, read the whole repo so no context has to be repeated. Read, in this order:
 1. `START_HERE.md`, `BRAND.md`, `README.md`, this file.
 2. Every `.claude/skills/*/SKILL.md` and `documentary-animator/FIXES.md` (owner feedback history 1-50).
