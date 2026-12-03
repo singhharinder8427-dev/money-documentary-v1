@@ -157,7 +157,7 @@ def build(tl):
     PS = lambda w=7: skia.Paint(Color=skia.Color(224, 89, 42), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w)
     talk('n005', 'agent', 'flat/jl_fbi', (960, 560), .3, ('THE AGENT', 'Dramatised'), dict(mouth='flat', brow=-.2), ('hold', 'point'),
          evs=[E(.3, lambda c, s: J.film_reel(c, 330, 330, .26 * ease_out(K(s, 0, .3))), 'pop'), E(.9, lambda c, s: c.drawLine(330, 330, lerp(330, 640, ease_out(K(s, 0, .9))), lerp(330, 780, ease_out(K(s, 0, .9))), PS()), 'whoosh')])
-    talk('n006', 'analyst', 'flat/jl_fbi', (1100, 560), -.3, ('THE ANALYST', 'Dramatised'), dict(mouth='o', brow=.5), ('down', 'hold'), react=(.45, dict(mouth='o', brow=.7), None))
+    talk('n006', 'analyst', 'flat/jl_doj', (1100, 560), -.3, ('THE ANALYST', 'Dramatised'), dict(mouth='o', brow=.5), ('down', 'hold'), react=(.45, dict(mouth='o', brow=.7), None))
     scene('n007', 'flat/jl_fbi', [E(.1, lambda c, s: J.film_reel(c, 640, 330, .3), 'pop'), E(.5, lambda c, s: c.drawLine(640, 330, lerp(640, 1240, ease_out(K(s, 0, 1.3))), 330, PS(8)), 'whoosh'),
                                    E(1.6, lambda c, s: (J.mdb_logo(c, 1240, 330, 1.1 * ease_out(K(s, 0, .4))), J.my_flag(c, 1170, 420, 140)), 'pop'), tg('A FUND IN MALAYSIA', 1240, 560, 2.4, size=36)],
           cam=Cam(1.0, (700, 400)).pan(1.8, (1200, 420)).keys, beats=[1.6])
@@ -217,7 +217,7 @@ def build(tl):
           back=[act('jholow', 700, 980, .95, face=.3, arms=('down', 'present'), mouth='smile', rim=DR), act('ceo', 980, 985, .95, face=-.4, arms=('present', 'down'), mouth='smile', rim=DR)], beats=[1.0, 2.0, 3.0])
     # n026 Najib at the podium: 2009
     nj = act('najib', 960, 1000, 1.0, face=0, arms=('present', 'down'), mouth='mid', rim='#FFC06A', hat=True)
-    scene('n026', 'flat/jl_kl', [E(3.0, lambda c, s: J.mdb_sign(c, 1500, 360, 1.0, K(s, 0, .6)), 'whoosh')], hs=[DT('2009'), LT('NAJIB RAZAK', 'Prime Minister of Malaysia, 2009-2018', .6)], back=[nj], beats=[.6, 3.0])
+    scene('n026', 'flat/jl_kl', [E(3.0, lambda c, s: J.mdb_sign(c, 1500, 360, 1.0, K(s, 0, .6)), 'whoosh')], hs=[DT('2009'), LT('NAJIB RAZAK', 'Prime Minister of Malaysia, 2009-2018', .6)], back=[nj], beats=[.6, 3.0], callback=True)
     # n027 blueprint of plants + jobs
     scene('n027', 'flat/jl_fund', [E(.3, lambda c, s: J.blueprint(c, 960, 640, -2, ease_out(K(s, 0, 1.0)), 0), 'paper'), tg('POWER PLANTS', 640, 380, 1.4), tg('JOBS', 1280, 380, 2.4)], beats=[.3, 1.4, 2.4], cam=Cam(1.0, (960, 540)).push(1.0, 1.25, (960, 640)).keys)
     # n028 big IOU, ordinary Malaysians grab a corner
@@ -248,7 +248,7 @@ def build(tl):
         c.save(); [J2.iou_card(c, lerp(560, 1360, ease_out(K(s, 0, 1.2))), 460, 3)]; c.restore()
         if s > 2.4: Wd.cash_stack(c, lerp(1360, 560, ease_out(K(s, 2.4, 1.2))), 660, 4, 1.4)
         if s > 5.0: Wd.arrow(c, 1360, 840, 560, 840, K(s, 5.0, .6))
-    stage('n042', 'framed', [E(.3, exchange, 'paper'), tg('IOU', 960, 300, .8, size=40), tg('CASH', 960, 560, 2.6, size=40), tg('WITH INTEREST', 960, 960, 5.2, size=36)], beats=[.3, 2.6, 5.2])
+    stage('n042', 'blur', set_name='flat/jl_goldman', evs=[E(.3, exchange, 'paper'), tg('IOU', 960, 300, .8, size=40), tg('CASH', 960, 560, 2.6, size=40), tg('WITH INTEREST', 960, 820, 5.2, size=36)], beats=[.3, 2.6, 5.2])
     scene('n043', 'flat/jl_fbi', [E(.3, lambda c, s: J2.wire_check(c, 960, lerp(1400, 600, ease_out(K(s, 0, .6))), 0, 'GOLDMAN SACHS', '$600 MILLION', 'FEES'), 'paper'), tg('FEES', 960, 420, 2.0)], hs=[], beats=[.3, 2.0])
     talk('n044', 'investor', 'flat/jl_goldman', (800, 600), .3, ('THE INVESTOR', 'Dramatised'), dict(mouth='o', brow=.5), ('present', 'hold'), callback=True)
     talk('n045', 'banker', 'flat/jl_goldman', (1200, 600), -.3, None, dict(mouth='smirk', brow=-.3), ('hold', 'hip'))
