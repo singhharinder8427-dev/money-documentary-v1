@@ -440,3 +440,28 @@ dark=False for paper stages. Numbers always from the video's sources.md. Test: s
 | Connection board | `infographics.connection_board` | cards pin onto cork, red string pulls tight between them with labels | LOCKED (QA: string labels must not touch cards) |
 World map: not built yet (needs real country outline data) - add the first time a story needs it.
 
+## Motion pack (`engine/mograph.py` + `engine/transitions.py`, engine upgrade 6) - LOCKED by the owner 3 Dec 2026
+Movement techniques studied from a motion-template reference (owner, 2 Dec 2026) and rebuilt from scratch in OUR look - no design,
+logo, colour scheme or picture of the reference copied. Each is f(c, t, ...) with t = seconds since it started; most take out= for
+a matching exit. Test: scratch demo clips on flat sets with generic characters.
+| Name | Key | What it does |
+|---|---|---|
+| Redaction bar | `mograph.redact` | black bar over a face / line, faint REDACTED, tilts into a gold title |
+| Scramble | `mograph.scramble` | two bars of scattered letters collapse into one word ("CLASSIFIED") |
+| Strike-through swap | `mograph.strike_swap` | orange line strikes the claim, the truth drops in gold |
+| Dot pill | `mograph.dot_pill` | dot pops up, stretches into a label, shrinks back on exit |
+| Focus brackets | `mograph.focus_brackets` | four gold corners fly in to frame something (+ label) |
+| Arrow burst | `mograph.arrow_burst` | arrow draws itself and bursts at the tip |
+| Circle text | `mograph.circle_text` | circle draws around a phrase, letters tumble into place |
+| Slash title | `mograph.slash_title` | line shoots out, thickens into a slanted gold bar, title appears |
+| Box title | `mograph.box_title` | border draws around stacked words rising into place |
+| Pill tags | `mograph.pill_tags` | pills grow from dots, gold highlight slides between them |
+| Bottom fact bar | `mograph.bottom_bar` | full-width bar rises from the bottom (icon, title, source line) |
+| Picture card | `mograph.pip_card` | framed card pops into a corner, swaps pictures with a flash |
+| Titles (11) | `lines_title` `spaced_title` `word_reveal` `letter_block` `hashtag` `swing_title` `bar_title` (+outline) `drop_letters` `cursor_type` `outline_pill` `swoosh_tag` | kinetic title styles |
+| Logo morph | `mograph.logo_morph` | dot -> ring -> rounded square -> logo (company marks, CLAUDE.md 3b) |
+| Corner badge | `mograph.corner_badge` | small badge pops into a corner with a bob |
+| Intro badge | `mograph.dot_badge` + `char_face(who)` | dot drops, grows into a round portrait, name slides out |
+| Motion bits | `spin_ring` `star_burst` `speed_dashes` `chevrons` | accents that point at or punctuate a moment |
+| Transitions (9) | `'circle' 'shutter' 'split' 'slash2' 'box' 'blob' 'tiles' 'iris' 'edges'` | new shot joins (shot['trans']) |
+

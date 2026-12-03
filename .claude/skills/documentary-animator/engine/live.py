@@ -79,6 +79,7 @@ def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, b
     if bg: c.drawRect(skia.Rect(0, 0, W, H), fp(bg))
     words = s.split(); bw, bh = box[2] - box[0], box[3] - box[1]; maxw = min(1500, bw - 60)
     lines = wrap(words, tf, size, maxw)
+    if not lines: return                                                                  # empty card: background only
     while size > 34 and len(lines) * size * 1.35 > bh - 40: size -= 4; lines = wrap(words, tf, size, maxw)
     times = type_times(s, dur); shown = max(1, sum(1 for x in times if x <= t)); f = _f(tf, size); lh = size * 1.35
     bx, by = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2; done = shown >= len(s)

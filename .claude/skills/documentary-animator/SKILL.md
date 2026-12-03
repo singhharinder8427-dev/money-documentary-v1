@@ -187,6 +187,7 @@ Work in `videos/<slug>/` (the video folder). The runner is `make_video.py` in th
 | `flatlib` | upgrade 3: bridge to the flat-vector sets / background life / props (files stay in `videos/national-debt`) |
 | `live` | upgrade 4: live chapter titles, text cards, counters, tags, date tags, line + bar charts (`Wd.LIVE = True`) |
 | `infographics` | upgrade 5: `timeline`, `us_map`, `money_flow`, `donut`, `icon_count`, `size_compare`, `ranking`, `connection_board` (ASSET_LIBRARY.md, "Infographic kit") |
+| `mograph` | upgrade 6 motion pack: `redact` `scramble` `strike_swap` `dot_pill` `focus_brackets` `arrow_burst` `circle_text` `slash_title` `box_title` `pill_tags` `bottom_bar` `pip_card`, 11 title styles, `logo_morph` `corner_badge` `dot_badge` (+`char_face`), `spin_ring` `star_burst` `speed_dashes` `chevrons` (ASSET_LIBRARY.md, "Motion pack"); 9 more transitions in `transitions` |
 | `beats` | beats plan (`make_video.py beats`) + QA checks: `check` (count + gaps), `set_repeats`, `frozen` |
 | `render` | `render_shot` (24 Mbps; `cam`, `cam_float`, `trans` + `prev`, `caps`), `frame_at` (QA, identical to render), `still`, `contact_sheet`, `join`, `mux`, `frame_sheet` |
 | `audio` | mood music (`suspense`, `twist`, `lesson`, `ending`), SFX set (`SFX`), `sound_logo`, `voice_chain`, `mix` (-14 LUFS). Real tracks can replace a mood: put `music_<mood>.wav` in the video folder |
