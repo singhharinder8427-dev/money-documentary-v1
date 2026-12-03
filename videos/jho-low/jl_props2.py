@@ -25,7 +25,8 @@ def passport(c, x, y, rot=-4, uk=0.0, us=0.0):
         if kk > 0:
             s = 1.5 - .5 * _ease(kk * 2); c.save(); c.translate(cx, cy); c.rotate(math.radians(rt)); c.scale(s, s)
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-150, -50, 150, 50), 12, 12), P(col, stroke=6, a=int(230 * min(1, kk * 3))))
-            T(c, lbl, 0, 10, 38, col, F_TITLE, 'center'); T(c, 'ENTRY', 0, 42, 22, col, F_LABEL, 'center'); c.restore()
+            fs = min(38, 38 * 244 / skia.Font(F_TITLE, 38).measureText(lbl))   # QA fix: long names (PHILADELPHIA) shrink to stay inside the stamp box with padding
+            T(c, lbl, 0, 10 + (38 - fs) * .3, fs, col, F_TITLE, 'center'); T(c, 'ENTRY', 0, 42, 22, col, F_LABEL, 'center'); c.restore()
     c.restore()
 
 # ---------------------------------------------------------------- org chart (n029): Low is not on it, strings run off to him
@@ -56,7 +57,7 @@ def family_tree(c, x, y, k=1.0, money=0.0):
         kk = _ease(k * 3 - i)
         if kk <= 0: continue
         c.save(); c.translate(bx, by); c.scale(kk, kk); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-130, -70, 130, 70), 10, 10), P('#FFFFFF')); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-130, -70, 130, 70), 10, 10), P(INK, stroke=3))
-        T(c, a, 0, -6, 34, INK, F_TITLE, 'center'); T(c, b, 0, 34, 26, GREY, F_LABEL, 'center'); c.restore()
+        fs = min(34, 34 * 224 / skia.Font(F_TITLE, 34).measureText(a)); T(c, a, 0, -6 + (34 - fs) * .3, fs, INK, F_TITLE, 'center'); T(c, b, 0, 34, 26, GREY, F_LABEL, 'center'); c.restore()
     for i in range(2):
         kk = _ease(k * 3 - i - 1)
         if kk > 0: c.drawLine(pts[i][0] + 130, 250, pts[i][0] + 130 + 80 * kk, 250, P(INK, stroke=5))

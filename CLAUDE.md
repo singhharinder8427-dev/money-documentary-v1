@@ -210,6 +210,15 @@ After the shots are coded and before asking to render: run `make_video.py qa` (3
 the emotion, every movement has a sound, stamps gold, no overflow, no repeated backdrops, new props built properly, speech-to-text on
 every clip. Log findings as a numbered list, fix all, re-check. After a render, repeat it on frames from the finished video. The QA stills are part of the owner's standing workflow; the video render still needs consent.
 
+**Text-fit check right after the shots are coded (hard rule, owner-set 3 Dec 2026, Jho Low QA).** As soon as the shots are created,
+the QA pass MUST also check every piece of text and every label, on the START, MIDDLE and END frame of each shot (camera zoom
+can crop things): (1) text cut off or cropped by its box, a prop, the frame edge or the caption bar; (2) text wider than its
+own container (stamps, plates, posters, cards, tags, name boxes: e.g. "PHILADELPHIA" ran out of its stamp); (3) text touching or
+crossing a border, box edge or another label; (4) misaligned text (off-centre in its box, uneven padding, wrong baseline);
+(5) text hidden under another prop, counter or lower-third; (6) typed-card spacing glitches. Fix long text by shrinking
+it to fit with padding (`_fit` / measureText in the prop code), never by letting it overflow. Log every finding in the numbered
+QA report, fix, and re-check the changed shots. Checklist: `QA_CHECKLIST.md` section 5c.
+
 ## 5. Never render without consent
 - Never start ANY render (video, YouTube Shorts, stills, contact sheets, test frames) without the owner's explicit OK
   for that render. Build assets and shot code first, then ask.

@@ -117,6 +117,7 @@ Work in `videos/<slug>/` (the video folder). The runner is `make_video.py` in th
    - **Look:** dots subtle (not dominant), vignette on scene shots, framed stage for diagrams/documents.
    - **Creativity:** for every shot ask "would adding something make this more interesting, immersive or
      eye-catching?" (a story-specific prop, a light sweep, a hand action, a detail close-up, a camera move) - add it.
+   - **Text fit (hard rule, 3 Dec 2026):** right after the shots are coded, check every text on the start / middle / end frame: cut off or cropped, wider than its box (stamps, plates, posters, tags), touching a border, misaligned, hidden under a prop / counter / lower-third. Shrink to fit with padding and re-check (`QA_CHECKLIST.md` 5c).
    - **Camera crop:** every pop label / tag / counter must be in `hud` (screen space) or placed where the zoomed camera still shows it; check the START and END frames, not just the middle. Every graphic needs visible motion for its whole shot (drift, pulse, orbit, sway), not one fixed pose.
    - Keep usage low: one compact sheet per round; after fixes re-check only the changed shots.
    Then tell the owner what was found and changed.

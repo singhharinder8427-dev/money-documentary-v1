@@ -16,6 +16,10 @@ GOLD, NAVY = '#FCA311', '#14213D'
 GS_BLUE = '#6B96C3'      # Goldman Sachs logo blue (no official hex published; unofficial sources agree on ~#6B96C3, sources.md)
 RG_RED = '#C8102E'       # Red Granite Pictures: red painted circle + red wordmark (avid.wiki description; shade approximate)
 
+def _fit(txt, font, size, maxw):
+    """QA fix (owner, 3 Dec 2026): shrink a font size so the text stays inside its box (like PHILADELPHIA on the passport)."""
+    return min(size, size * maxw / skia.Font(font, size).measureText(txt))
+
 def _at(c, x, y, s=1.0, rot=0): c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); return R(c, 'vector')
 def _sh(c, w, y=0, a=90): c.drawOval(skia.Rect(-w, y - w * .1, w, y + w * .1), P('#05081A', blur=w * .1 + 4, a=a))
 def my_flag(c, x, y, w=120):   # Malaysia flag (real colours), top-left at (x, y)
@@ -217,10 +221,15 @@ def evidence_tag(c, x, y, rot=8, txt='SEIZED'):   # small paper tag (n082) - han
     c.drawCircle(24, 45, 8, P('#D5DEEA')); T(c, txt, 112, 60, 40, CORAL, F_TITLE, 'center'); c.restore()
 
 # ================================================================ endgame paper + objects
-def wanted_poster(c, x, y, rot=-3, flap=0.0):
+def wanted_poster(c, x, y, rot=-3, flap=0.0, photo=True):
     """WANTED poster left behind (n013, callback n108). Face window left empty: the shot puts Jho Low's head there. flap = wind (0..1)."""
     c.save(); c.translate(x, y); c.skew(flap * .06, 0); card(c, 0, 0, 520, 700, rot, '#F4E9CC', '#E6D6AE', r=4)
-    T(c, 'WANTED', 260, 110, 104, INK, F_TITLE, 'center'); c.drawRect(skia.Rect(80, 150, 440, 470), P('#E9DDBE')); c.drawRect(skia.Rect(80, 150, 440, 470), P(INK, stroke=4))
+    T(c, 'WANTED', 260, 110 - (104 - _fit('WANTED', F_TITLE, 104, 430)) * .3, _fit('WANTED', F_TITLE, 104, 430), INK, F_TITLE, 'center'); c.drawRect(skia.Rect(80, 150, 440, 470), P('#E9DDBE'))
+    if photo:   # owner 3 Dec 2026: Jho Low's head in the photo window (locked jholow character, mugshot style), printed look
+        from engine import kit; from engine.cast import CAST
+        c.save(); c.clipRect(skia.Rect(80, 150, 440, 470)); c.drawRect(skia.Rect(80, 150, 440, 470), P('#B9B09A'))
+        kit.draw_char(c, 260, 850, 1.2, CAST['jholow'], face=0.0, mouth='flat', rim=None); c.drawRect(skia.Rect(80, 150, 440, 470), P('#E9DDBE', a=46)); c.restore()
+    c.drawRect(skia.Rect(80, 150, 440, 470), P(INK, stroke=4))
     T(c, 'JHO LOW', 260, 540, 64, INK, F_TITLE, 'center'); T(c, 'CHARGED • DENIES WRONGDOING', 260, 590, 28, GREY, align='center'); T(c, 'last seen: ???', 260, 650, 40, CORAL, FONT_HAND, 'center')
     c.drawCircle(30, 26, 9, P('#C8102E')); c.drawCircle(490, 26, 9, P('#C8102E')); c.restore(); c.restore()
 def pardon_form(c, x, y, rot=-2, t=0.0):
@@ -263,8 +272,9 @@ def mdb_logo(c, x, y, s=1.0):
 def red_granite_logo(c, x, y, s=1.0):
     """Red Granite Pictures: red painted circle + red wordmark + small PICTURES."""
     c.save(); c.translate(x, y); c.scale(s, s)
+    tw = skia.Font(F_TITLE, 56).measureText('RED GRANITE'); tx = -125 + tw / 2; c.translate(-(-256 + (-125 + tw)) / 2, 0)   # QA fix: wordmark starts clear of the circle, whole logo stays centred
     for k in range(5): c.drawCircle(-210, -8, 46 - k * 2, P(RG_RED, stroke=8 - k, a=255 - k * 30))
-    T(c, 'RED GRANITE', 70, 10, 56, RG_RED, F_TITLE, 'center'); T(c, 'PICTURES', 70, 50, 28, RG_RED, F_LABEL, 'center'); c.restore()
+    T(c, 'RED GRANITE', tx, 10, 56, RG_RED, F_TITLE, 'center'); T(c, 'PICTURES', tx, 50, 28, RG_RED, F_LABEL, 'center'); c.restore()
 def mdb_sign(c, x, y, s=1.0, reveal=1.0):
     """Unveiling board for the fund (n026): drape slides off (reveal 0..1)."""
     r = _at(c, x, y, s); _sh(c, 280, 220)

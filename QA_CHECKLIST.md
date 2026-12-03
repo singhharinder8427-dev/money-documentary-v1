@@ -65,6 +65,17 @@ fix them all, re-check the changed shots, then report.
 - The typewriter key sound must follow the card's text animation: one key per typed character at the same speed,
   starting and stopping with the typing. Flag any card where the keys run faster (or longer) than the letters appear.
 
+## 5c. Text fit (owner, 3 Dec 2026, Jho Low: "PHILADELPHIA" ran out of its stamp) - run RIGHT AFTER the shots are coded
+Look at the start, middle and end frame of every shot, zoomed in on every text. For each one answer yes/no:
+- **Cut or cropped?** by its own box, by a prop in front, by the frame edge, or hidden under the caption bar / a lower-third / a counter.
+- **Wider than its container?** stamps, name plates, WANTED posters, cards, boxes, tags, tickets, signs, logos. Long words are the usual
+  culprits (PHILADELPHIA, RED GRANITE, HIS STEPSON, WANTED). Fix = measure the text and shrink the font to fit with padding.
+- **Touching a border?** text must keep clear padding from box edges, other labels and the frame edge.
+- **Misaligned?** off-centre in its box, uneven padding, tilted differently from its card, wrong baseline.
+- **Overlapping text?** counter on top of document text, two tags or two lower-thirds on top of each other, a prop covering a typed card.
+- **Typed cards:** no missing space before a gold word while typing ("paid.Except").
+Fix every finding in code (never "it is only for a moment"), re-run `make_video.py qa` on the changed shots, and list the findings in the QA report.
+
 ## 6. Repetition and immersion (the owner dislikes repeated backdrops)
 - Count shots on the plain framed navy backdrop; keep it for typed quote cards and a few big beats only. Documents go
   on desks / in hands, counters and charts on screens in real rooms, newspapers on a newsroom desk.

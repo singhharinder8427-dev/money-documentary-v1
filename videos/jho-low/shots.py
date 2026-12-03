@@ -180,7 +180,7 @@ def build(tl):
                              E(2.0, lambda c, s: J2.silhouette(c, 420, 960, 1.1, lit=1, suit='#2E3A5A', cross=K(s, .3, .4)), 'pop', 5.6),
                              E(3.4, lambda c, s: J2.silhouette(c, 1500, 960, 1.1, lit=1, suit='#5A2E3A', skin='#D8A87E', cross=K(s, .3, .4)), 'pop', 5.6)],
           hs=[TG('NOT A BANKER', 420, 300, 2.4, size=34), TG('NOT A POLITICIAN', 1500, 300, 3.8, size=34), LT('JHO LOW', 'Malaysian financier, accused', 6.6), TG('NO OFFICIAL JOB', 1500, 380, 8.0, size=36)], through='n012')
-    card('n013', 'black', ['nobody', 'can', 'find', 'him.'], None, evs=[E(.2, lambda c, s: J.wanted_poster(c, 1560, 560, -3, math.sin(s * 3)), 'paper')])
+    card('n013', 'black', ['nobody', 'can', 'find', 'him.'], None, evs=[E(.2, lambda c, s: (c.save(), c.translate(1700, 800), c.scale(.55, .55), J.wanted_poster(c, 0, 0, -3, math.sin(s * 3)), c.restore()), 'paper')])   # QA fix: poster smaller + lower so the typed line never runs under it
     # title card
     d = tl.dur('title', nxt_ev('title'))
     S.append(dict(name='title', dur=d, draw=shots.wide('flat/jl_kl', t0=at('title')), hud=lambda c, t: Wd.title_card(c, 'WHO IS JHO LOW?', t / d, 'JHO LOW?', None), zoom=(1.15, 1.0), sfx=[(0, 'logo')]))
@@ -254,7 +254,7 @@ def build(tl):
           hs=[LT('TIM LEISSNER', 'ex-Goldman banker, pleaded guilty', .8), LT('ROGER NG', 'ex-Goldman banker, convicted', 3.4)], beats=[.8, 3.4])
     scene('n047', 'flat/jl_goldman', [E(0, lambda c, s: (c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.Color(234, 242, 248, 255))), J.world_map(c, [('new_york', 'kuala_lumpur')], K(s, .2, 2.0), [('kuala_lumpur', 'KUALA LUMPUR', 'malaysia')], s), (J.world_map(c, [('new_york', 'abu_dhabi')], K(s, 2.2, 1.6), [('abu_dhabi', 'ABU DHABI', 'uae')], s) if s > 2.2 else None)), 'paper')], beats=[.2, 2.2])
     scene('n048', 'flat/trading', [E(.3, lambda c, s: J.bank_tray(c, 960, 840, 1.4, K(s, 2.4, .6)), 'cash'), tg('MONEY LANDED', 960, 500, 1.0), E(2.6, lambda c, s: J.money_pipe(c, 1150, 860, 1150 + 500 * ease_out(K(s, 0, .8)), 860, K(s, 0, 4)), 'whoosh')], beats=[.3, 2.6])
-    stage('n049', 'monitor', [E(.3, lambda c, s: (J.name_plate(c, 560, 540, 1.3, 'AABAR INVESTMENTS', 0), J.name_plate(c, 1360, 540, 1.3, 'AABAR INVESTMENTS', K(s, 3.6, .8), 'NOT THE FUND')), 'paper')], beats=[.3, 3.6])
+    stage('n049', 'monitor', [E(.3, lambda c, s: (J.name_plate(c, 560, 540, 1.0, 'AABAR INVESTMENTS', 0), J.name_plate(c, 1360, 540, 1.0, 'AABAR INVESTMENTS', K(s, 3.6, .8), 'NOT THE FUND')), 'paper')], beats=[.3, 3.6])
     talk('n050', 'analyst', 'flat/jl_fbi', (900, 600), .3, None, dict(mouth='o', brow=.5), ('down', 'point'), callback=True)
     talk('n051', 'agent', 'flat/jl_fbi', (1100, 600), -.3, None, dict(mouth='flat', brow=-.2), ('point', 'down'))
     scene('n052', 'flat/jl_strip', [E(.3, lambda c, s: J.money_pipe(c, -100, 820, -100 + 1500 * ease_out(K(s, 0, 2.4)), 820, K(s, 0, 4)), 'cash'), tg('LAS VEGAS', 1400, 280, 3.0)], beats=[.3, 3.0], cam=Cam(1.0, (600, 560)).pan(3.0, (1300, 540)).keys)
@@ -281,7 +281,7 @@ def build(tl):
     scene('n064', 'flat/jl_fbi', [E(.3, lambda c, s: J.evidence_cart(c, lerp(1700, 1100, ease_out(K(s, 0, .7))), 990, 1.2), 'whoosh'), tg('HANDED OVER', 1100, 560, 1.8)], beats=[.3, 1.8])
     scene('n065', 'flat/jl_fbi', [E(.4, lambda c, s: J.jewelry_case(c, 800, 960, 1.1, K(s, 0, .6), s), 'pop'), E(1.6, lambda c, s: PP.price_tag(c, 1220, 560, -8, '$0', '$8M') if False else None, None),
                                   CNT(1260, 560, 0, 8, (1080, 500, 1440, 620), 1.8, suffix=' MILLION', size=56, dur=1.4), E(4.2, lambda c, s: J.jewelry_case(c, lerp(800, 1700, ease_out(K(s, 0, .8))), 960, 1.1, 1, s), 'whoosh')], beats=[.4, 1.8, 4.2])
-    scene('n066', 'flat/jl_studio', [E(.3, lambda c, s: J.film_reel(c, lerp(-200, 560, ease_out(K(s, 0, .7))), 800, .7, spin=s * .6), 'whoosh'), E(2.8, lambda c, s: J.red_granite_logo(c, 960, 330, 1.0 * ease_out(K(s, 0, .4))), 'pop')], callback=True, beats=[.3, 2.8])
+    scene('n066', 'flat/jl_studio', [E(.3, lambda c, s: J.film_reel(c, lerp(-200, 560, ease_out(K(s, 0, .7))), 800, .7, spin=s * .6), 'whoosh'), E(2.8, lambda c, s: J.red_granite_logo(c, 960, 330, .7 * ease_out(K(s, 0, .4))), 'pop')], callback=True, beats=[.3, 2.8])
     stage('n067', 'framed', [E(.2, lambda c, s: J2.family_tree(c, 960, 540, K(s, 0, 2.4), K(s, 3.4, 1.8)), 'pop')], hs=[TG('PROSECUTORS SAY', 1540, 220, .6, size=38)], beats=[.2, 3.4])
     talk('n068', 'analyst', 'flat/jl_fbi', (900, 600), .3, None, dict(mouth='o', brow=.5), ('down', 'hold'))
     talk('n069', 'agent', 'flat/jl_fbi', (1100, 600), -.3, None, dict(mouth='flat', brow=-.3), ('point', 'down'), evs=[E(.8, lambda c, s: J.film_reel(c, 1500, 1000, .3), 'pop')])
@@ -335,7 +335,7 @@ def build(tl):
 
     # ================================================================= END - callback ending
     card('n107', 'cork', ['a', 'movie,', 'a', 'yacht,'], None, evs=[E(.4, lambda c, s: J.blueprint(c, 960, 800, -2, 1.0, K(s, 3.6, 2.0)), 'paper')])
-    scene('n108', 'flat/jl_premiere', [E(.3, lambda c, s: J.wanted_poster(c, 420, 640, -3, math.sin(s * 3)), 'paper')], callback=True, beats=[.3])
+    scene('n108', 'flat/jl_premiere', [E(.3, lambda c, s: (c.save(), c.translate(330, 680), c.scale(.8, .8), J.wanted_poster(c, 0, 0, -3, math.sin(s * 3)), c.restore()), 'paper')], callback=True, beats=[.3])
     scene('n109', 'flat/jl_fbi', [E(0, lambda c, s: (J.world_map(c, [], 0, [('shanghai', 'SHANGHAI', 'china'), ('macau', 'MACAU', 'china')], s, ['shanghai', 'macau'])), 'paper'), STAMP('DENIED', 960, 540, 3.6, size=100, col=GOLD)], beats=[.3, 3.6], shake=A.stamp_shake(3.6))
     scene('n110', 'flat/jl_fbi', [E(.3, lambda c, s: (dim(c, 100), J.pardon_form(c, lerp(2200, 960, ease_out(K(s, 0, .6))), 560, -2, s)), 'paper')], hs=[DT('NOV 2026', 2.6)], beats=[.3, 2.6])
     scene('n111', 'flat/jl_fund', [E(.3, lambda c, s: dim(c, int(120 * K(s, 0, .6))), None), tg('DENIES WRONGDOING', 960, 820, 1.0, size=44)], back=[], beats=[.3, 1.0])

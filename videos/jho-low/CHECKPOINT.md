@@ -28,3 +28,18 @@ English, US audience, 8-10 min (~9:45 with cards + 10 s end screen), render on t
 3. Narration from the owner (ElevenLabs) -> delete `voices_estimate/`, run `voices`, re-run beats + qa -> ask to render (PC).
 4. Before render: verify 1MDB + PetroSaudi logo colours, Red Granite red, yacht $250M, the rest of the sources.md uncertain list.
 5. Thumbnails last (thumbnail-prompt skill, ask for reference thumbnails).
+
+## QA round 1 (3 Dec 2026, full `make_video.py qa` on 114 shots, estimate voices) - owner: "PHILADELPHIA out of its box"
+FIXED (re-checked on fresh frames): n020 passport stamp text now fits; WANTED poster title fits + Jho Low head in the photo window
+(`wanted_poster(photo=True)`), poster smaller/lower in n013 (typed line no longer under it) and clear of the marquee in n108; n067 family
+chart names fit their boxes; n049 AABAR plates inside the monitor; n066 Red Granite logo clear of its circle and inside the sign bar.
+Rule added: text-fit check right after shots are coded (CLAUDE.md 4b, QA_CHECKLIST.md 5c).
+OPEN (not fixed yet):
+- WRONG PROP: the check says "C. PONZI / $1,000,000" in n035 n043 n083 n095 (Ponzi video prop) - make a 1MDB / Goldman check.
+- Hidden / colliding text: n002 "THE MOVIE" tag covers TONIGHT; n053 invitation + bond cover the typed card; n107 blueprint covers card line 3;
+  counters drawn over prop text n035 n041 n072 n083 n093 n094 n100; n036 tag touches counter; n046 two lower-thirds overlap;
+  n109 Shanghai/Macau labels overlap; n093 invoice runs off the bottom under the caption; n088 caption over cash stack; n095 check cut by
+  frame bottom; n081 agreement under caption; n091 stray dark box by the clock; n061 paintings touch cork border; n085 police tape touches card text.
+- Typed cards: no space before a gold word while typing ("paid.Except", "name?Good") - n037 n106 and others (live text bug).
+- Brand: stamps must be gold - GUILTY PLEA, UNPAID, FINAL NOTICE, DUE, SEIZED are orange (CLOSED / DENIED already gold).
+- Beat checks (out/qa_beats.txt): endscreen 4.0 s gap; lounge set returns after 72 s; monitor stage repeats n039 -> n049.
