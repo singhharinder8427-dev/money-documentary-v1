@@ -34,7 +34,7 @@
 3. Raids: exact counts (reported ~567 handbags, ~$28M cash) - script keeps it general on purpose.
 4. Britney Spears' fee: reports conflict ($1M vs six figures) - script doesn't name a fee.
 5. Najib appeal status on the Dec 2025 verdict - not mentioned in the script.
-6. Yacht price "$250M" on the price tag (shot hint only) - confirm original price.
+6. Yacht price "$250M" on the price tag - CHECKED 3 Dec 2026: reported by several outlets (e.g. SCMP, Yahoo Finance / Reuters coverage of the Genting sale, Apr 2019) as about what Low paid in 2014; sale price $126M (Al Jazeera, S12). Script says "about half what it cost" - OK.
 7. Pardon status: "pending" as of Nov 10, 2026 (tracker) - re-check before upload.
 
 ## Company brand colours + flags (CLAUDE.md 3b, checked 3 Dec 2026)
@@ -42,6 +42,6 @@
 |---|---|---|
 | Goldman Sachs | `#6B96C3` light blue square, white serif name | No official hex is published (design.gs.com documents the system, not the logo hex). Unofficial palettes agree on ~#6B96C3-#7399C6: https://brandpalettes.com/goldman-sachs-logo-colors/ , https://www.designpieces.com/palette/goldman-sachs-color-palette-hex-and-rgb/ |
 | Red Granite Pictures | `#C8102E` red painted circle + red wordmark, small PICTURES | Logo described at https://www.avid.wiki/Red_Granite_Pictures (company dissolved 2018); exact red not verified |
-| 1MDB | plain navy wordmark + Malaysia flag accent | **NOT verified** - no source found for the real logo colours; check the logo (Wikipedia infobox) before render |
+| 1MDB | plain navy wordmark + Malaysia flag accent | **Still NOT verified** (re-searched 3 Dec 2026, no official palette published; company defunct) - kept as the simplified rough 2D navy wordmark + Malaysia flag accent, per CLAUDE.md 3b (rough redraw, not a copy) |
 | PetroSaudi | neutral navy + sand, invented drop mark | **NOT verified** - company defunct; check a period photo of its sign before render |
 Flags drawn in their real colours: Malaysia, UAE, Saudi Arabia (script band simplified to abstract strokes - no real text), Indonesia, USA, China.
