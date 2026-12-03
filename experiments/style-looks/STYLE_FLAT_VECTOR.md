@@ -1,8 +1,9 @@
 # Flat vector + soft shading - LOCKED by the owner (1 Dec 2026)
 
-Owner: "it looks fantastic... clean and very appealing", and noticed the extra detail. Status: **locked as the chosen
-new look, on branch `style/flat-vector` only - NOT merged into `main`, NOT used in any video yet.** The live engine,
-`BRAND.md`, `CLAUDE.md` 3d (real-colour night look) and every LOCKED asset in `ASSET_LIBRARY.md` are unchanged.
+Owner: "it looks fantastic... clean and very appealing", and noticed the extra detail.
+**Status (3 Dec 2026): the OFFICIAL video style.** Used for the whole of "Who's Still Lending America $40 Trillion?" (on
+`main`), then made the standard for every new video by the owner - `CLAUDE.md` 3d, `BRAND.md`, `START_HERE.md` updated.
+(History below kept as written at the time.)
 
 ## The look
 - **Places and props:** clean flat shapes with **soft vertical gradients** (light top -> darker bottom), **no ink outlines**,

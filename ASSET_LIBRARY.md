@@ -34,7 +34,9 @@ Code lives in `.claude/skills/documentary-animator/engine/` (`cast.py`, `sets.py
 | The Reporter (no bun) | `reporter2` | short brown bob, glasses, soft blue jacket, press lanyard (generic) | Nvidia Files Part 2 | LOCKED (23 Nov) |
 
 ## Sets / places  (`engine/sets.py`, key = `get_set(name)`)
-NEW places from 22 Nov 2026 are made in the real-colour night look (CLAUDE.md 3d): flat 2D real colours -> `looks.real_night`.
+Places from 22 Nov to 2 Dec 2026 were made in the real-colour night look (CLAUDE.md 3d): flat 2D real colours -> `looks.real_night`.
+NEW places from 3 Dec 2026 are made in the flat-vector illustration look (CLAUDE.md 3d, official video style); the 25 flat places of
+"Who's Still Lending America $40 Trillion?" are listed in the FLAT-VECTOR section below and reachable via `engine/flatlib.py`.
 | Name | Key | What it is | From video | Status |
 |---|---|---|---|---|
 | CEO Office (night) | `night/office` | corner office, skyline window | Ponzi | LOCKED |
@@ -338,7 +340,7 @@ Never the same stage within ~60 s (`make_video.py qa` prints repeats to `out/qa_
 | Rock hand to hand | `props_ocean.hands_pass(c, x, y, s, u, t)`; `hand_rock(..., sleeve, skin, rock)` | three different hands pass the rock | LOCKED (30 Nov) |
 | Foreground drift (engine option) | `shots.wide(..., drift=1/-1, near=)` | set 4.8 / characters 10.4 / near plane 16.8 px per s, capped at 6 s, overscan; overlay + HUD never move; OFF by default | LOCKED (30 Nov) |
 
-## FLAT-VECTOR TEST: "Who's Still Lending America $40 Trillion?" (1 Dec 2026) - LOCKED by the owner, branch `style/flat-vector` ONLY
+## FLAT-VECTOR: "Who's Still Lending America $40 Trillion?" (1 Dec 2026) - LOCKED by the owner; OFFICIAL video style from 3 Dec 2026 (on main, reuse via `engine/flatlib.py`)
 Look: flat vector + soft shading (`experiments/style-looks/STYLE_FLAT_VECTOR.md`). Not on `main` until the owner approves the finished test video.
 Previews + code: `videos/national-debt/assets_preview1.py` (b1), `assets_preview2.py` (b2), `assets_preview3.py` (b3) -> `videos/national-debt/previews/`.
 

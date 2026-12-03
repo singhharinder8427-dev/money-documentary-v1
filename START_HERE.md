@@ -38,8 +38,9 @@ render anything without consent; 3 thumbnail variations from the owner's referen
 
 ## Locked look (details in BRAND.md)
 Navy #14213D + gold #FCA311 (money) + orange #F35B04 (losses only), **no green** (only exceptions: real flags, and real companies' own brand colours on their own signs/chips/cards - `CLAUDE.md` 3b).
-Night print (dark navy, dotted light falloff) for the story; day print for the lesson. **Every NEW place / prop scene:
-real-colour night look** (flat 2D real colours -> `looks.real_night`, bottom vignette) - `CLAUDE.md` 3d. Rectangular-head glossy
+**Official video style (owner, 3 Dec 2026): flat-vector illustration** - every NEW place / prop scene is a clean flat
+illustration in real colours with soft gradients, glows and lots of detail, no outlines on places; the locked cast unchanged
+(`CLAUDE.md` 3d, `BRAND.md`). Older looks (night print, day print, real-colour night) stay reusable for their existing sets. Rectangular-head glossy
 cast; fonts DSEG7 / Alfa Slab One / Special Elite / Barlow Condensed. Vignette, small burned-in captions (+ .srt),
 real typewriter keys (CC BY 4.0 - credit line in every description), code-made music + quiet SFX, outro "DIRTY
 DOLLAR" + end screen. Branding: `branding/profile_800.png` (CEO with dollar-sign eyes), `banner_mobile_2560x1440.png`.

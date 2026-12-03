@@ -9,7 +9,9 @@ Branch `claude/practical-hawking-6eiz33` (not merged into main yet - ask the own
 4. Live graphics (`engine/live.py`, `Wd.LIVE = True`): LED chapter titles, typed cards with self-underlining gold words, rolling
    LED counters, split-flap date tags, swinging tags, live charts.
 How to switch them on: `.claude/skills/documentary-animator/SKILL.md`, "Engine upgrades 1-4". Owner feedback: FIXES.md 45-48.
-Open: chapter titles ~4 s in the next video (confirm); flat-vector as the standard look not decided yet; the script
+DECIDED (owner, 3 Dec 2026): flat-vector illustration is the OFFICIAL video style (CLAUDE.md 3d, BRAND.md); thumbnails
+stay painted. Engine upgrades 5-6 also done: infographic kit + motion pack (ASSET_LIBRARY.md).
+Open: chapter titles ~4 s in the next video (confirm); the script
 checklist + topic lanes below still apply to the next video.
 
 ## EARLIER (2 Dec 2026) - flat-vector test video DONE in the cloud, merged into main, owner renders the final on the PC

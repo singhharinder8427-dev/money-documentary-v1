@@ -72,7 +72,7 @@ approves -> lock into the library):
   and used as the main character in the video AND the thumbnail. Also every role character with their
   trademark attire/props: e.g. a judge in robes with a gavel and court bench, police officer in uniform, teller, reporter.
 - **Places.** Every story-specific location the script needs (cafe, shop, airport, police station, bus stand, courtroom,
-  office...), in the real-colour night look (rule 3d). Show the current set library so reuse vs new is the owner's choice.
+  office...), in the flat-vector illustration look (rule 3d). Show the current set library so reuse vs new is the owner's choice.
 - **Props** the story needs (documents, evidence, signs, vehicles).
 The library keeps growing; never reuse the same office/street for every story.
 
@@ -94,23 +94,30 @@ first so the owner can choose reuse vs new. Never rename or change a LOCKED asse
 Imported codex assets (see the bottom of `ASSET_LIBRARY.md`) are used ONLY when the story needs them, never many at once, and each is
 restyled to our print look (with a preview for the owner) the first time it is used.
 
-## 3d. NEW ASSETS: real-colour night look (hard rule, owner-locked 22 Nov 2026)
-From now on EVERY new place, office, street, company building, room and prop scene is made in this exact way
-(reference still: `branding/real_night_look_nvidia_hq.png`, code: `engine/looks.py real_night` + `engine/sets_src/real_places.py`):
-1. **Draw the real place in flat 2D with its REAL colours** - same building / layout / mood as the real one (use reference
-   photos for layout and colours): green grass stays green, glass, concrete, wood and the company's own colours stay as they
-   are. Simple flat shapes, thin dark outlines, no gradients, no photo textures. Drawn fresh in code - never a traced or
-   pasted photo. Company logos as the rough 2D version from rule 3b.
-2. **Put our brand on it with `looks.real_night`**: dark navy night sky with halftone dots + a few stars; everything unlit
-   goes onto our 4 night navies with only a hint of its real colour; only real light sources (lamps, lobby, windows, a
-   sign uplight) keep full colour and spill light; halftone dots in the shadows; lamp heads in brand gold; logo colours
-   kept exact; a dark-navy dotted vignette rising from the BOTTOM edge only (`REAL_VIGNETTE = 'bottom'`, owner-locked
-   22 Nov 2026 - no round vignette); paper grain.
-3. Register it as a set with `real=` + `night=` in `engine/sets.py` (see `night/nvidia_hq`), show the owner a preview with
-   a character in front, then add it to `ASSET_LIBRARY.md` (rule 3c).
-The Ponzi-era night-print sets stay LOCKED and reusable; every set made for The Nvidia Files was redrawn in this look and the old
-navy versions deleted. New assets ONLY use this look (exceptions, owner 30 Nov 2026: ordinary-life scenes may use the day look, history flashbacks sepia - see 4a). Do not go back to monochrome line-art
-recreations for new places.
+## 3d. NEW ASSETS: flat-vector illustration look (hard rule, owner: OFFICIAL VIDEO STYLE from 3 Dec 2026)
+The channel's video look is the **flat vector + soft shading illustration** style (locked 1 Dec 2026, used for the whole of
+"Who's Still Lending America $40 Trillion?"). EVERY new place, office, street, company building, room and prop scene is made in
+this look (notes + reference stills: `experiments/style-looks/STYLE_FLAT_VECTOR.md`, `flat_1..4.png`; working code:
+`videos/national-debt/flat_sets.py`, `bglife.py`, `nd_props.py`, reachable from any video with `from engine import flatlib`):
+1. **Draw the real place as a clean flat illustration with its REAL colours** - same building / layout / mood as the real one
+   (reference photos for layout and colours). Clean flat shapes with **soft vertical gradients** (light top, darker bottom),
+   **no ink outlines** on places and props, soft drop shadows under objects. Drawn fresh in code - never a traced or pasted
+   photo. Company logos as the rough 2D version from rule 3b.
+2. **Light and detail:** real light sources glow (lamps, screens, neon, windows, moon) and spill light onto nearby surfaces;
+   a dark vignette at the edges; **many small layered details** per place (window mullions + glass reflections, lit
+   skyline, book spines, clock ticks, framed licence, brick courses, awning stripes, steam). Night scenes on deep
+   navy / indigo / purple skies (`#0B1230` -> `#3A2E6E`, walls `#2E3770`) with warm gold lights (`#FCA311` `#FFC060` `#FFD58A`);
+   day scenes for ordinary life (owner, 2 Dec 2026: night + day only - no rain, snow, blossoms or sunset weather).
+3. **Colour rule:** places and props keep their real object colours (wood, brick, paper, green trees, green cash). The
+   brand rules still govern every GRAPHIC, text and number: gold = money, orange = losses only, no green in graphics (only
+   real flags and company logos, rule 3b).
+4. **Characters stay EXACTLY as locked** (glossy rectangular heads, thick outlines, `kit.draw_char`); the outlined cast
+   popping against outline-free places is the intended look. Add moving background life (people, vehicles, birds, lights).
+5. Register the set (pattern: `flat_sets.py` SPECS + `ES._MEM`), show the owner a preview with a character in front, then
+   add it to `ASSET_LIBRARY.md` (rule 3c).
+**Older looks stay LOCKED and reusable** for existing sets: the Ponzi-era night print, the day print and the real-colour
+night look (`looks.real_night`, Nvidia Files / Bitcoin / Ocean Floor sets). New assets use the flat-vector look only
+(history flashbacks may still use sepia, 4a). Thumbnails are a separate rule: painted in ChatGPT (section 6).
 
 ## 4. Shot plan (the "Ponzi standard")
 Plan the shot list like `videos/ponzi-full`: a hook that starts mid-action, frequent visual changes, a visual beat
@@ -155,7 +162,7 @@ record it in the shot hint. Never skip it and never wait for the owner to ask.
      time jump.
   4. **Callbacks:** every metaphor object comes back later in a changed state (pile smaller, door shut); `beats.md` flags them.
   5. **Section moods:** day look (`day/*` sets) for ordinary-life scenes, sepia (`shots.sepia(draw)`) for history
-     flashbacks; everything else stays in the real-colour night look (3d). No host character.
+     flashbacks; everything else stays in the flat-vector illustration look (3d). No host character.
 - **Digital counters.** Center the rendered orange digits horizontally and vertically inside the border. Keep visible
   padding around the full value, including signs and symbols, throughout the count and at the final value.
 - **Character acting.** Match facial expressions and body language to each spoken line and update them as the emotion

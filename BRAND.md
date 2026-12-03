@@ -47,7 +47,20 @@ or down arrow; gains in navy ink with an up arrow (no green); small handwriting 
   moustache, glasses, navy suit, gold tie), Analyst, Worker, Banker, Investor.
 - Built on the drawing kit of the "Claude 2D Animation Long Form" skill **made by aivxer** (keep this credit), modified.
 
-## Real-colour night look (LOCKED 22 Nov 2026 - every NEW asset) - `engine/looks.py real_night`
+## Flat-vector illustration (OFFICIAL VIDEO STYLE from 3 Dec 2026, owner) - `CLAUDE.md` 3d
+- Locked as samples on 1 Dec 2026 ("clean and very appealing", "mesmerized by the details"), used for the whole of
+  "Who's Still Lending America $40 Trillion?", made the official look for every new video on 3 Dec 2026.
+- **Places + props:** clean flat illustration in real colours, **soft vertical gradients**, **no ink outlines**, soft drop
+  shadows, glowing light sources that spill light, a dark edge vignette, many small layered details, moving background life.
+- **Night:** deep navy / indigo / purple skies `#0B1230` -> `#3A2E6E`, walls `#2E3770`, warm gold lights `#FCA311` `#FFC060`
+  `#FFD58A`. **Day** for ordinary-life scenes. Night + day only (no rain / snow / blossoms / sunset weather).
+- **Characters unchanged:** the locked glossy, outlined cast pops in front of the outline-free places (intended).
+- **Colour rule:** places and props keep real object colours (wood, brick, green trees, green cash); every graphic, text and
+  number keeps the brand rules (gold = money, orange = losses, no green in graphics).
+- Reference: `experiments/style-looks/STYLE_FLAT_VECTOR.md` + `flat_1..4.png`; code: `videos/national-debt/flat_sets.py`
+  (25 places), `bglife.py` (background life), reachable via `engine/flatlib.py`. Style page: "Dirty Dollar Style" artifact.
+
+## Real-colour night look (LOCKED 22 Nov 2026 - the new-asset rule until 3 Dec 2026; existing sets stay reusable) - `engine/looks.py real_night`
 - **Step 1:** the real place drawn in flat 2D with its real colours (green grass, glass, concrete, company colours),
   matching the real building / room / street; flat shapes, thin dark outlines `#1E2622`, no gradients or photo texture.
 - **Step 2 (`real_night`):** night sky `#0D1630` with a dotted `#1B2A52` horizon band and a few `#9FB3DE` stars;
