@@ -82,6 +82,16 @@ or down arrow; gains in navy ink with an up arrow (no green); small handwriting 
 - Sample sets: living room, kitchen (morning), bank lobby, Main Street, lesson room (whiteboard + counter).
 - Animation tip: render each shot's background once as a still, animate characters/props over it.
 
+## Paper props (LOCKED by the owner, 3 Dec 2026) - `engine/paper.py`
+Documents, charts, notes and receipts in the flat-vector scenes (`videos/national-debt/flat_sets.py` places + our cast) use ONE look.
+Never change it per video; a new paper, colour or font only when the owner asks.
+- Text navy `#1B2340`; CORAL `#E0592A` = bad / loss; BLUE `#2F80C8` = good / gain; grey `#9AA6B8` small print; grid lines `#BFD6EA`.
+- Papers: white card, graph paper, dotted paper, ruled notebook (red margin), sticky yellow `#FFE48A`, cream envelope / newspaper / bond, torn receipt.
+- Fonts: Alfa Slab big numbers and titles, Barlow labels, Special Elite typed forms, Caveat Brush handwriting.
+- Soft drop shadow under every paper; stamps are coral outline + coral Alfa Slab, tilted.
+- 3D icons only when a shot really needs one - never as decoration. Never the old print sets (`day/*`, `night/*`) for these scenes.
+- New props are built only from the `engine/paper.py` helpers, so they match the approved 20.
+
 ## Fonts (locked) - `type/`
 | Use | Font |
 |---|---|
