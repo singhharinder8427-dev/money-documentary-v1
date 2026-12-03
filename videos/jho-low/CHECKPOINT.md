@@ -5,7 +5,7 @@ English, US audience, 8-10 min (~9:45 with cards + 10 s end screen), render on t
 ## Done
 - **Script LOCKED** (owner, 3 Dec 2026): Outline A "Follow the money", 114 lines, 1334 words, 27 dialogue (24%), 18 cards,
   10 counters, motif "Just like in the movie" x3. End screen YES (style A 'The Coin', names the Ponzi video). Committed 6e0c610.
-- **Assets built - ALL PENDING, none locked** (owner: "don't lock anything yet"). Previews in `previews/` (local only, gitignored):
+- **Assets built - ALL LOCKED (owner OK 3 Dec 2026, "all looks good awesome lock and save"). Previews in `previews/` (local only, gitignored):
   1. Characters (`engine/cast.py` PENDING block, `character_preview.py` -> `pv_real.png`, `pv_roles.png`): jholow, najib (+ songkok
      hat, new kit option `hat_style='songkok'`), leissner, rogerng, pras | pitboss, dealer, bartender, mypolice, spokesman.
      Kit change (opt-in, locked cast unchanged): `vest_stripes=False` turns off hi-vis stripes on vests.

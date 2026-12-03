@@ -203,7 +203,7 @@ for _k in ('bessent', 'warsh', 'truss'): CAST[_k] = REAL[_k]
 CAST['guard'] = ARCHETYPES['guard']
 NAMES.update({'bessent': 'SCOTT BESSENT', 'warsh': 'KEVIN WARSH', 'truss': 'LIZ TRUSS', 'guard': 'THE GUARD'})
 
-# ---- "The $4.5 Billion Heist That Paid for The Wolf of Wall Street" (Jho Low, 3 Dec 2026) - PENDING the owner's OK.
+# ---- "The $4.5 Billion Heist That Paid for The Wolf of Wall Street" (Jho Low, 3 Dec 2026) - LOCKED by the owner 3 Dec 2026.
 # Real people designed from public descriptions (owner's choice: "do it yourself", no reference photos); signature traits only, never a
 # photo likeness, always with a name tag. Jho Low is CHARGED, NOT CONVICTED: tag 'Jho Low', 'Malaysian financier - charged, denies wrongdoing'.
 REAL.update({
@@ -227,7 +227,7 @@ REAL.update({
  'pras': dict(skin='#6E4430', skin_d='#55321F', suit='#1A1A20', suit_d='#0F0F14', shirt='#2A2A33', tie=None, outfit='open',
               hair='buzz', hair_col='#0E0E12', beard=True, beard_col='#16141A', chain=True, face_shape=(.96, 1.05)),
 })
-# Role characters (generic, dramatised) - PENDING
+# Role characters (generic, dramatised) - LOCKED by the owner 3 Dec 2026
 ARCHETYPES.update({
  'pitboss':   dict(skin='#E2B48C', skin_d='#C49468', suit='#17171C', suit_d='#0E0E12', shirt='#FFFFFF', tie='#17171C', hair='slick', hair_col='#2A2622',
                   lanyard=GOLD),                                      # casino floor manager: black suit, gold ID badge

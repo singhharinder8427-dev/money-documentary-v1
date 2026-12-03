@@ -532,3 +532,20 @@ Left out on purpose: the Mario coin sound (Nintendo) and the Windows XP error so
 | typing | `key-press`, `typing-digital`, `typing-keyboard-1min`, `typing-keyboard`, `typing-mac`, `typing-phone` | LOCKED |
 | ui | `bell-ding`, `censor-beep`, `click-mouse-2`, `click-mouse`, `click-pop-hard`, `click-transition`, `click`, `correct-2`, `correct`, `data-loading`, `glitch`, `good-idea`, `hacking`, `menu-select`, `message`, `notification-idea`, `ping`, `pop-2`, `pop-bubble`, `pop-suction`, `pop-up`, `pop`, `scifi-pack`, `scifi-ui`, `walkie-beep`, `wrong-2`, `wrong` | LOCKED |
 | whoosh | `lens-flare`, `swipes`, `swish-cutscene`, `swish-jump`, `whoosh-building`, `whoosh-clean`, `whoosh-deep`, `whoosh-echo`, `whoosh-fast-2`, `whoosh-fast`, `whoosh-long`, `whoosh-memory`, `whoosh-pack`, `whoosh-plain`, `whoosh-short`, `whoosh-simple`, `whoosh-wind-transition`, `whoosh-wind` | LOCKED |
+
+## "The $4.5 Billion Heist That Paid for The Wolf of Wall Street" (Jho Low, 3 Dec 2026) - LOCKED by the owner 3 Dec 2026
+Code: `videos/jho-low/` (`jl_sets.py`, `jl_props.py`) + `engine/cast.py`. Previews: `character_preview.py`, `jl_sets.py`, `jl_props.py` (stills, local `previews/`).
+### Characters
+| Name (on screen) | Key | Look | Status |
+|---|---|---|---|
+| Jho Low (REAL, charged, denies wrongdoing) | `jholow` | round full face, thin rect glasses, side-parted black hair, dark suit, open collar, gold watch | LOCKED |
+| Najib Razak (REAL, convicted) | `najib` (`hat=True` = songkok) | grey-black combed hair, pencil moustache, dark suit, dark-red tie | LOCKED |
+| Tim Leissner (REAL, pleaded guilty) | `leissner` | swept-back sandy-grey hair, navy suit, light-blue tie, cufflinks | LOCKED |
+| Roger Ng (REAL, convicted) | `rogerng` | buzz cut, glasses, grey suit, navy tie | LOCKED |
+| Pras Michel (REAL, convicted) | `pras` | short beard, close-cropped hair, black suit open collar, gold chain | LOCKED |
+| The Pit Boss / Dealer / Bartender / Officer (Malaysia police, `hat=True`) / Spokesman | `pitboss` `dealer` `bartender` `mypolice` `spokesman` | see `pv_roles.png` | LOCKED |
+Kit options: `hat_style='songkok'`, `vest_stripes=False` (opt-in).
+### Places (flat-vector, brand vignette automatic) - `ES` names `flat/jl_*`
+`premiere` `kl` `fund` (vault) `penang` (day) `lounge` `strip` `casino` (+baccarat fg) `ballroom` `goldman` `sea` (yacht) `bali` (day) `fbi` (+desk fg) `doj` `polling` (day) `raid` `klcourt` (day) `studio` (day) `desert` (day) `court` (+dock fg) `cell` - all LOCKED.
+### Props + logos (`videos/jho-low/jl_props.py`) - LOCKED
+film reel + frame border, movie ticket, blueprint (plan to loot), big IOU, 1MDB bond + stack, chip stack/tower, cake (burst), party invite, PetroSaudi sign, oil rig, GOOD STAR mailbox, name plate (flip), bank tray, money pipe, gift box, gold statuette, jewelry case, handbags, evidence cart + SEIZED tag, WANTED poster, pardon form, asset list, ballot box, shredder, 1MDB sign, flags (MY UAE SA ID US CN), world map, logos (Goldman, 1MDB, Red Granite; colours to verify before render, sources.md).

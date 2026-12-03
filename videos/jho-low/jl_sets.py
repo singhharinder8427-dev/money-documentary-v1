@@ -1,4 +1,4 @@
-"""Jho Low video - new places in the flat-vector look (CLAUDE.md 3d). PENDING the owner's OK (not locked).
+"""Jho Low video - new places in the flat-vector look (CLAUDE.md 3d). LOCKED by the owner 3 Dec 2026.
 Pattern = videos/national-debt/flat_sets.py: each scene draws the empty place (no characters / story props) -> Set.base;
 pieces that stand in front of actors -> Set.fg; moving life -> ambience 'flatlife'. Names 'flat/jl_*' get the brand vignette.
 Preview: python videos/jho-low/jl_sets.py  -> videos/jho-low/previews/sets_*.jpg"""

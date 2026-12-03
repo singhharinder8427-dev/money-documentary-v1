@@ -1,4 +1,4 @@
-"""Jho Low video - new props (PENDING the owner's OK, not locked). Paper props use the LOCKED engine/paper.py helpers (CLAUDE.md 3e);
+"""Jho Low video - new props (LOCKED by the owner 3 Dec 2026). Paper props use the LOCKED engine/paper.py helpers (CLAUDE.md 3e);
 physical props are flat vector + soft shading, no ink outlines (3d). Every prop: fn(c, x, y, ..., k=anim 0..1) centred at (x, y).
 Reused as-is (not redrawn): props_btc.jet / painting, widgets.cash_stack, anim.map_route / newspaper / phone_ring, paper.price_tag / stamp.
 Company logos are rough 2D marks drawn fresh in code (3b); colours + checks in sources.md.
