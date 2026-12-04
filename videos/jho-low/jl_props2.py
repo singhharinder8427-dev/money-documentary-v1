@@ -50,7 +50,8 @@ def passport(c, x, y, rot=-4, uk=0.0, us=0.0):
         if kk > 0:
             s = 1.5 - .5 * _ease(kk * 2); c.save(); c.translate(cx, cy); c.rotate(math.radians(rt)); c.scale(s, s)
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-150, -50, 150, 50), 12, 12), P(col, stroke=6, a=int(230 * min(1, kk * 3))))
-            T(c, lbl, 0, 10, 38, col, F_TITLE, 'center'); T(c, 'ENTRY', 0, 42, 22, col, F_LABEL, 'center'); c.restore()
+            fs = min(38, 38 * 244 / skia.Font(F_TITLE, 38).measureText(lbl))   # QA fix: PHILADELPHIA (320 px) shrinks inside the 300 px stamp with padding
+            T(c, lbl, 0, 10 + (38 - fs) * .3, fs, col, F_TITLE, 'center'); T(c, 'ENTRY', 0, 42, 22, col, F_LABEL, 'center'); c.restore()
     c.restore()
 
 # ---------------------------------------------------------------- org chart (n029): Low is not on it, strings run off to him
