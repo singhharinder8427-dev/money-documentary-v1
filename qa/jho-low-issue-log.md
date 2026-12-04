@@ -112,3 +112,39 @@ Status: **FIXED in code (4 Dec 2026)** after the owner's "Fix every flaw right n
 | S19 | n078 | FBI office back 35 s after n068 | Marked as a story callback (the agents' office) with a new camera angle |
 
 All found flaws are fixed. Automated checks A1-A9: PASS. Beat check: ok.
+
+## Layout probe, first full run (4 Dec 2026)
+
+The new probe (`engine/layout_probe.py`) read every QA still: 81 findings. 25 were the probe's own mistakes and got tuned out:
+- a hidden stamp-shake helper was counted as a stamp
+- tiny background walkers were counted as faces
+- a fixed caption band was used instead of the real caption letters
+- moving shadows were flagged at the frame edge
+
+5 were deliberate design and are listed with a reason in `shots.py` `QA_OK`:
+- n052 pipe enters from off-screen
+- n079 full-bleed map
+- n085 police tape across the frame
+- n015 bet pushed onto the chips
+- n063 gifts rise out of their boxes
+
+Every other finding was a real flaw and is fixed:
+
+| Shot | Flaw | Fix |
+|---|---|---|
+| n005 | 1MDB logo pushed off the top by the camera | Logo, flag and tag lower |
+| n010_b, n103 | 401(k) statement ran under the caption | Statement smaller and higher |
+| n015 | Chip tower under the caption, standing on the floor | Chips on a table, camera re-aimed |
+| n016 | Chips cut off at the right edge, behind the dealer's tag | Smaller stack in the middle of the table |
+| n020 | LONDON and PHILADELPHIA date tags on top of each other | LONDON leaves before PHILADELPHIA arrives |
+| n028 | EVERY TAXPAYER tag over the man's face | Tag above, beside the IOU |
+| n041, n048, n064, n087, n089, n095 | Bond stack, bank tray, evidence cart, ballot box, handbags, shredder under the caption | Raised clear of the caption; ballot box leaves when the results board comes in |
+| n049 | Name plate cut at the left edge | Plates smaller and further in |
+| n053 | Bond card cut at the frame corner | Moved in |
+| n056 | Cake cut at the bottom edge | Cake smaller and higher |
+| n057 | Film border cropped by the camera | Border drawn in screen space |
+| n061 | Monet and Van Gogh paintings on top of each other | Side by side |
+| n063, n065, n074 | Gift boxes and jewelry cases under the caption or cut at the edge; second gift box piled on the first | Raised; second case stops in frame; returned gift moves away from the first |
+| n110 | Pardon form ran under the caption | Smaller and higher |
+
+Final run: layout probe ok (0 findings); A1-A11 PASS; stage check and beat check ok.

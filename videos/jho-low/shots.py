@@ -17,6 +17,12 @@ from engine.kit import ease, ease_out, K, lerp, back
 from detailed import R as _R                 # flat-vector renderer (vehicles from the flat library)
 import jl_sets, jl_props as J, jl_props2 as J2          # flat/jl_* sets register on import
 from engine.core import GOLD, GOLD_DEEP, RIM_WARM  # theme colours (owner, 4 Dec 2026)
+# Layout-probe findings that are the design, not a mistake (make_video.py qa skips them; each needs a reason)
+QA_OK = {'n052': ['CUT AT EDGE'],      # the money pipe enters from off-screen on purpose
+         'n079': ['CUT AT EDGE'],      # full-bleed world map behind the route
+         'n085': ['CUT AT EDGE'],      # police tape runs across the whole frame
+         'n015': ['PROPS OVERLAP'],    # the bet chips are pushed onto the chip tower
+         'n063': ['PROPS OVERLAP']}    # each gift (painting, Oscar) rises out of its gift box
 TRANSITIONS = 'auto'      # 1. smooth joins between shots
 AC.MOTION = True          # 2. natural character motion
 Wd.LIVE = True            # 4. live graphics
@@ -230,8 +236,8 @@ def build(tl):
              ['agent', 'analyst', 'agent'],
              evs=[E(.6, lambda c, s: J.film_reel(c, 640, 330, .26 * back(K(s, 0, .35))), 'pop', enter=None),
                   E(1.2, lambda c, s: c.drawLine(640, 330, lerp(640, 1000, ease_out(K(s, 0, 1.3))), 330, PS(8)), 'whoosh', enter=None),
-                  E(5.0, lambda c, s: (J.mdb_logo(c, 1080, 250, .9 * back(K(s, 0, .4))), J.my_flag(c, 1020, 330, 110)), 'pop', enter=None),
-                  tg('A FUND IN MALAYSIA', 960, 400, 5.6, size=36)],
+                  E(5.0, lambda c, s: (J.mdb_logo(c, 1080, 340, .9 * back(K(s, 0, .4))), J.my_flag(c, 1020, 420, 110)), 'pop', enter=None),
+                  tg('A FUND IN MALAYSIA', 1000, 500, 5.6, size=36)],
              lexpr={'n006': dict(mouth='o', brow=.6)}, trans=('through', (940, 405)))
     # n008  vault opens -> empty -> counter
     scene('n008', 'flat/jl_fund', [E(0.4, lambda c, s: (c.drawRect(skia.Rect(700, 120, 1550, 700), skia.Paint(Color=skia.Color(0, 0, 0, int(110 * ease_out(K(s, 0, .8))))))), 'boom', enter='fade'),
@@ -252,7 +258,7 @@ def build(tl):
         c.save(); c.translate(lerp(980, 900, ease_out(K(s, 0, .5))), 858); c.scale(.13, .075); J2.k401(c, 0, 0, 0, 0, 0); c.restore()
     scene('n010', 'flat/kitchen', [E(.2, k401_small, 'paper', enter=None), tg('YOUR 401(k)', 900, 700, 1.0, size=36)], front=[sv], span=(0, .42), trans=('whip', 1), hs=[LT('THE SAVER', 'Dramatised', .3)],
           cam=Cam(1.0, (800, 640)).push(1.6, 1.45, (900, 800), 1.2).keys, beats=[.2, 1.0])
-    scene('n010', 'flat/kitchen', [E(.1, lambda c, s: J2.k401(c, 1180, 580, 3, K(s, .5, .6), 0), None, enter=None), tg('ONE OF THE BANKS', 1700, 700, .9, size=34)],
+    scene('n010', 'flat/kitchen', [E(.1, lambda c, s: (c.save(), c.translate(1180, 510), c.scale(.76, .76), J2.k401(c, 0, 0, 3, K(s, .5, .6), 0), c.restore()), None, enter=None), tg('ONE OF THE BANKS', 1700, 700, .9, size=34)],
           span=(.42, 1), calm=True, trans=('through', (900, 858)), cam=Cam(1.0, (1180, 560)).push(2.0, 1.12, (1180, 520), 1.6).keys, beats=[.5, .9])
 
     # n011-n012  one man: silhouettes on ONE framed stage (two lines, one continuous graphic)
@@ -285,21 +291,21 @@ def build(tl):
           amb=[('flatlife', dict(fn=lambda c, t: J2.whale_shadow(c, t, 330, 1.2)))], hs=[TG('WHALES', 960, 300, 2.0)], beats=[.3, 2.0], sfx=[(.3, 'amb:crowd')],
           cam=Cam(1.0, (960, 560)).push(2.2, 1.15, (1000, 760), 1.4).keys)
     jl_low_casino = act('jholow', 1500, 1040, 1.0, face=-.4, arms=('down', 'hold'), mouth='flat', rim=RIM_WARM)
-    scene('n015', 'flat/jl_casino', [E(.2, lambda c, s: J.chip_tower(c, 960, 960, 1.0 + .1 * K(s, 0, 2)), 'coin'), E(2.0, lambda c, s: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(720, 620, 1200, 700), 10, 10), skia.Paint(Color=skia.Color(120, 90, 30, 255))), None),
-                                    CNT(960, 660, 0, 87, (730, 626, 1190, 694), 2.0, loss=True, suffix=' MILLION', unit='$', size=60, dur=2.2),
-                                    E(5.0, lambda c, s: [J.chip_stack(c, 1200 - 60 * K(s, 0, .6) * 4, 960, 8, '#C8102E', 1.0)], 'coin', enter=None)],
-          hs=[LT('JHO LOW', 'Malaysian financier, accused', .4, lid='n015')], back=[jl_low_casino], cam=Cam(1.0, (960, 560)).push(2.0, 1.22, (960, 660)).keys, beats=[2.0, 5.0], calm=True)
+    scene('n015', 'flat/jl_casino', [E(.1, lambda c, s: lounge_table(c, 960, 1005), None, enter=None), E(.2, lambda c, s: J.chip_tower(c, 960, 885, 1.0 + .1 * K(s, 0, 2)), 'coin'), E(2.0, lambda c, s: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(720, 560, 1200, 640), 10, 10), skia.Paint(Color=skia.Color(120, 90, 30, 255))), None),
+                                    CNT(960, 600, 0, 87, (730, 566, 1190, 634), 2.0, loss=True, suffix=' MILLION', unit='$', size=60, dur=2.2),
+                                    E(5.0, lambda c, s: [J.chip_stack(c, 1200 - 60 * K(s, 0, .6) * 4, 885, 8, '#C8102E', 1.0)], 'coin', enter=None)],
+          hs=[LT('JHO LOW', 'Malaysian financier, accused', .4, lid='n015')], back=[jl_low_casino], cam=Cam(1.0, (960, 560)).push(2.0, 1.15, (960, 720)).keys, beats=[2.0, 5.0], calm=True)
     dialogue(['n016', 'n017'], 'flat/jl_casino',
              dict(pit=dict(who='pitboss', x=620, face=.35, pose=('hold', 'down'), expr=dict(mouth='flat', brow=.2), lt=('THE PIT BOSS', 'Dramatised'), rim=RIM_WARM),
                   dealer=dict(who='dealer', x=1320, face=-.35, pose=('down', 'present'), expr=dict(mouth='smirk', brow=-.2), lt=('THE DEALER', 'Dramatised'), rim=RIM_WARM)),
-             ['pit', 'dealer'], evs=[E(.5, lambda c, s: J.chip_tower(c, 1520, 1040, .8), 'coin')], react={'n017': dict(mouth='o', brow=.5)})
+             ['pit', 'dealer'], evs=[E(.5, lambda c, s: J.chip_tower(c, 960, 890, .55), 'coin')], react={'n017': dict(mouth='o', brow=.5)})
     low = act('jholow', 960, 980, 1.05, face=.1, arms=('down', 'down'), mouth='smile', rim=RIM_WARM)
     scene('n018', 'flat/jl_casino', [], back=[low], cam=Cam(1.0, (960, 560)).push(1.0, 1.3, (960, 700)).keys, beats=[1.0, 2.3])
     # n019 Penang (day) - family car, modest money bag
     scene('n019', 'flat/jl_penang', [E(1.0, lambda c, s: J2.money_bag(c, lerp(2100, 1300, ease_out(K(s, 0, .6))), 1000, 1.0), 'coin'), tg('FAMILY MONEY', 1300, 740, 2.2)], hs=[DT('1980s PENANG')], depth=True, beats=[1.0, 2.2])
     # n020 passport (desk top-down, flat/jl_fbi desk used as wood desk) - UK stamp, US stamp
     scene('n020', 'flat/jl_fbi', [E(0.2, lambda c, s: (dim(c, 150), J2.passport(c, 960, 600, -4, K(s, 1.5, .4), K(s, 3.6, .4))), 'paper'), E(1.5, lambda c, s: None, 'stamp'), E(3.6, lambda c, s: None, 'stamp')],
-          hs=[DT('LONDON', 1.5), DT('PHILADELPHIA', 3.7)], beats=[1.5, 3.6])
+          hs=[Hd(1.5, lambda c, s: Wd.date_tag(c, 'LONDON', min(s, 2.05 - s) / .4), 3.55), DT('PHILADELPHIA', 3.7)], beats=[1.5, 3.6])
     # n021 lounge: Low pays, guests look
     lw = act('jholow', 640, 1000, .95, face=.4, arms=('hold', 'present'), mouth='smile', rim=RIM_WARM)
     scene('n021', 'flat/jl_lounge', [E(.4, lambda c, s: (c.save(), c.translate(lerp(640, 1100, ease_out(K(s, 0, .6))), 760), c.drawRect(skia.Rect(-30, -15, 30, 15), skia.Paint(Color=skia.Color(127, 183, 126, 255))), c.restore()), 'pop')],
@@ -319,7 +325,7 @@ def build(tl):
     # n027 blueprint of plants + jobs
     scene('n027', 'flat/jl_fund', [E(.3, lambda c, s: J.blueprint(c, 960, 640, -2, ease_out(K(s, 0, 1.0)), 0), 'paper'), tg('POWER PLANTS', 640, 380, 1.4), tg('JOBS', 1280, 380, 2.4)], beats=[.3, 1.4, 2.4], cam=Cam(1.0, (960, 540)).push(1.0, 1.25, (960, 640)).keys, calm=True)
     # n028 big IOU, ordinary Malaysians grab a corner
-    scene('n028', 'flat/street_day', [E(.4, lambda c, s: J.big_iou(c, 960, lerp(1500, 270, ease_out(K(s, 0, .6))), 2), 'paper'), tg('EVERY TAXPAYER', 300, 640, 3.0)],
+    scene('n028', 'flat/street_day', [E(.4, lambda c, s: J.big_iou(c, 960, lerp(1500, 270, ease_out(K(s, 0, .6))), 2), 'paper'), tg('EVERY TAXPAYER', 250, 470, 3.0)],
           back=[act('worker', 520, 1000, .8, face=.5, arms=('down', 'hold'), rim=DR), act('grad', 960, 1010, .8, face=0, arms=('hold', 'hold'), rim=DR), act('retiree', 1400, 1000, .8, face=-.5, arms=('hold', 'down'), rim=DR)], beats=[.4, 3.0])
     # n029 org chart: no Low, strings
     scene('n029', 'flat/jl_fund', [E(.2, lambda c, s: J2.org_chart(c, 960, 520, K(s, 0, 2.0), K(s, 3.2, 1.0)), 'pop', enter='fade')], hs=[TG('LOW: NO JOB TITLE', 1560, 900, 2.6, size=38)],
@@ -343,8 +349,8 @@ def build(tl):
     chapter('chapter:2', 2, 'Borrowed Billions', shots.wide('flat/jl_goldman', t0=at('chapter:2')), zoom=(1.0, 1.04))
     card('n039', 'monitor', ['blinked.', 'bigger.'], None)
     scene('n040', 'flat/jl_goldman', [E(.5, lambda c, s: J.goldman_logo(c, 960, 340, 1.4 * ease_out(K(s, 0, .4))), 'pop')], hs=[LT('GOLDMAN SACHS', 'Wall Street bank', 1.0)], cam=Cam(1.0, (960, 540)).push(1.4, 1.14, (960, 470)).keys, beats=[.5, 1.0])
-    scene('n041', 'flat/jl_fbi', [E(.4, lambda c, s: (J.bond_stack(c, 960, 960 - 60 * (1 - ease_out(K(s, 0, .3))), 8, '', False)), 'stamp'),
-                                  CNT(960, 690, 0, 6.5, (760, 630, 1160, 740), 2.6, suffix=' BILLION', decimals=1, size=56, dur=1.6)], hs=[DT('2012-2013', .3)], shake=A.stamp_shake(.4), beats=[.4, 2.6], calm=True)
+    scene('n041', 'flat/jl_fbi', [E(.4, lambda c, s: (J.bond_stack(c, 960, 900 - 60 * (1 - ease_out(K(s, 0, .3))), 8, '', False)), 'stamp'),
+                                  CNT(960, 630, 0, 6.5, (760, 570, 1160, 680), 2.6, suffix=' BILLION', decimals=1, size=56, dur=1.6)], hs=[DT('2012-2013', .3)], shake=A.stamp_shake(.4), beats=[.4, 2.6], calm=True)
     def exchange(c, s):
         c.save(); [J2.iou_card(c, lerp(560, 1360, ease_out(K(s, 0, 1.2))), 460, 3)]; c.restore()
         if s > 2.4: Wd.cash_stack(c, lerp(1360, 560, ease_out(K(s, 2.4, 1.2))), 660, 4, 1.4)
@@ -361,8 +367,8 @@ def build(tl):
         def f(c, s): c.save(); c.clipRect(skia.Rect(310, 200, 1610, 870)); c.translate(192, 100); c.scale(.8, .8); fn(c, s); c.restore()   # sheet check: .64 made city labels unreadable
         return f
     stage('n047', 'parchment', [E(0, onpaper(lambda c, s: (J.world_map(c, [('new_york', 'kuala_lumpur')], K(s, .2, 2.0), [('kuala_lumpur', 'KUALA LUMPUR', 'malaysia', 'below')], s, bg=False), (J.world_map(c, [('new_york', 'abu_dhabi')], K(s, 2.2, 1.6), [('abu_dhabi', 'ABU DHABI', 'uae')], s, bg=False, land=False) if s > 2.2 else None))), 'paper', enter='fade')], beats=[.2, 2.2], pts=[(700, 520), (1250, 560)])
-    scene('n048', 'flat/trading', [E(.3, lambda c, s: J.bank_tray(c, 960, 840, 1.4, K(s, 2.4, .6)), 'cash'), tg('MONEY LANDED', 960, 500, 1.0), E(2.6, lambda c, s: J.money_pipe(c, 1150, 860, 1150 + 500 * ease_out(K(s, 0, .8)), 860, K(s, 0, 4)), 'whoosh')], beats=[.3, 2.6])
-    stage('n049', 'cork', [E(.3, lambda c, s: (J.name_plate(c, 560, 540, 1.3, 'AABAR INVESTMENTS', 0), J.name_plate(c, 1360, 540, 1.3, 'AABAR INVESTMENTS', K(s, 3.6, .8), 'NOT THE FUND')), 'paper'), tg('THE REAL ONE', 560, 720, .8, size=34), tg('THE LOOK-ALIKE', 1360, 720, 2.0, size=34)], beats=[.3, 2.0, 3.6])
+    scene('n048', 'flat/trading', [E(.3, lambda c, s: J.bank_tray(c, 960, 780, 1.4, K(s, 2.4, .6)), 'cash'), tg('MONEY LANDED', 960, 500, 1.0), E(2.6, lambda c, s: J.money_pipe(c, 1150, 800, 1150 + 500 * ease_out(K(s, 0, .8)), 800, K(s, 0, 4)), 'whoosh')], beats=[.3, 2.6])
+    stage('n049', 'cork', [E(.3, lambda c, s: (J.name_plate(c, 600, 540, 1.1, 'AABAR INVESTMENTS', 0), J.name_plate(c, 1320, 540, 1.1, 'AABAR INVESTMENTS', K(s, 3.6, .8), 'NOT THE FUND')), 'paper'), tg('THE REAL ONE', 600, 720, .8, size=34), tg('THE LOOK-ALIKE', 1320, 720, 2.0, size=34)], beats=[.3, 2.0, 3.6])
     dialogue(['n050', 'n051'], 'flat/jl_fbi',
              dict(agent=dict(who='agent', x=600, face=.35, pose=('point', 'down'), expr=dict(mouth='flat', brow=-.2), lt=('THE AGENT', 'Dramatised')),
                   analyst=dict(who='analyst', x=1330, face=-.35, pose=('down', 'point'), expr=dict(mouth='o', brow=.5), lt=('THE ANALYST', 'Dramatised'))),
@@ -371,27 +377,27 @@ def build(tl):
 
     # ================================================================= CH3 - Party Money
     chapter('chapter:3', 3, 'Party Money', shots.wide('flat/jl_strip', t0=at('chapter:3')), zoom=(1.0, 1.04))
-    card('n053', 'desk', ['spend', 'it.'], None, evs=[E(.3, lambda c, s: (c.save(), c.translate(300, 920), c.scale(.5, .5), J.bond_1mdb(c, 0, 0, 3, '$6.5 BILLION'), c.restore()), 'paper'), E(2.5, lambda c, s: (c.save(), c.translate(1610, 900 - 40 * K(s, 0, .5)), c.scale(.6, .6), J.party_invite(c, 0, 0), c.restore()), 'pop')])
+    card('n053', 'desk', ['spend', 'it.'], None, evs=[E(.3, lambda c, s: (c.save(), c.translate(370, 870), c.scale(.5, .5), J.bond_1mdb(c, 0, 0, 3, '$6.5 BILLION'), c.restore()), 'paper'), E(2.5, lambda c, s: (c.save(), c.translate(1610, 900 - 40 * K(s, 0, .5)), c.scale(.6, .6), J.party_invite(c, 0, 0), c.restore()), 'pop')])
     scene('n054', 'flat/jl_strip', [E(.1, lambda c, s: FL.life.vehicle(_R(c, 'vector'), lerp(-300, 2200, K(s, 0, 2.6)), 1000, 1.0), None, enter=None)], hs=[DT('NOV 2012'), PT('Las Vegas', 'The Palazzo', .6)], beats=[.3, 1.6], sfx=[(.2, 'car_pass')], cam=Cam(1.0, (960, 540)).push(2.5, 1.1, (960, 560)).keys)
     scene('n055', 'flat/jl_ballroom', [E(.3, lambda c, s: J2.banner(c, 960, 205, 880, 'HAPPY BIRTHDAY JHO', ease_out(K(s, 0, .6))), 'whoosh')], beats=[.3, 1.6])
-    card('n056', 'blur', ['Britney', 'Spears'], 'flat/jl_ballroom', evs=[E(.2, lambda c, s: (J.cake(c, lerp(2200, 1560, ease_out(K(s, 0, .8))), 1060, .55, K(s, 2.0, .5), s), J2.silhouette(c, 1560, 1060 - 230 * ease_out(K(s, 2.1, .5)), .5, lit=0) if s > 2.1 else None), 'whoosh'), E(2.0, lambda c, s: None, 'pop')])
-    scene('n057', 'flat/jl_ballroom', [E(.2, lambda c, s: J.film_reel(c, 960, 560, .8, spin=s * .6), 'whoosh'), E(2.6, lambda c, s: J.film_frame_border(c, 160, 60, 1760, 1020, int(230 * K(s, 0, .5))), 'whoosh'),
-                                       tg('A COUNTRY\'S MONEY', 960, 400, 4.6)], callback=True, beats=[.2, 2.6, 4.6])
+    card('n056', 'blur', ['Britney', 'Spears'], 'flat/jl_ballroom', evs=[E(.2, lambda c, s: (J.cake(c, lerp(2200, 1560, ease_out(K(s, 0, .8))), 1000, .5, K(s, 2.0, .5), s), J2.silhouette(c, 1560, 1000 - 220 * ease_out(K(s, 2.1, .5)), .5, lit=0) if s > 2.1 else None), 'whoosh'), E(2.0, lambda c, s: None, 'pop')])
+    scene('n057', 'flat/jl_ballroom', [E(.2, lambda c, s: J.film_reel(c, 960, 560, .8, spin=s * .6), 'whoosh'), E(2.6, lambda c, s: None, 'whoosh'),
+                                       tg('A COUNTRY\'S MONEY', 960, 400, 4.6)], hs=[Hd(2.6, lambda c, s: J.film_frame_border(c, 160, 60, 1760, 1020, int(230 * K(s, 0, .5))))], callback=True, beats=[.2, 2.6, 4.6])
     scene('n058', 'flat/jl_ballroom', [E(1.2, lambda c, s: J2.silhouette(c, 640, 790, 1.0, lit=0), 'pop'), tg('KANYE WEST', 640, 290, 1.2, size=38), E(1.8, lambda c, s: J2.silhouette(c, 1000, 790, 1.0, lit=0), 'pop'), tg('JAMIE FOXX', 1000, 290, 1.8, size=38), E(3.0, lambda c, s: J2.silhouette(c, 1420, 800, .9, lit=0), 'pop'), tg('LEONARDO DICAPRIO', 1420, 330, 3.0, size=38)], amb=[('sweep', dict(rect=(300, 120, 1620, 700), period=3.0, a=44))], beats=[1.2, 1.8, 3.0])
     dialogue(['n059', 'n060'], 'flat/jl_ballroom',
              dict(guest=dict(who='saver', x=620, face=.4, pose=('hold', 'down'), expr=dict(mouth='o', brow=.5), lt=('THE GUEST', 'Dramatised'), rim=RIM_WARM),
                   bar=dict(who='bartender', x=1320, face=-.35, pose=('present', 'down'), expr=dict(mouth='smirk', brow=-.2), lt=('THE BARTENDER', 'Dramatised'), rim=RIM_WARM)),
              ['guest', 'bar'])
     scene('n061', 'flat/jl_fbi', [E(1.0, lambda c, s: J2.mansion_photo(c, 700, 330, -5, 1.4 * ease_out(K(s, 0, .3))), 'pop'), E(3.0, lambda c, s: PB.jet(c, 1000, 380, .7 * ease_out(K(s, 0, .3)), -6), 'pop'),
-                                  E(5.4, lambda c, s: (PB.painting(c, 1250, 340, .6 * ease_out(K(s, 0, .3)), -4), PB.painting(c, 1380, 440, .5 * ease_out(K(s, 0, .3)), 5)), 'pop'),
+                                  E(5.4, lambda c, s: (PB.painting(c, 1230, 340, .5 * ease_out(K(s, 0, .3)), -4), PB.painting(c, 1520, 360, .5 * ease_out(K(s, 0, .3)), 5)), 'pop'),
                                   tg('MANSIONS', 700, 560, 1.4), tg('PRIVATE JET', 1000, 560, 3.4), tg('MONET + VAN GOGH', 1330, 600, 5.8)], beats=[1.0, 3.0, 5.4], callback=True, calm=True)
     scene('n062', 'flat/jl_sea', [tg('EQUANIMITY = CALM', 960, 360, 2.6, size=44)], amb=[('flatlife', dict(fn=lambda c, t: None))], cam=Cam(1.0, (700, 560)).pan(2.0, (1000, 600)).push(2.6, 1.2, (900, 640)).keys, beats=[.3, 2.6], sfx=[(.2, 'whoosh')])
-    scene('n063', 'flat/living', [E(.3, lambda c, s: J.gift_box(c, 560, 960, 1.0, '#C8102E', K(s, 0, .8)), 'pop'), E(1.5, lambda c, s: PB.painting(c, 560, 600, .6, -3), 'pop'),
-                                  E(2.8, lambda c, s: (J.gift_box(c, 960, 960, 1.0, '#1E5AA8', K(s, 0, .8)), PB.painting(c, 960, 600, .6, 3)), 'pop'),
-                                  E(4.6, lambda c, s: (J.gift_box(c, 1360, 960, 1.0, GOLD, K(s, 0, .8)), J.gold_statuette(c, 1360, 800, 1.1)), 'pop'),
+    scene('n063', 'flat/living', [E(.3, lambda c, s: J.gift_box(c, 560, 900, 1.0, '#C8102E', K(s, 0, .8)), 'pop'), E(1.5, lambda c, s: PB.painting(c, 560, 540, .6, -3), 'pop'),
+                                  E(2.8, lambda c, s: (J.gift_box(c, 960, 900, 1.0, '#1E5AA8', K(s, 0, .8)), PB.painting(c, 960, 540, .6, 3)), 'pop'),
+                                  E(4.6, lambda c, s: (J.gift_box(c, 1360, 900, 1.0, GOLD, K(s, 0, .8)), J.gold_statuette(c, 1360, 740, 1.1)), 'pop'),
                                   tg('PICASSO', 560, 420, 1.8, size=34), tg('BASQUIAT', 960, 420, 3.1, size=34), tg('AN OSCAR', 1360, 420, 4.9, size=34)], beats=[.3, 2.8, 4.6])
-    scene('n064', 'flat/jl_fbi', [E(.3, lambda c, s: J.evidence_cart(c, lerp(1700, 1100, ease_out(K(s, 0, .7))), 990, 1.2), 'whoosh'), tg('HANDED OVER', 1100, 560, 1.8)], beats=[.3, 1.8])
-    scene('n065', 'flat/jl_fbi', [E(.4, lambda c, s: J.jewelry_case(c, 800, 960, 1.1, K(s, 0, .6), s), 'pop'),                                   CNT(800, 760, 0, 8, (600, 700, 1000, 820), 1.8, suffix=' MILLION', size=56, dur=1.4), E(4.2, lambda c, s: J.jewelry_case(c, lerp(800, 1700, ease_out(K(s, 0, .8))), 960, 1.1, 1, s), 'whoosh')], beats=[.4, 1.8, 4.2], calm=True)
+    scene('n064', 'flat/jl_fbi', [E(.3, lambda c, s: J.evidence_cart(c, lerp(1700, 1100, ease_out(K(s, 0, .7))), 930, 1.2), 'whoosh'), tg('HANDED OVER', 1100, 500, 1.8)], beats=[.3, 1.8])
+    scene('n065', 'flat/jl_fbi', [E(.4, lambda c, s: J.jewelry_case(c, 800, 900, 1.1, K(s, 0, .6), s), 'pop'),                                   CNT(800, 700, 0, 8, (600, 640, 1000, 760), 1.8, suffix=' MILLION', size=56, dur=1.4), E(4.2, lambda c, s: J.jewelry_case(c, lerp(800, 1420, ease_out(K(s, 0, .8))), 900, 1.1, 1, s), 'whoosh')], beats=[.4, 1.8, 4.2], calm=True)
     scene('n066', 'flat/jl_studio', [E(.3, lambda c, s: J.film_reel(c, lerp(-200, 560, ease_out(K(s, 0, .7))), 800, .7, spin=s * .6), 'whoosh'), E(2.8, lambda c, s: J.red_granite_logo(c, 960, 330, 1.0 * ease_out(K(s, 0, .4))), 'pop')], callback=True, beats=[.3, 2.8])
     stage('n067', 'parchment', [E(.2, lambda c, s: J2.family_tree(c, 960, 540, K(s, 0, 2.4), K(s, 3.4, 1.8)), 'pop', enter='fade')], hs=[TG('PROSECUTORS SAY', 1540, 220, .6, size=38)], beats=[.2, 3.4], pts=[(760, 540), (1160, 540)])
     dialogue(['n068', 'n069'], 'flat/jl_fbi',
@@ -402,7 +408,7 @@ def build(tl):
     scene('n071', 'flat/street_day', [E(0, lambda c, s: (A.newspaper(c, 960, 540, s, 'THE WALL STREET JOURNAL', 'MONEY TRAIL LEADS TO', 'PM\'S ACCOUNT')), 'whoosh')], hs=[DT('JUL 2015', .3)], beats=[.3], calm=True)
     scene('n072', 'flat/jl_fund', [E(.3, lambda c, s: (J2.pm_statement(c, 960, 500, 0)), 'paper'), CNT(960, 720, 0, 681, (760, 650, 1160, 780), 2.4, loss=True, suffix=' MILLION', size=52, dur=1.6)], beats=[.3, 2.4], calm=True)
     card('n073', 'monitor', ['Prime', 'Minister', 'of', 'Malaysia.'], None, evs=[E(3.0, lambda c, s: None, 'boom')], hs=[LT('NAJIB RAZAK', 'Prime Minister of Malaysia', 3.0)])
-    scene('n074', 'flat/jl_klcourt', [E(.4, lambda c, s: J.gift_box(c, 960, 960, 1.2, '#C8102E', K(s, 0, .8)), 'pop'), E(3.2, lambda c, s: J.gift_box(c, 1500 - 400 * ease_out(K(s, 0, .6)), 960, .6, '#C8102E', 1), 'whoosh'), tg('A GIFT', 960, 540, 1.0), tg('MOST SENT BACK', 1300, 640, 3.6)], beats=[.4, 3.2])
+    scene('n074', 'flat/jl_klcourt', [E(.4, lambda c, s: J.gift_box(c, 960, 900, 1.2, '#C8102E', K(s, 0, .8)), 'pop'), E(3.2, lambda c, s: J.gift_box(c, lerp(1250, 1560, ease_out(K(s, 0, .8))), 900, .6, '#C8102E', 1), 'whoosh'), tg('A GIFT', 960, 480, 1.0), tg('MOST SENT BACK', 1560, 560, 3.6)], beats=[.4, 3.2])
     dialogue(['n075', 'n076'], 'flat/jl_klcourt',
              dict(rep=dict(who='reporter', x=620, face=.4, pose=('hold', 'point'), expr=dict(mouth='o'), lt=('THE REPORTER', 'Dramatised'), rim=DR),
                   spk=dict(who='spokesman', x=1320, face=-.3, pose=('present', 'down'), expr=dict(mouth='flat'), lt=('THE SPOKESMAN', 'Dramatised'), rim=DR)),
@@ -421,13 +427,13 @@ def build(tl):
     scene('n084', 'flat/jl_bali', [], hs=[DT('FEB 2018'), PT('Bali', 'Indonesia', .6)], cam=Cam(1.0, (960, 560)).push(2.6, 1.25, (1100, 700)).keys, beats=[.3, 1.8], callback=True, sfx=[(.2, 'amb:harbor')])
     card('n085', 'blur', ['bad', 'name.'], 'flat/jl_bali', evs=[E(1.2, lambda c, s: J2.police_tape(c, 300, 300 + 400 * ease_out(K(s, 0, .6)), 1700, 700 - 100 * ease_out(K(s, 0, .6)), s), 'whoosh')])
     scene('n086', 'flat/jl_bali', [E(.6, lambda c, s: PP.price_tag(c, 1000, 380, -6, '$250M', '$126M'), 'pop'), tg('ABOUT HALF PRICE', 1000, 600, 4.6, size=44)], beats=[.6, 3.0, 4.6], callback=True)
-    scene('n087', 'flat/jl_polling', [E(.4, lambda c, s: J.ballot_box(c, 1100, 1000, 1.2), 'pop'), E(4.0, lambda c, s: J2.results_board(c, 960, 520, K(s, .6, 1.4)), 'pop')], hs=[DT('MAY 2018', .2)], beats=[.4, 4.0])
+    scene('n087', 'flat/jl_polling', [E(.4, lambda c, s: J.ballot_box(c, 1100, 930, 1.2), 'pop', end=3.8), E(4.0, lambda c, s: J2.results_board(c, 960, 520, K(s, .6, 1.4)), 'pop')], hs=[DT('MAY 2018', .2)], beats=[.4, 4.0])
     scene('n088', 'flat/jl_raid', [E(.4, lambda c, s: J.handbag_row(c, 140, 330, int(1 + K(s, 0, 1.4) * 5), 230, 1.0), 'pop'), E(2.4, lambda c, s: [J.jewelry_case(c, 600 + 340 * i, 720, .6, 1, s) for i in range(2)], 'pop'),
                                   E(4.6, lambda c, s: Wd.cash_stack(c, 1450, 880, 12, 1.3), 'cash')], beats=[.4, 2.4, 4.6])
     dialogue(['n089', 'n090'], 'flat/jl_raid',
              dict(o1=dict(who='mypolice', x=600, face=.35, pose=('hold', 'down'), expr=dict(mouth='o', brow=.4), lt=('THE OFFICER', 'Dramatised')),
                   o2=dict(who='mypolice', x=1330, face=-.35, pose=('down', 'hold'), expr=dict(mouth='flat', eyes='half'), lt=('THE PARTNER', 'Dramatised'))),
-             ['o1', 'o2'], evs=[E(rel('n090', 'n089') + .1, lambda c, s: [J.handbag(c, 840 + 120 * i, 1010, .8) for i in range(3)], 'pop')])
+             ['o1', 'o2'], evs=[E(rel('n090', 'n089') + .1, lambda c, s: [J.handbag(c, 840 + 120 * i, 950, .8) for i in range(3)], 'pop')])
     scene('n091', 'flat/jl_fbi', [E(.3, lambda c, s: PP.contract(c, 960, 640, -2), 'stamp'), E(5.0, lambda c, s: (c.save(), c.translate(1420, 760), c.scale(.5, .5), J2.passport(c, 0, 0, -6, 1, 1), c.restore()), 'whoosh'), STAMP('CANCELLED', 1420, 760, 5.4, size=56), tg('PASSPORT GONE', 1420, 560, 5.4, size=36)],
           hs=[DT('NOV 2018', .2)], beats=[.3, 5.0], callback=True, calm=True)
     scene('n092', 'flat/jl_doj', [E(.3, lambda c, s: (c.save(), c.translate(960, 500 + 40 * (1 - ease_out(K(s, 0, .5)))), c.scale(.82, .82), J.asset_list(c, 0, 0, 2), c.restore()), 'paper'), tg('$700M+ ASSETS', 1400, 460, 3.0, size=44), tg('NO ADMISSION', 560, 760, 5.0, size=40)], hs=[DT('2019', .2)], beats=[.3, 3.0, 5.0], calm=True)
@@ -438,14 +444,14 @@ def build(tl):
                   bank=dict(who='banker', x=1320, face=-.35, pose=('hold', 'down'), expr=dict(mouth='flat', brow=.2), lt=('THE BANKER', 'Dramatised'))),
              ['bank', 'inv'],
              evs=[E(.2, lambda c, s: (c.save(), c.translate(960, 640), c.scale(.55, .55), J2.wire_check(c, 0, 0, 0, 'GOLDMAN SACHS', '$600 MILLION', 'FEES', '1MDB'), c.restore()), 'paper', end=rel('n096', 'n095') + .6),
-                  E(rel('n096', 'n095') + .6, lambda c, s: J.shredder(c, 790, 1040, .8, K(s, 0, 1.4)), 'whoosh')])
+                  E(rel('n096', 'n095') + .6, lambda c, s: J.shredder(c, 790, 925, .7, K(s, 0, 1.4)), 'whoosh')])
     scene('n097', 'flat/jl_cell', [E(.4, lambda c, s: J2.cell_door(c, 460, 780, 1.2, K(s, 0, .6), '10 YRS', 'ROGER NG'), 'boom'), E(2.8, lambda c, s: J2.cell_door(c, 1460, 780, 1.2, K(s, 0, .6), '2 YRS', 'TIM LEISSNER'), 'boom')], beats=[.4, 2.8])
     scene('n098', 'flat/capitol', [], back=[act('pras', 960, 1000, .95, face=-.3, arms=('down', 'down'), mouth='flat', rim=DR)], hs=[LT('PRAS MICHEL', 'rapper, Fugees - convicted', .6), DT('NOV 2025', 3.8)], beats=[.6, 3.8])
     scene('n099', 'flat/jl_court', [E(.6, lambda c, s: J2.gavel(c, 700, 282, .55, K(s, 0, .3)), 'stamp')], back=[act('najib', 1500, 1060, .95, face=.3, arms=('down', 'down'), mouth='flat', rim=RIM_WARM)], hs=[DT('DEC 2025', .2), LT('NAJIB RAZAK', 'ex-Prime Minister, convicted', 1.2)], beats=[.6, 1.2])
     scene('n100', 'flat/jl_court', [E(.4, lambda c, s: PP.final_notice(c, lerp(300, 960, ease_out(K(s, 0, .5))), 620, -3), 'paper'), CNT(940, 540, 0, 2.8, (760, 490, 1120, 600), 2.2, loss=True, suffix=' BILLION', decimals=1, size=50, dur=1.6), tg('15 MORE YEARS', 960, 340, 1.0, size=44)], beats=[.4, 2.2], calm=True)
     scene('n101', 'flat/jl_cell', [E(.2, lambda c, s: J2.prison_calendar(c, 960, 540, K(s, 0, .8), K(s, 2.0, 1.4)), 'pop', enter='fade')], calm=True, beats=[.2, 2.0], cam=Cam(1.0, (960, 540)).push(2.0, 1.12, (1200, 540), 1.2).keys)
     scene('n102', 'flat/kitchen', [E(.4, lambda c, s: [(c.save(), c.translate(400 + 370 * i, 320), c.scale(.64, .64), J.bond_1mdb(c, 0, 0, 3 * (i - 1), '$1.75 BILLION', due=s > 2.4 + i * .8), c.restore()) for i in range(3)], 'paper')] + [E(2.4 + i * .8, lambda c, s: None, 'stamp') for i in range(3)], front=[act('saver', 1640, 1030, .95, face=-.3, arms=('down', 'hold'), rim=DR, mouth='flat')], beats=[.4, 2.4, 3.2, 4.0], callback=True)
-    scene('n103', 'flat/kitchen', [E(.3, lambda c, s: J2.wire_check(c, lerp(300, 640, ease_out(K(s, 0, 1.0))), 650, 0, 'MALAYSIA', '$2.9 BILLION', 'GOLDMAN FINE', 'GOLDMAN SACHS'), 'paper'), E(3.6, lambda c, s: J2.k401(c, 1360, 560, 3, 1, K(s, .4, 1.2)), 'paper'), tg('GOLDMAN SHAREHOLDERS', 640, 420, 1.8, size=34)], beats=[.3, 3.6], calm=True)
+    scene('n103', 'flat/kitchen', [E(.3, lambda c, s: J2.wire_check(c, lerp(300, 640, ease_out(K(s, 0, 1.0))), 650, 0, 'MALAYSIA', '$2.9 BILLION', 'GOLDMAN FINE', 'GOLDMAN SACHS'), 'paper'), E(3.6, lambda c, s: (c.save(), c.translate(1380, 540), c.scale(.8, .8), J2.k401(c, 0, 0, 3, 1, K(s, .4, 1.2)), c.restore()), 'paper'), tg('GOLDMAN SHAREHOLDERS', 640, 420, 1.8, size=34)], beats=[.3, 3.6], calm=True)
     def coin(c, s):                                                     # one gold coin rolls onto the table (what the saver gets back)
         x = lerp(1180, 980, ease_out(K(s, 0, .7))); c.save(); c.translate(x, 960); c.rotate(-200 * ease_out(K(s, 0, .7)))
         c.drawCircle(0, 0, 26, skia.Paint(Color=skia.Color(*bytes.fromhex(GOLD[1:])), AntiAlias=True)); c.drawCircle(0, 0, 26, skia.Paint(Color=skia.Color(*bytes.fromhex(GOLD_DEEP[1:])), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=5))
@@ -460,7 +466,7 @@ def build(tl):
     card('n107', 'cork', ['a', 'movie,', 'a', 'yacht,'], None, evs=[E(.4, lambda c, s: (c.save(), c.translate(1560, 880), c.scale(.45, .45), J.blueprint(c, 0, 0, -2, 1.0, K(s, 3.6, 2.0)), c.restore()), 'paper')])
     scene('n108', 'flat/jl_premiere', [E(.3, lambda c, s: J.wanted_poster(c, 420, 640, -3, math.sin(s * 3)), 'paper')], callback=True, beats=[.3])
     stage('n109', 'parchment', [E(0, onpaper(lambda c, s: J.world_map(c, [], 0, [('shanghai', 'SHANGHAI', 'china'), ('macau', 'MACAU', 'china', 'below')], s, ['shanghai', 'macau'], bg=False)), 'paper', enter='fade'), STAMP('DENIED', 960, 540, 3.6, size=100, col=GOLD)], beats=[.3, 3.6], shake=A.stamp_shake(3.6))
-    scene('n110', 'flat/jl_fbi', [E(.3, lambda c, s: (J.pardon_form(c, lerp(2200, 960, ease_out(K(s, 0, .6))), 560, -2, s)), 'paper')], hs=[DT('NOV 2026', 2.6)], beats=[.3, 2.6], calm=True)
+    scene('n110', 'flat/jl_fbi', [E(.3, lambda c, s: (c.save(), c.translate(lerp(2200, 960, ease_out(K(s, 0, .6))), 520), c.scale(.85, .85), J.pardon_form(c, 0, 0, -2, s), c.restore()), 'paper')], hs=[DT('NOV 2026', 2.6)], beats=[.3, 2.6], calm=True)
     scene('n111', 'flat/jl_fund', [E(.3, lambda c, s: dim(c, int(120 * K(s, 0, .6))), None), tg('DENIES WRONGDOING', 1250, 360, 1.0, size=44)], back=[act('jholow', 1250, 1040, 1.0, face=-.2, arms=('present', 'present'), mouth='flat', brow=.3, rim=RIM_WARM)], beats=[.3, 1.0])
     scene('n112', 'flat/jl_court', [E(.3, lambda c, s: (c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.Color(8, 10, 20, 255))), J2.reel_last_frame(c, 260, 120, 1660, 940, K(s, 1.4, 1.6))), 'boom')], callback=True, beats=[.3, 1.4])
     card('n113', 'black', ['never', 'spent', 'a', 'day', 'in', 'court.'], None, evs=[E(.2, lambda c, s: J.film_reel(c, 1560, 800, .4), None)])

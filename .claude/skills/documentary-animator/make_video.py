@@ -186,7 +186,7 @@ def cmd_qa():
     idx = {id(x): i for i, x in enumerate(allsh)}; sh = [x for x in allsh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
     from engine import layout_probe as LP
-    LP.install(V); found = []                                              # owner, 4 Dec 2026: layout probe on every QA still
+    LP.install(V); found = []; pics = []                                              # owner, 4 Dec 2026: layout probe on every QA still
     for si in range(0, len(sh), per):
         grp = sh[si:si + per]; S = Image.new('RGB', (cw * 3 + 150, chh * len(grp)), (12, 18, 36)); d = ImageDraw.Draw(S)
         for r, x in enumerate(grp):
@@ -194,10 +194,22 @@ def cmd_qa():
             d.text((8, r * chh + 8), f"{x['name']}\n{dur:.1f}s" + (f"\nin: {tr if isinstance(tr, str) else tr[0]}" if tr else ''), fill=(252, 163, 17))
             for k, tt in enumerate((min(.25, dur * .2), dur / 2, max(dur - .25, dur * .8))):   # first frame lands inside the transition when there is one
                 if k: LP.start()                                                       # frame 0 sits inside the transition: not probed
-                img = render.frame_at(x['draw'], tt, dur, hud=x.get('hud'), trans=tr, prev=_prev(allsh, i), caps=_caps(tl, x), **kw)
-                if k: found += LP.finish(x['name'], tt)
+                img = render.frame_at(x['draw'], tt, dur, hud=x.get('hud'), trans=tr, prev=_prev(allsh, i), caps=LP.caption(_caps(tl, x)) if k else _caps(tl, x), **kw)
+                if k:
+                    ok_ = getattr(shots_mod(), 'QA_OK', {}).get(x['name'].split('_')[0], ())   # findings a shot declares as its design
+                    fx = [f for f in LP.finish(x['name'], tt) if not any(o in f for o in ok_)]; found += fx
+                    if fx:                                             # picture of the flagged frame, problem items boxed
+                        pics.append((img, list(LP.flagged), x['name'], tt, fx))
                 tmp = str(OUT / '_qa.png'); img.save(tmp, __import__('skia').kPNG); S.paste(Image.open(tmp).convert('RGB').resize((cw, chh)), (150 + k * cw, r * chh))
         p = OUT / f'qa_sheet_{si // per + 1}.jpg'; S.save(p, quality=86); print(p)
+    for pi in range(0, len(pics), 8):                                       # out/qa_layout_N.jpg: 8 flagged frames per sheet
+        grp = pics[pi:pi + 8]; P2 = Image.new('RGB', (2 * 960, 4 * 600), (12, 18, 36)); d2 = ImageDraw.Draw(P2)
+        for j, (img, boxes, nm_, tt, fx) in enumerate(grp):
+            tmp = str(OUT / '_qa.png'); img.save(tmp, __import__('skia').kPNG); fr = Image.open(tmp).convert('RGB'); dd = ImageDraw.Draw(fr)
+            for (bx0, by0, bx1, by1), bn in boxes: dd.rectangle([bx0, by0, bx1, by1], outline=(255, 40, 40), width=6); dd.text((max(0, bx0) + 8, max(0, by0) + 6), bn, fill=(255, 40, 40))
+            ox, oy = (j % 2) * 960, (j // 2) * 600; P2.paste(fr.resize((960, 540)), (ox, oy))
+            d2.text((ox + 8, oy + 544), f'{nm_} {tt:.2f}s', fill=(252, 163, 17)); d2.text((ox + 8, oy + 562), ' | '.join(f.split('s  ', 1)[1].strip() for f in fx)[:150], fill=(255, 255, 255))
+        P2.save(OUT / f'qa_layout_{pi // 8 + 1}.jpg', quality=85)
     (OUT / 'qa_layout.txt').write_text('\n'.join(found) + '\n' if found else 'layout probe: no findings\n')
     print(f'layout probe: {len(found)} finding(s) -> out/qa_layout.txt' if found else 'layout probe: ok')
 

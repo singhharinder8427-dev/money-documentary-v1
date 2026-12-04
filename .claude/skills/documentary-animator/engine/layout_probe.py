@@ -31,6 +31,7 @@ _items = []                     # per frame: dict(kind, name, mask(bool array), 
 _depth = [0]
 _on = [False]
 _patched = []
+flagged = []                    # boxes (device px) of the items named in the last frame's findings, for the picture sheet
 
 
 def _mask(fn, c, a, k, name=''):
@@ -46,7 +47,7 @@ def _mask(fn, c, a, k, name=''):
 def _wrap(fn, kind, name):
     @functools.wraps(fn)
     def w(c, *a, **k):
-        if not _on[0] or _depth[0]:
+        if not _on[0] or _depth[0] or c.imageInfo().width() != W:      # off-screen helper canvases (e.g. the stamp-shake probe) are not the picture
             return fn(c, *a, **k)
         _depth[0] += 1
         try:
@@ -86,8 +87,17 @@ def install(video_dir):
                     _patch(mod, n, 'char' if 'silhouette' in n or n == 'walker' else 'prop')
 
 
+def caption(fn):
+    """Wrap the shot's caption drawer so UNDER CAPTION tests against the real caption letters."""
+    return _wrap(fn, 'caption', 'caption') if fn else fn
+
+
 def start():
     _items.clear(); _on[0] = True
+
+
+def _hit(out, hits, msg, *xs):
+    out.append(msg); hits.extend(xs)
 
 
 def _frac(a, b):
@@ -97,39 +107,48 @@ def _frac(a, b):
 def finish(shot, t, caption=True):
     """Stop recording and return the findings for this frame."""
     _on[0] = False
-    out = []; it = [x for x in _items if x['kind'] == 'text' or x['mask'].sum() < .5 * (W * H * SC * SC)]   # skip full-frame overlays / borders
+    out = []; hits = []; it = [x for x in _items if x['kind'] == 'text' or x['mask'].sum() < .5 * (W * H * SC * SC)]   # skip full-frame overlays / borders
     fx0, fy0 = int(M * SC), int(M * SC); fx1, fy1 = fx0 + int(W * SC), fy0 + int(H * SC)
     inside = np.zeros((MH, MW), bool); inside[fy0:fy1, fx0:fx1] = True
-    cap = np.zeros((MH, MW), bool); cap[fy0 + int(CAP[1] * SC):fy0 + int(CAP[3] * SC), fx0 + int(CAP[0] * SC):fx0 + int(CAP[2] * SC)] = True
-    chars = [x for x in it if x['kind'] == 'char']
+    cap = np.zeros((MH, MW), bool)
+    for x in [x for x in _items if x['kind'] == 'caption']:           # the caption letters, grown by ~16 px
+        m = x['mask']; g = m.copy()
+        for dy in range(-4, 5):
+            for dx in range(-4, 5): g |= np.roll(np.roll(m, dy, 0), dx, 1)
+        cap |= g
+    chars = [x for x in it if x['kind'] == 'char' and np.ptp(np.where(x['mask'].any(1))[0]) > .28 * H * SC]   # background walkers (small) don't count
     for ch in chars:                                   # head = top 32 % of the character's drawn area
         ys = np.where(ch['mask'].any(1))[0]; hm = ch['mask'].copy(); hm[int(ys[0] + .32 * (ys[-1] - ys[0])):, :] = False; ch['head'] = hm
     def nm(x): return x['name'] + (f" '{x['args'][1]}'" if x['name'] in ('tag', 'stamp', 'lower_third') and len(x['args']) > 1 and isinstance(x['args'][1], str) else
                                    f" '{x['args'][0]}'" if x['name'] in ('tag', 'stamp', 'lower_third', 'date_tag') and x['args'] and isinstance(x['args'][0], str) else '')
     texts = [x for x in it if x['kind'] == 'text']
     for x in it:
-        if x['kind'] in ('char', 'text'):
+        if x['kind'] in ('char', 'text', 'caption'):
             continue
         m = x['mask']; tot = m.sum()
         out_frac = (m & ~inside).sum() / tot
-        if .06 < out_frac < .98: out.append(f'CUT AT EDGE      {nm(x)} ({out_frac:.0%} outside the frame)')
-        if caption and (m & cap).sum() * (1 / SC / SC) > 1500 and x['name'] not in ('lower_third',): out.append(f'UNDER CAPTION    {nm(x)}')
+        if .06 < out_frac < .98 and 'shadow' not in x['name']: _hit(out, hits, f'CUT AT EDGE      {nm(x)} ({out_frac:.0%} outside the frame)', x)
+        if caption and (m & cap).sum() * (1 / SC / SC) > 600 and x['name'] not in ('lower_third',): _hit(out, hits, f'UNDER CAPTION    {nm(x)}', x)
         for tx in texts:
-            if tx['order'] < x['order'] and (m & tx['mask']).sum() > .04 * tx['mask'].sum(): out.append(f'COVERS TEXT      {nm(x)} over the typed text')
+            if tx['order'] < x['order'] and (m & tx['mask']).sum() > .04 * tx['mask'].sum(): _hit(out, hits, f'COVERS TEXT      {nm(x)} over the typed text', x)
         for ch in chars:
             if ch['order'] < x['order'] and (m & ch['head']).sum() > .06 * max(1, ch['head'].sum()):
-                out.append(f'FACE COVERED     {nm(x)} over a character\'s face')
+                _hit(out, hits, f'FACE COVERED     {nm(x)} over a character\'s face', x, ch)
             if x['name'] in LABELS and ch['order'] > x['order'] and (m & ch['mask']).sum() > .2 * tot:
-                out.append(f'TAG HIDDEN       {nm(x)} behind a character')
+                _hit(out, hits, f'TAG HIDDEN       {nm(x)} behind a character', x, ch)
     labs = [x for x in it if x['name'] in LABELS]
     for i, a in enumerate(labs):
         for b in labs[i + 1:]:
-            if _frac(a['mask'], b['mask']) > .12: out.append(f'TAGS OVERLAP     {nm(a)} / {nm(b)}')
+            if _frac(a['mask'], b['mask']) > .12: _hit(out, hits, f'TAGS OVERLAP     {nm(a)} / {nm(b)}', a, b)
     props = [x for x in it if x['kind'] == 'prop']
     for i, a in enumerate(props):
         for b in props[i + 1:]:
-            if a['name'] == b['name'] and _frac(a['mask'], b['mask']) > .25: out.append(f'PROPS PILE UP    {a["name"]} x2 covering each other')
-            elif a['name'] != b['name'] and _frac(a['mask'], b['mask']) > .5: out.append(f'PROPS OVERLAP    {a["name"]} / {b["name"]} bunched on top of each other')
+            if a['name'] == b['name'] and b['kw'].get('land', True) and _frac(a['mask'], b['mask']) > .25: _hit(out, hits, f'PROPS PILE UP    {a["name"]} x2 covering each other', a, b)
+            elif a['name'] != b['name'] and min(a['mask'].sum(), b['mask'].sum()) > .3 * max(a['mask'].sum(), b['mask'].sum()) and _frac(a['mask'], b['mask']) > .5: _hit(out, hits, f'PROPS OVERLAP    {a["name"]} / {b["name"]} bunched on top of each other', a, b)
+    flagged.clear()
+    for x in hits:
+        ys, xs = np.where(x['mask'])
+        if len(xs): flagged.append(((xs.min() / SC - M, ys.min() / SC - M, xs.max() / SC - M, ys.max() / SC - M), x['name']))
     seen = set(); res = []
     for o in out:
         if o not in seen: seen.add(o); res.append(f'{shot:10s} {t:5.2f}s  {o}')
