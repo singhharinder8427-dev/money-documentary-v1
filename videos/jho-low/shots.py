@@ -325,7 +325,7 @@ def build(tl):
     # n027 blueprint of plants + jobs
     scene('n027', 'flat/jl_fund', [E(.3, lambda c, s: J.blueprint(c, 960, 640, -2, ease_out(K(s, 0, 1.0)), 0), 'paper'), tg('POWER PLANTS', 640, 380, 1.4), tg('JOBS', 1280, 380, 2.4)], beats=[.3, 1.4, 2.4], cam=Cam(1.0, (960, 540)).push(1.0, 1.25, (960, 640)).keys, calm=True)
     # n028 big IOU, ordinary Malaysians grab a corner
-    scene('n028', 'flat/street_day', [E(.4, lambda c, s: J.big_iou(c, 960, lerp(1500, 270, ease_out(K(s, 0, .6))), 2), 'paper'), tg('EVERY TAXPAYER', 250, 470, 3.0)],
+    scene('n028', 'flat/jl_street_close', [E(.4, lambda c, s: J.big_iou(c, 960, lerp(1500, 270, ease_out(K(s, 0, .6))), 2), 'paper'), tg('EVERY TAXPAYER', 250, 470, 3.0)],
           back=[act('worker', 520, 1000, .8, face=.5, arms=('down', 'hold'), rim=DR), act('grad', 960, 1010, .8, face=0, arms=('hold', 'hold'), rim=DR), act('retiree', 1400, 1000, .8, face=-.5, arms=('hold', 'down'), rim=DR)], beats=[.4, 3.0])
     # n029 org chart: no Low, strings
     scene('n029', 'flat/jl_fund', [E(.2, lambda c, s: J2.org_chart(c, 960, 520, K(s, 0, 2.0), K(s, 3.2, 1.0)), 'pop', enter='fade')], hs=[TG('LOW: NO JOB TITLE', 1560, 900, 2.6, size=38)],
@@ -404,7 +404,7 @@ def build(tl):
              dict(agent=dict(who='agent', x=600, face=.35, pose=('point', 'down'), expr=dict(mouth='flat', brow=-.3), lt=('THE AGENT', 'Dramatised')),
                   analyst=dict(who='analyst', x=1330, face=-.35, pose=('down', 'hold'), expr=dict(mouth='o', brow=.5), lt=('THE ANALYST', 'Dramatised'))),
              ['analyst', 'agent'], evs=[E(rel('n069', 'n068') + .8, lambda c, s: J.film_reel(c, 960, 720, .3 * back(K(s, 0, .35)), spin=s * .5), 'pop', enter=None)])
-    scene('n070', 'flat/jl_kl', [E(.3, lambda c, s: J.money_pipe(c, 300, 640, 300 + 1000 * ease_out(K(s, 0, 1.6)), 640, K(s, 0, 6)), 'cash'), E(1.8, lambda c, s: J2.money_bag(c, 1560, 760, 1.2 * ease_out(K(s, 0, .4))), 'pop'), tg('THE LAST PLACE ANYONE EXPECTED', 1560, 440, 3.0, size=34)], beats=[.3, 1.8, 3.0], calm=True)
+    scene('n070', 'flat/jl_kl', [E(.3, lambda c, s: J.money_pipe(c, 300, 640, 300 + 1000 * ease_out(K(s, 0, 1.6)), 640, K(s, 0, 6)), 'cash'), E(1.8, lambda c, s: J2.money_bag(c, 1560, 760, 1.2 * ease_out(K(s, 0, .4))), 'pop'), tg('THE LAST PLACE ANYONE EXPECTED', 1380, 440, 3.0, size=34)], beats=[.3, 1.8, 3.0], calm=True)
     scene('n071', 'flat/street_day', [E(0, lambda c, s: (A.newspaper(c, 960, 540, s, 'THE WALL STREET JOURNAL', 'MONEY TRAIL LEADS TO', 'PM\'S ACCOUNT')), 'whoosh')], hs=[DT('JUL 2015', .3)], beats=[.3], calm=True)
     scene('n072', 'flat/jl_fund', [E(.3, lambda c, s: (J2.pm_statement(c, 960, 500, 0)), 'paper'), CNT(960, 720, 0, 681, (760, 650, 1160, 780), 2.4, loss=True, suffix=' MILLION', size=52, dur=1.6)], beats=[.3, 2.4], calm=True)
     card('n073', 'monitor', ['Prime', 'Minister', 'of', 'Malaysia.'], None, evs=[E(3.0, lambda c, s: None, 'boom')], hs=[LT('NAJIB RAZAK', 'Prime Minister of Malaysia', 3.0)])
@@ -444,7 +444,7 @@ def build(tl):
                   bank=dict(who='banker', x=1320, face=-.35, pose=('hold', 'down'), expr=dict(mouth='flat', brow=.2), lt=('THE BANKER', 'Dramatised'))),
              ['bank', 'inv'],
              evs=[E(.2, lambda c, s: (c.save(), c.translate(960, 640), c.scale(.55, .55), J2.wire_check(c, 0, 0, 0, 'GOLDMAN SACHS', '$600 MILLION', 'FEES', '1MDB'), c.restore()), 'paper', end=rel('n096', 'n095') + .6),
-                  E(rel('n096', 'n095') + .6, lambda c, s: J.shredder(c, 790, 925, .7, K(s, 0, 1.4)), 'whoosh')])
+                  E(rel('n096', 'n095') + .6, lambda c, s: J.shredder(c, 790, 955, .65, K(s, 0, 1.4)), 'whoosh')])
     scene('n097', 'flat/jl_cell', [E(.4, lambda c, s: J2.cell_door(c, 460, 780, 1.2, K(s, 0, .6), '10 YRS', 'ROGER NG'), 'boom'), E(2.8, lambda c, s: J2.cell_door(c, 1460, 780, 1.2, K(s, 0, .6), '2 YRS', 'TIM LEISSNER'), 'boom')], beats=[.4, 2.8])
     scene('n098', 'flat/capitol', [], back=[act('pras', 960, 1000, .95, face=-.3, arms=('down', 'down'), mouth='flat', rim=DR)], hs=[LT('PRAS MICHEL', 'rapper, Fugees - convicted', .6), DT('NOV 2025', 3.8)], beats=[.6, 3.8])
     scene('n099', 'flat/jl_court', [E(.6, lambda c, s: J2.gavel(c, 700, 282, .55, K(s, 0, .3)), 'stamp')], back=[act('najib', 1500, 1060, .95, face=.3, arms=('down', 'down'), mouth='flat', rim=RIM_WARM)], hs=[DT('DEC 2025', .2), LT('NAJIB RAZAK', 'ex-Prime Minister, convicted', 1.2)], beats=[.6, 1.2])

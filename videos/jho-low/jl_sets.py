@@ -278,7 +278,7 @@ def s_goldman(c):
     sidewalk(c, 860, 920); street(c, 920)
     for x in (300, 1620): B.lamp_post(r, x, 920, 1.1, 0, True)
 def L_goldman(c, t):
-    B.walker(c, 'banker', 200, 915, .3, t, 50, 1); B.walker(c, 'analyst', 1600, 915, .3, t, 45, -1, phase=1)
+    B.walker(c, 'banker', 200, 880, .27, t, 50, 1); B.walker(c, 'analyst', 1600, 880, .27, t, 45, -1, phase=1)   # far edge of the sidewalk, behind foreground props
     B.vehicle(R(c, 'vector'), (150 * t) % 2400 - 200, 1040, .9, 'taxi', face=1, t=t)
 
 # ------------------------------------------------------------------ 10 Superyacht at sea, night (yacht drawn in the set)
@@ -481,6 +481,11 @@ SPECS = {   # name: (scene, fg, life, vignette)
  'flat/jl_studio':   (s_studio, None, None, (.25, .5)),
 }
 SPECS.update(SPECS2)
+# street close-up (owner, 4 Dec: cars must never look like toys next to the people). When big foreground characters stand on the
+# crossing, the traffic is stopped off-screen; only the far-sidewalk walkers move. Same locked street picture.
+def L_street_close(c, t):
+    for k, (who, x0, d) in enumerate((('saver', 200, 1), ('analyst', 900, -1), ('reporter2', 1400, 1), ('banker', 1700, -1))):
+        B.walker(c, who, x0, 905, .3, t, 55, d, phase=k)
 def _draw(fn, clear=None):
     s = skia.Surface(W, H); c = s.getCanvas(); c.clear(clear if clear is not None else skia.ColorBLACK); fn(c); return s.makeImageSnapshot()
 def _load(p): return skia.Image.MakeFromEncoded(skia.Data.MakeFromFileName(str(p)))
@@ -495,6 +500,33 @@ def make(name, fresh=False):
     if life: ambience.AMBIENCE[name] = [('flatlife', dict(fn=life))]
     return st
 for _n in SPECS: make(_n)
+def _quiet_road():
+    """The locked street picture with its two painted-in cars taken out (road + crossing + lane dashes filled back in), for close shots
+    where big characters stand on the crossing (owner, 4 Dec: cars must never look like toys next to the people)."""
+    import numpy as np
+    from PIL import Image
+    out = CACHE / 'flat_jl_street_close_base.png'
+    if not out.exists():
+        a = np.asarray(Image.open(CACHE / 'flat_street_day_base.png').convert('RGB')).astype(float); o = a.copy()
+        def fill(l, t, r, b, refl, refr):                                              # per-row blend between two clean columns
+            for y in range(t, b):
+                L, Rr = o[y, refl], o[y, refr]
+                for x in range(l, r + 1): a[y, x] = L + (Rr - L) * (x - refl) / (refr - refl)
+        fill(118, 932, 482, 1080, 116, 484)                                            # blue car + shadow
+        a[1030:1040, 118:484] = a[1027, 118:484]                                      # (dash rows: plain asphalt, dashes come back below)
+        fill(1318, 866, 1692, 913, 1316, 1694)                                         # taxi roof over the sidewalk
+        fill(1318, 913, 1692, 1066, 640, 1694)                                         # taxi body + shadow: asphalt from left of the crossing
+        for (x0, x1) in ((118, 150), (250, 370)):                                      # lane dashes hidden by the car
+            for x in range(x0, x1): a[1030:1040, x] = o[1030:1040, 100] + (o[1030:1040, 480] - o[1030:1040, 100]) * (x - 100) / 380
+        im = Image.fromarray(a.astype('uint8'))
+        from PIL import ImageDraw
+        d = ImageDraw.Draw(im)
+        for i in range(9):                                                             # zebra crossing, redrawn as it was (fan of 9 stripes)
+            d.polygon([(820 + 60 * i, 925), (860 + 60 * i, 925), (879 + 70 * i, 1080), (830 + 70 * i, 1080)], fill=(243, 238, 226))
+        im.save(out)
+    return _load(out)
+ES._MEM['flat/jl_street_close'] = Set('flat/jl_street_close', _quiet_road(), None, {}, 'day', vignette=(.25, .5))   # same locked street, quiet road
+ES.SETS.setdefault('flat/jl_street_close', dict(spots={})); ambience.AMBIENCE['flat/jl_street_close'] = [('flatlife', dict(fn=L_street_close))]
 
 if __name__ == '__main__':   # owner preview: every set at t = 2 s with base + life + fg, two sheets of 9
     from PIL import Image

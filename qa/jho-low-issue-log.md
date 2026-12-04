@@ -148,3 +148,12 @@ Every other finding was a real flaw and is fixed:
 | n110 | Pardon form ran under the caption | Smaller and higher |
 
 Final run: layout probe ok (0 findings); A1-A11 PASS; stage check and beat check ok.
+
+## Scale check added (4 Dec 2026, owner: "cars bigger than character")
+| Shot | Found | Fix |
+|---|---|---|
+| n028 | Toy-size taxi + car (painted into `flat/street_day`) behind the three taxpayers: people 2.5-3x the taxi's height (real 1.1x) | New quiet-road variant `flat/jl_street_close` (same street, cars painted out, crossing and lane dashes rebuilt) |
+| n095 | A tiny passer-by walking right beside the $600M shredder (shredder looked 1.5x a person) | Goldman walkers moved to the far edge of the sidewalk (y 880, s .27); shredder brought forward (base 955) |
+| n070 | Tag 'THE LAST PLACE ANYONE EXPECTED' cut at the right frame edge | Tag moved left (x 1380) |
+| n011 | False alarm: small blurred walkers far back vs the big silhouettes | Probe compares people only when both are foreground size |
+Final run: layout probe ok (0 findings, scale included); A1-A11 PASS; stage and beat checks ok.

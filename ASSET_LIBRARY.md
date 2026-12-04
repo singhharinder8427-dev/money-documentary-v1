@@ -563,3 +563,4 @@ Preview: `python videos/jho-low/jl_props2.py` -> `previews/props2_1.jpg` (local)
 | SFX families | `engine/sfxmix.py` | Swaps repeats for same-job sounds, pitch/level jitter on repeats | PENDING |
 | Premiere press pen | `jl_sets.L_premiere` `PRESS` | Six photographers behind the rope posts, each flashing their own camera | PENDING |
 | Walking silhouettes + fund ID card | `shots.py` `walker()`, `id_card()` (n011-n012) | Figures walk in / out; ID card JOB TITLE: NONE slides up | PENDING |
+| Quiet street (day) | `flat/jl_street_close` (`jl_sets._quiet_road`) | The locked `flat/street_day` picture with its two painted-in cars taken out; far-sidewalk walkers only. For close shots where big characters stand on the crossing (n028) | PENDING |

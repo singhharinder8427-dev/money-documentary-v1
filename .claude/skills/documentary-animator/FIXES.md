@@ -178,6 +178,11 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     typed text, items cut at the frame edge or under the caption) and `scripts/qa_check.py` adds A10 (a tag naming a person needs a person
     on screen) and A11 (an object the line names must be drawn). Fix every finding and re-check before showing the owner; never leave a
     seen flaw for the owner to decide. Generic silhouettes have no faces; real people use their locked cast character.
+64. **Sizes must be true to life (owner, 4 Dec 2026: "cars bigger than character").** The layout probe also measures cars, taxis, buses,
+    trucks, furniture props and people (drawn ones AND cars painted into a set picture, `layout_probe.BAKED`) and flags SCALE OFF when two
+    things standing at the same depth are more than 1.5x off their real height ratio (person 170 cm, car 145, taxi 150, bus 300...).
+    Background traffic is checked for scale only (it may drive off the frame edge). Fix by moving the background thing back (smaller,
+    higher), or by a quiet variant of the set (e.g. `flat/jl_street_close`, the same street with the cars taken out).
 
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then

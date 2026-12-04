@@ -238,7 +238,8 @@ approved that remaining fail.
 - M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
 **Layout probe (automatic on every QA still, owner 4 Dec 2026):** `make_video.py qa` re-draws every tag, name tag, stamp, counter,
 prop, typed text and character onto masks with the real camera and writes `out/qa_layout.txt`: FACE COVERED, TAG HIDDEN, TAGS OVERLAP,
-PROPS PILE UP, PROPS OVERLAP, COVERS TEXT, CUT AT EDGE, UNDER CAPTION, plus `out/qa_layout_N.jpg` (each flagged frame with the items boxed in red). A finding that is the design goes in `shots.py` `QA_OK` with a reason. Every finding is fixed and the changed shots re-checked
+PROPS PILE UP, PROPS OVERLAP, COVERS TEXT, CUT AT EDGE, UNDER CAPTION, SCALE OFF (a car, bus, piece of furniture or person far too big or small next to a person
+at the same depth, measured against real heights; cars painted into a set are listed in `layout_probe.BAKED`), plus `out/qa_layout_N.jpg` (each flagged frame with the items boxed in red). A finding that is the design goes in `shots.py` `QA_OK` with a reason. Every finding is fixed and the changed shots re-checked
 (`QA_ONLY=...`) BEFORE the sheets go to the owner; the owner never has to point out one of these. Then review the sheets by eye for what a
 probe cannot judge (picture matches the line, props grounded on a surface, scale, emotion) and fix those too - never leave a flaw "for the owner's call".
 Generic silhouette people never have faces; a real person is always their locked cast character.

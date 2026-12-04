@@ -13,10 +13,12 @@ lands on screen and test, per frame:
   PROPS OVERLAP    two different props bunched on top of each other
   CUT AT EDGE      a tag / stamp / prop partly outside the frame (cut by the frame or the camera push)
   UNDER CAPTION    a tag / stamp / prop in the caption band
+  SCALE OFF        a car, bus, piece of furniture or person far too big / small next to a person standing at the same depth
+                   (real heights below, from SCALE_REFERENCE.md; a person = 170 cm)
 
 Findings go to out/qa_layout.txt (shot, frame time, what, which items). Fix every one, re-run QA_ONLY on the changed shots.
 """
-import sys, functools, pathlib
+import sys, copy, functools, pathlib
 import numpy as np
 import skia
 
@@ -27,6 +29,15 @@ MW, MH = int((W + 2 * M) * SC), int((H + 2 * M) * SC)
 CAP = (400, 975, 1520, 1065)    # caption band (device px)
 
 LABELS = {'tag', 'lower_third', 'date_tag', 'counter'}
+REAL_CM = {'car': 145, 'taxi': 150, 'bus': 300, 'truck': 330, 'scooter': 110,         # vehicle kinds (bglife.vehicle)
+           'char': 170, 'walker': 170, 'silhouette': 170,                            # people
+           'lounge_table': 45, 'evidence_cart': 100, 'ballot_box': 60, 'shredder': 75, 'police_car': 150, 'bus_stop': 260}
+BAKED = {   # vehicles painted INTO a set picture (the probe can't see them drawn): set -> [(kind, (l, t, r, b) in set px)]
+    'flat/street_day': [('car', (135, 940, 465, 1075)), ('taxi', (1330, 870, 1675, 1025))],
+}
+LIFE = {'vehicle'}               # background traffic: checked for scale only
+SCALE_TOL = 1.5                 # flag when the size ratio is off by more than x1.5 either way
+SAME_DEPTH = 70                 # px: two things whose bottoms are this close stand at the same depth
 _items = []                     # per frame: dict(kind, name, mask(bool array), order)
 _depth = [0]
 _on = [False]
@@ -37,8 +48,11 @@ flagged = []                    # boxes (device px) of the items named in the la
 def _mask(fn, c, a, k, name=''):
     if name == 'text_card' and len(a) < 4: k = dict(k, bg=None)      # typed text only, not its black background
     s = skia.Surface(MW, MH); mc = s.getCanvas()
-    mc.translate(M * SC, M * SC); mc.scale(SC, SC); mc.concat(c.getTotalMatrix())
-    try: fn(mc, *a, **k)
+    cv = c.c if hasattr(c, 'c') else c                                  # renderer objects (bglife) carry their canvas in .c
+    mc.translate(M * SC, M * SC); mc.scale(SC, SC); mc.concat(cv.getTotalMatrix())
+    tgt = mc
+    if cv is not c: tgt = copy.copy(c); tgt.c = mc
+    try: fn(tgt, *a, **k)
     except Exception: return None
     px = np.asarray(s.makeImageSnapshot().toarray())[:, :, 3]
     return px > 40
@@ -47,7 +61,8 @@ def _mask(fn, c, a, k, name=''):
 def _wrap(fn, kind, name):
     @functools.wraps(fn)
     def w(c, *a, **k):
-        if not _on[0] or _depth[0] or c.imageInfo().width() != W:      # off-screen helper canvases (e.g. the stamp-shake probe) are not the picture
+        cv = c.c if hasattr(c, 'c') else c
+        if not _on[0] or _depth[0] or not hasattr(cv, 'imageInfo') or cv.imageInfo().width() != W:      # off-screen helper canvases (e.g. the stamp-shake probe) are not the picture
             return fn(c, *a, **k)
         _depth[0] += 1
         try:
@@ -72,6 +87,22 @@ def install(video_dir):
     for n in ('tag', 'lower_third', 'date_tag', 'counter'): _patch(Wd, n, 'label')
     _patch(Wd, 'stamp', 'stamp'); _patch(Wd, 'cash_stack', 'prop')
     _patch(kit, 'draw_char', 'char'); _patch(Wd, 'text_card', 'text')
+    from engine import ambience as _AM
+    if not hasattr(_AM.draw, '_probe_orig'):                             # sets with painted-in vehicles: measure them as if drawn
+        _amb = _AM.draw
+        def amb_draw(c, t, set_name=None, extra=()):
+            if _on[0] and not _depth[0] and hasattr(c, 'imageInfo') and c.imageInfo().width() == W:
+                for kind_, (l_, t_, r_, b_) in BAKED.get(set_name, ()):
+                    m = _mask(lambda cc: cc.drawRect(skia.Rect(l_, t_, r_, b_), skia.Paint(Color=skia.ColorBLACK)), c, (), {})
+                    if m is not None and m.any(): _items.append(dict(kind='prop', name='vehicle', mask=m, order=len(_items), args=(), kw=dict(kind=kind_)))
+            return _amb(c, t, set_name, extra)
+        amb_draw._probe_orig = _amb; _AM.draw = amb_draw; _patched.append((_AM, 'draw', _amb))
+    try:
+        from engine import anim as _A; _patch(_A, 'police_car', 'prop')
+    except Exception: pass
+    for mod in list(sys.modules.values()):                               # background life of the flat sets: cars, buses, bus stops
+        if pathlib.Path(getattr(mod, '__file__', '') or 'x').name == 'bglife.py':
+            _patch(mod, 'vehicle', 'prop'); _patch(mod, 'bus_stop', 'prop')
     for modname in ('engine.paper', 'engine.props_btc'):
         try: mod = __import__(modname, fromlist=['x'])
         except Exception: continue
@@ -127,8 +158,9 @@ def finish(shot, t, caption=True):
             continue
         m = x['mask']; tot = m.sum()
         out_frac = (m & ~inside).sum() / tot
-        if .06 < out_frac < .98 and 'shadow' not in x['name']: _hit(out, hits, f'CUT AT EDGE      {nm(x)} ({out_frac:.0%} outside the frame)', x)
-        if caption and (m & cap).sum() * (1 / SC / SC) > 600 and x['name'] not in ('lower_third',): _hit(out, hits, f'UNDER CAPTION    {nm(x)}', x)
+        life = x['name'] in LIFE                                         # traffic drives in / out of frame and behind things: no edge / pile-up checks
+        if not life and .06 < out_frac < .98 and 'shadow' not in x['name']: _hit(out, hits, f'CUT AT EDGE      {nm(x)} ({out_frac:.0%} outside the frame)', x)
+        if not life and caption and (m & cap).sum() * (1 / SC / SC) > 600 and x['name'] not in ('lower_third',): _hit(out, hits, f'UNDER CAPTION    {nm(x)}', x)
         for tx in texts:
             if tx['order'] < x['order'] and (m & tx['mask']).sum() > .04 * tx['mask'].sum(): _hit(out, hits, f'COVERS TEXT      {nm(x)} over the typed text', x)
         for ch in chars:
@@ -140,11 +172,29 @@ def finish(shot, t, caption=True):
     for i, a in enumerate(labs):
         for b in labs[i + 1:]:
             if _frac(a['mask'], b['mask']) > .12: _hit(out, hits, f'TAGS OVERLAP     {nm(a)} / {nm(b)}', a, b)
-    props = [x for x in it if x['kind'] == 'prop']
+    props = [x for x in it if x['kind'] == 'prop' and x['name'] not in LIFE]
     for i, a in enumerate(props):
         for b in props[i + 1:]:
             if a['name'] == b['name'] and b['kw'].get('land', True) and _frac(a['mask'], b['mask']) > .25: _hit(out, hits, f'PROPS PILE UP    {a["name"]} x2 covering each other', a, b)
             elif a['name'] != b['name'] and min(a['mask'].sum(), b['mask'].sum()) > .3 * max(a['mask'].sum(), b['mask'].sum()) and _frac(a['mask'], b['mask']) > .5: _hit(out, hits, f'PROPS OVERLAP    {a["name"]} / {b["name"]} bunched on top of each other', a, b)
+    sized = []                                                           # (item, real cm, px height, bottom y) for SCALE OFF
+    for x in it:
+        cm = REAL_CM.get(x['args'][3] if x['name'] == 'vehicle' and len(x['args']) > 3 else x['kw'].get('kind', 'car') if x['name'] == 'vehicle' else
+                         'char' if x['kind'] == 'char' else x['name'])
+        if not cm: continue
+        m = x['mask']
+        if (m & ~inside).sum() > .04 * m.sum(): continue                 # partly off screen (close-ups crop the feet): can't measure
+        ys = np.where(m.any(1))[0]; sized.append((x, cm, (ys[-1] - ys[0]) / SC, ys[-1] / SC - M))
+    for i, (a, ca, ha, ba) in enumerate(sized):
+        for b, cb, hb, bb in sized[i + 1:]:
+            if abs(ba - bb) > SAME_DEPTH or 'char' not in (a['kind'], b['kind']): continue
+            if a['kind'] == b['kind'] == 'char' and min(ha, hb) < .28 * H: continue   # a small walker far back in the set, not beside the big one
+            r_ = (ha / ca) / (hb / cb)
+            if r_ > SCALE_TOL or r_ < 1 / SCALE_TOL:
+                big, small, hbig, hsm, cbig, csm = (a, b, ha, hb, ca, cb) if r_ > 1 else (b, a, hb, ha, cb, ca)
+                nb = big['kw'].get('kind', big['args'][3] if big['name'] == 'vehicle' and len(big['args']) > 3 else 'car') if big['name'] == 'vehicle' else ('person' if big['kind'] == 'char' else big['name'])
+                ns = small['kw'].get('kind', small['args'][3] if small['name'] == 'vehicle' and len(small['args']) > 3 else 'car') if small['name'] == 'vehicle' else ('person' if small['kind'] == 'char' else small['name'])
+                _hit(out, hits, f'SCALE OFF        {nb} is {hbig / hsm:.1f}x the height of the {ns} beside it (real: {cbig / csm:.1f}x)', big, small)
     flagged.clear()
     for x in hits:
         ys, xs = np.where(x['mask'])
