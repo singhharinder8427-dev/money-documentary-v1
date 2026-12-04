@@ -70,8 +70,8 @@ this and never wait for the owner to ask.
 
 ## 3. When the script is final: re-read the engine, then plan the assets BEFORE any shot is coded
 Re-read `engine/` + `videos/ponzi-full/shots.py` + `FIXES.md` against this script, then tell the owner exactly which new
-assets are needed to make the video engaging, and build them first (references -> design in our style -> owner
-approves -> lock into the library):
+assets are needed to make the video engaging, and build them first (Claude designs them from its own knowledge, section 3f;
+references -> owner approval only when the owner chooses to send references):
 - **Characters.** A documentary about a real person needs that person as a 2D character in our brand kit, built from their
   real traits (face cut, hair, facial hair, glasses, build, signature outfit/props), locked in `REAL` in `engine/cast.py`
   and used as the main character in the video AND the thumbnail. Also every role character with their
@@ -132,6 +132,21 @@ Every paper prop (document, chart card, receipt, note, form, ticket...) is drawn
 (BRAND.md "Paper props"): same colours, papers, fonts, shadow and stamps every time; only words and numbers change per story.
 New props are built from its helpers so they match. Scenes with them use the flat-vector places from `videos/national-debt/flat_sets.py`,
 not the old print sets. 3D icons only when a shot really needs one. Never change this look without the owner asking.
+
+## 3f. Creative freedom: Claude builds places, props and shot ideas from its own knowledge (owner, 4 Dec 2026)
+Owner, after the first engine3d test: "you generated everything with your knowledge - I want this in the system so you can use your
+creativity without me limiting it." From now on:
+- **No references needed.** Claude designs and builds every new PLACE (rooms, streets, buildings, skylines, cities, vehicles), PROP,
+  metaphor object, camera move and through-object hand-over itself, from its own knowledge and research of the real thing (real
+  layout, real colours, real landmarks). Claude does NOT wait for the owner to send references or approve each asset first; the
+  "references -> owner approves -> lock" step in section 3 applies only when the owner chooses to send references.
+- **Claude plans the shots creatively** from the script: picks the hero object, the metaphor objects and how each place hands over
+  to the next, aiming for meaning (every move tells the story, FIXES.md 66), not just motion.
+- **Still fixed (not part of this freedom):** the locked cast and every real person's character (`engine/cast.py`), BRAND.md colours
+  and fonts, paper props (3e), company logo / colour rule (3b), name tags, captions, "watch on mute" (4c), facts from the sources,
+  never rendering without consent (5), and asking "save now or later?".
+- **Library:** every place / prop Claude creates goes into `ASSET_LIBRARY.md` straight away with status **CREATED (Claude)**, so any
+  video can reuse it. It becomes LOCKED when the owner approves the video it appears in; the owner can veto or ask for changes at any time.
 
 ## 4. Shot plan (the "Ponzi standard")
 Plan the shot list like `videos/ponzi-full`: a hook that starts mid-action, frequent visual changes, a visual beat
@@ -213,7 +228,7 @@ paper props, tags, captions and sound come from the Python engine; characters ar
 Remotion + 3D, final renders on the Windows PC, cloud check stills allowed while building. **Rules loosened for engine3d scenes
 (owner: "yes, loosen them"):** a camera move or the continuing action counts as the "new thing" (the 3 s element rule and the beat
 checker apply to the 2D engine only); tags only where a viewer truly needs a name; text stages are not required. Name + role tags,
-"watch on mute" (4c) and the brand / colour / paper rules stay. STATUS: first test = the Jho Low hook (n001-n008), PENDING the owner's look.
+"watch on mute" (4c) and the brand / colour / paper rules stay. STATUS: first test = the Jho Low hook (n001-n008); owner: "mind blowing", fixes in FIXES.md 66. Places and props are Claude's own designs (3f).
 
 ## 4b. Quality check BEFORE any render (hard rule, owner-set 22 Nov 2026)
 After the shots are coded and before asking to render: run `make_video.py qa` (3 frames per shot, real camera), review every sheet against SKILL.md step 5, fix, re-check changed shots, and tell the owner what was found.

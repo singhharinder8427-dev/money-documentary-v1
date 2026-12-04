@@ -241,6 +241,7 @@ QA with the upgrades: `make_video.py qa` now also flags beat GAPS inside a shot 
 Chapter titles: plan about 4 s each (`chapter_dur` in the timeline) so the live title has a long readable hold - confirm with the owner.
 
 ## Engine upgrade 7: engine3d (owner, 4 Dec 2026) - the camera moves into 3D places
+Creative freedom (CLAUDE.md 3f): Claude designs the places, props, hero object and through-object moves itself from its own knowledge - no owner references needed; the locked cast and brand rules stay fixed.
 Remotion + three.js picture engine for "flow" scenes (CLAUDE.md 4e): real perspective places, the camera travels through doors,
 windows, screens and photos, one hero object, a sound bed that never stops. Our locked cast, paper props, tags, captions and sound
 still come from Python via `bridge3d.py`. Read `engine3d/README.md`. A scene = `videos/<slug>/scenes3d/<scene>.py` +
