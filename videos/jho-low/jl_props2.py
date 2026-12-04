@@ -193,10 +193,17 @@ def police_tape(c, x0, y0, x1, y1, t=0.0, txt='POLICE LINE'):
 
 # ---------------------------------------------------------------- gavel (n099)
 def gavel(c, x, base, s=1.0, hit=0.0):
-    r = _at(c, x, base, s); _sh(c, 130, 0)
-    c.save(); c.rotate(-.5 * (1 - hit) * 1.0)
-    r.fill(rr(-12, -330, 12, 0, 6), '#8A5A33', '#5E3A1E', .6); r.fill(rr(-90, -380, 90, -300, 18), '#A56C3A', '#6B4222', 1.0); c.restore()
-    r.fill(rr(-120, -20, 120, 10, 10), '#6B4222', '#3E2412', .6); c.restore()
+    """Judge's gavel on its sound block (flat look). hit 0..1 swings the head down onto the block (owner, 4 Dec 2026: real size on the bench)."""
+    r = _at(c, x, base, s); _sh(c, 90, 0, 40)
+    r.fill(rr(-70, -26, 70, 0, 8), '#6B4222', '#3E2412', .6); r.fill(rr(-62, -32, 62, -22, 5), '#8A5A33', depth=.2)       # sound block
+    k = min(max(hit, 0.0), 1.0); k = k * k
+    c.save(); c.translate(150, -60); c.rotate(-45 * (1 - k))                                                        # pivot = the judge's hand end
+    r.fill(rr(-150, -8, 0, 8, 6), '#A56C3A', '#6B4222', .4)                                                        # handle
+    r.fill(rr(-190, -34, -110, 34, 14), '#8A5A33', '#5E3A1E', .8); c.drawRect(skia.Rect(-165, -34, -155, 34), P(GOLD))   # head + band
+    c.restore()
+    if k >= 1:
+        for a in (200, 240, 300, 340): c.drawLine(80 * math.cos(math.radians(a)), -30 + 50 * math.sin(math.radians(a)), 120 * math.cos(math.radians(a)), -30 + 80 * math.sin(math.radians(a)), P(GOLD, stroke=5))
+    c.restore()
 
 # ---------------------------------------------------------------- wire slip / money bag (n019, n035)
 def money_bag(c, x, base, s=1.0):

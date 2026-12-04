@@ -314,13 +314,14 @@ _LAND = (   # rough continent blobs on a 1920x1080 equirectangular-ish layout (s
 )
 CITY = {'new_york': (520, 330), 'kuala_lumpur': (1420, 560), 'abu_dhabi': (1240, 440), 'las_vegas': (250, 360), 'los_angeles': (210, 380),
         'shanghai': (1580, 400), 'macau': (1530, 460), 'penang': (1400, 540), 'bali': (1500, 640), 'london': (900, 240)}
-def world_map(c, routes=(), k=1.0, pins=(), t=0.0, qmarks=(), bg=True):
+def world_map(c, routes=(), k=1.0, pins=(), t=0.0, qmarks=(), bg=True, land=True):
     """Flat world map on light paper (light text background rule). routes = [(city_a, city_b)], k 0..1 draws them with an envelope
     travelling; pins = [(city, label, flag_kind or None)]; qmarks = cities that get a bobbing '?' (n109)."""
+    if not land: bg = False                                              # land=False: only routes / pins on top of a map already drawn
     if bg: c.drawRect(skia.Rect(0, 0, 1920, 1080), P('#EAF2F8'))       # bg=False: drawn straight on the parchment stage (owner note 4)
-    for gx in range(0, 1920, 120): c.drawLine(gx, 0, gx, 1080, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
-    for gy in range(0, 1080, 120): c.drawLine(0, gy, 1920, gy, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
-    for pts in _LAND:
+    for gx in (range(0, 1920, 120) if land else ()): c.drawLine(gx, 0, gx, 1080, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
+    for gy in (range(0, 1080, 120) if land else ()): c.drawLine(0, gy, 1920, gy, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
+    for pts in (_LAND if land else ()):
         pth = skia.Path(); pth.moveTo(*pts[0])
         for i in range(len(pts)): a, b = pts[i], pts[(i + 1) % len(pts)]; pth.quadTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
         pth.close(); c.save(); c.translate(0, 8); c.drawPath(pth, P('#05081A', blur=10, a=50)); c.restore(); c.drawPath(pth, PP.grad(150, 900, ['#F6EFDC', '#E2D6B8']))
@@ -332,13 +333,14 @@ def world_map(c, routes=(), k=1.0, pins=(), t=0.0, qmarks=(), bg=True):
         if 0 < k < 1:
             pos, _ = meas.getPosTan(L * k)
             c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(pos.x() - 30, pos.y() - 20, pos.x() + 30, pos.y() + 20), 4, 4), P('#FFFFFF')); c.drawPath(poly([(pos.x() - 30, pos.y() - 20), (pos.x(), pos.y() + 2), (pos.x() + 30, pos.y() - 20)]), P(GREY, stroke=3))
-    for (city, label, fk) in pins:
-        x, y = CITY[city]; c.drawCircle(x, y + 4, 14, P('#05081A', blur=5, a=80)); c.drawCircle(x, y, 14, P(CORAL)); c.drawCircle(x, y, 6, P('#FFFFFF'))
+    for pin in pins:                                                     # optional 4th item: 'below' puts the label under the pin
+        city, label, fk = pin[:3]; x, y0_ = CITY[city]; y = y0_ + (130 if len(pin) > 3 and pin[3] == 'below' else 0); y_pin = y0_
+        c.drawCircle(x, y_pin + 4, 14, P('#05081A', blur=5, a=80)); c.drawCircle(x, y_pin, 14, P(CORAL)); c.drawCircle(x, y_pin, 6, P('#FFFFFF'))
         f = skia.Font(F_LABEL, 34); tw = f.measureText(label); bx = x - tw / 2 - (34 if fk else 0)
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx - 14, y - 78, x + tw / 2 + 14, y - 28), 8, 8), P('#FFFFFF')); T(c, label, x + (0 if not fk else 0), y - 41, 34, INK, F_LABEL, 'center')
         if fk: flag(c, fk, bx - 60, y - 70, 54)
     for city in qmarks:
-        x, y = CITY[city]; T(c, '?', x, y - 40 - 10 * abs(math.sin(t * 3 + x)), 90, CORAL, F_TITLE, 'center')
+        x, y = CITY[city]; T(c, '?', x + 62, y + 34 - 10 * abs(math.sin(t * 3 + x)), 80, CORAL, F_TITLE, 'center')   # beside the pin, clear of the labels
 
 # ================================================================ preview sheets
 if __name__ == '__main__':

@@ -6,11 +6,11 @@ It replaces the old black full-frame vignette on flat sets. Wired into shots.wid
 Preview: experiments/asset-showcase/still8_1..5.png (showcase8.py)."""
 import skia
 from engine.core import W, H
-from engine.core import GOLD  # theme colours (owner, 4 Dec 2026)
+from engine.core import GOLD as BRAND_GOLD  # theme colours (owner, 4 Dec 2026)
 
 ON = True                                   # a video may set brandvig.ON = False to get the old look back
 STRENGTH, INNER, GOLD = .78, .30, .18       # navy at the far edge, clear zone around the subject, gold glow
-NAVY, GLOW = '#0B1230', GOLD
+NAVY, GLOW = '#0B1230', BRAND_GOLD
 
 def _c(h, a): h = h.lstrip('#'); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), int(a))
 

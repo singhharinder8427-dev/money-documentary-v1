@@ -84,3 +84,31 @@ Status: **FIXED in code (4 Dec 2026)** after the owner's "Fix every flaw right n
 | whole video | stamps (`widgets.stamp`, `paper.stamp`) | Stamps are drawn as a gold border + gold letters only, no thick outline stroke. | C-stamp | Thick ink outline under the gold border and letters (one place, both stamp helpers). | Thick ink outline under the gold border and the letters, in both stamp helpers. |
 | whole video | captions | Captions come from the script text cued to the real voice clips; speech check 0.931. Word-level drift inside long lines can only be seen on playback. | C-cap | Manual check on the QA clip (needs your OK to render). | Manual check on the QA clip (needs your OK to render). |
 | whole video | element flashes (< 12 frames) | Found in code: n001/n001_2 flash circles; n011 colour toggles. A full frame-level scan needs D7. | N1 | Fixed above; frame-level scan in the QA script once D7 is answered. | Code sources fixed. QA A8 checks every shot edge in code (pass). The frame-level scan waits for your OK (D7). |
+
+## Contact-sheet check (4 Dec 2026, owner approved the sheets)
+
+| # | Shot | Problem seen on the sheet | Fixed how |
+|---|---|---|---|
+| S0 | all | Sheets crashed on frame 1: `brandvig.py` local `GOLD` float shadowed the theme colour | Theme colour imported as `BRAND_GOLD` |
+| S1 | all dialogues | Name tags stayed on screen for the whole shot | Tags exit after 3.6 s |
+| S2 | n005, n010, n013, n025, n028, n030, n036, n040, n042, n053, n054, n068, n081, n091, n092, n102, n107 | Props covered heads/text, items cut at frame edge, floating counter/tags, wrong z-order, push cropped the subject | Props moved/scaled, counter on a plate wired to the pipe, saver drawn in front of the table, pushes re-aimed |
+| S3 | maps (n047, n109...) | Map labels tiny | Map drawn bigger on the parchment stage (`onpaper`) |
+| S4 | n013, n053 | Wanted poster / invite / bond still cut at the frame edge during the push (round 2) | Moved inward |
+| S5 | n095 | Shredder hidden behind the banker's name tag | Shredder moved left |
+| S6 | n102 | Bonds overlapped, extra DUE stamp repeated the DUE on each bond | Bonds smaller and spaced; extra stamp removed (stamp sounds kept) |
+
+| S7 | n002_2 | Tag "A BROKER GRABBING CASH" but no broker on screen | The trader (THE TRADER cast) now stands under the tag, grabbing a stack of cash |
+| S8 | n012 | Jho Low shown as a lit silhouette with a smiley face; ID card covered the face | The locked Jho Low character; the ID card sits on his chest |
+| S9 | n058 | Celebrities as lit silhouettes with smiley faces; tags on their heads | Backlit stage silhouettes (no faces), tags above the heads |
+| S10 | n022 | Casino chips lying on the floor | A low lounge table; four chip stacks stack up on it |
+| S11 | n082 | SEIZED tags piled on top of each other | Mansion, painting, jet, film reel in one row, each tag under its own item |
+| S12 | n088 | Jewelry boxes and cash under the caption | Jewelry on the closet shelf, cash on the floor at the right |
+| S13 | n056 | The line says "giant cake", no cake shown | The cake rolls in, the top bursts open and a backlit performer pops out |
+| S14 | n111 | "DENIES WRONGDOING" tag in an empty room | Jho Low himself, hands out, under the tag |
+| S15 | n099 | Giant upright gavel | New real-size flat gavel on the judge's bench that swings onto its block |
+| S16 | n047, n109 | Map labels touching (and the 2nd map hid the KL pin) | Labels can sit under a pin; 2nd route drawn on top of the same map; '?' beside the pins |
+| S17 | n077 | Malaysia's AG decision shown in the FBI office (PLACE AGAIN) | Typed desk card with the Malaysian flag and a CLOSED stamp |
+| S18 | n081 | DOJ office came back 58 s later at n092 (PLACE AGAIN) | The forfeiture case is filed in the courtroom |
+| S19 | n078 | FBI office back 35 s after n068 | Marked as a story callback (the agents' office) with a new camera angle |
+
+All found flaws are fixed. Automated checks A1-A9: PASS. Beat check: ok.
