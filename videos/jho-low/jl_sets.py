@@ -13,6 +13,7 @@ from detailed import R, P, poly, rr, rect, text, font
 import bglife as B
 from assets_preview1 import grad, shadow
 from assets_preview3 import window, floor, table, seal
+from engine.core import BRASS, BULB, FLAG_MY_YELLOW, GOLD, LAMP_WARM, OBJ_AMBER_A8781E, OBJ_AMBER_B8864A, OBJ_AMBER_B8902E, OBJ_AMBER_C99A2E, OBJ_AMBER_C99A58, OBJ_AMBER_C9A040, WINDOW_LIT  # theme colours (owner, 4 Dec 2026)
 W, H = 1920, 1080
 CACHE = REPO / '.cache' / 'flat_sets'; CACHE.mkdir(parents=True, exist_ok=True)
 BOLD = lambda s: font('BarlowCondensed-Bold.ttf', s); SLAB = lambda s: font('AlfaSlabOne-Regular.ttf', s)
@@ -23,7 +24,7 @@ def night_sky(c, rnd, y1=760, cols=('#0B1230', '#1E2452', '#3A2E6E'), stars=90, 
     for _ in range(stars): c.drawCircle(rnd.uniform(0, W), rnd.uniform(0, y1 * .55), rnd.uniform(.8, 2.2), P('#FFFFFF', a=rnd.randint(70, 210)))
     if moon: x, y = moon; R(c, 'vector').glow(x, y, 130, '#FFE9B8', 70); c.drawCircle(x, y, 46, P('#FFF3D6')); c.drawCircle(x + 14, y - 8, 9, P('#E9DDBE'))
 def day_sky(c, y1=760, cols=('#7EC3F0', '#B9E0F7', '#FFF1DA')): grad(c, skia.Rect(0, 0, W, y1), list(cols))
-def lit_windows(c, rnd, x0, y0, x1, y1, step=(30, 34), p=.45, col='#FFC85C', a=(90, 200), size=(16, 18)):
+def lit_windows(c, rnd, x0, y0, x1, y1, step=(30, 34), p=.45, col=WINDOW_LIT, a=(90, 200), size=(16, 18)):
     for wy in range(int(y0), int(y1) - size[1], step[1]):
         for wx in range(int(x0), int(x1) - size[0], step[0]):
             if rnd.random() < p: c.drawRect(skia.Rect(wx, wy, wx + size[0], wy + size[1]), P(col, a=rnd.randint(*a)))
@@ -49,18 +50,18 @@ def palm(r, x, y, s):
         lf.moveTo(bx, by); lf.quadTo(bx + 90 * s * math.cos(a), by - 60 * s, bx + 170 * s * math.cos(a), by + 40 * s * (1 - abs(math.sin(a))) + 30 * s)
         lf.quadTo(bx + 80 * s * math.cos(a), by - 10 * s, bx, by); r.fill(lf, '#3E8A52', '#245A36', .4)
 def chandelier(r, x, y, s=1.0):
-    c = r.c; c.drawLine(x, 0, x, y - 40 * s, P('#B8902E', stroke=3))
-    r.fill(poly([(x - 90 * s, y), (x + 90 * s, y), (x + 50 * s, y + 50 * s), (x - 50 * s, y + 50 * s)]), '#F4D27A', '#C99A2E', .3)
+    c = r.c; c.drawLine(x, 0, x, y - 40 * s, P(OBJ_AMBER_B8902E, stroke=3))
+    r.fill(poly([(x - 90 * s, y), (x + 90 * s, y), (x + 50 * s, y + 50 * s), (x - 50 * s, y + 50 * s)]), '#F4D27A', OBJ_AMBER_C99A2E, .3)
     for k in range(-4, 5): c.drawCircle(x + k * 20 * s, y + 62 * s + abs(k) * -4 * s, 5 * s, P('#FFF3D0'))
     r.glow(x, y + 30 * s, 170 * s, '#FFD58A', 90)
 def my_flag(c, x, y, w=150):
     h = w * .5
     for k in range(14): c.drawRect(skia.Rect(x, y + k * h / 14, x + w, y + (k + 1) * h / 14), P('#CC0001' if k % 2 == 0 else '#FFFFFF'))
     c.drawRect(skia.Rect(x, y, x + w * .5, y + h * 8 / 14), P('#010066')); cy = y + h * 4 / 14; r_ = h * .2
-    c.drawCircle(x + w * .17, cy, r_, P('#FFCC00')); c.drawCircle(x + w * .17 + r_ * .35, cy, r_ * .82, P('#010066'))
+    c.drawCircle(x + w * .17, cy, r_, P(FLAG_MY_YELLOW)); c.drawCircle(x + w * .17 + r_ * .35, cy, r_ * .82, P('#010066'))
     st = skia.Path(); cx = x + w * .33
     for k in range(28): a = -math.pi / 2 + k * math.pi / 14; rr_ = r_ * (.9 if k % 2 == 0 else .45); (st.moveTo if k == 0 else st.lineTo)(cx + rr_ * math.cos(a), cy + rr_ * math.sin(a))
-    st.close(); c.drawPath(st, P('#FFCC00'))
+    st.close(); c.drawPath(st, P(FLAG_MY_YELLOW))
 def flag_pole(c, x, y, h, kind, t=0.0, w=150):
     c.drawLine(x, y, x, y - h, P('#C9CCD6', stroke=6))
     if kind == 'malaysia': my_flag(c, x + 3, y - h, w) if x < W / 2 else my_flag(c, x - w - 3, y - h, w)
@@ -69,7 +70,7 @@ def rope_posts(r, x0, x1, y, n=5, rope='#8E1B2A'):
     c = r.c; xs = [x0 + (x1 - x0) * k / (n - 1) for k in range(n)]
     for a, b in zip(xs, xs[1:]):
         p = skia.Path(); p.moveTo(a, y - 70); p.quadTo((a + b) / 2, y - 30, b, y - 70); c.drawPath(p, P(rope, stroke=9))
-    for x in xs: r.fill(rr(x - 6, y - 90, x + 6, y, 4), '#E6B54A', '#A8781E', .3); c.drawCircle(x, y - 92, 10, P('#F4D27A')); r.fill(rr(x - 22, y - 8, x + 22, y + 4, 4), '#C99A2E', depth=.2)
+    for x in xs: r.fill(rr(x - 6, y - 90, x + 6, y, 4), BRASS, OBJ_AMBER_A8781E, .3); c.drawCircle(x, y - 92, 10, P('#F4D27A')); r.fill(rr(x - 22, y - 8, x + 22, y + 4, 4), OBJ_AMBER_C99A2E, depth=.2)
 
 # ------------------------------------------------------------------ 1 Movie premiere, New York, night (OPENING)
 def s_premiere(c):
@@ -85,19 +86,30 @@ def s_premiere(c):
     text(c, 'WORLD PREMIERE', 960, 300, SLAB(54), '#14213D', 'center'); text(c, 'TONIGHT', 960, 370, BOLD(56), '#8E1B2A', 'center')
     r.fill(rect(440, 430, 1480, 470), '#2A1416', depth=.8)
     for x0 in (520, 1220):                                                              # lit glass doors
-        r.fill(rect(x0, 560, x0 + 180, 860), '#FFE6A8', '#F4C770', .6); c.drawLine(x0 + 90, 560, x0 + 90, 860, P('#B8902E', stroke=6)); r.glow(x0 + 90, 700, 220, '#FFD58A', 90)
+        r.fill(rect(x0, 560, x0 + 180, 860), '#FFE6A8', '#F4C770', .6); c.drawLine(x0 + 90, 560, x0 + 90, 860, P(OBJ_AMBER_B8902E, stroke=6)); r.glow(x0 + 90, 700, 220, '#FFD58A', 90)
     r.fill(rect(800, 520, 1120, 860), '#1E1A2E', depth=.6)                             # step-and-repeat wall (blank pattern)
     for yy in range(540, 850, 60):
-        for xx in range(820, 1110, 90): c.drawRect(skia.Rect(xx, yy, xx + 60, yy + 22), P('#E6B54A', a=90))
+        for xx in range(820, 1110, 90): c.drawRect(skia.Rect(xx, yy, xx + 60, yy + 22), P(BRASS, a=90))
     sidewalk(c, 860, H, ('#3A3E5A', '#24273E'))
     carpet = poly([(780, 860), (1140, 860), (1460, H), (460, H)]); r.fill(carpet, '#B3202E', '#7E1420', .2)
     c.drawPath(carpet, P('#5E0E18', stroke=4))
     rope_posts(r, 380, 720, 1040, 4); rope_posts(r, 1200, 1540, 1040, 4)
     for x in (120, 1800): B.lamp_post(r, x, 1010, 1.1, 0, True, 'classic')
-def L_premiere(c, t):   # camera flashes from the press pen
-    r = R(c, 'vector'); rnd = random.Random(int(t * 6))
-    for _ in range(3):
-        if rnd.random() < .55: x = rnd.choice([rnd.uniform(60, 380), rnd.uniform(1540, 1880)]); y = rnd.uniform(820, 980); r.glow(x, y, 70, '#FFFFFF', 200); c.drawCircle(x, y, 8, P('#FFFFFF'))
+PRESS = [(150, 1.0), (245, .93), (335, 1.05), (1585, .97), (1680, 1.04), (1772, .95)]   # photographers in the press pen behind the ropes
+def L_premiere(c, t):
+    """Press pen (owner note 1, 4 Dec 2026 - was: white flashes jumping to a random corner spot every 5 frames, with nobody there).
+    Six photographers stand behind the rope posts; each fires from their own camera on their own rhythm, and each flash blooms and fades over
+    ~0.45 s (13 frames), so every light on screen has a source and nothing flickers or spins."""
+    r = R(c, 'vector')
+    for j, (x, s) in enumerate(PRESS):
+        base = 1030; cam_x, cam_y = x + (26 if x < 960 else -26) * s, base - 128 * s
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 34 * s, base - 118 * s, x + 34 * s, base), 16 * s, 16 * s), P('#121528'))      # body
+        c.drawCircle(x, base - 140 * s, 22 * s, P('#121528'))                                                                       # head
+        c.drawRect(skia.Rect(cam_x - 16 * s, cam_y - 11 * s, cam_x + 16 * s, cam_y + 11 * s), P('#1C2036'))                        # camera
+        c.drawCircle(cam_x + (10 if x < 960 else -10) * s, cam_y, 6 * s, P('#3A4266'))                                             # lens
+        period = 2.3 + .37 * j; ph = (t + j * .71) % period                                                                         # own rhythm
+        if ph < .45:
+            k = math.exp(-ph / .13); r.glow(cam_x, cam_y - 8 * s, 90 * k + 20, '#FFFFFF', int(210 * k)); c.drawCircle(cam_x, cam_y - 8 * s, 7 * s, P('#FFFFFF', a=int(255 * k)))
 
 # ------------------------------------------------------------------ 2 Kuala Lumpur skyline, night (twin towers)
 def twin_tower(r, x, base, s=1.0):
@@ -115,7 +127,7 @@ def s_kl(c):
     twin_tower(r, 900, 900, 1.0); twin_tower(r, 1160, 900, 1.0)
     r.fill(rect(900, 900 - 440, 1160, 900 - 412), '#B8C2DA', depth=.3); r.fill(poly([(930, 900 - 412), (1130, 900 - 412), (1030, 900 - 360)]), '#9AA6C2', depth=0)   # skybridge
     grad(c, skia.Rect(0, 900, W, H), ['#141634', '#0B0C20'])
-    for _ in range(120): x = rnd.uniform(0, W); col = rnd.choice(['#FFC85C', '#DDE6FF', '#FFD58A']); c.drawRect(skia.Rect(x, rnd.uniform(910, H), x + rnd.uniform(3, 8), rnd.uniform(910, H) + rnd.uniform(20, 60)), P(col, a=70, blur=3))
+    for _ in range(120): x = rnd.uniform(0, W); col = rnd.choice([WINDOW_LIT, '#DDE6FF', '#FFD58A']); c.drawRect(skia.Rect(x, rnd.uniform(910, H), x + rnd.uniform(3, 8), rnd.uniform(910, H) + rnd.uniform(20, 60)), P(col, a=70, blur=3))
 def L_kl(c, t):
     r = R(c, 'vector')
     if int(t * 1.5) % 2 == 0: r.glow(900, 900 - 990, 22, '#FF6B5A', 220); r.glow(1160, 900 - 990, 22, '#FF6B5A', 220)
@@ -126,7 +138,7 @@ def vault(r, x, y, s=1.0):
     c = r.c; r.fill(skia.Path().addCircle(x, y, 250 * s), '#6E7488', '#3E4458', 1.6); r.fill(skia.Path().addCircle(x, y, 196 * s), '#9AA0B4', '#5E6478', .6)
     for k in range(12): a = k * math.pi / 6; c.drawCircle(x + 222 * s * math.cos(a), y + 222 * s * math.sin(a), 9 * s, P('#C9CFE0'))
     for k in range(6): a = k * math.pi / 3; c.drawLine(x + 40 * s * math.cos(a), y + 40 * s * math.sin(a), x + 120 * s * math.cos(a), y + 120 * s * math.sin(a), P('#E1E5F0', stroke=14 * s))
-    r.fill(skia.Path().addCircle(x, y, 44 * s), '#C9CFE0', '#8A90A4', .4); r.glow(x, y, 330 * s, '#FCA311', 40)
+    r.fill(skia.Path().addCircle(x, y, 44 * s), '#C9CFE0', '#8A90A4', .4); r.glow(x, y, 330 * s, GOLD, 40)
 def s_fund(c):
     r = R(c, 'vector'); rnd = random.Random(33)
     grad(c, skia.Rect(0, 0, W, 760), ['#2E3770', '#262E60'])
@@ -159,7 +171,7 @@ def s_penang(c):
         for k in range(2):
             ax = x0 + 20 + k * 130; a = skia.Path(); a.moveTo(ax, 880); a.lineTo(ax, 640); a.quadTo(ax + 55, 580, ax + 110, 640); a.lineTo(ax + 110, 880); a.close()
             r.fill(a, '#4A3A2E', '#2E241C', .3)
-        c.drawLine(x0 + 138, 540, x0 + 138, 590, P('#8A6A4A', stroke=2)); c.drawCircle(x0 + 138, 606, 16, P('#D8342A')); c.drawRect(skia.Rect(x0 + 130, 620, x0 + 146, 628), P('#E6B54A'))   # lantern
+        c.drawLine(x0 + 138, 540, x0 + 138, 590, P('#8A6A4A', stroke=2)); c.drawCircle(x0 + 138, 606, 16, P('#D8342A')); c.drawRect(skia.Rect(x0 + 130, 620, x0 + 146, 628), P(BRASS))   # lantern
         r.fill(rr(x0 + 40, 500, x0 + 236, 534, 4), '#F4EFE2', depth=.3)                               # shop sign (blank board)
     sidewalk(c, 880, 930, ('#C9BCA8', '#A8987E')); street(c, 930, ('#7A7A84', '#5A5A64'))
 def L_penang(c, t):
@@ -174,25 +186,25 @@ def s_lounge(c):
     for sy in (300, 420, 540):
         r.fill(rect(1200, sy, 1840, sy + 10), '#8A5E3A', depth=.2)
         for bx in range(1215, 1830, 34):
-            col = rnd.choice(['#3EA06A', '#C9A040', '#9A3A2A', '#DDE6FF', '#6A3A8A']); h = rnd.uniform(60, 90)
+            col = rnd.choice(['#3EA06A', OBJ_AMBER_C9A040, '#9A3A2A', '#DDE6FF', '#6A3A8A']); h = rnd.uniform(60, 90)
             r.fill(rr(bx, sy - h, bx + 20, sy, 6), col, depth=.1); c.drawRect(skia.Rect(bx + 3, sy - h + 10, bx + 7, sy - 12), P('#FFFFFF', a=110))
-    r.glow(1520, 420, 380, '#FFC060', 60)
+    r.glow(1520, 420, 380, LAMP_WARM, 60)
     for x0 in (80, 560):                                                               # booths
         r.fill(rr(x0, 520, x0 + 420, 760, 30), '#7E1C2E', '#4E0E1A', .8)
         for k in range(5): c.drawLine(x0 + 30 + k * 84, 540, x0 + 30 + k * 84, 740, P('#5E1422', stroke=4))
     c.drawRect(skia.Rect(0, 60, W, 80), P('#14102A'))
-    for k, col in enumerate(('#FF5A8A', '#4FD6FF', '#C07CFF', '#FFD34E')): r.glow(200 + k * 480, 70, 60, col, 160); c.drawCircle(200 + k * 480, 70, 12, P(col))
+    for k, col in enumerate(('#FF5A8A', '#4FD6FF', '#C07CFF', BULB)): r.glow(200 + k * 480, 70, 60, col, 160); c.drawCircle(200 + k * 480, 70, 12, P(col))
     floor(c, 760, '#2A1E3E', '#16102A', '#3A2E52')
     r.fill(rect(1160, 690, 1880, 760), '#5A3620', '#3A2010', .8)                      # bar counter
 def L_lounge(c, t):   # moving disco beams
-    for k, col in enumerate(('#FF5A8A', '#4FD6FF', '#C07CFF', '#FFD34E')):
+    for k, col in enumerate(('#FF5A8A', '#4FD6FF', '#C07CFF', BULB)):
         x = 200 + k * 480; a = math.sin(t * 1.3 + k) * .5; ex = x + math.sin(a) * 900; p = poly([(x - 6, 80), (x + 6, 80), (ex + 90, 1000), (ex - 90, 1000)])
         c.drawPath(p, P(col, a=34, blur=10))
 
 # ------------------------------------------------------------------ 6 Las Vegas Strip, night
 def s_strip(c):
     r = R(c, 'vector'); rnd = random.Random(66); night_sky(c, rnd, 820, ('#0B0E2A', '#24184A', '#4A2A5E'))
-    specs = [(40, 300, '#3A2E6E', '#FF5A8A'), (380, 160, '#2E3A6E', '#FFD34E'), (760, 230, '#4A2E5E', '#4FD6FF'), (1160, 120, '#2E3A5E', '#C07CFF'), (1520, 260, '#3A2E58', '#FFD34E')]
+    specs = [(40, 300, '#3A2E6E', '#FF5A8A'), (380, 160, '#2E3A6E', BULB), (760, 230, '#4A2E5E', '#4FD6FF'), (1160, 120, '#2E3A5E', '#C07CFF'), (1520, 260, '#3A2E58', BULB)]
     for (x0, top, col, neon) in specs:
         r.fill(rect(x0, top, x0 + 340, 820), col, '#1A1438', .4); lit_windows(c, rnd, x0 + 16, top + 30, x0 + 330, 800, (26, 30), .5, '#FFD58A', (70, 170), (12, 14))
         r.fill(rr(x0 + 40, top - 70, x0 + 300, top - 10, 10), '#14102A', depth=.4)
@@ -214,10 +226,10 @@ def s_casino(c):
     for x0 in range(40, W, 150):                                                       # slot machines row
         r.fill(rr(x0, 430, x0 + 120, 760, 12), '#2A2A44', '#16162A', .6); r.fill(rr(x0 + 14, 460, x0 + 106, 560, 6), '#0E1030', depth=0)
         for k in range(3): c.drawRect(skia.Rect(x0 + 20 + k * 28, 478, x0 + 42 + k * 28, 540), P('#F4EFE2'))
-        col = rnd.choice(['#FF5A8A', '#4FD6FF', '#FFD34E', '#C07CFF']); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 6, 436, x0 + 114, 456), 6, 6), P(col)); r.glow(x0 + 60, 446, 60, col, 80)
+        col = rnd.choice(['#FF5A8A', '#4FD6FF', BULB, '#C07CFF']); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 6, 436, x0 + 114, 456), 6, 6), P(col)); r.glow(x0 + 60, 446, 60, col, 80)
     for x in (480, 1440): chandelier(r, x, 140, 1.1)
     grad(c, skia.Rect(0, 760, W, H), ['#5A1424', '#36080F'])
-    for _ in range(160): x, y = rnd.uniform(0, W), rnd.uniform(770, H); c.drawCircle(x, y, rnd.uniform(3, 7), P(rnd.choice(['#E6B54A', '#2E4A8A']), a=110))
+    for _ in range(160): x, y = rnd.uniform(0, W), rnd.uniform(770, H); c.drawCircle(x, y, rnd.uniform(3, 7), P(rnd.choice([BRASS, '#2E4A8A']), a=110))
 def fg_casino(r):   # baccarat table (real felt green = real object colour)
     c = r.c; tb = skia.Path(); tb.addOval(skia.Rect(260, 760, 1660, 1180)); r.fill(tb, '#1E6A4A', '#0E4A30', 1.2)
     c.drawPath(tb, P('#6A3A1E', stroke=34)); c.drawOval(skia.Rect(420, 820, 1500, 1120), P('#F4EFE2', stroke=3, a=150))
@@ -225,7 +237,7 @@ def fg_casino(r):   # baccarat table (real felt green = real object colour)
 def L_casino(c, t):
     r = R(c, 'vector')
     for k, x0 in enumerate(range(40, W, 150)):
-        if int(t * 3 + k) % 4 == 0: r.glow(x0 + 60, 510, 70, '#FFD34E', 90)
+        if int(t * 3 + k) % 4 == 0: r.glow(x0 + 60, 510, 70, BULB, 90)
 
 # ------------------------------------------------------------------ 8 Hotel ballroom stage (birthday party)
 def s_ballroom(c):
@@ -262,7 +274,7 @@ def s_goldman(c):
     lit_windows(c, rnd, 730, 140, 1190, 840, (22, 26), .38, '#FFE6B0', (90, 200), (16, 18))
     c.drawRect(skia.Rect(720, 120, 800, 860), P('#FFFFFF', a=30)); c.restore()
     r.fill(rect(780, 700, 1140, 860), '#FFE6A8', '#F4C770', .4); r.glow(960, 780, 300, '#FFD58A', 80)                 # lit lobby
-    for x in range(800, 1140, 60): c.drawLine(x, 700, x, 860, P('#B8902E', stroke=4))
+    for x in range(800, 1140, 60): c.drawLine(x, 700, x, 860, P(OBJ_AMBER_B8902E, stroke=4))
     sidewalk(c, 860, 920); street(c, 920)
     for x in (300, 1620): B.lamp_post(r, x, 920, 1.1, 0, True)
 def L_goldman(c, t):
@@ -342,7 +354,7 @@ def s_doj(c):
         for yy in range(330, 740, 70): c.drawRect(skia.Rect(x + 52, yy, x + 88, yy + 46), P('#FFE6A8', a=rnd.choice([0, 140, 200])))
     r.fill(rect(140, 180, 1780, 220), '#C9BEA4', depth=.6); r.fill(rect(140, 760, 1780, 800), '#C9BEA4', depth=.4)
     r.fill(rr(820, 600, 1100, 840, 4), '#3A2A1E', depth=.4); r.fill(rect(840, 620, 1080, 840), '#FFE6A8', '#F4C770', .2); r.glow(960, 720, 260, '#FFD58A', 90)   # lit entrance
-    seal(c, 960, 260, 60, '#E6B54A', '#1E2A6E')
+    seal(c, 960, 260, 60, BRASS, '#1E2A6E')
     for x in (700, 1220): flag_pole(c, x, 840, 360, 'us', 0.0, 150)
     sidewalk(c, 840, 900); street(c, 900)
     for x in (300, 1620): B.lamp_post(r, x, 900, 1.1, 0, True, 'classic')
@@ -388,7 +400,7 @@ def s_klcourt(c):
         a = skia.Path(); a.moveTo(x, 760); a.lineTo(x, 470); a.quadTo(x + 40, 420, x + 80, 470); a.lineTo(x + 80, 760); a.close(); r.fill(a, '#3A5A8A', '#24406A', .3)
     for (x, s_) in ((960, 1.0), (520, .6), (1400, .6)):                               # domes
         d = skia.Path(); d.moveTo(x - 150 * s_, 330); d.cubicTo(x - 150 * s_, 120 * s_ + 120, x + 150 * s_, 120 * s_ + 120, x + 150 * s_, 330); d.close()
-        r.fill(d, '#2E5AA8', '#1E3A7A', .6); c.drawLine(x, 330 - 200 * s_, x, 330 - 250 * s_, P('#E6B54A', stroke=5)); c.drawCircle(x, 330 - 256 * s_, 8, P('#E6B54A'))
+        r.fill(d, '#2E5AA8', '#1E3A7A', .6); c.drawLine(x, 330 - 200 * s_, x, 330 - 250 * s_, P(BRASS, stroke=5)); c.drawCircle(x, 330 - 256 * s_, 8, P(BRASS))
     r.fill(rect(820, 640, 1100, 840), '#5A3A24', depth=.5); r.fill(rr(860, 680, 1060, 840, 60), '#3A2414', depth=.2)
     sidewalk(c, 840, 920, ('#C9BCA8', '#A8987E')); street(c, 920, ('#7A7A84', '#5A5A64'))
     for x in (120, 1800): palm(r, x, 900, .8)
@@ -412,8 +424,8 @@ def s_studio(c):
 # ------------------------------------------------------------------ 18 Desert oil field, day (PetroSaudi deal, n034)
 def s_desert(c):
     r = R(c, 'vector'); rnd = random.Random(181); day_sky(c, 640, ('#8EC8EE', '#CDE6F4', '#FFF0D2')); r.glow(1600, 160, 160, '#FFF3C8', 120); c.drawCircle(1600, 160, 56, P('#FFF6DC'))
-    grad(c, skia.Rect(0, 600, W, H), ['#E8C890', '#C99A58'])
-    for (y, a, b, amp, step) in ((640, '#EED4A0', '#D8B070', 30, 380), (720, '#E2BA7A', '#C99A58', 55, 520), (850, '#D8A964', '#B8864A', 70, 640)):
+    grad(c, skia.Rect(0, 600, W, H), ['#E8C890', OBJ_AMBER_C99A58])
+    for (y, a, b, amp, step) in ((640, '#EED4A0', '#D8B070', 30, 380), (720, '#E2BA7A', OBJ_AMBER_C99A58, 55, 520), (850, '#D8A964', OBJ_AMBER_B8864A, 70, 640)):
         pth = skia.Path(); pth.moveTo(0, H); pth.lineTo(0, y)
         for x in range(0, W + step, step): pth.quadTo(x + step / 2, y - amp * rnd.uniform(.4, 1.2), x + step, y + rnd.uniform(-12, 12))
         pth.lineTo(W, H); pth.close(); r.fill(pth, a, b, 0)
@@ -431,7 +443,7 @@ def s_court(c):
     for x in (120, 1680): window(r, x, 120, x + 160, 520, sky=('#BFE2F8', '#FFF4DA'), frame='#E9E4D6', mull=1, beam=True)
     r.fill(rect(560, 300, 1360, 620), '#5A3620', '#3A2010', 1); r.fill(rect(540, 280, 1380, 310), '#8A5E3A', depth=.4)  # judge's bench
     r.fill(rr(860, 120, 1060, 300, 12), '#3A2010', depth=.3)                                                        # high-back chair
-    seal(c, 960, 190, 50, '#E6B54A', '#5A3A24')
+    seal(c, 960, 190, 50, BRASS, '#5A3A24')
     floor(c, 760, '#8A5E3A', '#5A3A24', '#6E4A2E')
 def fg_court(r):   # the dock (wooden box with rails) on the right
     c = r.c; r.fill(rect(1240, 820, 1760, 1080), '#6E4428', '#4A2E1C', 1.2); r.fill(rect(1220, 800, 1780, 830), '#8A5E3A', depth=.4)

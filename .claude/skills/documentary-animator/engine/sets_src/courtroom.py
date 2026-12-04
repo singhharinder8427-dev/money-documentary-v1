@@ -7,11 +7,12 @@ from engine.cast import person
 from engine.core import GOLD, H, W
 from engine.sets_src.night_scenes import lamp
 from engine.sets_src.sales_floor import Camera, box, face, horizontal, polygon, segment, side_wall
+from engine.core import OBJ_AMBER_E1B162  # theme colours (owner, 4 Dec 2026)
 
 INK = '#161820'
 WOOD = '#987E65'
 WOOD_DARK = '#68564F'
-BRASS = '#E1B162'
+BRASS = OBJ_AMBER_E1B162
 PAPER = '#F8EDD3'
 
 

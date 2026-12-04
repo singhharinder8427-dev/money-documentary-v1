@@ -3,13 +3,14 @@ gold = money (bitcoin coins are gold, owner 29 Nov), orange = losses only. All d
 import math
 from engine.kit import rect, poly, circ, line, label, fp, ink, skia, ease_out, lerp
 from engine.core import NAVY, GOLD, WHITE, ORANGE, F_TITLE, F_TYPE, F_LABEL
+from engine.core import GOLD_DEEP  # theme colours (owner, 4 Dec 2026)
 
 STEEL = '#8E96A3'
 
 def btc_coin(c, x, y, r, rot=0.0):
     """Gold coin with a rough bitcoin 'B' (two strokes through it), drawn fresh."""
     c.save(); c.translate(x, y); c.scale(max(.15, abs(math.cos(rot))), 1)
-    circ(c, 0, 0, r, GOLD, max(2, r * .09)); circ(c, 0, 0, r * .78, None, max(1.5, r * .05), v='#B07A0A')
+    circ(c, 0, 0, r, GOLD, max(2, r * .09)); circ(c, 0, 0, r * .78, None, max(1.5, r * .05), v=GOLD_DEEP)
     label(c, 'B', 0, r * .36, r * 1.05, NAVY, font=F_TITLE, align='center', skew=0)
     for dx in (-r * .12, r * .14): c.drawLine(dx, -r * .62, dx, r * .62, ink(max(2, r * .09), NAVY))
     c.restore()

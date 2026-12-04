@@ -4,21 +4,20 @@ import os, math, random
 import kit
 from engine.core import FONT_DIR as _FD; kit.FD = _FD
 from kit import *
+from engine.core import GOLD, GOLD_DEEP, GOLD_DEEPER, OBJ_AMBER_D88A06  # theme colours (owner, 4 Dec 2026)
 def _shape(c, path, fill, w=LW, v=INK):   # allow fill=None for outline-only shapes
     if fill is not None: c.drawPath(path, fill if isinstance(fill, skia.Paint) else fp(fill))
     if w: c.drawPath(path, ink(w, v))
 kit.shape = _shape; shape = _shape
-HAND = skia.Typeface.MakeFromFile(kit.FD + 'CaveatBrush-Regular.ttf')
-KAL = skia.Typeface.MakeFromFile(kit.FD + 'Kalam-Bold.ttf')
-MRK = skia.Typeface.MakeFromFile(kit.FD + 'PermanentMarker-Regular.ttf')
-NAVY, NAVY2, GOLD_, ORNG, WHITE, GREY = '#14213D', '#1E3157', '#FCA311', '#F35B04', '#FFFFFF', '#E5E5E5'
+from engine.core import F_HAND as HAND, F_KALAM as KAL, F_MARKER as MRK   # channel fonts from the theme
+NAVY, NAVY2, GOLD_, ORNG, WHITE, GREY = '#14213D', '#1E3157', GOLD, '#F35B04', '#FFFFFF', '#E5E5E5'
 
 # ---- our cast (navy + gold)
 CEO = dict(skin='#EBC9A0', skin_d='#CDA77B', suit=NAVY, suit_d='#0C152B', shirt=WHITE, tie=GOLD_, hair='bald', hair_col='#C9C9CF', glasses=True, moustache=True)
 ANALYST = dict(skin='#C8875A', skin_d='#A86C43', suit=GREY, suit_d='#BDBDBD', shirt=WHITE, tie=NAVY, hair='slick', hair_col='#1A1414', glasses=True)
 WORKER = dict(skin='#F0CDA4', skin_d='#D2AC80', suit='#6B4A2E', suit_d='#4F3520', shirt='#F4EFE2', tie='#2B4A7A', hair='slick', hair_col='#7A4A26', hat_col='#3A3F4A', hat_band=GOLD_)
 BANKER = dict(skin='#E2B48C', skin_d='#C49468', suit='#2E2E38', suit_d='#1E1E26', shirt=WHITE, tie=GOLD_, bowtie=True, hair='slick', hair_col='#3A2A20', moustache=True, hanky=GOLD_)
-INVESTOR = dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD_, suit_d='#D88A06', shirt=WHITE, tie=NAVY, hair=None)
+INVESTOR = dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD_, suit_d=OBJ_AMBER_D88A06, shirt=WHITE, tie=NAVY, hair=None)
 
 def bob(c, x, y, s, col='#15110F', front=False):
     cx, cy = x, y + s * HEAD_CY
@@ -44,7 +43,7 @@ def bill(c, x, y, rot, s=1.0):
     circ(c, 0, 0, 20, GOLD_, 2.5); txt(c, '$', 0, 11, 30, NAVY, MRK, 'center', skew=0)
     txt(c, '100', -64, -10, 16, NAVY, KAL, skew=0); c.restore()
 def coin(c, x, y, r=22):
-    circ(c, x, y, r, GOLD_, 3.5); circ(c, x, y, r * .72, None if False else GOLD_, 2, v='#B07A0A'); txt(c, '$', x, y + r * .38, r * 1.05, '#9A6A08', MRK, 'center', skew=0)
+    circ(c, x, y, r, GOLD_, 3.5); circ(c, x, y, r * .72, None if False else GOLD_, 2, v=GOLD_DEEP); txt(c, '$', x, y + r * .38, r * 1.05, GOLD_DEEPER, MRK, 'center', skew=0)
 def lamp(c, x, y, t=0):  # banker lamp: base, stem, green->gold shade
     rect(c, x - 34, y - 10, x + 34, y + 4, '#3A3328', 4, r=4); line(c, x, y - 10, x, y - 92, 6)
     poly(c, [(x - 78, y - 92), (x + 78, y - 92), (x + 58, y - 132), (x - 58, y - 132)], GOLD_, 5)
@@ -89,7 +88,7 @@ def office():
     rect(c, 40, 180, 250, 690, '#5A3E2A', 6)
     for sh in range(4):
         y = 230 + sh * 115; line(c, 40, y + 90, 250, y + 90, 6)
-        for b in range(7): rect(c, 55 + b * 26, y + 20 + (b % 3) * 6, 77 + b * 26, y + 88, ['#14213D', '#FCA311', '#7A1328', '#2B4A7A', '#E5E5E5'][(b + sh) % 5], 3)
+        for b in range(7): rect(c, 55 + b * 26, y + 20 + (b % 3) * 6, 77 + b * 26, y + 88, ['#14213D', GOLD, '#7A1328', '#2B4A7A', '#E5E5E5'][(b + sh) % 5], 3)
     # plant
     rect(c, 1840, 600, 1910, 700, '#3B2A1E', 5, r=8)
     for a in range(9): oval(c, 1875 + math.cos(a) * 40 - 26, 560 - a * 12 - 14 + math.sin(a * 2) * 10, 1875 + math.cos(a) * 40 + 26, 560 - a * 12 + 14 + math.sin(a * 2) * 10, '#2F5A3A' if a % 2 else '#3C6E48', 4)

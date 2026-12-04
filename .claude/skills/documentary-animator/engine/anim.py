@@ -7,6 +7,7 @@ import skia
 from engine.core import W, H, NAVY, NAVY2, NAVY3, GOLD, GOLD_D, ORANGE, WHITE, GREY, PAPER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2, F_COUNTER
 from engine.kit import fp, sp, ink, rect, circ, oval, poly, shape, ease, ease_out, back, pop, lerp, K, INK
 from engine import widgets as Wd
+from engine.core import FLAG_DE_GOLD, FLAG_MY_YELLOW, FLAG_NAURU_GOLD  # theme colours (owner, 4 Dec 2026)
 
 def _shake(t, hit, amp=16, dur=.3):
     d = t - hit
@@ -95,7 +96,7 @@ def flag(c, kind, cx, cy, w, h, t=0.0, style=None):
         def P(hexc):
             r_, g_, b_ = (int(hexc[k:k + 2], 16) for k in (1, 3, 5)); return (r_ * shade, g_ * shade, b_ * shade)
         if kind in ('nauru', 'germany'):   # Ocean Floor (30 Nov 2026): Nauru blue + gold stripe (star after); Germany black-red-gold
-            bands = ((0, .46, '#002B7F'), (.46, .54, '#FFC61E'), (.54, 1, '#002B7F')) if kind == 'nauru' else ((0, 1 / 3, '#000000'), (1 / 3, 2 / 3, '#DD0000'), (2 / 3, 1, '#FFCE00'))
+            bands = ((0, .46, '#002B7F'), (.46, .54, FLAG_NAURU_GOLD), (.54, 1, '#002B7F')) if kind == 'nauru' else ((0, 1 / 3, '#000000'), (1 / 3, 2 / 3, '#DD0000'), (2 / 3, 1, FLAG_DE_GOLD))
             for f0, f1, cl in bands: c.drawRect(skia.Rect(x0, cy - h / 2 + h * f0 + dy, x0 + sw + .8, cy - h / 2 + h * f1 + dy + .8), fp(P(cl)))
             continue
         if kind in ('cambodia', 'uk'):   # Bitcoin Seizure (29 Nov 2026): blue-red-blue bands / blue field (crosses drawn after)
@@ -143,7 +144,7 @@ def flag(c, kind, cx, cy, w, h, t=0.0, style=None):
         c.drawRect(skia.Rect(cx - w / 2, cy - h * .17, cx + w / 2, cy + h * .17), fp('#FFFFFF')); c.drawRect(skia.Rect(cx - h * .17, cy - h / 2, cx + h * .17, cy + h / 2), fp('#FFFFFF'))
         c.drawRect(skia.Rect(cx - w / 2, cy - h * .1, cx + w / 2, cy + h * .1), fp('#C8102E')); c.drawRect(skia.Rect(cx - h * .1, cy - h / 2, cx + h * .1, cy + h / 2), fp('#C8102E'))
     if kind == 'malaysia':
-        c.drawCircle(cx - w * .3, cy - h * .2, h * .17, fp('#FFCC00')); c.drawCircle(cx - w * .27, cy - h * .2, h * .15, fp('#010066'))
+        c.drawCircle(cx - w * .3, cy - h * .2, h * .17, fp(FLAG_MY_YELLOW)); c.drawCircle(cx - w * .27, cy - h * .2, h * .15, fp('#010066'))
     if kind == 'usa':
         for r_ in range(4):
             for k in range(5): c.drawCircle(cx - w / 2 + w * .05 + k * w * .075 + (r_ % 2) * w * .035, cy - h / 2 + h * .07 + r_ * h * .12, w * .012, fp(col['white']))

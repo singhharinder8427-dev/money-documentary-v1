@@ -3,12 +3,12 @@ import math
 import random
 import skia
 from engine import kit
+from engine.core import GOLD  # theme colours (owner, 4 Dec 2026)
 
 INK='#191B23'
 PAPER='#EEE4D4'
 NAVY='#24385C'
 BLUE='#506587'
-GOLD='#FCA311'
 r,p,l,o,circ=kit.rect,kit.poly,kit.line,kit.oval,kit.circ
 
 def plant(c,x,y):
@@ -69,7 +69,7 @@ def office(c):
         for wy in range(296-height,287,13):
             for wx in (x+4,x+10):
                 if rng.random()>.28:
-                    r(c,wx,wy,wx+3,wy+4,rng.choice(['#FCA311','#A8B9CB','#A8B9CB']),0)
+                    r(c,wx,wy,wx+3,wy+4,rng.choice([GOLD,'#A8B9CB','#A8B9CB']),0)
     r(c,425,202,745,207,'#D5C9B8',1)
     for x in (429,531,634,739):
         r(c,x-3,96,x+3,296,'#DDD2C0',1)

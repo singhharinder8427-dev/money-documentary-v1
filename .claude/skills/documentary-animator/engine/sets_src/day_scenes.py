@@ -8,13 +8,14 @@ from PIL import Image as _PI, ImageFilter as _PF
 import kit
 from engine.core import FONT_DIR as _FD; kit.FD = _FD
 from kit import *
+from engine.core import GOLD, GOLD_DEEP, GOLD_DEEPER, OBJ_AMBER_A27748, OBJ_AMBER_C9902A, OBJ_AMBER_D88A06, OBJ_AMBER_E39A12, OBJ_AMBER_E9A93A, OBJ_AMBER_F2B640  # theme colours (owner, 4 Dec 2026)
 def _shape(c, path, fill, w=LW, v=INK):
     if fill is not None: c.drawPath(path, fill if isinstance(fill, skia.Paint) else fp(fill))
     if w: c.drawPath(path, ink(w, v))
 kit.shape = _shape; shape = _shape
-TF = lambda n: skia.Typeface.MakeFromFile(kit.FD + n)
+from engine.core import typeface as TF   # channel fonts from the theme
 SLAB, BAR, BARS, TYPE, DSEG = TF('AlfaSlabOne-Regular.ttf'), TF('BarlowCondensed-Bold.ttf'), TF('BarlowCondensed-SemiBold.ttf'), TF('SpecialElite-Regular.ttf'), TF('DSEG7Classic-Bold.ttf')
-NAVY, NAVY2, NAVY3, GOLD_, ORNG, WHITE, GREY = '#14213D', '#1E3157', '#2B4A7A', '#FCA311', '#F35B04', '#FFFFFF', '#E5E5E5'
+NAVY, NAVY2, NAVY3, GOLD_, ORNG, WHITE, GREY = '#14213D', '#1E3157', '#2B4A7A', GOLD, '#F35B04', '#FFFFFF', '#E5E5E5'
 SKY0, SKY1, CREAM, OAK, OAK_D = '#8FAEE0', '#DDE8F8', '#F4ECDF', '#C99A66', '#A87C4E'
 RIM = '#FFE3A6'
 
@@ -23,7 +24,7 @@ CEO = dict(skin='#F8E2D2', skin_d='#E6C4AE', suit=NAVY, suit_d='#0C152B', shirt=
 ANALYST = dict(skin='#C8875A', skin_d='#A86C43', suit=GREY, suit_d='#BDBDBD', shirt=WHITE, tie=NAVY, hair='slick', hair_col='#1A1414', glasses=True)
 WORKER = dict(skin='#F0CDA4', skin_d='#D2AC80', suit='#6B4A2E', suit_d='#4F3520', shirt='#F4EFE2', tie='#2B4A7A', hair='slick', hair_col='#7A4A26', hat_col='#3A3F4A', hat_band=GOLD_)
 BANKER = dict(skin='#E2B48C', skin_d='#C49468', suit='#2E2E38', suit_d='#1E1E26', shirt=WHITE, tie=GOLD_, bowtie=True, hair='slick', hair_col='#3A2A20', moustache=True, hanky=GOLD_)
-INVESTOR = dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD_, suit_d='#D88A06', shirt=WHITE, tie=NAVY, hair=None)
+INVESTOR = dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD_, suit_d=OBJ_AMBER_D88A06, shirt=WHITE, tie=NAVY, hair=None)
 
 def text(c, s, x, y, size, color, tf=None, align='left', stroke=0, sc=INK, rot=0):
     f = skia.Font(tf or BAR, size); w = f.measureText(s); ox = {'left': 0, 'center': -w / 2, 'right': -w}[align]
@@ -54,7 +55,7 @@ def sky(c, x0, y0, x1, y1, scene='suburb', seed=2, sun=None):
             x += w + rnd.randint(20, 60)
         for tx in (x0 + 120, x1 - 160):   # autumn trees (gold), no green
             line(c, tx, base, tx, base - 120, 10, '#5A3E2A')
-            for a in range(7): circ(c, tx + math.cos(a * 0.9) * 50, base - 170 + math.sin(a * 1.3) * 40, 48, '#E9A93A' if a % 2 else GOLD_, 4)
+            for a in range(7): circ(c, tx + math.cos(a * 0.9) * 50, base - 170 + math.sin(a * 1.3) * 40, 48, OBJ_AMBER_E9A93A if a % 2 else GOLD_, 4)
     else:  # city
         x = x0 - 20
         while x < x1:
@@ -90,7 +91,7 @@ def bill(c, x, y, rot, s=1.0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     rect(c, -80, -36, 80, 36, '#F4F1E8', 4); rect(c, -70, -27, 70, 27, None, 2.5, v=NAVY); circ(c, 0, 0, 20, GOLD_, 2.5)
     text(c, '$', 0, 11, 30, NAVY, SLAB, 'center'); c.restore()
-def coin(c, x, y, r=22): circ(c, x, y, r, GOLD_, 3.5); circ(c, x, y, r * .7, None, 2, v='#B07A0A'); text(c, '$', x, y + r * .4, r * 1.05, '#9A6A08', SLAB, 'center')
+def coin(c, x, y, r=22): circ(c, x, y, r, GOLD_, 3.5); circ(c, x, y, r * .7, None, 2, v=GOLD_DEEP); text(c, '$', x, y + r * .4, r * 1.05, GOLD_DEEPER, SLAB, 'center')
 def mug(c, x, y, col_=NAVY, steam=True):
     rect(c, x - 30, y - 66, x + 30, y, col_, 4, r=8); oval(c, x + 18, y - 52, x + 52, y - 18, None, 7); oval(c, x + 18, y - 52, x + 52, y - 18, None, 0)
     c.drawArc(skia.Rect(x + 16, y - 54, x + 54, y - 16), -90, 180, False, ink(7, INK)); c.drawArc(skia.Rect(x + 16, y - 54, x + 54, y - 16), -90, 180, False, ink(3, col_))
@@ -100,10 +101,10 @@ def mug(c, x, y, col_=NAVY, steam=True):
             p = skia.Path(); p.moveTo(x + k, y - 80); p.cubicTo(x + k - 16, y - 100, x + k + 16, y - 116, x + k, y - 140); c.drawPath(p, ink(5, WHITE, 170))
 def piggy(c, x, y, s=1.0):
     c.save(); c.translate(x, y); c.scale(s, s)
-    for lx in (-40, -14, 18, 42): rect(c, lx - 10, 20, lx + 10, 52, '#E39A12', 4, r=4)
+    for lx in (-40, -14, 18, 42): rect(c, lx - 10, 20, lx + 10, 52, OBJ_AMBER_E39A12, 4, r=4)
     oval(c, -80, -60, 80, 40, GOLD_, 5); c.drawOval(skia.Rect(-56, -46, -10, -22), fp(WHITE, 120, blur=6))
-    oval(c, 66, -26, 98, 8, '#F2B640', 5); circ(c, 76, -10, 4, INK, 0); circ(c, 88, -10, 4, INK, 0)
-    poly(c, [(20, -56), (40, -86), (50, -50)], '#E39A12', 4); circ(c, 44, -26, 6, INK, 0); rect(c, -24, -64, 18, -54, NAVY, 3, r=4); c.restore()
+    oval(c, 66, -26, 98, 8, OBJ_AMBER_F2B640, 5); circ(c, 76, -10, 4, INK, 0); circ(c, 88, -10, 4, INK, 0)
+    poly(c, [(20, -56), (40, -86), (50, -50)], OBJ_AMBER_E39A12, 4); circ(c, 44, -26, 6, INK, 0); rect(c, -24, -64, 18, -54, NAVY, 3, r=4); c.restore()
 def books(c, x0, y, x1, seed=1):
     rnd = random.Random(seed); x = x0
     while x < x1 - 20:
@@ -245,8 +246,8 @@ def bank():
     # teller counter with brass grille
     rect(c, 560, 470, 1320, 500, '#6B4A33', 5); rect(c, 540, 500, 1340, 720, '#8A6A44', 6)
     for x0 in range(570, 1310, 190): rect(c, x0, 520, x0 + 170, 700, None, 4, v='#6B4A33')
-    for x in range(580, 1310, 26): line(c, x, 360, x, 470, 4, '#C9902A')
-    line(c, 560, 360, 1320, 360, 7, '#C9902A'); rect(c, 840, 420, 1040, 470, '#F1EADC', 4); text(c, 'TELLER', 940, 456, 34, NAVY, BAR, 'center')
+    for x in range(580, 1310, 26): line(c, x, 360, x, 470, 4, OBJ_AMBER_C9902A)
+    line(c, 560, 360, 1320, 360, 7, OBJ_AMBER_C9902A); rect(c, 840, 420, 1040, 470, '#F1EADC', 4); text(c, 'TELLER', 940, 456, 34, NAVY, BAR, 'center')
     # marble floor: big cream slabs in perspective, navy inlay border, gold medallion (our own, no checkerboard)
     rect(c, -10, 720, W + 10, H + 10, '#F4EFE6', 5)
     def X(i_, y): return 960 + (i_ * 260) * (0.55 + 0.45 * (y - 720) / (H - 720))
@@ -261,7 +262,7 @@ def bank():
     circ(c, 0, 0, 46, NAVY2, 4); c.restore()
     # rope stands
     for x in (300, 560, 1360, 1620):
-        rect(c, x - 30, 1000, x + 30, 1016, '#C9902A', 4, r=6); line(c, x, 1000, x, 880, 9, '#C9902A'); circ(c, x, 872, 14, GOLD_, 4)
+        rect(c, x - 30, 1000, x + 30, 1016, OBJ_AMBER_C9902A, 4, r=6); line(c, x, 1000, x, 880, 9, OBJ_AMBER_C9902A); circ(c, x, 872, 14, GOLD_, 4)
     for xa, xb in ((300, 560), (1360, 1620)):
         p = skia.Path(); p.moveTo(xa, 884); p.quadTo((xa + xb) / 2, 950, xb, 884); c.drawPath(p, ink(18, INK)); c.drawPath(p, ink(10, '#7A1328' if False else NAVY3))
     win1 = skia.Path(); win1.addRect(skia.Rect(80, 70, 370, 610)); win2 = skia.Path(); win2.addRect(skia.Rect(1550, 70, 1840, 610))
@@ -302,7 +303,7 @@ def street():
     line(c, 1440, 920, 1440, 200, 12, NAVY); line(c, 1440, 200, 1520, 200, 10, NAVY); poly(c, [(1500, 200), (1550, 200), (1540, 230), (1510, 230)], GOLD_, 4)
     rect(c, 1540, 860, 1580, 920, NAVY3, 4, r=6); rect(c, 1530, 870, 1590, 884, GOLD_, 3, r=4)
     rect(c, 300, 860, 420, 920, '#8A6A44', 5); line(c, 360, 860, 360, 640, 12, '#5A3E2A')
-    for a in range(9): circ(c, 360 + math.cos(a * .8) * 70, 590 + math.sin(a * 1.4) * 50, 56, '#E9A93A' if a % 2 else GOLD_, 4)
+    for a in range(9): circ(c, 360 + math.cos(a * .8) * 70, 590 + math.sin(a * 1.4) * 50, 56, OBJ_AMBER_E9A93A if a % 2 else GOLD_, 4)
     # parked car (navy)
     c.save(); c.translate(260, 990)
     rect(c, -200, -70, 220, 30, NAVY2, 6, r=30); poly(c, [(-120, -70), (-70, -140), (110, -140), (160, -70)], NAVY2, 6); poly(c, [(-100, -76), (-62, -128), (20, -128), (20, -76)], '#BFD0EC', 4); poly(c, [(36, -76), (36, -128), (100, -128), (140, -76)], '#BFD0EC', 4)
@@ -322,7 +323,7 @@ def lesson():
     c.drawRect(skia.Rect(0, 0, W, H), fp('#DFE6F1'))
     rect(c, -10, 720, W + 10, 760, WHITE, 5)
     rect(c, -10, 760, W + 10, H + 10, '#BC8E5E', 5)
-    for y in range(800, H, 60): line(c, -10, y, W + 10, y, 3, '#A27748')
+    for y in range(800, H, 60): line(c, -10, y, W + 10, y, 3, OBJ_AMBER_A27748)
     window(c, 80, 140, 440, 600, 'city', (2, 2), seed=5)
     # whiteboard with gold growth curve
     rect(c, 600, 110, 1500, 640, '#F8FAFD', 8, r=10); rect(c, 580, 640, 1520, 668, '#BFC5D2', 5, r=6)

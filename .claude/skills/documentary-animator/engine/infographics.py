@@ -18,6 +18,7 @@ import math
 import skia
 from engine.core import W, H, NAVY, NAVY2, NAVY3, WHITE, GREY, GOLD, GOLD_D, ORANGE, PAPER, F_COUNTER, F_TITLE, F_LABEL, F_LABEL2
 from engine.kit import fp as _kfp, ink as _kink, rect, circ, poly, pop, back, ease, ease_out, lerp, K, INK
+from engine.core import JEWEL, OBJ_AMBER_E8B33A  # theme colours (owner, 4 Dec 2026)
 
 STRING = '#B3202A'          # red string on the connection board (same red as the flag pins in the kit)
 def fp(v, a=255, blur=0): return _kfp(v, int(max(0, min(255, a))), blur=blur)
@@ -208,9 +209,9 @@ def _stack(c, x, base, w, h, col=GOLD, band=NAVY):
     """A stack of cash h px tall (bundles with bands), front face + top."""
     n = max(1, int(h / 26)); bh = h / n
     for k in range(n):
-        y1 = base - k * bh; rect(c, x - w / 2, y1 - bh, x + w / 2, y1, col if k % 2 else '#E8B33A', 3, r=3)
+        y1 = base - k * bh; rect(c, x - w / 2, y1 - bh, x + w / 2, y1, col if k % 2 else OBJ_AMBER_E8B33A, 3, r=3)
         c.drawRect(skia.Rect(x - 6, y1 - bh, x + 6, y1), fp(band, 200))
-    poly(c, [(x - w / 2, base - h), (x - w / 2 + 18, base - h - 14), (x + w / 2 + 18, base - h - 14), (x + w / 2, base - h)], '#F2C14E', 3)
+    poly(c, [(x - w / 2, base - h), (x - w / 2 + 18, base - h - 14), (x + w / 2 + 18, base - h - 14), (x + w / 2, base - h)], JEWEL, 3)
 
 def size_compare(c, t, items, base=900, x0=300, x1=1620, max_h=640, dark=True, start=.2, every=.5, unit='$', suffix=''):
     """items = [(value, 'NASA BUDGET'), (value, 'INTEREST ON THE DEBT')]. Each stack grows to its true scale (height ~ value),

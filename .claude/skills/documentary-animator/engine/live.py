@@ -15,7 +15,7 @@ The shot clock comes from engine.camera.NOW['t'] (set by render for every frame)
   6 hold motion    - every graphic keeps a small living movement while it is on screen (glow, shimmer, sway, glint)"""
 import math, random
 import skia
-from engine.core import W, H, NAVY, NAVY2, NAVY3, BLACK, WHITE, GREY, GOLD, ORANGE, PAPER, F_COUNTER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2
+from engine.core import W, H, NAVY, NAVY2, NAVY3, BLACK, WHITE, GREY, GOLD, GOLD_EDGE, ORANGE, PAPER, F_COUNTER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2
 from engine.kit import fp as _kfp, ink as _kink, rect, circ, poly, pop, back, ease, ease_out, lerp, K, INK, mw, ds, _rf
 from engine import camera as CM
 
@@ -72,7 +72,7 @@ def chapter_fade(c, n, title, u):
     if wl > 1: c.drawRect(skia.Rect(W / 2 - wl, 616, W / 2 + wl, 624), fp(GOLD)); c.drawRect(skia.Rect(W / 2 - wl, 610, W / 2 + wl, 630), fp(GOLD, 40 + 40 * sh, blur=6))
 
 # ================================================================ 2. text cards
-def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, box=(0, 0, W, H), tf=F_TYPE, gold=GOLD):
+def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, box=(0, 0, W, H), tf=F_TYPE, gold=GOLD, edge=False):
     """Typed card as before (letter by letter, gold cursor); gold key words punch in and get a self-drawing gold underline
     the moment they are typed; the whole card breathes very slightly while it holds."""
     from engine.widgets import wrap, type_times
@@ -97,7 +97,9 @@ def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, b
                     te = times[min(k + len(wd) - 1, len(times) - 1)]; e = t - te          # seconds since the word finished
                     sc = 1 + .16 * math.sin(math.pi * min(e / .28, 1)) if e < .28 else 1
                     c.save(); c.translate(x + wwd / 2, y - size * .3); c.scale(sc, sc); c.translate(-(x + wwd / 2), -(y - size * .3))
-                    c.drawString(vis, x, y, f, fp(col_, 70, blur=8 + 3 * math.sin(t * 3))); ds(c, vis, x, y, f, fp(col_)); c.restore()
+                    c.drawString(vis, x, y, f, fp(col_, 70, blur=8 + 3 * math.sin(t * 3)))
+                    if edge: ds(c, vis, x, y, f, _kink(max(3, size * .07), GOLD_EDGE))
+                    ds(c, vis, x, y, f, fp(col_)); c.restore()
                     ul = wwd * ease_out(K(e, .05, .35))
                     if ul > 1: c.drawRect(skia.Rect(x, y + size * .16, x + ul, y + size * .16 + max(4, size * .07)), fp(gold))
                 else: ds(c, vis, x, y, f, fp(col_))

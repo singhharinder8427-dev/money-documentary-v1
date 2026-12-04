@@ -12,7 +12,8 @@ from engine.paper import card, T, bars, stamp, squiggle, INK, CORAL, BLUE, GREY,
 from engine.core import F_TITLE, F_TYPE, F_LABEL
 from engine.kit import FONT_HAND
 from detailed import R, P, poly, rr, rect
-GOLD, NAVY = '#FCA311', '#14213D'
+from engine.core import BRASS, GOLD, OBJ_AMBER_B8862A, OBJ_AMBER_B8902E, OBJ_AMBER_C98A10, OBJ_AMBER_C99A2E  # theme colours (owner, 4 Dec 2026)
+GOLD, NAVY = GOLD, '#14213D'
 GS_BLUE = '#6B96C3'      # Goldman Sachs logo blue (no official hex published; unofficial sources agree on ~#6B96C3, sources.md)
 RG_RED = '#C8102E'       # Red Granite Pictures: red painted circle + red wordmark (avid.wiki description; shade approximate)
 
@@ -102,7 +103,7 @@ def chip_stack(c, x, base, n=10, col='#C8102E', s=1.0):
         for k in range(6): a = k * math.pi / 3; c.drawRect(skia.Rect(-60 + 60 + 54 * math.cos(a) - 5, y - 10, 54 * math.cos(a) + 5, y - 2), P('#FFFFFF', a=200 if math.sin(a) > -.2 else 0))
     c.drawOval(skia.Rect(-60, -n * 12 - 20, 60, -n * 12 + 4), P(col)); c.drawOval(skia.Rect(-36, -n * 12 - 15, 36, -n * 12 - 1), P('#FFFFFF', stroke=3, a=200)); c.restore()
 def chip_tower(c, x, base, s=1.0):   # dealer's "tower of chips" (n017)
-    for i, (dx, col, n) in enumerate(((-130, '#C8102E', 14), (0, '#1B1B22', 18), (130, '#E6B54A', 12), (-65, '#2E5AA8', 8), (65, '#C8102E', 10))):
+    for i, (dx, col, n) in enumerate(((-130, '#C8102E', 14), (0, '#1B1B22', 18), (130, BRASS, 12), (-65, '#2E5AA8', 8), (65, '#C8102E', 10))):
         chip_stack(c, x + dx * s, base + (40 if i > 2 else 0) * s, n, col, s)
 
 # ================================================================ party
@@ -122,7 +123,7 @@ def cake(c, x, y, s=1.0, burst=0.0, t=0.0):
         r.glow(0, yb, 300, '#FFF3D0', int(160 * burst))
         for i in range(60):
             a = i * 2.39; d = 80 + (i * 37) % 420; px, py = math.cos(a) * d * burst, yb - abs(math.sin(a)) * d * burst * 1.2 + (t * 60) % 40
-            c.save(); c.translate(px, py); c.rotate(i * 33 + t * 200); c.drawRect(skia.Rect(-7, -3, 7, 3), P(('#FCA311', '#FF5A8A', '#4FD6FF', '#FFFFFF', '#C07CFF')[i % 5])); c.restore()
+            c.save(); c.translate(px, py); c.rotate(i * 33 + t * 200); c.drawRect(skia.Rect(-7, -3, 7, 3), P((GOLD, '#FF5A8A', '#4FD6FF', '#FFFFFF', '#C07CFF')[i % 5])); c.restore()
     c.restore()
 def party_invite(c, x, y, rot=4):   # the top bond peels off and becomes this (n053)
     card(c, x, y, 560, 380, rot, '#14213D', '#1E2A52', r=10); c.drawRect(skia.Rect(16, 16, 544, 364), P(GOLD, stroke=4))
@@ -135,7 +136,7 @@ def petrosaudi_sign(c, x, y, s=1.0):
     r = _at(c, x, y, s); _sh(c, 260, 160)
     for dx in (-200, 200): r.fill(rect(dx - 10, 0, dx + 10, 160), '#8A93A8', '#5E6678', .3)
     r.fill(rr(-260, -150, 260, 10, 12), '#F4EFE2', '#E2D8C2', .8)
-    c.drawPath(poly([(-210, -40), (-170, -120), (-130, -40)]), P('#C99A2E')); c.drawCircle(-170, -66, 14, P('#14213D'))   # drop/flame mark
+    c.drawPath(poly([(-210, -40), (-170, -120), (-130, -40)]), P(OBJ_AMBER_C99A2E)); c.drawCircle(-170, -66, 14, P('#14213D'))   # drop/flame mark
     T(c, 'PetroSaudi', 40, -70, 66, '#14213D', F_TITLE, 'center'); T(c, 'OIL & GAS', 40, -24, 30, '#6A6A74', align='center'); c.restore()
 def oil_rig(c, x, base, s=1.0):
     r = _at(c, x, base, s); lp = P('#3A3E4A', stroke=8)
@@ -150,12 +151,12 @@ def shell_mailbox(c, x, base, s=1.0, name='GOOD STAR'):
     r.fill(rr(-90, -350, 90, -300, 6), '#F4EFE2', depth=.2); T(c, name, 0, -316, 26, INK, F_TITLE, 'center')
     st = skia.Path()
     for k in range(10): a = -math.pi / 2 + k * math.pi / 5; rad = 34 if k % 2 == 0 else 14; (st.moveTo if k == 0 else st.lineTo)(70 + rad * math.cos(a), -410 + rad * math.sin(a))
-    st.close(); c.drawPath(st, P(GOLD)); c.drawPath(st, P('#C98A10', stroke=2))
+    st.close(); c.drawPath(st, P(GOLD)); c.drawPath(st, P(OBJ_AMBER_C98A10, stroke=2))
     r.fill(rect(120, -400, 132, -330), '#C8102E', depth=0); c.restore()
 def name_plate(c, x, y, s=1.0, name='AABAR INVESTMENTS', flip=0.0, back='NOT THE FUND'):
     """Brass office name plate (n049). Two side by side = the look-alike; flip 0..1 turns one to show its back label."""
     sx = abs(math.cos(flip * math.pi)) or .02; r = _at(c, x, y, s); c.scale(sx, 1); _sh(c, 300, 110, 70)
-    r.fill(rr(-300, -80, 300, 80, 10), '#E6C478', '#B8902E', 1); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-286, -66, 286, 66), 6, 6), P('#8A6A1E', stroke=3))
+    r.fill(rr(-300, -80, 300, 80, 10), '#E6C478', OBJ_AMBER_B8902E, 1); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-286, -66, 286, 66), 6, 6), P('#8A6A1E', stroke=3))
     if flip < .5: T(c, name, 0, 14, 36, '#3A2A10', F_TITLE, 'center')
     else: c.drawRect(skia.Rect(-286, -66, 286, 66), P('#F4EFE2')); T(c, 'OWNER:', 0, -12, 30, GREY, F_TYPE, 'center'); T(c, back, 0, 44, 50, CORAL, F_TITLE, 'center')
     c.restore()
@@ -185,7 +186,7 @@ def gold_statuette(c, x, base, s=1.0):
     r = _at(c, x, base, s); _sh(c, 70, 0)
     r.fill(rect(-60, -60, 60, 0), '#1B1B22', '#0E0E14', .6); r.fill(rect(-40, -90, 40, -60), '#2A2A33', depth=0)
     fig = skia.Path(); fig.moveTo(-18, -90); fig.lineTo(-22, -260); fig.quadTo(-30, -300, -12, -320); fig.lineTo(12, -320); fig.quadTo(30, -300, 22, -260); fig.lineTo(18, -90); fig.close()
-    r.fill(fig, '#F4D27A', '#B8862A', .4); c.drawCircle(0, -340, 22, P('#E6B54A')); r.glow(0, -240, 140, '#FFE6A8', 70); c.restore()
+    r.fill(fig, '#F4D27A', OBJ_AMBER_B8862A, .4); c.drawCircle(0, -340, 22, P(BRASS)); r.glow(0, -240, 140, '#FFE6A8', 70); c.restore()
 def jewelry_case(c, x, base, s=1.0, open_=1.0, t=0.0):
     """Velvet case; the diamond pendant sparkles when open (n065). Price tag = paper.price_tag next to it."""
     r = _at(c, x, base, s); _sh(c, 200, 0)
@@ -201,9 +202,9 @@ def jewelry_case(c, x, base, s=1.0, open_=1.0, t=0.0):
 def handbag(c, x, base, s=1.0, col='#C8102E'):
     r = _at(c, x, base, s); c.drawArc(skia.Rect(-50, -170, 50, -80), 180, 180, False, P('#3A2A1E', stroke=10))
     r.fill(poly([(-80, -110), (80, -110), (96, 0), (-96, 0)]), col, None, .5); r.fill(rect(-80, -110, 80, -84), col, depth=0)
-    c.drawRect(skia.Rect(-80, -88, 80, -84), P('#000000', a=60)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-16, -80, 16, -62), 4, 4), P('#E6B54A')); c.restore()
+    c.drawRect(skia.Rect(-80, -88, 80, -84), P('#000000', a=60)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-16, -80, 16, -62), 4, 4), P(BRASS)); c.restore()
 def handbag_row(c, x0, base, n=6, step=200, s=1.0):   # fills a raid-closet shelf (flat/jl_raid shelves at y 240/400/560/720)
-    cols = ('#C8102E', '#1B1B22', '#E6B54A', '#F2E6D0', '#7E1C2E', '#2E5AA8', '#C9A97A', '#E86A9A')
+    cols = ('#C8102E', '#1B1B22', BRASS, '#F2E6D0', '#7E1C2E', '#2E5AA8', '#C9A97A', '#E86A9A')
     for i in range(n): handbag(c, x0 + i * step, base, s, cols[(i * 3 + int(x0)) % len(cols)])
 def evidence_cart(c, x, base, s=1.0):
     """FBI evidence cart; the shot stacks boxes / the case on its top shelf (top surface at base - 260*s)."""
@@ -313,12 +314,12 @@ _LAND = (   # rough continent blobs on a 1920x1080 equirectangular-ish layout (s
 )
 CITY = {'new_york': (520, 330), 'kuala_lumpur': (1420, 560), 'abu_dhabi': (1240, 440), 'las_vegas': (250, 360), 'los_angeles': (210, 380),
         'shanghai': (1580, 400), 'macau': (1530, 460), 'penang': (1400, 540), 'bali': (1500, 640), 'london': (900, 240)}
-def world_map(c, routes=(), k=1.0, pins=(), t=0.0, qmarks=()):
+def world_map(c, routes=(), k=1.0, pins=(), t=0.0, qmarks=(), bg=True):
     """Flat world map on light paper (light text background rule). routes = [(city_a, city_b)], k 0..1 draws them with an envelope
     travelling; pins = [(city, label, flag_kind or None)]; qmarks = cities that get a bobbing '?' (n109)."""
-    c.drawRect(skia.Rect(0, 0, 1920, 1080), P('#EAF2F8'))
-    for gx in range(0, 1920, 120): c.drawLine(gx, 0, gx, 1080, P('#D3E2EE', stroke=1.5))
-    for gy in range(0, 1080, 120): c.drawLine(0, gy, 1920, gy, P('#D3E2EE', stroke=1.5))
+    if bg: c.drawRect(skia.Rect(0, 0, 1920, 1080), P('#EAF2F8'))       # bg=False: drawn straight on the parchment stage (owner note 4)
+    for gx in range(0, 1920, 120): c.drawLine(gx, 0, gx, 1080, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
+    for gy in range(0, 1080, 120): c.drawLine(0, gy, 1920, gy, P('#D3E2EE' if bg else '#C9B48A', stroke=1.5, a=255 if bg else 90))
     for pts in _LAND:
         pth = skia.Path(); pth.moveTo(*pts[0])
         for i in range(len(pts)): a, b = pts[i], pts[(i + 1) % len(pts)]; pth.quadTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -354,7 +355,7 @@ if __name__ == '__main__':
         (lambda c: (blueprint(c, 520, 560, -2, 1, 0), blueprint(c, 1420, 560, 2, 1, 1)), 'blueprint plan / loot'),
         (lambda c: big_iou(c, 960, 560), 'big_iou'),
         (lambda c: (bond_stack(c, 560, 1000), bond_1mdb(c, 1400, 560, 4, due=True)), 'bond_stack / DUE'),
-        (lambda c: (chip_tower(c, 600, 820, 1.4), chip_stack(c, 1400, 820, 22, '#E6B54A', 1.4)), 'chip_tower / chip_stack'),
+        (lambda c: (chip_tower(c, 600, 820, 1.4), chip_stack(c, 1400, 820, 22, BRASS, 1.4)), 'chip_tower / chip_stack'),
         (lambda c: (cake(c, 560, 1000, .9), cake(c, 1400, 1000, .9, .8, 1.0)), 'cake / burst', '#2A1A48'),
         (lambda c: party_invite(c, 960, 540), 'party_invite'),
         (lambda c: (oil_rig(c, 500, 980, 1.2), petrosaudi_sign(c, 1300, 760)), 'oil_rig / petrosaudi_sign'),

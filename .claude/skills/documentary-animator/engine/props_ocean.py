@@ -7,10 +7,11 @@ import math, random
 from engine.kit import rect, poly, circ, line, label, fp, ink, skia, ease_out, lerp
 from engine.core import NAVY, NAVY2, GOLD, GOLD_D, WHITE, ORANGE, PAPER, F_TITLE, F_TYPE, F_LABEL, F_COUNTER
 from engine.sets_src.real_places_ocean import nodule_shape, ROCK, ROCK_HI, ROCK_D
+from engine.core import FLAG_NAURU_GOLD, GOLD_DEEP, OBJ_AMBER_B88F1C, OBJ_AMBER_E8B92E, OBJ_AMBER_F2C230  # theme colours (owner, 4 Dec 2026)
 
 SKIN, SKIN_D = '#E9B98F', '#C99F70'
 METALS = (('NICKEL', '#B9BCB6'), ('COBALT', '#2F5DA8'), ('MANGANESE', '#77727C'), ('COPPER', '#B87333'))
-CHINA_RED, US_BLUE, NAURU_BLUE, NAURU_GOLD = '#DE2910', '#2B4C9B', '#002B7F', '#FFC61E'
+CHINA_RED, US_BLUE, NAURU_BLUE, NAURU_GOLD = '#DE2910', '#2B4C9B', '#002B7F', FLAG_NAURU_GOLD
 
 # ---------- 1. the rock with a battery inside
 def battery(c, x, y, s=1.0, glow=1.0):
@@ -153,7 +154,7 @@ def collector(c, x, y, s=1.0, t=0.0, livery='kunpeng', intake=0.0, plume=0.0, la
     livery 'kunpeng' = yellow body + KUNPENG + small China flag (Minmetals logo NOT drawn until its colours are verified);
     'generic' = white/grey body, no name (CH4 'a mining machine'). intake 0..1 = suction lines + nodules flying in;
     plume 0..1 = brown sediment cloud behind; face -1 = intake on the left. (x, y) = ground point under the middle."""
-    body, dark = ('#F2C230', '#B88F1C') if livery == 'kunpeng' else ('#E4E4DF', '#A9AAA5')
+    body, dark = (OBJ_AMBER_F2C230, OBJ_AMBER_B88F1C) if livery == 'kunpeng' else ('#E4E4DF', '#A9AAA5')
     c.save(); c.translate(x, y); c.scale(s * face * -1, s)                # face=-1: intake left (default drawing faces left)
     if plume > 0:
         for k in range(7):
@@ -222,7 +223,7 @@ def lander(c, x, y, s=1.0, t=0.0, lamp=1.0, sensor=0.0):
         beam = skia.Path(); beam.moveTo(120, -330); beam.lineTo(420, 30); beam.lineTo(-60, 30); beam.close(); c.drawPath(beam, fp('#FFE9B8', int(80 * lamp), blur=22))
     for lx, rx in ((-190, -60), (190, 60)): line(c, lx, 0, rx, -380, 10, (150, 156, 164))
     line(c, 0, 0, 0, -380, 10, (130, 136, 144)); rect(c, -150, -400, 150, -370, '#9AA0A8', 5)
-    for k in range(3): circ(c, -100 + k * 100, -440, 46, '#E8B92E', 5)                                       # floats
+    for k in range(3): circ(c, -100 + k * 100, -440, 46, OBJ_AMBER_E8B92E, 5)                                       # floats
     for k in range(3):                                                                                       # sensor chambers in the mud
         rect(c, -120 + k * 90, -120, -70 + k * 90, 10, '#C9CBD0', 4, r=6); rect(c, -120 + k * 90, -30, -70 + k * 90, 10, '#9AA0A8', 0)
     rect(c, 90, -350, 150, -310, '#3C424C', 4); circ(c, 120, -330, 14, '#FFE2A0', 3)                        # lamp
@@ -310,7 +311,7 @@ def document(c, x, y, s=1.0, kind='treaty', rot=0.0):
         c.drawRect(skia.Rect(-220, 92, 220, 104), fp(GOLD, 150))
         for k in range(4): line(c, -200, 160 + k * 36, 200, 160 + k * 36, 4, (170, 170, 178))
     elif kind == 'order':
-        circ(c, 0, -230, 56, GOLD, 5); circ(c, 0, -230, 40, None, 3, v='#B07A0A')
+        circ(c, 0, -230, 56, GOLD, 5); circ(c, 0, -230, 40, None, 3, v=GOLD_DEEP)
         label(c, 'EXECUTIVE ORDER', 0, -130, 44, NAVY, font=F_TITLE, align='center', skew=0); label(c, 'OFFSHORE CRITICAL MINERALS', 0, -86, 28, NAVY, font=F_LABEL, align='center', skew=0)
         for k in range(8): line(c, -200, -30 + k * 34, 200, -30 + k * 34, 4, (170, 170, 178))
         c.drawLine(40, 290, 220, 270, ink(4, NAVY))

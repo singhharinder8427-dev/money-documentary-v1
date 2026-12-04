@@ -10,6 +10,7 @@ from engine.core import W, H, F_LABEL
 from engine.sets_src.night_scenes import rect, line, poly, circ, txt, fp, ink
 from engine.sets_src.real_places import _night, _pl, LIT, BULB, LAMP
 from engine import logos
+from engine.core import OBJ_AMBER_C9A24A  # theme colours (owner, 4 Dec 2026)
 
 SKY = ('#2A2F5A', '#363C6E', '#454B80')
 LED = '#7FD0FF'          # miner status LEDs (light source)
@@ -212,8 +213,8 @@ def draw_courtroom(c, tables=True):   # fg items must be in the base too: sets._
     rect(c, -10, -10, W + 10, 760, '#8A6A4A', 0)                                                        # wood-panelled walls
     for x in range(0, W, 160): rect(c, x + 14, 60, x + 146, 700, '#7A5C3E', 3, r=4)
     for k in range(5): rect(c, 220 + k * 340, 20, 360 + k * 340, 34, BULB, 2)                          # ceiling lights
-    circ(c, 960, 210, 110, '#C9A24A', 6); circ(c, 960, 210, 80, '#1F2E52', 4)                            # gold seal (generic eagle-less roundel)
-    for k in range(8): import math as _m; a = _m.radians(k * 45); circ(c, 960 + 52 * _m.cos(a), 210 + 52 * _m.sin(a), 8, '#C9A24A', 2)
+    circ(c, 960, 210, 110, OBJ_AMBER_C9A24A, 6); circ(c, 960, 210, 80, '#1F2E52', 4)                            # gold seal (generic eagle-less roundel)
+    for k in range(8): import math as _m; a = _m.radians(k * 45); circ(c, 960 + 52 * _m.cos(a), 210 + 52 * _m.sin(a), 8, OBJ_AMBER_C9A24A, 2)
     _bench(c)
     line(c, 1500, 640, 1500, 140, 6, (200, 200, 205))                                                   # US flag on a pole
     rect(c, 1506, 150, 1650, 236, '#B22234', 3)
@@ -248,7 +249,7 @@ def draw_auction(c):
     rect(c, -10, 700, W + 10, 780, '#5E2424', 3)
     for k in range(4): rect(c, 260 + k * 420, 20, 400 + k * 420, 34, BULB, 2)
     line(c, 860, 190, 820, 620, 8, (120, 90, 60)); line(c, 1060, 190, 1100, 620, 8, (120, 90, 60)); line(c, 960, 180, 960, 640, 8, (120, 90, 60))   # easel
-    rect(c, 790, 160, 1130, 600, '#C9A24A', 6); rect(c, 820, 190, 1100, 570, '#E9DFC8', 4)            # framed painting (simple placeholder; painting prop goes on top in shots)
+    rect(c, 790, 160, 1130, 600, OBJ_AMBER_C9A24A, 6); rect(c, 820, 190, 1100, 570, '#E9DFC8', 4)            # framed painting (simple placeholder; painting prop goes on top in shots)
     for pts, cl in (([(820, 190), (980, 190), (900, 380), (820, 360)], '#3D5A80'), ([(980, 190), (1100, 190), (1100, 400), (900, 380)], '#C9A66B'),
                     ([(820, 360), (900, 380), (940, 570), (820, 570)], '#7A3B2E'), ([(900, 380), (1100, 400), (1100, 570), (940, 570)], '#E3C27A')):
         poly(c, pts, cl, 3)
@@ -266,11 +267,11 @@ def auction_night():
 # ---------- 9. Gala ballroom (Phnom Penh hotel, night): cream walls, gold chandeliers, stage banner, round tables with white cloths
 def _chandelier(c, x, y, s=1.0):
     line(c, x, 0, x, y - 30 * s, 3)
-    poly(c, [(x - 90 * s, y), (x + 90 * s, y), (x + 60 * s, y + 40 * s), (x - 60 * s, y + 40 * s)], '#C9A24A', 4)
+    poly(c, [(x - 90 * s, y), (x + 90 * s, y), (x + 60 * s, y + 40 * s), (x - 60 * s, y + 40 * s)], OBJ_AMBER_C9A24A, 4)
     for k in range(-3, 4): circ(c, x + k * 26 * s, y + 52 * s, 9 * s, BULB, 2)
 
 def _gala_table(c, x, y, s):
-    for dx in (-150, 150): rect(c, x + (dx - 30) * s, y - 70 * s, x + (dx + 30) * s, y + 40 * s, '#C9A24A', 3, r=8)   # gold chair backs
+    for dx in (-150, 150): rect(c, x + (dx - 30) * s, y - 70 * s, x + (dx + 30) * s, y + 40 * s, OBJ_AMBER_C9A24A, 3, r=8)   # gold chair backs
     c.drawOval(skia.Rect(x - 170 * s, y - 30 * s, x + 170 * s, y + 30 * s), fp('#F4F2EC')); c.drawOval(skia.Rect(x - 170 * s, y - 30 * s, x + 170 * s, y + 30 * s), ink(4))
     rect(c, x - 160 * s, y, x + 160 * s, y + 90 * s, '#E8E4DA', 4)                                         # tablecloth drop
     for dx in (-60, 0, 60): line(c, x + dx * s, y - 10 * s, x + dx * s, y - 60 * s, 3); circ(c, x + dx * s, y - 66 * s, 7 * s, LIT, 2)   # candles

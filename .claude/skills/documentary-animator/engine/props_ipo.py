@@ -4,6 +4,7 @@ import math
 from engine.kit import rect, poly, circ, line, label, fp, ink, skia, ease_out, lerp
 from engine.core import NAVY, GOLD, WHITE, ORANGE, F_TITLE, F_TYPE, F_LABEL
 from engine import logos
+from engine.core import GOLD_SHADOW  # theme colours (owner, 4 Dec 2026)
 
 def price_tag(c, x, y, s=1.0, rot=-8, price='$83', old=None, u=1.0):
     """Gold price tag on a string; `old` (e.g. '$70-78') shown crossed out above it; u slides the new price in."""
@@ -54,7 +55,7 @@ def bell(c, x, y, s=1.0, t=0.0, ring=1.0):
     """Gold opening bell swinging, with ring lines while ring > 0."""
     c.save(); c.translate(x, y); c.scale(s, s); c.rotate(math.sin(t * 14) * 14 * ring)
     p = skia.Path(); p.moveTo(-70, 60); p.quadTo(-70, -80, 0, -90); p.quadTo(70, -80, 70, 60); p.lineTo(90, 80); p.lineTo(-90, 80); p.close()
-    c.drawPath(p, fp(GOLD)); c.drawPath(p, ink(6)); circ(c, 0, 92, 16, '#D68408', 4); circ(c, 0, -96, 12, GOLD, 4); c.restore()
+    c.drawPath(p, fp(GOLD)); c.drawPath(p, ink(6)); circ(c, 0, 92, 16, GOLD_SHADOW, 4); circ(c, 0, -96, 12, GOLD, 4); c.restore()
     if ring > 0:
         for k in range(3):
             r_ = 120 + k * 30 + (t * 90) % 30

@@ -8,6 +8,7 @@ from engine.core import NAVY, GOLD, WHITE, F_TITLE, F_TYPE, F_LABEL
 from engine.kit import lerp, ease_out, INK
 from engine.widgets import _font
 import random
+from engine.core import BRASS_OLD  # theme colours (owner, 4 Dec 2026)
 
 def af1_plane(c, x, y, s=1.0, rot=0.0, lights=1.0):
     """Air Force One, side view, flying right: white fuselage, light-blue + dark-blue cheat line, blue tail, engines, window row,
@@ -109,8 +110,8 @@ def chip_box(c, x, y, s=1.0, rot=0.0, label_text='H200'):
     """Chip package on a small pallet: dark square die, gold pins, Nvidia-green corner mark. Anchor = centre; ~220*s wide."""
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     for k in range(-4, 5):
-        rect(c, -120, k * 24 - 5, -100, k * 24 + 5, '#C9A227', 2); rect(c, 100, k * 24 - 5, 120, k * 24 + 5, '#C9A227', 2)
-        rect(c, k * 24 - 5, -120, k * 24 + 5, -100, '#C9A227', 2); rect(c, k * 24 - 5, 100, k * 24 + 5, 120, '#C9A227', 2)
+        rect(c, -120, k * 24 - 5, -100, k * 24 + 5, BRASS_OLD, 2); rect(c, 100, k * 24 - 5, 120, k * 24 + 5, BRASS_OLD, 2)
+        rect(c, k * 24 - 5, -120, k * 24 + 5, -100, BRASS_OLD, 2); rect(c, k * 24 - 5, 100, k * 24 + 5, 120, BRASS_OLD, 2)
     rect(c, -104, -104, 104, 104, '#2B2F38', 6, r=14); rect(c, -64, -64, 64, 64, '#1B1D26', 4, r=8)
     poly(c, [(-92, -92), (-62, -92), (-92, -62)], '#76B900', 3)
     label(c, label_text, 0, 14, 44, WHITE, font=F_TITLE, align='center', skew=0)

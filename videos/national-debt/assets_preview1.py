@@ -11,6 +11,7 @@ detailed.FONTS = str(REPO / 'fonts')
 from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, MODE
 from engine.actor import Actor
 from engine.cast import CAST
+from engine.core import BRASS, BRASS_OLD, GOLD, LAMP_WARM, WINDOW_LIT  # theme colours (owner, 4 Dec 2026)
 OUT = HERE / 'previews'; OUT.mkdir(exist_ok=True)
 
 def save(s, n):
@@ -45,7 +46,7 @@ ROLES = {
  'RETIREE':     (sp('retiree', ring=True, watch='leather'), 'wedding ring, leather watch'),
  'SAVER':       (sp('saver', ring=True, earrings=True), 'ring, earrings'),
  'ECONOMIST':   (sp('reporter2', pearls=True, earrings=True, lanyard=None), 'pearls, earrings'),
- 'REALTOR':     (sp('ceo', hanky='#FCA311', hanky_style='puff', watch='gold', ring=True), 'puff hanky, watch, ring'),
+ 'REALTOR':     (sp('ceo', hanky=GOLD, hanky_style='puff', watch='gold', ring=True), 'puff hanky, watch, ring'),
 }
 GUARD = sp('agent', suit='#1F2A44', suit_d='#141B30', shirt='#BFD3EA', tie='#141B30', badge=True, rank_stars=2, hat_style='peaked', hat_col='#1F2A44',
            watch='steel')
@@ -90,7 +91,7 @@ def b2():
 
 # ------------------------------------------------------------------ 3 real people + Trump with flag
 def us_flag(c, x, y, h=420, w=230, wave=0.0):
-    c.drawLine(x, y, x, y - h, P('#C9A227', stroke=8)); c.drawCircle(x, y - h - 8, 10, P('#E6B54A'))
+    c.drawLine(x, y, x, y - h, P(BRASS_OLD, stroke=8)); c.drawCircle(x, y - h - 8, 10, P(BRASS))
     top = y - h + 10
     for k in range(13):
         yy = top + k * 11; c.drawRect(skia.Rect(x + 4, yy, x + 4 + w, yy + 11), P('#B22234' if k % 2 == 0 else '#FFFFFF'))
@@ -102,8 +103,8 @@ def podium(c, r, x, y, seal=True):
     r.fill(poly([(x - 120, y - 230), (x + 120, y - 230), (x + 100, y), (x - 100, y)]), '#7A4E30', '#4A2E1C', 1.2)
     r.fill(rr(x - 140, y - 250, x + 140, y - 222, 6), '#8A5E3A', depth=.6)
     if seal:
-        c.drawCircle(x, y - 130, 54, P('#1E2A6E')); c.drawCircle(x, y - 130, 54, P('#E6B54A', stroke=5)); c.drawCircle(x, y - 130, 40, P('#E6B54A', stroke=2))
-        r.fill(poly([(x - 22, y - 150), (x + 22, y - 150), (x + 14, y - 108), (x - 14, y - 108)]), '#E6B54A', depth=0)
+        c.drawCircle(x, y - 130, 54, P('#1E2A6E')); c.drawCircle(x, y - 130, 54, P(BRASS, stroke=5)); c.drawCircle(x, y - 130, 40, P(BRASS, stroke=2))
+        r.fill(poly([(x - 22, y - 150), (x + 22, y - 150), (x + 14, y - 108), (x - 14, y - 108)]), BRASS, depth=0)
     for k in (-30, 0, 30): c.drawLine(x, y - 250, x + k, y - 290, P('#2A2A33', stroke=5)); c.drawCircle(x + k, y - 294, 9, P('#1A1A22'))
 def b3():
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); grad(c, skia.Rect(0, 0, W, H), ['#2A3166', '#1A1F48'])
@@ -128,38 +129,38 @@ def water_tower(r, x, base, s=1.0, fill=.82, label_='$40T', sepia=False):
     tank = rr(X(-190), Y(760), X(190), Y(380), 40 * s); r.fill(tank, '#C9CFE0' if not sepia else '#D9C9A6', '#7E869E' if not sepia else '#9A8660', 1.4)
     c.save(); c.clipPath(tank, doAntiAlias=True)   # the debt "water" inside (orange = owed money)
     lvl = Y(380 + 380 * fill); r.fill(rect(X(-190), lvl, X(190), Y(380)), '#F37A2B' if not sepia else '#B86A30', '#B84A10' if not sepia else '#7A4420', 0)
-    for k in range(3): c.drawLine(X(-190), lvl + 6 + k * 3, X(190), lvl + 6 + k * 3, P('#FFC060', stroke=2, a=120 - k * 30))
+    for k in range(3): c.drawLine(X(-190), lvl + 6 + k * 3, X(190), lvl + 6 + k * 3, P(LAMP_WARM, stroke=2, a=120 - k * 30))
     c.restore()
     for k in range(5): yy = Y(420 + k * 70); c.drawLine(X(150), yy, X(186), yy, P('#2A2E44', stroke=3 * s))
     r.fill(poly([(X(-210), Y(760)), (X(0), Y(860)), (X(210), Y(760))]), '#8A90A8' if not sepia else '#A8946C', '#5A6078' if not sepia else '#7A6A50', 1)
     r.fill(rr(X(-120), Y(640), X(120), Y(560), 12 * s), '#14183A', depth=0)
-    text(c, label_, x, Y(578), font('AlfaSlabOne-Regular.ttf', 54 * s), '#FCA311', 'center')
+    text(c, label_, x, Y(578), font('AlfaSlabOne-Regular.ttf', 54 * s), GOLD, 'center')
     c.drawLine(X(-196), Y(380), X(196), Y(380), P('#2A2E44', stroke=8 * s))
 def revolving_door(r, x, base, s=1.0, angle=0.35, lit=True):
     c = r.c; X = lambda v: x + v * s; Y = lambda v: base - v * s
-    r.fill(rr(X(-150), Y(330), X(150), Y(300), 10 * s), '#C9A227', '#8C6E14', 1)   # brass canopy
+    r.fill(rr(X(-150), Y(330), X(150), Y(300), 10 * s), BRASS_OLD, '#8C6E14', 1)   # brass canopy
     c.save(); c.clipRect(skia.Rect(X(-140), Y(300), X(140), Y(0)))
-    if lit: grad(c, skia.Rect(X(-140), Y(300), X(140), Y(0)), ['#FFE2A0', '#FCA311'])
+    if lit: grad(c, skia.Rect(X(-140), Y(300), X(140), Y(0)), ['#FFE2A0', GOLD])
     else: grad(c, skia.Rect(X(-140), Y(300), X(140), Y(0)), ['#2A2E50', '#1A1E3A'])
     for k in range(4):   # 4 glass wings seen from the front: x = sin(angle + k*90deg)
         a = angle + k * math.pi / 2; wx = 135 * math.sin(a); depth_ = math.cos(a)
         col = ('#BFE0FA' if k % 2 == 0 else '#5E86B8') if depth_ > 0 else ('#7FA4CC' if k % 2 == 0 else '#3E5E8C')
         if abs(wx) > 3:
             r.fill(poly([(X(0), Y(292)), (X(wx), Y(292)), (X(wx), Y(4)), (X(0), Y(4))]), col, col, 0)
-            c.drawLine(X(wx * .15), Y(150), X(wx * .85), Y(150), P('#C9A227', stroke=7 * s))   # push bar
+            c.drawLine(X(wx * .15), Y(150), X(wx * .85), Y(150), P(BRASS_OLD, stroke=7 * s))   # push bar
             c.drawPath(poly([(X(wx * .2), Y(292)), (X(wx * .45), Y(292)), (X(wx * .3), Y(4)), (X(wx * .05), Y(4))]), P('#FFFFFF', a=int(70 * max(depth_, 0))))
-        c.drawLine(X(wx), Y(292), X(wx), Y(4), P('#C9A227', stroke=8 * s))
+        c.drawLine(X(wx), Y(292), X(wx), Y(4), P(BRASS_OLD, stroke=8 * s))
     c.drawPath(poly([(X(-140), Y(300)), (X(-60), Y(300)), (X(-130), Y(0)), (X(-140), Y(0))]), P('#FFFFFF', a=50))
     c.restore()
-    c.drawLine(X(0), Y(300), X(0), Y(0), P('#C9A227', stroke=10 * s))
-    for sx in (-1, 1): r.fill(rect(X(sx * 150 - 10), Y(300), X(sx * 150 + 10), Y(0)), '#C9A227', '#8C6E14', .6)
-    if lit: r.glow(x, base - 40 * s, 180 * s, '#FFC060', 90, 1.4, .4)
+    c.drawLine(X(0), Y(300), X(0), Y(0), P(BRASS_OLD, stroke=10 * s))
+    for sx in (-1, 1): r.fill(rect(X(sx * 150 - 10), Y(300), X(sx * 150 + 10), Y(0)), BRASS_OLD, '#8C6E14', .6)
+    if lit: r.glow(x, base - 40 * s, 180 * s, LAMP_WARM, 90, 1.4, .4)
 def envelope(r, x, y, w, kind):
     c = r.c; col = {'BILLS': '#F3EEE2', 'NOTES': '#E2C28A', 'BONDS': '#C9A66A'}[kind]; h = w * .62
     r.fill(rr(x - w / 2, y - h / 2, x + w / 2, y + h / 2, 6), col, '#BDB6A4', .6); c.drawPath(poly([(x - w / 2, y - h / 2), (x, y + h * .08), (x + w / 2, y - h / 2)]), P('#8A7A5A', stroke=2.5))
     r.fill(rr(x - w * .34, y + h * .12, x + w * .34, y + h * .4, 4), '#14213D', depth=0)
     text(c, 'IOU', x, y - h * .12, font('AlfaSlabOne-Regular.ttf', w * .16), '#8A6A3A', 'center')
-    text(c, kind, x, y + h * .34, font('BarlowCondensed-Bold.ttf', w * .17), '#FCA311', 'center')
+    text(c, kind, x, y + h * .34, font('BarlowCondensed-Bold.ttf', w * .17), GOLD, 'center')
 def receipt(r, x, top, length, s=1.0):
     c = r.c; w = 160 * s; p = skia.Path(); p.moveTo(x - w / 2, top); p.lineTo(x + w / 2, top); p.lineTo(x + w / 2, top + length)
     for k in range(10, -1, -1): p.lineTo(x - w / 2 + k * w / 10, top + length + (8 * s if k % 2 else 0))
@@ -186,7 +187,7 @@ def b4():
         bw = rnd.uniform(90, 170); bh = rnd.uniform(90, 200); r.fill(rect(x, 700 - bh, x + bw, 720), '#232660', depth=0)
         for wy in range(int(700 - bh + 14), 700, 20):
             for wx in range(int(x + 10), int(x + bw - 10), 18):
-                if rnd.random() < .25: c.drawRect(skia.Rect(wx, wy, wx + 8, wy + 10), P('#FFC85C', a=100))
+                if rnd.random() < .25: c.drawRect(skia.Rect(wx, wy, wx + 8, wy + 10), P(WINDOW_LIT, a=100))
         x += bw + rnd.uniform(6, 20)
     # Washington Monument silhouette far left
     r.fill(poly([(120, 700), (150, 700), (142, 330), (135, 300), (128, 330)]), '#3A3870', depth=0); c.drawCircle(135, 318, 3, P('#FF6B5A')); r.glow(135, 318, 14, '#FF6B5A', 120)
@@ -200,25 +201,25 @@ def b4():
         if i < 13: r.fill(rect(cx + 18, top + 100, cx + 67, base - 60), '#3A4270', '#2A3058', 0)
         if i < 13 and i not in (6,):
             for wy in (top + 140, top + 290):
-                r.fill(rect(cx + 26, wy, cx + 59, wy + 100), '#FFE2A0' if rnd.random() < .55 else '#4A5280', '#FCA311' if rnd.random() < .55 else '#2E3460', 0)
+                r.fill(rect(cx + 26, wy, cx + 59, wy + 100), '#FFE2A0' if rnd.random() < .55 else '#4A5280', GOLD if rnd.random() < .55 else '#2E3460', 0)
         r.fill(rect(cx - 18, top + 80, cx + 18, base - 60), '#F0F1F6', '#B8BCCC', .5)
         for f in (-9, 0, 9): c.drawLine(cx + f, top + 96, cx + f, base - 66, P('#A8ACBC', stroke=2))
         r.fill(rr(cx - 26, top + 70, cx + 26, top + 90, 6), '#E6E8F0', depth=0); c.drawCircle(cx - 20, top + 80, 7, P('#C9CCD8')); c.drawCircle(cx + 20, top + 80, 7, P('#C9CCD8'))
         r.fill(rect(cx - 24, base - 66, cx + 24, base - 54), '#E6E8F0', depth=0)
     for k in range(5): r.fill(rect(bx0 - 60 - k * 18, base - 60 + k * 14, bx1 + 60 + k * 18, base - 46 + k * 14), '#D9DCE6', '#B4B8C8', 0)   # steps
     # flag on the roof
-    c.drawLine(900, top, 900, top - 120, P('#C9A227', stroke=5))
+    c.drawLine(900, top, 900, top - 120, P(BRASS_OLD, stroke=5))
     for k in range(7): c.drawRect(skia.Rect(904, top - 118 + k * 8, 984, top - 110 + k * 8), P('#B22234' if k % 2 == 0 else '#FFFFFF'))
     c.drawRect(skia.Rect(904, top - 118, 936, top - 86), P('#3C3B6E'))
     # the revolving door at the entrance (metaphor 2)
     if not MODE.on: revolving_door(r, 900, base - 60, 1.0, .5)
     # lamps
     for lx in (380, 1420):
-        c.drawLine(lx, 900, lx, 640, P('#2B2E44', stroke=10)); r.glow(lx, 630, 110, '#FFD27A', 120); r.fill(rr(lx - 22, 612, lx + 22, 648, 8), '#FCA311', depth=0)
+        c.drawLine(lx, 900, lx, 640, P('#2B2E44', stroke=10)); r.glow(lx, 630, 110, '#FFD27A', 120); r.fill(rr(lx - 22, 612, lx + 22, 648, 8), GOLD, depth=0)
     # plaza
     grad(c, skia.Rect(0, 820, W, H), ['#4A4F72', '#262A44'])
     for x in range(-200, W + 200, 140): c.drawLine(x, H, 960 + (x - 960) * .45, 820, P('#3A3F60', stroke=2))
-    r.glow(900, 860, 300, '#FFC060', 60, 1.6, .3)
+    r.glow(900, 860, 300, LAMP_WARM, 60, 1.6, .3)
     # debt water tower (metaphor 1) behind the right wing
     if not MODE.on: water_tower(r, 1745, 905, .74, .86, '$40T')
     # IOU envelopes stacked by the door + lenders

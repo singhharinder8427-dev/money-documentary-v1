@@ -120,18 +120,18 @@ def set_repeats(shots, gap=60.0, away=20.0):
 
 def opening(shots, hook=20.0, hold=3.0, first=6.0, gap=1.5):
     """QA, owner 3 Dec 2026 ("same Treasury building for 8 s, who will stay"): before `hook` s no place (set) may stay on screen
-    longer than `hold` s in a row, and in the first `first` s something new must arrive at least every `gap` s."""
+    longer than `hold` s in a row (only the time BEFORE `hook` counts: a scene that starts at 19.5 s is not a slow opening), and in the first `first` s something new must arrive at least every `gap` s."""
     out, t, run = [], 0.0, None   # run = [set, start, first shot]
     events = []
     for x in shots:
         sn = getattr(x['draw'], 'set_name', None)
         if run and sn and sn == run[0]: pass
         else:
-            if run and run[1] < hook and t - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s (max {hold:.0f}s before {hook:.0f}s)")
+            if run and run[1] < hook and min(t, hook) - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s (max {hold:.0f}s before {hook:.0f}s)")
             run = [sn, t, x['name']] if sn else None
         events += [t] + [t + b for b in x.get('beats', [s[0] for s in x.get('sfx', [])]) if 0 < b < x['dur']]
         t += x['dur']
-    if run and run[1] < hook and t - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s")
+    if run and run[1] < hook and min(t, hook) - run[1] > hold: out.append(f"SLOW OPENING {run[2]}: '{run[0]}' stays {t - run[1]:.1f}s from {run[1]:.1f}s")
     ev = sorted(e for e in set(round(e, 2) for e in events) if e < first) + [first]
     for a, b in zip(ev, ev[1:]):
         if b - a > gap: out.append(f"SLOW HOOK: nothing new from {a:.1f}s to {b:.1f}s (max {gap}s in the first {first:.0f}s)")

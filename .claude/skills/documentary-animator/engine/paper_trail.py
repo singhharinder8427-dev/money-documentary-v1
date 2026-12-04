@@ -4,6 +4,7 @@ import skia
 
 from engine import kit, widgets
 from engine.core import F_LABEL, F_LABEL2, F_TITLE, F_TYPE, GOLD, WHITE
+from engine.core import OBJ_AMBER_AB854B, OBJ_AMBER_AD854C  # theme colours (owner, 4 Dec 2026)
 
 PAPER = '#F7EDDA'
 WARM = '#E2D4B6'
@@ -117,8 +118,8 @@ def evidence_folder(canvas, record, amount):
     canvas.restore()
     kit.poly(canvas, [(-243, -56), (-94, -56), (-69, -33), (246, -33),
                       (227, 121), (-226, 121)], '#D2AE69', 5, INK)
-    kit.line(canvas, -216, 112, 224, 112, 2.5, '#AB854B')
-    kit.rect(canvas, -190, -8, 61, 85, PAPER, 2.7, r=5, v='#AD854C')
+    kit.line(canvas, -216, 112, 224, 112, 2.5, OBJ_AMBER_AB854B)
+    kit.rect(canvas, -190, -8, 61, 85, PAPER, 2.7, r=5, v=OBJ_AMBER_AD854C)
     label(canvas, 'CASE FILE', -174, 32, 40)
     data_text(canvas, record, -171, 65, 26)
     for x, y in ((141, 11), (141, 79)):

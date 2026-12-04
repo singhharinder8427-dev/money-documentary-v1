@@ -2,6 +2,7 @@
 from engine import kit
 from engine.core import F_LABEL, F_LABEL2, F_TITLE, F_TYPE
 from engine.widgets import text
+from engine.core import GOLD  # theme colours (owner, 4 Dec 2026)
 
 INK = '#14213D'
 NAVY = '#293D64'
@@ -11,7 +12,6 @@ MIST = '#AEBBD0'
 PAPER = '#F8EFDA'
 CREAM = '#EDE4CF'
 WHITE = '#FFFFFF'
-GOLD = '#FCA311'
 OUTLINE = '#171A23'
 
 rect, poly, line, oval, dot = kit.rect, kit.poly, kit.line, kit.oval, kit.circ

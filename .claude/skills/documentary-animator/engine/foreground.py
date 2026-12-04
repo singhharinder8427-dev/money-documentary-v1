@@ -7,6 +7,7 @@ Keep to the edges: one or two pieces per shot, never over a face or a key prop. 
 Place presets (FORE_PRESETS) suggest pieces per kind of place."""
 import math, skia
 from engine.core import W, H, GOLD
+from engine.kit import hx as _hx
 
 INK, RIM = '#0A1126', '#3B5A92'
 
@@ -35,7 +36,7 @@ def railing(c, t, y=1000, s=1.0):
 def lamp(c, t, x=140, s=1.0):
     """A street-lamp pole very close to the lens, cutting the frame top to bottom; its head glows in brand gold."""
     c.drawRect(skia.Rect(x - 26 * s, -20, x + 26 * s, H + 20), _p(INK)); c.drawLine(x + 22 * s, -20, x + 22 * s, H + 20, _p(RIM, 160, 5))
-    g = skia.Paint(AntiAlias=True); g.setShader(skia.GradientShader.MakeRadial((x, 40), 260 * s, [skia.Color(252, 163, 17, 90), skia.Color(252, 163, 17, 0)]))
+    g = skia.Paint(AntiAlias=True); g.setShader(skia.GradientShader.MakeRadial((x, 40), 260 * s, [_hx(GOLD, 90), _hx(GOLD, 0)]))
     c.drawCircle(x, 40, 260 * s, g)
 
 def monitor(c, t, side=1, s=1.0, glow=GOLD):

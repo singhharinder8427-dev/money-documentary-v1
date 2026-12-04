@@ -1,10 +1,10 @@
 """A bank vault interior drawn with Dirty Dollar night print."""
 import math
 from engine import kit
+from engine.core import GOLD  # theme colours (owner, 4 Dec 2026)
 
 r,p,l,d=kit.rect,kit.poly,kit.line,kit.circ
 NAVY='#263A58'
-GOLD='#FCA311'
 PAPER='#E6E1D5'
 INK='#1C212A'
 

@@ -9,6 +9,7 @@ HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from make_branding import dotted_bg, coin
 from engine.core import NAVY, GOLD, WHITE, F_TITLE, F_LABEL
 from engine.kit import fp, ink, circ, rect, ease, ease_out, K, lerp, pop
+from engine.core import GOLD_DEEP  # theme colours (owner, 4 Dec 2026)
 W, H = 1920, 1080
 VIDEO = (130, 300, 1090, 840)        # 16:9 'watch next' slot (YouTube: one video element)
 SUB = (1490, 570, 150)               # subscribe circle (YouTube: subscribe element)
@@ -32,7 +33,7 @@ def _slots(c, t, frame=GOLD, label='WATCH NEXT', sub_label_y=None):
     if kk > 0:
         c.save(); c.translate(x, y); c.scale(kk, kk)
         c.drawCircle(0, 0, r + 26, fp(GOLD, 40, blur=24)); c.drawCircle(0, 0, r + 12, ink(10, GOLD))
-        for i in range(48): a = i / 48 * 2 * math.pi + t * .25; c.drawLine(math.cos(a) * (r + 20), math.sin(a) * (r + 20), math.cos(a) * (r + 30), math.sin(a) * (r + 30), ink(3, '#B07A0A'))
+        for i in range(48): a = i / 48 * 2 * math.pi + t * .25; c.drawLine(math.cos(a) * (r + 20), math.sin(a) * (r + 20), math.cos(a) * (r + 30), math.sin(a) * (r + 30), ink(3, GOLD_DEEP))
         c.restore()
         _text(c, 'SUBSCRIBE', x, sub_label_y or (y + r + 86), 52, GOLD, a=int(255 * min(kk, 1)))
 
@@ -47,7 +48,7 @@ def draw_a(c, t):
     rnd = random.Random(3); c.save(); c.clipRect(skia.Rect(*VIDEO), skia.ClipOp.kDifference); c.clipRect(skia.Rect(SUB[0] - 200, SUB[1] - 200, SUB[0] + 200, SUB[1] + 200), skia.ClipOp.kDifference)
     for i in range(14):   # a few gold coins drifting down behind everything
         x = rnd.uniform(40, W - 40); sp = rnd.uniform(40, 90); y = (rnd.uniform(0, H) + t * sp) % (H + 120) - 60
-        c.save(); c.translate(x, y); c.scale(abs(math.cos(t * 2 + i)) * .8 + .2, 1); circ(c, 0, 0, 14, GOLD, 3, v='#B07A0A'); c.restore()
+        c.save(); c.translate(x, y); c.scale(abs(math.cos(t * 2 + i)) * .8 + .2, 1); circ(c, 0, 0, 14, GOLD, 3, v=GOLD_DEEP); c.restore()
     c.restore(); _slots(c, t)
 
 # ------------------------------------------------------------------ B  THE VAULT (money behind a vault door)
@@ -66,7 +67,7 @@ def draw_b(c, t):
     for row in range(2):
         for i in range(6 - row):
             bx = 210 + i * 140 + row * 70; by = 960 - row * 46
-            c.drawPath(skia.Path().addPoly([(bx, by), (bx + 120, by), (bx + 104, by - 40), (bx + 16, by - 40)], True), fp(GOLD)); c.drawPath(skia.Path().addPoly([(bx, by), (bx + 120, by), (bx + 104, by - 40), (bx + 16, by - 40)], True), ink(3, '#B07A0A'))
+            c.drawPath(skia.Path().addPoly([(bx, by), (bx + 120, by), (bx + 104, by - 40), (bx + 16, by - 40)], True), fp(GOLD)); c.drawPath(skia.Path().addPoly([(bx, by), (bx + 120, by), (bx + 104, by - 40), (bx + 16, by - 40)], True), ink(3, GOLD_DEEP))
     _wordmark(c, 610, 140, 64, int(255 * ease_out(K(t, 0, .6)))); _text(c, 'True money stories', 610, 194, 32, '#9DB0DA', F_LABEL)
     _slots(c, t, sub_label_y=SUB[1] + 400)
 

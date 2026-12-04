@@ -2,6 +2,7 @@
 style. Real people: copy an archetype and change only their signature traits (hair, colour, glasses, outfit),
 and identify them with a name tag (lower third). Never a likeness of a photo."""
 from engine.core import NAVY, GOLD, GREY, WHITE
+from engine.core import GOLD, GOLD_SHADOW, OBJ_AMBER_C08A3A, OBJ_AMBER_D88A06  # theme colours (owner, 4 Dec 2026)
 
 LOCKED = {
  'ceo': dict(skin='#F8E2D2', skin_d='#E6C4AE', suit=NAVY, suit_d='#0C152B', shirt=WHITE, tie=GOLD, hair='silver', hair_col='#ECECF1',
@@ -11,7 +12,7 @@ LOCKED = {
                 hat_col='#3A3F4A', hat_band=GOLD),   # wears the hat with hat=True
  'banker': dict(skin='#E2B48C', skin_d='#C49468', suit='#2E2E38', suit_d='#1E1E26', shirt=WHITE, tie=GOLD, bowtie=True, hair='slick', hair_col='#3A2A20',
                 moustache=True, hanky=GOLD),
- 'investor': dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD, suit_d='#D88A06', shirt=WHITE, tie=NAVY, hair='bob', hair_col='#15110F'),
+ 'investor': dict(skin='#8D5A3B', skin_d='#6F4429', suit=GOLD, suit_d=OBJ_AMBER_D88A06, shirt=WHITE, tie=NAVY, hair='bob', hair_col='#15110F'),
 }
 ARCHETYPES = {
  'saver': dict(skin='#E9B98F', skin_d='#CC9A6E', suit='#2B4A7A', suit_d='#1F3860', shirt='#F4EFE2', outfit='sweater', hair='long', hair_col='#4A2E1C'),
@@ -66,7 +67,7 @@ ARCHETYPES.update({
     'lawyer': dict(skin='#EFCFB2', skin_d='#D4AF8F', suit='#22283A', suit_d='#161B2A', shirt=WHITE, tie='#7A1E2A', hair='slick', hair_col='#8A8A94', glasses=True),
     'director': dict(skin='#E2B48C', skin_d='#C49468', suit='#3A3F4A', suit_d='#2A2E36', shirt=WHITE, tie=NAVY, hair='bald', hair_col='#D9D9DE'),
     'director2': dict(skin='#B97A50', skin_d='#9A6038', suit='#2B4A7A', suit_d='#1F3860', shirt=WHITE, tie=GOLD, outfit='open', hair='long', hair_col='#1A1414'),
-    'trader': dict(skin='#F5D9C4', skin_d='#DDBBA3', suit='#3E6BB0', suit_d='#2E5590', shirt='#F4EFE2', tie=NAVY, outfit='open', hair='slick', hair_col='#C08A3A', lanyard=GOLD),
+    'trader': dict(skin='#F5D9C4', skin_d='#DDBBA3', suit='#3E6BB0', suit_d='#2E5590', shirt='#F4EFE2', tie=NAVY, outfit='open', hair='slick', hair_col=OBJ_AMBER_C08A3A, lanyard=GOLD),
     'supervisor': dict(skin='#7E4E32', skin_d='#633A22', suit='#24304A', suit_d='#18203A', shirt=WHITE, tie='#0E1424', hair='slick', hair_col='#8A8A94', glasses=True),
     'customer': dict(skin='#E9B98F', skin_d='#CC9A6E', suit='#C0582A', suit_d='#9A4420', shirt='#F4EFE2', outfit='hoodie', hair='curly', hair_col='#3A2414'),
     'seller': dict(skin='#F0CDA4', skin_d='#D2AC80', suit='#F4EFE2', suit_d='#D8D2C4', shirt=NAVY, outfit='sweater', apron='#9DB0DA', hair='buzz', hair_col='#5A3A22'),
@@ -157,7 +158,7 @@ CAST['judge'] = ARCHETYPES['judge']; NAMES['judge'] = 'THE JUDGE'
 # ---- The Race for the Ocean Floor (30 Nov 2026) - batch 3 generic roles, LOCKED by the owner 30 Nov 2026 (see ASSET_LIBRARY.md).
 ARCHETYPES.update({
     'geologist': dict(skin='#C98E62', skin_d='#A8714A', suit='#2E4A6E', suit_d='#22385A', shirt='#C9B98F', tie=None, outfit='open', hair='buzz', hair_col='#1A1414',
-                      glasses=True, hat_style='hard', hat_col='#FCA311', hat_band='#D68408'),          # pass hat=True to Actor for the hard hat
+                      glasses=True, hat_style='hard', hat_col=GOLD, hat_band=GOLD_SHADOW),          # pass hat=True to Actor for the hard hat
     'engineer':  dict(skin='#EBC49C', skin_d='#CFA67E', suit='#2F4A78', suit_d='#22385E', shirt='#2F4A78', tie=None, outfit='sweater', hair='slick', hair_col='#15141A',
                       headset=True, chest='cn_flag'),                                                   # ship crew coveralls + headset
     'engineer2': dict(skin='#F0CFA8', skin_d='#D4AE84', suit='#2F4A78', suit_d='#22385E', shirt='#2F4A78', tie=None, outfit='sweater', hair='buzz', hair_col='#15141A',

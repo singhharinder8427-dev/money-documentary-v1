@@ -8,6 +8,7 @@ import skia
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from assets_preview1 import (MODE, W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES, GUARD, REALP,
                              us_flag, podium, water_tower)
+from engine.core import BRASS, BULB, GOLD, LAMP_WARM, OBJ_AMBER_FFB347, OBJ_AMBER_FFB86A, WINDOW_LIT  # theme colours (owner, 4 Dec 2026)
 OUT = HERE / 'previews'
 def save(s, n):
     if MODE.on: MODE.surf = s; return
@@ -87,7 +88,7 @@ def b1():
     grad(c, skia.Rect(0, 840, W, H), ['#5E7A5E', '#3E5A44']); grad(c, skia.Rect(0, 832, W, 880), ['#9A9EAC', '#7A7E8C'])
     for (x, y, w) in (() if MODE.calm else ((300, 900, 120), (900, 960, 180), (1500, 920, 140), (1200, 1040, 110))): puddle(c, x, y, w)
     # people with umbrellas
-    for (who, x, y, sc, ucol) in [('reporter2', 520, 960, .5, '#C0392B'), ('analyst', 1340, 990, .55, '#2F5D8C'), ('saver', 1640, 940, .48, '#FCA311')]:
+    for (who, x, y, sc, ucol) in [('reporter2', 520, 960, .5, '#C0392B'), ('analyst', 1340, 990, .55, '#2F5D8C'), ('saver', 1640, 940, .48, GOLD)]:
         shadow(c, x, y, 60, 70); act(CAST[who] if who != 'saver' else ROLES['SAVER'][0], x, y, sc, ('down', 'hold'), face=.3, mouth='flat').draw(c, 1.0); umbrella(r, x + 70 * sc, y - 660 * sc, sc * 2.3, ucol, 450 * sc, x + 120 * sc)
     rain(c, rnd, 700, -.12, '#E6EEFF', 120); splashes(c, rnd, 850, H)
     if not MODE.calm: c.drawRect(skia.Rect(0, 0, W, H), P('#1A2040', a=30))
@@ -116,7 +117,7 @@ def b2():
     # lawn, path, cherry blossoms, petals
     grad(c, skia.Rect(0, 780, W, H), ['#8CCB74', '#5E9E50']); r.fill(poly([(840, 790), (1080, 790), (1400, H), (520, H)]), '#E6DCC8', '#C9BCA0', 0)
     for (x, y, sc) in ((180, 860, 1.1), (560, 830, .8), (1380, 830, .85), (1760, 880, 1.15)): blossom_tree(r, x, y, sc, rnd)
-    for _ in range(14): x = rnd.uniform(0, W); y = rnd.uniform(800, H); c.drawCircle(x, y, rnd.uniform(3, 6), P(rnd.choice(['#FFD34E', '#FFFFFF', '#F29BBB'])))
+    for _ in range(14): x = rnd.uniform(0, W); y = rnd.uniform(800, H); c.drawCircle(x, y, rnd.uniform(3, 6), P(rnd.choice([BULB, '#FFFFFF', '#F29BBB'])))
     # jogger + Fed staff with coffee
     for (who, x, y, sc, f) in [('grad', 760, 960, .55, .5), ('reporter2', 1160, 1000, .6, -.4)]:
         shadow(c, x, y, 70, 60); act(CAST[who], x, y, sc, ('down', 'hold'), face=f, rim='#FFFFFF', mouth='smile').draw(c, 1.0)
@@ -138,8 +139,8 @@ def b3():
     import nd_props as _N; _N.svb_logo(c, 995, 330, .9, word=False)   # company mark (CLAUDE.md 3b)
     r.fill(rect(960, 680, 1120, 820), '#BFE0F5', '#7FA8CC', .6); c.drawLine(1040, 680, 1040, 820, P('#1E3A5E', stroke=5))
     # gold CLOSED stamp on the door
-    if not MODE.on: c.save(); c.rotate(-10, 1040, 750); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#14213D', stroke=10)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#FCA311', stroke=5))
-    if not MODE.on: text(c, 'CLOSED', 1040, 766, font('AlfaSlabOne-Regular.ttf', 40), '#FCA311', 'center'); c.restore()
+    if not MODE.on: c.save(); c.rotate(-10, 1040, 750); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P('#14213D', stroke=10)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(950, 715, 1130, 785), 8, 8), P(GOLD, stroke=5))
+    if not MODE.on: text(c, 'CLOSED', 1040, 766, font('AlfaSlabOne-Regular.ttf', 40), GOLD, 'center'); c.restore()
     # low office buildings + palms
     for (x0, x1, col) in ((0, 700, '#E9D3B0'), (1380, W, '#D9CFC0')):
         r.fill(rect(x0, 520, x1, 820), col, '#B4A894', 1)
@@ -164,8 +165,8 @@ def b4():
         bw = rnd.uniform(150, 260); bh = rnd.uniform(420, 680); r.fill(rect(x, 820 - bh, x + bw, 820), '#2A2C52', '#1C1E3C', 0)
         for wy in range(int(820 - bh + 20), 800, 34):
             for wx in range(int(x + 16), int(x + bw - 30), 34):
-                if rnd.random() < .35: c.drawRect(skia.Rect(wx, wy, wx + 18, wy + 20), P('#FFC85C', a=120))
-        col = rnd.choice(['#FF5A8A', '#4FD6FF', '#FFD34E', '#7CF0A0', '#C07CFF'])
+                if rnd.random() < .35: c.drawRect(skia.Rect(wx, wy, wx + 18, wy + 20), P(WINDOW_LIT, a=120))
+        col = rnd.choice(['#FF5A8A', '#4FD6FF', BULB, '#7CF0A0', '#C07CFF'])
         sx = x + bw - 44; sy = 820 - bh + 60; r.fill(rr(sx, sy, sx + 34, sy + 220, 6), '#14142A', depth=0)
         for blur, a in ((14, 170), (0, 255)): c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(sx + 4, sy + 4, sx + 30, sy + 216), 5, 5), P(col, stroke=4, blur=blur, a=a))
         for k in range(5): c.drawRect(skia.Rect(sx + 10, sy + 20 + k * 40, sx + 24, sy + 44 + k * 40), P(col, a=220))
@@ -178,7 +179,7 @@ def b4():
     r.glow(960, 320, 340, '#4FA3FF', 50)
     # wet street with neon reflections
     grad(c, skia.Rect(0, 820, W, H), ['#22244A', '#14152E'])
-    for _ in range(70): x = rnd.uniform(0, W); col = rnd.choice(['#FF5A8A', '#4FD6FF', '#FFD34E', '#C07CFF']); c.drawRect(skia.Rect(x, rnd.uniform(830, H), x + rnd.uniform(4, 10), rnd.uniform(830, H) + rnd.uniform(30, 90)), P(col, a=60, blur=4))
+    for _ in range(70): x = rnd.uniform(0, W); col = rnd.choice(['#FF5A8A', '#4FD6FF', BULB, '#C07CFF']); c.drawRect(skia.Rect(x, rnd.uniform(830, H), x + rnd.uniform(4, 10), rnd.uniform(830, H) + rnd.uniform(30, 90)), P(col, a=60, blur=4))
     for k in range(8): c.drawRect(skia.Rect(700 + k * 70, 940, 740 + k * 70, 1060), P('#F3EEE2', a=120))   # crosswalk
     for (who, x, y, sc, ucol, f) in [('analyst', 360, 990, .55, '#3A3A48', .4), ('reporter2', 560, 960, .5, '#FFFFFF', -.4), ('grad', 1320, 1000, .56, '#FF5A8A', .4), ('banker', 1560, 970, .52, '#2F5D8C', -.4)]:
         shadow(c, x, y, 60, 70); act(CAST[who], x, y, sc, ('down', 'hold'), face=f, rim='#FF9ACB', mouth='flat').draw(c, 1.0); umbrella(r, x + 70 * sc, y - 660 * sc, sc * 2.3, ucol, 450 * sc, x + 120 * sc)
@@ -202,20 +203,20 @@ def b5():
         x0 = 40 + i * 245; col = ['#C9B8A0', '#E6DCC8', '#B8A88C', '#D9CFC0', '#C4B49C', '#E0D4BE'][i]
         r.fill(rect(x0, 380, x0 + 240, 840), col, '#9A8A70', .8); r.fill(poly([(x0 - 6, 380), (x0 + 120, 330), (x0 + 246, 380)]), '#5A4E44', depth=0)
         for wx in (x0 + 30, x0 + 140):
-            for wy in (430, 560): r.fill(rect(wx, wy, wx + 70, wy + 90), '#FFE2A0' if rnd.random() < .5 else '#5A6280', '#FCA311' if rnd.random() < .5 else '#3A4060', 0); c.drawRect(skia.Rect(wx - 6, wy + 90, wx + 76, wy + 98), P('#FFFFFF'))
-        door = ['#1E2A44', '#7A1F24', '#1E4A34', '#14213D', '#5A2E1E', '#2E2E38'][i]; r.fill(rect(x0 + 90, 700, x0 + 150, 840), door, door, .4); c.drawCircle(x0 + 140, 770, 4, P('#E6B54A'))
+            for wy in (430, 560): r.fill(rect(wx, wy, wx + 70, wy + 90), '#FFE2A0' if rnd.random() < .5 else '#5A6280', GOLD if rnd.random() < .5 else '#3A4060', 0); c.drawRect(skia.Rect(wx - 6, wy + 90, wx + 76, wy + 98), P('#FFFFFF'))
+        door = ['#1E2A44', '#7A1F24', '#1E4A34', '#14213D', '#5A2E1E', '#2E2E38'][i]; r.fill(rect(x0 + 90, 700, x0 + 150, 840), door, door, .4); c.drawCircle(x0 + 140, 770, 4, P(BRASS))
     r.fill(rect(0, 840, W, 880), '#8A8E9A', '#6A6E7A', 0); grad(c, skia.Rect(0, 880, W, H), ['#3E4250', '#2A2E3A'])
     for x in range(0, W, 220): c.drawRect(skia.Rect(x + 40, 990, x + 160, 1000), P('#F3EEE2', a=180))
     # red double-decker bus
     bx, by = 1080, 1000
     r.fill(rr(bx - 300, by - 300, bx + 300, by - 20, 26), '#D8262E', '#A01820', 1.2)
     for row, yy in enumerate((by - 270, by - 150)):
-        for k in range(6): r.fill(rr(bx - 270 + k * 92, yy, bx - 196 + k * 92, yy + 74, 8), '#FFE2A0', '#E6B54A', 0)
+        for k in range(6): r.fill(rr(bx - 270 + k * 92, yy, bx - 196 + k * 92, yy + 74, 8), '#FFE2A0', BRASS, 0)
     r.fill(rect(bx - 300, by - 175, bx + 300, by - 160), '#A01820', depth=0); text(c, 'CITY OF LONDON', bx - 120, by - 167, font('BarlowCondensed-Bold.ttf', 14), '#FFFFFF')
     for wx in (-190, 190): c.drawCircle(bx + wx, by - 14, 40, P('#1A1A22')); c.drawCircle(bx + wx, by - 14, 16, P('#9AA0B4'))
     r.glow(bx + 296, by - 60, 60, '#FFF0C0', 160); c.drawCircle(bx + 296, by - 60, 12, P('#FFF0C0'))
     # red phone box + Truss-era newspaper stand
-    r.fill(rr(110, 600, 210, 860, 8), '#D8262E', '#A01820', 1); r.fill(rect(126, 640, 194, 800), '#FFE2A0', '#E6B54A', 0)
+    r.fill(rr(110, 600, 210, 860, 8), '#D8262E', '#A01820', 1); r.fill(rect(126, 640, 194, 800), '#FFE2A0', BRASS, 0)
     text(c, 'TELEPHONE', 160, 628, font('BarlowCondensed-Bold.ttf', 16), '#FFFFFF', 'center')
     shadow(c, 420, 920, 70, 70); act(CAST['worker'], 420, 920, .55, ('down', 'hold'), face=.4, mouth='o', brow=.5).draw(c, 1.0); umbrella(r, 420 + 70 * .55, 920 - 660 * .55, .55 * 2.3, '#14213D', 450 * .55, 420 + 120 * .55)
     if not MODE.calm: rain(c, rnd, 380, -.15, '#E6EEFF', 80, length=(10, 20)); c.drawRect(skia.Rect(0, 0, W, H), P('#2A3048', a=40))
@@ -239,19 +240,19 @@ def b6():
         for _ in range(90): c.drawCircle(rnd.uniform(0, W), rnd.uniform(0, 400), rnd.uniform(.8, 2.2), P('#FFFFFF', a=rnd.randint(80, 220)))
         c.drawCircle(1500, 160, 44, P('#FFEFC8')); r.glow(1500, 160, 110, '#FFD98A', 70)
     else:
-        grad(c, skia.Rect(0, 0, W, 760), ['#3A3478', '#B8507A', '#F37A2B', '#FFC060'], [0, .4, .75, 1])
-        r.glow(1500, 650, 420, '#FFB347', 160, 1.5, .7); c.drawCircle(1500, 650, 90, P('#FFF0C0'))
+        grad(c, skia.Rect(0, 0, W, 760), ['#3A3478', '#B8507A', '#F37A2B', LAMP_WARM], [0, .4, .75, 1])
+        r.glow(1500, 650, 420, OBJ_AMBER_FFB347, 160, 1.5, .7); c.drawCircle(1500, 650, 90, P('#FFF0C0'))
         for (x, y, sc) in ((420, 260, 1.1), (1100, 200, .9)): cloud(r, x, y, sc, '#F7A06A', '#7A3E78')
     for i in range(0 if MODE.calm else 7): bird(c, 700 + i * 34, 330 + abs(i - 3) * 14, .9, .6 + (i % 3) * .2, '#3A1E3A')
     grad(c, skia.Rect(0, 700, W, H), ['#5A4E6E', '#2A2440']);
-    for x in range(0, W, 200): c.drawRect(skia.Rect(x, 760, x + 100, 768), P('#FFD34E', a=160))
+    for x in range(0, W, 200): c.drawRect(skia.Rect(x, 760, x + 100, 768), P(BULB, a=160))
     jet(r, 760, 700, .95)
     for k in range(8): c.drawCircle(80 + k * 240, 720, 5, P('#FF6B5A')); r.glow(80 + k * 240, 720, 16, '#FF6B5A', 140)
     # podium + flag + Trump, reporters with mics
-    us_flag(c, 1210, 960, 560, 190); act(CAST['trump'], 1400, 960, .78, ('present', 'down'), face=-.25, rim='#FFB86A', mouth='mid').draw(c, 1.0); (podium(c, r, 1400, 965) if not MODE.on else None)
+    us_flag(c, 1210, 960, 560, 190); act(CAST['trump'], 1400, 960, .78, ('present', 'down'), face=-.25, rim=OBJ_AMBER_FFB86A, mouth='mid').draw(c, 1.0); (podium(c, r, 1400, 965) if not MODE.on else None)
     for k, (who, x) in enumerate([('reporter2', 980), ('grad', 860), ('analyst', 1760), ('investor', 1640)]):
         sp_ = dict(CAST[who]); sp_['lanyard'] = '#C0392B'
-        shadow(c, x, 1040, 70, 80); act(sp_, x, 1040, .66, ('down', 'point') if x < 1400 else ('point', 'down'), face=.5 if x < 1400 else -.5, rim='#FFB86A', mouth='o').draw(c, 1.0)
+        shadow(c, x, 1040, 70, 80); act(sp_, x, 1040, .66, ('down', 'point') if x < 1400 else ('point', 'down'), face=.5 if x < 1400 else -.5, rim=OBJ_AMBER_FFB86A, mouth='o').draw(c, 1.0)
     vignette(c, 110); label(c, '6  AIRPORT TARMAC  -  GOLDEN SUNSET (Aug 2026)  +  PRESIDENT WITH FLAG'); save(s, 6)
 
 if __name__ == '__main__':

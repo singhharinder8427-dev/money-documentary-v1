@@ -86,8 +86,8 @@ def tmc_wordmark(c, x, y, h, col='#0A0A0A'):
 _TF = []
 def _tmc_face():
     if not _TF:
-        from engine.core import FONT_DIR
-        _TF.append(skia.Typeface.MakeFromFile(FONT_DIR + 'BarlowCondensed-SemiBold.ttf'))
+        from engine.core import F_LABEL2
+        _TF.append(F_LABEL2)
     return _TF[0]
 
 def isa(c, x, y, r):

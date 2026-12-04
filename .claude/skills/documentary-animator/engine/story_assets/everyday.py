@@ -5,6 +5,7 @@ from .drawing import (
 )
 from .furniture import bench, queue_posts, rotary_phone
 from .law import panel_door
+from engine.core import OBJ_AMBER_C2984D  # theme colours (owner, 4 Dec 2026)
 
 
 def tree(c,x,y,scale,seed):
@@ -18,7 +19,7 @@ def tree(c,x,y,scale,seed):
         yy=rng.uniform(-194,-127)
         radius=rng.uniform(17,36)
         oval(c,xx-radius,yy-radius,xx+radius,yy+radius,
-             ('#647A99', '#9AADC5', '#C2B48F', '#B6A276' if scale<1 else '#C2984D')[index%4],0)
+             ('#647A99', '#9AADC5', '#C2B48F', '#B6A276' if scale<1 else OBJ_AMBER_C2984D)[index%4],0)
     c.restore()
 
 

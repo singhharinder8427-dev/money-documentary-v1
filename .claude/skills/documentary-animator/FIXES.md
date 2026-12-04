@@ -155,6 +155,24 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
 55. **Floor shadow beside the feet** (owner, 3 Dec 2026, preview `still8_2`): the Saver's shadow sat to the side of her feet,
     so she looked like she was floating. A shadow always sits directly under the feet (QA_CHECKLIST section 7). Never repeat this.
 
+## Jho Low full fix pass (owner, 4 Dec 2026) - CLAUDE.md 4d "Visual QA Checklist"
+56. **Stray white light at 0:00 and 0:02.** It came from two places: a leftover `flash` helper (white circles pulsing in the
+    lower-left corner) and random corner flashes in the premiere set. Camera flashes now come only from visible photographers.
+    Check the first and last 10 frames of every shot.
+57. **Same slide + same whoosh, again and again, in the opening.** Use motivated, seamless joins (match cut, push-through, whip
+    pan, object wipe, flash) on a budget (`transitions.auto`). Each kind has its own sound, and no file plays more than 2 times
+    in a row or 3 times in 15 s (`engine/sfxmix.py`). Keep the gold wipe into typed cards.
+58. **Dialogue = one room, the camera moves.** Both speakers in one shared set, shot / reverse-shot inside one continuous shot,
+    the listener reacts, no slide between speakers (`dialogue()` in `videos/jho-low/shots.py`).
+59. **Numbers and diagrams on calm backgrounds.** Use the parchment stage or `calm=True` (soft room + navy wash), never the
+    busy set at full detail.
+60. **Scale and grounding.** Use `SCALE_REFERENCE.md`. Feet go on the floor line, with a contact shadow under the feet. A big
+    document is an insert or held as a metaphor, never floating at twice a person's height.
+61. **No on/off slideshow.** Every element enters and exits with motion. Every stretch over 2.5 s gets a new element or a
+    camera move (`steady()`). Information goes to its real place, not the same FBI room again.
+62. **One gold, channel fonts.** Every gold is a token from `engine/core.py`, and every font loads there. Typed text is always
+    Special Elite. Overlays never sit on top of graphics (that is what darkened the gold).
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.

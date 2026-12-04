@@ -12,6 +12,7 @@ from engine.core import W, H
 from engine.sets_src.night_scenes import rect, line, poly, circ, fp, ink
 from engine.core import F_LABEL
 from engine.sets_src.real_places import _night, _pl
+from engine.core import OBJ_AMBER_E8B92E, OBJ_AMBER_F2C230  # theme colours (owner, 4 Dec 2026)
 
 WATER = ('#1C2850', '#22305C', '#2A3A6A')      # treated as "sky" by real_night (navy gradient + specks = marine snow)
 SED, SED_FAR, SED_D = '#B4A486', '#9A8B70', '#8A7C62'
@@ -106,7 +107,7 @@ from engine.sets_src.real_places import LIT, BULB, LAMP, SCREEN
 NSKY = ('#2A2F5A', '#363C6E', '#454B80')
 SEA, SEA2 = '#1E3A5C', '#28496E'
 HULL, HULL_D, BOTTOM, SUPER = '#33507F', '#1A2846', '#A84A36', '#E9E7E1'
-AFRAME = '#E8B92E'
+AFRAME = OBJ_AMBER_E8B92E
 
 def _sky(c, hz):
     for k, (y0, y1) in enumerate(((0, hz * .45), (hz * .45, hz * .78), (hz * .78, hz))): c.drawRect(skia.Rect(0, y0, W, y1 + 1), fp(NSKY[k]))
@@ -367,7 +368,7 @@ def draw_nickel_mine(c):
             cr = nodule_shape(x, y, rnd.uniform(30, 52), rnd.randint(0, 999), squash=.8); c.drawPath(cr, fp('#B6D9A2')); c.drawPath(cr, ink(3))   # leafy crown
     poly(c, [(1240, 560), (1500, 420), (1540, 440), (1280, 580)], '#D2C2A8', 3)                           # haul ramp
     for x, y in ((1330, 520), (1450, 455)):
-        rect(c, x - 44, y - 24, x + 26, y + 8, '#F2C230', 3); rect(c, x + 26, y - 14, x + 50, y + 8, '#F2C230', 3)
+        rect(c, x - 44, y - 24, x + 26, y + 8, OBJ_AMBER_F2C230, 3); rect(c, x + 26, y - 14, x + 50, y + 8, OBJ_AMBER_F2C230, 3)
         for wx in (x - 26, x + 36): circ(c, wx, y + 12, 10, '#8A8F98', 3)
 
 # =====================================================================================================================

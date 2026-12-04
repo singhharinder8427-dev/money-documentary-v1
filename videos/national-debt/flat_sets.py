@@ -12,6 +12,7 @@ import detailed
 from detailed import R, P, poly, rr, rect, text, font, MODE
 import assets_preview1 as A1, assets_preview2 as A2, assets_preview3 as A3, bglife as B
 import flat_more as FM, flat_assets as FA
+from engine.core import BRASS, GOLD  # theme colours (owner, 4 Dec 2026)
 
 W, H = 1920, 1080
 CACHE = REPO / '.cache' / 'flat_sets'; CACHE.mkdir(parents=True, exist_ok=True)
@@ -33,7 +34,7 @@ def fg_beijing(r): A3.table(r, 200, 1720, 840, 100, ('#5A2E1E', '#3A1A10'))
 def fg_oval(r):
     c = r.c; r.fill(poly([(640, 760), (1280, 760), (1320, 820), (600, 820)]), '#7A4E30', '#5E3A22', 1.2); r.fill(rect(620, 820, 1300, 980), '#6E4428', '#4A2E1C', 1)
     for (x0, x1) in ((660, 880), (1040, 1260)): c.drawRect(skia.Rect(x0, 850, x1, 950), P('#4A2E1C', stroke=4))
-    A3.seal(c, 960, 900, 44, '#E6B54A', '#5A3A24')
+    A3.seal(c, 960, 900, 44, BRASS, '#5A3A24')
 def fg_tarmac(r): A1.podium(r.c, r, 1400, 965)
 def fg_kitchen(r):
     c = r.c; r.fill(poly([(420, 800), (1500, 800), (1640, 920), (280, 920)]), '#9A6A44', '#7A4E30', 1); r.fill(rect(300, 920, 1620, 960), '#6A4228', depth=0)
@@ -66,7 +67,7 @@ def L_tarmac(c, t):
         if int(t * 2 + k) % 2 == 0: r.glow(80 + k * 240, 720, 16, '#FF6B5A', 140)
 def L_datacenter(c, t):
     rnd = random.Random(int(t * 4))
-    for _ in range(60): x, y = rnd.uniform(100, 1820), rnd.uniform(120, 900); c.drawCircle(x, y, 3, P(rnd.choice(['#4FA3FF', '#3EE07A', '#FCA311']), a=200))
+    for _ in range(60): x, y = rnd.uniform(100, 1820), rnd.uniform(120, 900); c.drawCircle(x, y, 3, P(rnd.choice(['#4FA3FF', '#3EE07A', GOLD]), a=200))
 def L_kitchen(c, t): B.steam(c, 1425, 812, 1.0, t)
 def L_fed(c, t): L_petals(c, t); L_birds(c, t, 200, 700)
 def L_open(c, t): B.butterfly(c, 420, 640, 1.0, t); B.butterfly(c, 1500, 600, .8, t + 2, '#C07CFF'); L_birds(c, t, 250, 1200)

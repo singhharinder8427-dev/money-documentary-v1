@@ -552,3 +552,14 @@ film reel + frame border, movie ticket, blueprint (plan to loot), big IOU, 1MDB 
 ### Props batch 2 (`videos/jho-low/jl_props2.py`) - LOCKED by the owner 3 Dec 2026
 passport (London / Philadelphia stamps), org chart, family tree, prison calendar, cell door (timer + name plate), stadium, silhouette (lit / X / ID badge / holding bill), mansion photo, results board (election flip), 401(k) statement, banner, police tape, gavel, money bag, whale shadow, reel last frame, wire check (`wire_check`: wire-transfer slip with empty amount field for a counter), PM statement (`pm_statement`), IOU card (`iou_card`).
 Preview: `python videos/jho-low/jl_props2.py` -> `previews/props2_1.jpg` (local).
+
+## Full fix pass assets (Jho Low, 4 Dec 2026) - PENDING the owner's look approval (preview stills need the owner's OK)
+| Name | Key / code | What | Status |
+|---|---|---|---|
+| Parchment stage | `stages.py` `'parchment'` | Aged, torn paper sheet on navy, calm and low contrast; for maps, diagrams, number examples (n009, n047, n067, n109) | PENDING |
+| Calm room | `shots.wide(..., calm=True)` | The scene's own set, blurred + light navy wash, behind information shots | PENDING |
+| Contact shadow | `actor.contact_shadow`, `actor.SHADOW` | Soft navy oval directly under every character's feet (engine-wide) | PENDING |
+| Seamless transitions | `transitions.py` `through`, `whip`, `objwipe`, `flash` + budgeted `auto()` + `TR.SFX` | Push-through a point, whip pan, object (head-and-shoulders) wipe, camera-flash white-out | PENDING |
+| SFX families | `engine/sfxmix.py` | Swaps repeats for same-job sounds, pitch/level jitter on repeats | PENDING |
+| Premiere press pen | `jl_sets.L_premiere` `PRESS` | Six photographers behind the rope posts, each flashing their own camera | PENDING |
+| Walking silhouettes + fund ID card | `shots.py` `walker()`, `id_card()` (n011-n012) | Figures walk in / out; ID card JOB TITLE: NONE slides up | PENDING |

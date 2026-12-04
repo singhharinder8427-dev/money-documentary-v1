@@ -3,6 +3,7 @@ Characters are never passed through these - they are drawn crisp on top."""
 import numpy as np
 from PIL import Image as PI, ImageFilter as PF
 from engine.core import W, H
+from engine.core import GOLD, GOLD_SHADOW, OBJ_AMBER_B9800F  # theme colours (owner, 4 Dec 2026)
 
 def C(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float)
 def _screen(P=7.0):
@@ -29,7 +30,7 @@ def day_print(a):
     out = np.where((t > 0.82)[..., None], C('#14213D'), out)
     navyfill = (b > r + 18) & (L < 0.42) & (L > 0.08)
     out = np.where(navyfill[..., None], np.where((L > 0.2)[..., None], C('#34497A'), C('#263862')), out)
-    out = np.where(gold[..., None], np.where((L > 0.55)[..., None], C('#FCA311'), C('#D68408')), out)
+    out = np.where(gold[..., None], np.where((L > 0.55)[..., None], C(GOLD), C(GOLD_SHADOW)), out)
     return out
 
 def night_print(U, Lm):
@@ -49,7 +50,7 @@ def night_print(U, Lm):
     dk = shades[step]; dk = np.where((dots & (step < 2))[..., None], dk + 6, dk)
     near = np.asarray(PI.fromarray((np.clip(L, 0, 1) * 255).astype(np.uint8)).filter(PF.GaussianBlur(5)), float) / 255
     dk = np.where(lines[..., None], np.where((near > 0.5)[..., None], C('#0D1630'), C('#9FB3DE')), dk)   # ink: dark on light objects, light on dark
-    dk = np.where(gold[..., None], C('#B9800F'), dk); day = np.where(gold[..., None], np.where((L > .55)[..., None], C('#FCA311'), C('#D68408')), day)
+    dk = np.where(gold[..., None], C(OBJ_AMBER_B9800F), dk); day = np.where(gold[..., None], np.where((L > .55)[..., None], C(GOLD), C(GOLD_SHADOW)), day)
     dk = np.where(orng[..., None], C('#B8470A'), dk); day = np.where(orng[..., None], C('#F35B04'), day)
     Le = np.clip((Lm - 0.18) / 0.55, 0, 1)                          # weak spill stays dark navy; lamps / windows light up
     lit = Le > (0.12 + 0.55 * scr)                                   # dotted halftone edge where the light fades (vignette feel)
@@ -101,7 +102,7 @@ def real_night(a, sky=None, pools=(), glows=(), spot_gold=(), keep=(), src_level
     out = np.where(sky[..., None], np.where(st[..., None], C('#9FB3DE'), skyc), out)
     lamp = np.zeros((H, W), bool)
     for h in spot_gold: lamp |= near(h, 20)
-    out = np.where(lamp[..., None], C('#FCA311'), out)
+    out = np.where(lamp[..., None], C(GOLD), out)
     g = np.zeros((H, W))
     for x, y, r in glows: g += np.clip(1 - np.hypot(xx - x, (yy - y) * 1.6) / (r * 2.2), 0, 1) ** 2
     g = np.clip(g, 0, 1)[..., None] * (~lamp)[..., None]; out = out * (1 - g * .55) + C('#FFD27A') * g * .55

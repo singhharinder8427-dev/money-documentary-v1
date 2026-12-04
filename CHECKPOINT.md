@@ -1,4 +1,17 @@
-# Checkpoint - 1 Dec 2026 (read this right after START_HERE.md)
+# Checkpoint - 4 Dec 2026 (read this right after START_HERE.md)
+
+## LATEST (4 Dec 2026) - Jho Low FULL FIX PASS done in code, nothing rendered
+Owner task "Full fix pass + permanent QA upgrade" (Parts A-F) + "Fix every flaw right now and give me log".
+Branch `claude/affectionate-ptolemy-kb25wu`.
+- Issue log with "Fixed how": `qa/jho-low-issue-log.md`. Automated QA: `qa/jho-low-qa-report.md` (A1-A9 all PASS).
+- New rules: CLAUDE.md 4d + QA_CHECKLIST.md "Visual QA Checklist", `SCALE_REFERENCE.md`, FIXES.md 56-62, the script `scripts/qa_check.py`.
+- PENDING approval (need preview stills = ask first): parchment stage, calm room, contact shadow, new transitions,
+  SFX families, premiere press pen, walking silhouettes + ID card (ASSET_LIBRARY.md, bottom).
+- Open: confirm the n025 tag wording ("THE FAMILY MEMBER") against sources.md; check the 1MDB / Red Granite brand colours;
+  manual checks M1-M7 need stills; D7 (in-memory frame checks) not run yet.
+- Next: owner approves preview stills of the PENDING assets -> QA stills -> test clip -> full render (ask PC or cloud).
+
+## EARLIER CHECKPOINT (1 Dec 2026)
 
 ## LATEST (2 Dec 2026, evening) - ENGINE UPGRADES 1-4 DONE (owner-approved, tested on National Debt shots in the cloud)
 Branch `claude/practical-hawking-6eiz33` (not merged into main yet - ask the owner). All opt-in; National Debt is untouched.

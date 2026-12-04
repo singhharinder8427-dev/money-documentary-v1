@@ -5,9 +5,10 @@ import math, skia
 from engine.core import W, H
 from engine.sets_src.night_scenes import rect, line, poly, circ, oval
 from engine.sets_src.real_places import _night, _pl, _ov, LIT, BULB, LAMP, SCREEN
+from engine.core import BRASS_OLD  # theme colours (owner, 4 Dec 2026)
 
 WIN = '#2B3F73'
-BOOKS = ('#8E3B46', '#2F5D8C', '#C9A227', '#3E7D6B', '#D9D3C2', '#5B4A8A', '#B8643A', '#27408B')
+BOOKS = ('#8E3B46', '#2F5D8C', BRASS_OLD, '#3E7D6B', '#D9D3C2', '#5B4A8A', '#B8643A', '#27408B')
 
 def draw_study(c):
     rect(c, -10, -10, W + 10, 760, '#C9B995', 0)                                                           # cream wall
@@ -38,7 +39,7 @@ def draw_study(c):
 def _credenza(c):
     """Low credenza against the right-hand wall (BACKGROUND, behind the actors; the full body of the analyst always shows). Lamp + mug stand on it."""
     rect(c, 1190, 744, 1830, 770, '#B07A45', 6, r=8); rect(c, 1200, 770, 1820, 900, '#6B4627', 5)
-    for x in (1220, 1520): rect(c, x, 788, x + 280, 884, None, 4, v='#4A2F1B'); circ(c, x + 140, 836, 8, '#C9A227', 3)
+    for x in (1220, 1520): rect(c, x, 788, x + 280, 884, None, 4, v='#4A2F1B'); circ(c, x + 140, 836, 8, BRASS_OLD, 3)
     rect(c, 1690, 728, 1790, 746, '#2E4A3A', 4, r=6); line(c, 1740, 728, 1740, 650, 8)                      # banker's lamp, green glass shade
     poly(c, [(1666, 650), (1814, 650), (1790, 602), (1690, 602)], '#1F6B4C', 5); circ(c, 1740, 664, 10, BULB, 2)
     rect(c, 1230, 704, 1276, 744, '#F4EFE2', 4, r=8); line(c, 1276, 716, 1292, 716, 4)                     # mug

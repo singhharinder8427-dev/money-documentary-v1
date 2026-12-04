@@ -210,6 +210,32 @@ After the shots are coded and before asking to render: run `make_video.py qa` (3
 the emotion, every movement has a sound, stamps gold, no overflow, no repeated backdrops, new props built properly, speech-to-text on
 every clip. Log findings as a numbered list, fix all, re-check. After a render, repeat it on frames from the finished video. The QA stills are part of the owner's standing workflow; the video render still needs consent.
 
+## 4d. Visual QA Checklist (owner, 4 Dec 2026 - "Full fix pass + permanent QA upgrade") - before ANY render
+Run `python scripts/qa_check.py videos/<name>` (code only, no render) and fix until every row passes. It writes
+`qa/<name>-qa-report.md`, a pass/fail table with timestamps. Never ask to render while a row fails, unless the owner has
+approved that remaining fail.
+**Automated (the script):**
+- A1 gold-like colours outside the theme (one brand `GOLD` in `engine/core.py`; derived tokens only from it; object colours as named tokens)
+- A2 fonts outside the theme (every font loads in `core.py`, before the first frame)
+- A3 transition budget: never the same type twice in a row; max 2 slides (push/wipe) per 10 s; at least half seamless
+  (match cut, push-through, whip pan, object wipe, flash, zoom); no slide inside a dialogue
+- A4 SFX: the same file max 2 times in a row and max 3 times in any 15 s (`engine/sfxmix.py` varies it); every sound must exist
+- A5 static detector: no stretch over 2.5 s with no new element and no camera move
+- A6 background reuse: a place held over 6 s needs a camera move; a place that comes back later needs a new angle
+- A7 name + role lower-third on every important character's first appearance (and again after a 60 s gap)
+- A8 nothing that appears in a shot's last 10 frames (visible under 12 frames before the cut)
+- A9 the older engine checks (opening pace, counter boxes, stage repeats)
+**Manual (needs stills or a clip: ASK the owner before making any):**
+- M1 contact sheets (first / middle / last frame of every shot)
+- M2 scale against `SCALE_REFERENCE.md`, feet on the floor, contact shadow, z-order
+- M3 a calm, textured background behind every explainer / number / diagram (parchment stage or `calm=True`)
+- M4 gold strip: every on-screen gold matches the brand swatch (no darker gold from overlays or blends)
+- M5 typewriter font (Special Elite) on every typed card
+- M6 dialogue: one shared set, the camera moves between the speakers (shot / reverse-shot, over-the-shoulder, wide two-shot),
+  no slide / swipe / wipe between speakers, the listener reacts, tag on the first line
+- M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
+Details and the full list of rules behind it: `QA_CHECKLIST.md` (same section), `SCALE_REFERENCE.md`, `qa/<name>-issue-log.md`.
+
 ## 5. Never render without consent
 - Never start ANY render (video, YouTube Shorts, stills, contact sheets, test frames) without the owner's explicit OK
   for that render. Build assets and shot code first, then ask.

@@ -29,6 +29,10 @@ def shot_list():
     for i, x in enumerate(sh): x.setdefault('name', f'{i:03d}'); x['t0'] = t; t += x['dur']
     if getattr(shots_mod(), 'TRANSITIONS', None) == 'auto':   # engine upgrade 1: smooth joins (engine/transitions.py), opt-in per video
         from engine import transitions as TR; TR.auto(sh)
+        for x in sh:                                            # owner, 4 Dec 2026: every transition plays a sound that fits its motion
+            k = TR.spec(x.get('trans'))[0] if x.get('trans') else None
+            if k in TR.SFX and not x.get('trans_silent'): n, d, g = TR.SFX[k]; x['sfx'] = [(0.0, n, d, g)] + list(x.get('sfx', ()))
+    from engine import sfxmix; sfxmix.spread(sh)               # no sound more than 2x in a row or 3x in 15 s (engine/sfxmix.py)
     return tl, sh
 
 def _caps(tl, x):
@@ -98,6 +102,11 @@ def cmd_audio():
     files = {m: str(p) for m in A.MOODS for p in V.glob(f'music_{m}.wav')}          # optional real tracks per mood
     mus = A.music(tl.mood_segments(), total, files=files or None)
     sfx = np.zeros(int(total * A.SR) + A.SR)
+    from engine import sfxmix; plays = {}
+    def hit(clip, t, g=1.0, name=''):                                                # owner, 4 Dec 2026: repeats vary in pitch + level
+        n = plays.get(name, 0); plays[name] = n + 1; r, gg = sfxmix.jitter(name, n)
+        if r != 1.0: clip = np.interp(np.arange(0, len(clip) - 1, r), np.arange(len(clip)), clip)
+        A.add(sfx, clip, t, g * gg)
     for x in sh:                                                                      # per-shot SFX events
         for ev in x.get('sfx', ()):
             tr, name = ev[0], ev[1]; d = ev[2] if len(ev) > 2 else None   # (t, name) or (t, name, duration) for runs / beds
@@ -105,8 +114,8 @@ def cmd_audio():
             elif name == 'ring': A.add(sfx, A.phone_ring(d), x['t0'] + tr, .3)   # owner 22 Nov: ring was too loud
             elif name == 'steps': A.add(sfx, A.footsteps(d), x['t0'] + tr, .8)
             elif name.startswith('amb:'): A.add(sfx, A.room_tone(name[4:], d or x['dur']), x['t0'] + tr, .55)
-            elif name.startswith('lib:'): A.add(sfx, A.lib(name[4:], d), x['t0'] + tr, ev[3] if len(ev) > 3 else 1.0)   # owner's recorded SFX (assets/sfx)
-            else: A.add(sfx, A.SFX[name]() if callable(A.SFX[name]) else A.SFX[name], x['t0'] + tr)
+            elif name.startswith('lib:'): hit(A.lib(name[4:], d), x['t0'] + tr, ev[3] if len(ev) > 3 else 1.0, name)   # owner's recorded SFX (assets/sfx)
+            else: hit(A.SFX[name]() if callable(A.SFX[name]) else A.SFX[name], x['t0'] + tr, ev[3] if len(ev) > 3 and ev[3] else 1.0, name)
         if x.get('whip_out'): A.add(sfx, A.whoosh(), x['t0'] + x['dur'] - .2, .8)
         if getattr(x['draw'], 'amb_sound', None):                                    # living-background sounds, synced to the pictures
             from engine import ambience

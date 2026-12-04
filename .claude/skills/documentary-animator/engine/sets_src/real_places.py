@@ -4,6 +4,7 @@ for the night pass. Coordinates may come from a reference photo (P() maps photo 
 drawn fresh in code - shapes only, never a traced or pasted photo."""
 import numpy as np, skia
 from engine.core import W, H
+from engine.core import GOLD, OBJ_AMBER_B98F4A, OBJ_AMBER_F2A23A, OBJ_AMBER_F6D46A  # theme colours (owner, 4 Dec 2026)
 
 def col(h, a=255): h = h.lstrip('#'); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 def lerp(a, b, t): return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
@@ -59,7 +60,7 @@ def draw_nvidia_hq(c):
     poly(c, [(205, 660), (1185, 660), (1185, 790), (205, 790)], '#C2BBAC', INK)
     poly(c, [(205, 660), (430, 660), (450, 790), (205, 790)], '#A39D90')                      # shaded wedge
     poly(c, [(735, 662), (990, 662), (990, 785), (735, 785)], '#F3D9A0', INK)                   # warm lobby light
-    for x in (790, 850, 910): ln(c, (x, 690), (x, 785), '#B98F4A', 3)
+    for x in (790, 850, 910): ln(c, (x, 690), (x, 785), OBJ_AMBER_B98F4A, 3)
     poly(c, [(750, 668), (975, 668), (975, 682), (750, 682)], '#FFF1C9')
 
     # --- lawn slope left
@@ -124,7 +125,7 @@ def draw_nvidia_hq(c):
         for p, w_ in eye_paths():
             c.drawPath(p, skia.Paint(Color=col(colr), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w_, StrokeCap=skia.Paint.kRound_Cap))
         c.restore()
-    font = skia.Font(skia.Typeface('DejaVu Sans', skia.FontStyle.Bold()), 66)
+    from engine.core import F_LABEL; font = skia.Font(F_LABEL, 66)   # channel font (was a system font)
     tx, ty = P(1490, 1018)
     c.drawString('NVIDIA', tx + 4, ty + 4, font, skia.Paint(Color=col('#5E5A52'), AntiAlias=True))
     c.drawString('NVIDIA', tx, ty, font, skia.Paint(Color=col('#F2E9D6'), AntiAlias=True))
@@ -134,7 +135,7 @@ def draw_nvidia_hq(c):
         ln(c, (x, top + 10), (x, base), '#3A3F44', 10 if r > 40 else 7)
         gx, gy = P(x, top)
         pass
-        c.drawOval(skia.Rect(gx - r, gy - r * .22, gx + r, gy + r * .22), skia.Paint(Color=col('#F6D46A'), AntiAlias=True))
+        c.drawOval(skia.Rect(gx - r, gy - r * .22, gx + r, gy + r * .22), skia.Paint(Color=col(OBJ_AMBER_F6D46A), AntiAlias=True))
         c.drawOval(skia.Rect(gx - r, gy - r * .22, gx + r, gy + r * .22), skia.Paint(Color=col('#6B6450'), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2))
 
     # --- foreground: path + tall grass
@@ -153,7 +154,7 @@ def nvidia_hq_night():
     pools += [(*P(862, 720), 420, 1.1, 1.3)]                       # lobby spill on walkway + stairs
     pools += [(P(1520, 1120)[0], P(1520, 1120)[1], 330, 1.2, 1.4)] # uplight on the sign wall (x squash handled by radius)
     glows = [(*P(x, t), r) for x, t, r in lamps]
-    return dict(sky=NVIDIA_HQ_SKY, pools=pools, glows=glows, spot_gold=('#F6D46A',), keep=('#76B900',))
+    return dict(sky=NVIDIA_HQ_SKY, pools=pools, glows=glows, spot_gold=(OBJ_AMBER_F6D46A,), keep=('#76B900',))
 
 
 # =====================================================================================================================
@@ -163,7 +164,7 @@ def nvidia_hq_night():
 # =====================================================================================================================
 import math, random
 from engine.sets_src.night_scenes import rect, line, poly, circ, oval, shape, fp, ink, city, clock, txt, MRK
-LIT = '#FFD27A'; BULB = '#FFE2A0'; LAMP = '#F6D46A'; SCREEN = '#5B9BE8'
+LIT = '#FFD27A'; BULB = '#FFE2A0'; LAMP = OBJ_AMBER_F6D46A; SCREEN = '#5B9BE8'
 LIGHTS = (LIT, BULB, LAMP, SCREEN, '#FF5A6E')
 def _ov(x, y, rx, ry, k): return (x, y, rx, k, rx / ry)       # old NS.night oval -> real_night pool
 def _pl(x, y, r, k=.9): return (x, y, r, k, 1.0)
@@ -234,7 +235,7 @@ def draw_megaspeed(c):
         rect(c, x, 190, x + 80, 700, '#1C1F25', 5, r=6)
         for yy in range(210, 690, 46):
             rect(c, x + 8, yy, x + 72, yy + 34, '#2C3038', 2, r=3)
-            for j in range(4): c.drawCircle(x + 20 + j * 14, yy + 17, 4, fp(SCREEN if (yy // 46 + j + k) % 3 else '#F2A23A'))
+            for j in range(4): c.drawCircle(x + 20 + j * 14, yy + 17, 4, fp(SCREEN if (yy // 46 + j + k) % 3 else OBJ_AMBER_F2A23A))
     c.drawRect(skia.Rect(1330, 150, 1850, 720), fp((220, 235, 255), 26)); rect(c, 1330, 150, 1850, 720, None, 8); line(c, 1590, 150, 1590, 720, 6)
     for (dx, fy, sc) in ((300, 840, .85), (700, 840, .85), (1100, 840, .85), (250, 1010, 1.05), (820, 1010, 1.05)): _desk(c, dx, fy, sc)
 def megaspeed_night():
@@ -321,7 +322,7 @@ def draw_datacenter(c):
                     line(c, X(side, za), ya, X(side, zb), yb, 3, (44, 48, 56))
                     for j in range(4):
                         tt = (j + .5) / 4; lx = X(side, za) + (X(side, zb) - X(side, za)) * tt; ly = ya + (yb - ya) * tt + (B(zb) - T(zb)) / 22
-                        c.drawCircle(lx, ly, max(2.2, 5.5 / ((za + zb) / 2)), fp(SCREEN if (i + j + k) % 3 else '#F2A23A'))
+                        c.drawCircle(lx, ly, max(2.2, 5.5 / ((za + zb) / 2)), fp(SCREEN if (i + j + k) % 3 else OBJ_AMBER_F2A23A))
             else: shape(c, p, '#2A2E36', 5)
     for z in (1.3, 2.3, 3.6, 5.2): y0 = VY - 520 / z - 4; c.drawRect(skia.Rect(VX - 300 / z, y0 - 22 / z, VX + 300 / z, y0), fp(BULB))
     def box(cx, base, w, h):
@@ -374,6 +375,6 @@ def draw_desk_clean(c):
     for k in range(6):
         cx, cy = rnd.uniform(200, W - 200), rnd.uniform(150, H - 150); c.drawOval(skia.Rect(cx - 90, cy - 18, cx + 90, cy + 18), ink(3, '#6A462C', 130))
     c.drawCircle(170, 930, 64, ink(9, '#5A3A24', 150)); c.drawCircle(170, 930, 52, ink(3, '#5A3A24', 100))
-    rect(c, 1560, 930, 1800, 952, '#FCA311', 4, r=10); poly(c, [(1800, 930), (1836, 941), (1800, 952)], '#F4EFE2', 3)
+    rect(c, 1560, 930, 1800, 952, GOLD, 4, r=10); poly(c, [(1800, 930), (1836, 941), (1800, 952)], '#F4EFE2', 3)
 def desk_clean_night():
-    return dict(pools=[(820, 460, 900, .75, 1.15), (1680, 940, 260, .8, 1.0)], glows=(), spot_gold=(), keep=('#FCA311',), src_cols=())
+    return dict(pools=[(820, 460, 900, .75, 1.15), (1680, 940, 260, .8, 1.0)], glows=(), spot_gold=(), keep=(GOLD,), src_cols=())

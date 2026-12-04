@@ -4,8 +4,9 @@ gains in navy (on paper) or white (on dark) with an up arrow, never green. Fonts
 titles/stamps, Special Elite typed text, Barlow labels."""
 import math, random
 import skia
-from engine.core import W, H, NAVY, NAVY2, NAVY3, BLACK, WHITE, GREY, GOLD, GOLD_D, ORANGE, PAPER, F_COUNTER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2
+from engine.core import W, H, NAVY, NAVY2, NAVY3, BLACK, WHITE, GREY, GOLD, GOLD_D, GOLD_EDGE, ORANGE, PAPER, F_COUNTER, F_TITLE, F_TYPE, F_LABEL, F_LABEL2, TYPE_FONT
 from engine.kit import fp, ink, hx, rect, circ, poly, shape, pop, back, ease, ease_out, lerp, K, INK, mw, ds, _rf
+from engine.core import GOLD_DEEP, GOLD_DEEPER, GOLD_HI  # theme colours (owner, 4 Dec 2026)
 
 LIVE = False   # engine upgrade 4: a video's shots.py sets Wd.LIVE = True -> live graphics (engine/live.py), same arguments
 def _live(): from engine import live; return live
@@ -96,11 +97,11 @@ def type_times(s, dur):
     """Reveal time of every character of a typed card (same times drive the typewriter sound)."""
     n = max(len(s), 1); cps = min(max(n / max(dur * .5, .1), TYPE_CPS[0]), TYPE_CPS[1])
     return [i / cps for i in range(len(s))]
-def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, box=(0, 0, W, H), tf=F_TYPE, gold=GOLD):
-    """Typed text card: Special Elite, revealed LETTER BY LETTER at a typewriter pace (type_times), gold block cursor.
+def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, box=(0, 0, W, H), tf=TYPE_FONT, gold=GOLD, edge=False):
+    """edge=True: gold letters get a thin navy edge (light paper stages). Typed text card: Special Elite, revealed LETTER BY LETTER at a typewriter pace (type_times), gold block cursor.
     t = seconds into the card, dur = the voice line length. First letter visible on frame 1. Max ~12 words.
     box/tf/gold: type inside a stage's area (engine/stages.py) - text shrinks to fit the box; bg=None draws no background."""
-    if LIVE: return _live().text_card(c, s, t, gold_words, bg, size, color, dur, box, tf, gold)
+    if LIVE: return _live().text_card(c, s, t, gold_words, bg, size, color, dur, box, tf, gold, edge)
     if bg: c.drawRect(skia.Rect(0, 0, W, H), fp(bg))
     words = s.split(); bw, bh = box[2] - box[0], box[3] - box[1]; maxw = min(1500, bw - 60)
     lines = wrap(words, tf, size, maxw)
@@ -114,6 +115,7 @@ def text_card(c, s, t, gold_words=(), bg=BLACK, size=78, color=WHITE, dur=3.0, b
         for wd in ln:
             col_ = gold if wd.lower().strip('.,!?') in gw else color
             vis = wd[:max(0, min(len(wd), shown - k))]
+            if vis and edge and col_ == gold: ds(c, vis, x, y, f, ink(max(3, size * .07), GOLD_EDGE))
             if vis: ds(c, vis, x, y, f, fp(col_)); cx, cy = x + mw(f, vis) + 8, y
             x += mw(f, wd + ' '); k += len(wd) + 1
     if cx is None: cx, cy = bx - f.measureText(' '.join(lines[0])) / 2, y0
@@ -201,8 +203,10 @@ def stamp(c, s, x, y, t, color=GOLD, rot=-8, size=110):
     k = lerp(2.6, 1.0, ease_out(min(t / .2, 1))); a = min(t / .08, 1)
     f = _font(F_TITLE, size); tw = f.measureText(s.upper())
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(k, k)
-    for inset, w in ((0, 12), (22, 5)):
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-tw / 2 - 46 + inset, -size * .78 + inset, tw / 2 + 46 - inset, size * .52 - inset), 18, 18), ink(w, color, int(255 * a)))
+    for inset, w in ((0, 12), (22, 5)):   # thick dark outline first, then the gold (standing rule: stamps have the outline stroke)
+        rr = skia.RRect.MakeRectXY(skia.Rect(-tw / 2 - 46 + inset, -size * .78 + inset, tw / 2 + 46 - inset, size * .52 - inset), 18, 18)
+        c.drawRRect(rr, ink(w + 8, INK, int(255 * a))); c.drawRRect(rr, ink(w, color, int(255 * a)))
+    c.drawString(s.upper(), -tw / 2, size * .3, f, ink(max(6, size * .09), INK, int(255 * a)))
     c.drawString(s.upper(), -tw / 2, size * .3, f, fp(color, int(255 * a))); c.restore()
     if t < .35: r = random.Random(int(t * 100)); amp = 14 * (1 - t / .35); return (r.uniform(-amp, amp), r.uniform(-amp, amp))
     return (0, 0)
@@ -332,11 +336,11 @@ def line_chart(c, x0, y0, x1, y1, values, u, color=GOLD, dark=True, labels=None,
 def bill(c, x, y, rot=0, s=1.0):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s)
     rect(c, -80, -36, 80, 36, '#F4F1E8', 4); rect(c, -70, -27, 70, 27, None, 2.5, v=NAVY); circ(c, 0, 0, 20, GOLD, 2.5); text(c, '$', 0, 11, 30, NAVY, F_TITLE, 'center'); c.restore()
-def coin(c, x, y, r=22): circ(c, x, y, r, GOLD, 3.5); circ(c, x, y, r * .7, None, 2, v='#B07A0A'); text(c, '$', x, y + r * .4, r * 1.05, '#9A6A08', F_TITLE, 'center')
+def coin(c, x, y, r=22): circ(c, x, y, r, GOLD, 3.5); circ(c, x, y, r * .7, None, 2, v=GOLD_DEEP); text(c, '$', x, y + r * .4, r * 1.05, GOLD_DEEPER, F_TITLE, 'center')
 def cash_stack(c, x, y, n=6, s=1.0):
     for i in range(n): bill(c, x + (i % 2) * 4, y - i * 10 * s, 0, s)
 def gold_bar(c, x, y, s=1.0):
-    c.save(); c.translate(x, y); c.scale(s, s); poly(c, [(-90, 30), (90, 30), (64, -30), (-64, -30)], GOLD, 5); poly(c, [(-64, -30), (64, -30), (52, -44), (-52, -44)], '#FFD266', 4); c.restore()
+    c.save(); c.translate(x, y); c.scale(s, s); poly(c, [(-90, 30), (90, 30), (64, -30), (-64, -30)], GOLD, 5); poly(c, [(-64, -30), (64, -30), (52, -44), (-52, -44)], GOLD_HI, 4); c.restore()
 def falling_money(c, t, seed=3, n=18, area=(0, 0, W, H)):
     r = random.Random(seed)
     for _ in range(n):

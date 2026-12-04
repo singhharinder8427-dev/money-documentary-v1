@@ -3,12 +3,13 @@ screen, cash on the desk, the city behind him. Looks 1/3/4/5 render the SAME sce
 Run: D:\\pyenv\\Scripts\\python.exe experiments\\style-looks\\detailed.py [n ...]  -> experiments/style-looks/detail_<n>.png"""
 import math, random, sys, os
 import numpy as np, skia
+from engine.core import BRASS, BRASS_OLD, GOLD, LAMP_WARM, OBJ_AMBER_B8892E, OBJ_AMBER_B9771F, OBJ_AMBER_C98A2A, OBJ_AMBER_C99A3A, OBJ_AMBER_E8A33D, WINDOW_LIT  # theme colours (owner, 4 Dec 2026)
 
 W, H = 1920, 1080
 HERE = os.path.dirname(os.path.abspath(__file__)); FONTS = os.path.join(HERE, '..', '..', 'fonts')
 _tf = {}
 def font(name, size):
-    if name not in _tf: _tf[name] = skia.Typeface.MakeFromFile(os.path.join(FONTS, name))
+    if name not in _tf: from engine.core import typeface; _tf[name] = typeface(name)   # channel fonts from the theme
     return skia.Font(_tf[name], size)
 def hx(h, a=255): h = h.lstrip('#'); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 def P(color, stroke=0, blur=0, a=255, aa=True):
@@ -66,8 +67,8 @@ def character(r, cx, top, s=1.0, mood='smug'):
     r.fill(torso, '#34459A', suitd, 2)
     c.save(); c.clipPath(torso, doAntiAlias=True); c.drawPath(poly([(X(40), Y(200)), (X(160), Y(230)), (X(160), Y(420)), (X(70), Y(420))]), P(suitd, a=150)); c.restore()
     r.fill(poly([(X(-40), Y(204)), (X(0), Y(300)), (X(40), Y(204))]), '#F4F1EA', depth=.5)
-    r.fill(poly([(X(-11), Y(222)), (X(11), Y(222)), (X(9), Y(320)), (X(0), Y(334)), (X(-9), Y(320))]), '#E8A33D', '#B9771F', .5)
-    r.fill(poly([(X(-12), Y(206)), (X(12), Y(206)), (X(9), Y(224)), (X(-9), Y(224))]), '#C98A2A', depth=.3)
+    r.fill(poly([(X(-11), Y(222)), (X(11), Y(222)), (X(9), Y(320)), (X(0), Y(334)), (X(-9), Y(320))]), OBJ_AMBER_E8A33D, OBJ_AMBER_B9771F, .5)
+    r.fill(poly([(X(-12), Y(206)), (X(12), Y(206)), (X(9), Y(224)), (X(-9), Y(224))]), OBJ_AMBER_C98A2A, depth=.3)
     for sg in (-1, 1):
         lap = poly([(X(sg * 40), Y(204)), (X(sg * 4), Y(330)), (X(sg * 62), Y(262)), (X(sg * 52), Y(232)), (X(sg * 78), Y(214))])
         r.fill(lap, '#24306A', depth=.6); r.stroke(lap, '#121A3D', S(2.2), 120)
@@ -102,7 +103,7 @@ def character(r, cx, top, s=1.0, mood='smug'):
     for i, fx in enumerate((204, 218, 232, 246)): hand.addRRect(skia.RRect.MakeRectXY(skia.Rect(X(fx), Y(118 + abs(i - 1.5) * 6), X(fx + 13), Y(170)), S(6), S(6)))
     hand.addRRect(skia.RRect.MakeRectXY(skia.Rect(X(176), Y(160), X(206), Y(178)), S(8), S(8)))
     r.fill(hand, sk, depth=1)
-    r.fill(rr(X(208), Y(200), X(250), Y(210), S(3)), '#E6B54A', depth=.2)   # gold watch
+    r.fill(rr(X(208), Y(200), X(250), Y(210), S(3)), BRASS, depth=.2)   # gold watch
     return (X(-150), Y(430))   # left hand position (on the cash)
 
 def cash_stack(r, x, y, n=4, w=150, h=22, shade=1.0):
@@ -132,7 +133,7 @@ def office(mode='vector', actor=None):
             if layer == 1 and rnd.random() < .3: c.drawLine(x + bw / 2, base - bh, x + bw / 2, base - bh - 40, P(col, stroke=4)); c.drawCircle(x + bw / 2, base - bh - 42, 3, P('#FF6B5A'))
             for wy in range(int(base - bh + 14), base - 8, 18):
                 for wx in range(int(x + 8), int(x + bw - 8), 14):
-                    if rnd.random() < .38: c.drawRect(skia.Rect(wx, wy, wx + 7, wy + 9), P('#FFC85C', a=wa))
+                    if rnd.random() < .38: c.drawRect(skia.Rect(wx, wy, wx + 7, wy + 9), P(WINDOW_LIT, a=wa))
             x += bw + rnd.uniform(2, 12)
     for k in range(3): c.drawPath(poly([(wx0 + 120 + k * 230, wy0), (wx0 + 200 + k * 230, wy0), (wx0 + 40 + k * 230, wy1), (wx0 - 40 + k * 230, wy1)]), P('#FFFFFF', a=14))
     c.restore()
@@ -141,9 +142,9 @@ def office(mode='vector', actor=None):
     # curtain
     cur = skia.Path(); cur.moveTo(60, 50); cur.lineTo(200, 50); cur.cubicTo(170, 250, 220, 420, 180, 640); cur.lineTo(60, 640); cur.close(); r.fill(cur, '#7A2E3B', '#4E1A26', 1.5, vertical=False)
     for k in range(4): r.stroke(skia.Path().moveTo(80 + k * 28, 60).cubicTo(70 + k * 28, 300, 90 + k * 28, 450, 75 + k * 26, 630), '#3E1420', 3, 120)
-    r.fill(rect(40, 40, 960, 56), '#B8892E', depth=.8)
+    r.fill(rect(40, 40, 960, 56), OBJ_AMBER_B8892E, depth=.8)
     # framed licence + clock
-    r.fill(rect(990, 150, 1210, 330), '#C99A3A', '#8C6420', 1.4); r.fill(rect(1006, 166, 1194, 314), '#F3EAD3', depth=0)
+    r.fill(rect(990, 150, 1210, 330), OBJ_AMBER_C99A3A, '#8C6420', 1.4); r.fill(rect(1006, 166, 1194, 314), '#F3EAD3', depth=0)
     text(c, 'LICENSED', 1100, 205, font('AlfaSlabOne-Regular.ttf', 26), '#3A2E1A', 'center'); text(c, 'FINANCIAL ADVISER', 1100, 232, font('SpecialElite-Regular.ttf', 17), '#3A2E1A', 'center')
     for k in range(3): c.drawLine(1030, 252 + k * 12, 1170, 252 + k * 12, P('#8C7A5A', stroke=1.5))
     c.drawCircle(1160, 290, 16, P('#C0392B')); c.drawCircle(1160, 290, 9, P('#E25B4C'))
@@ -155,10 +156,10 @@ def office(mode='vector', actor=None):
     for sy in (230, 360, 490, 620):
         r.fill(rect(1478, sy, 1842, sy + 14), '#6E4A2E', depth=.5); x = 1484
         while x < 1830:
-            bw = rnd.uniform(16, 34); bh = rnd.uniform(70, 110); col = rnd.choice(['#8C2F39', '#2F5D8C', '#C9A227', '#3E6B4F', '#6B4E8C', '#D9CBB0', '#A0522D'])
+            bw = rnd.uniform(16, 34); bh = rnd.uniform(70, 110); col = rnd.choice(['#8C2F39', '#2F5D8C', BRASS_OLD, '#3E6B4F', '#6B4E8C', '#D9CBB0', '#A0522D'])
             if rnd.random() < .12: c.save(); c.rotate(-14, x, sy); r.fill(rect(x, sy - bh, x + bw, sy), col, depth=.4); c.restore(); x += bw + 22; continue
             r.fill(rect(x, sy - bh, x + bw, sy), col, depth=.4); c.drawRect(skia.Rect(x + 3, sy - bh + 12, x + bw - 3, sy - bh + 16), P('#E8D9A0', a=150)); x += bw + 2
-    r.fill(rect(1690, 520, 1790, 620), '#2B2B2B', depth=.8); c.drawCircle(1740, 570, 22, P('#9A9A9A', stroke=4)); text(c, 'SAFE', 1740, 545, font('BarlowCondensed-Bold.ttf', 18), '#C9A227', 'center')
+    r.fill(rect(1690, 520, 1790, 620), '#2B2B2B', depth=.8); c.drawCircle(1740, 570, 22, P('#9A9A9A', stroke=4)); text(c, 'SAFE', 1740, 545, font('BarlowCondensed-Bold.ttf', 18), BRASS_OLD, 'center')
     # plant
     for k in range(9):
         a = -1.9 + k * .45; lf = skia.Path(); bx, by = 1880, 720
@@ -172,10 +173,10 @@ def office(mode='vector', actor=None):
     c.drawLine(120, 880, 1800, 880, P('#9A6A44', stroke=5))
     r.fill(rect(140, 880, 1780, H + 10), '#5A3A24', '#3A2416', 0)
     for x0 in (180, 980): r.fill(rect(x0, 910, x0 + 760, H + 10), '#4E321F', depth=0); c.drawRect(skia.Rect(x0, 910, x0 + 760, H + 10), P('#2E1C10', stroke=4, a=200))
-    r.fill(rr(860, 950, 1060, 1010, 6), '#C9A227', '#8C6E14', .6); text(c, 'THE ADVISER', 960, 990, font('BarlowCondensed-Bold.ttf', 30), '#2E2410', 'center')
+    r.fill(rr(860, 950, 1060, 1010, 6), BRASS_OLD, '#8C6E14', .6); text(c, 'THE ADVISER', 960, 990, font('BarlowCondensed-Bold.ttf', 30), '#2E2410', 'center')
     # lamp + warm light
-    r.glow(420, 800, 260, '#FFC060', 110, 1.3, .45)
-    r.fill(rr(360, 820, 470, 836, 6), '#B8892E', depth=.8); r.stroke(skia.Path().moveTo(415, 822).lineTo(380, 700).lineTo(450, 610), '#B8892E', 9)
+    r.glow(420, 800, 260, LAMP_WARM, 110, 1.3, .45)
+    r.fill(rr(360, 820, 470, 836, 6), OBJ_AMBER_B8892E, depth=.8); r.stroke(skia.Path().moveTo(415, 822).lineTo(380, 700).lineTo(450, 610), OBJ_AMBER_B8892E, 9)
     shade = poly([(400, 600), (500, 600), (530, 660), (370, 660)]); r.fill(shade, '#1F6B4F', '#14483A', 1.0)
     c.drawPath(poly([(380, 660), (520, 660), (640, 830), (260, 830)]), P('#FFD58A', a=50 if mode == 'vector' else 35))
     r.glow(450, 662, 60, '#FFF0C0', 200, 1.3, .4)
@@ -186,9 +187,9 @@ def office(mode='vector', actor=None):
     for k in range(5): c.drawLine(1270, 520 + k * 40, 1560, 520 + k * 40, P('#28406A', stroke=1))
     pts = [(1270 + i * 14.5, 700 - (i ** 1.35) * 3.4 - rnd.uniform(0, 14)) for i in range(21)]
     ch = skia.Path(); ch.moveTo(*pts[0]); [ch.lineTo(*p) for p in pts[1:]]
-    area = skia.Path(ch); area.lineTo(pts[-1][0], 700); area.lineTo(pts[0][0], 700); area.close(); c.drawPath(area, P('#FCA311', a=60))
-    c.drawPath(ch, P('#FCA311', stroke=4)); c.drawCircle(*pts[-1], 7, P('#FFE08A')); c.restore()
-    text(c, 'AI TRADING', 1270, 515, font('BarlowCondensed-Bold.ttf', 28), '#BFD7FF'); text(c, '+6.0% / MONTH', 1560, 515, font('BarlowCondensed-Bold.ttf', 28), '#FCA311', 'right')
+    area = skia.Path(ch); area.lineTo(pts[-1][0], 700); area.lineTo(pts[0][0], 700); area.close(); c.drawPath(area, P(GOLD, a=60))
+    c.drawPath(ch, P(GOLD, stroke=4)); c.drawCircle(*pts[-1], 7, P('#FFE08A')); c.restore()
+    text(c, 'AI TRADING', 1270, 515, font('BarlowCondensed-Bold.ttf', 28), '#BFD7FF'); text(c, '+6.0% / MONTH', 1560, 515, font('BarlowCondensed-Bold.ttf', 28), GOLD, 'right')
     # props on the desk: cash pile, coffee, phone, papers
     for (x, y, n) in [(620, 860, 4), (790, 864, 3), (700, 830, 3)]: cash_stack(r, x, y, n)
     cash_stack(r, hand[0] + 40, hand[1] + 6, 2, 170)
@@ -273,7 +274,7 @@ def look2():
         bw = rnd.uniform(.3, .6); bh = rnd.uniform(.4, 1.6); r.fill(poly([I(x, 0, 1.2), I(x + bw, 0, 1.2), I(x + bw, 0, 1.2 + bh), I(x, 0, 1.2 + bh)]), '#20245A', depth=0)
         for zz in np.arange(1.3, 1.2 + bh - .1, .16):
             for xx in np.arange(x + .06, x + bw - .06, .12):
-                if rnd.random() < .4: c.drawPath(poly([I(xx, 0, zz), I(xx + .06, 0, zz), I(xx + .06, 0, zz + .08), I(xx, 0, zz + .08)]), P('#FFC85C', a=200))
+                if rnd.random() < .4: c.drawPath(poly([I(xx, 0, zz), I(xx + .06, 0, zz), I(xx + .06, 0, zz + .08), I(xx, 0, zz + .08)]), P(WINDOW_LIT, a=200))
         x += bw + .04
     mx, my = I(5.6, 0, 3.2); c.drawCircle(mx, my, 22, P('#FFEFC8')); r.glow(mx, my, 70, '#FFD98A', 60)
     c.restore()
@@ -282,13 +283,13 @@ def look2():
     # back-right wall (along y at x=8) with shelf, licence, safe
     r.fill(poly([I(8, 0, 0), I(8, 7, 0), I(8, 7, 4), I(8, 0, 4)]), '#2B3366', '#222A55', 0)
     def wall_r(y0, z0, y1, z1, col): r.fill(poly([I(8, y0, z0), I(8, y1, z0), I(8, y1, z1), I(8, y0, z1)]), col, depth=0)
-    wall_r(.6, 2.3, 1.9, 3.3, '#C99A3A'); wall_r(.7, 2.4, 1.8, 3.2, '#F3EAD3')
+    wall_r(.6, 2.3, 1.9, 3.3, OBJ_AMBER_C99A3A); wall_r(.7, 2.4, 1.8, 3.2, '#F3EAD3')
     for zz in (2.6, 2.8, 3.0): c.drawLine(*I(8, .85, zz), *I(8, 1.65, zz), P('#8C7A5A', stroke=2))
     for sh in range(4):
         z = .1 + sh * .9; box(7.55, 2.6, z, .45, 3.6, .08, '#6E4A2E', '#5A3A24', '#4A2E1C')
         yy = 2.7
         while yy < 6.1 and sh < 3:
-            bw = rnd.uniform(.12, .24); col = rnd.choice(['#8C2F39', '#2F5D8C', '#C9A227', '#3E6B4F', '#6B4E8C', '#D9CBB0'])
+            bw = rnd.uniform(.12, .24); col = rnd.choice(['#8C2F39', '#2F5D8C', BRASS_OLD, '#3E6B4F', '#6B4E8C', '#D9CBB0'])
             box(7.62, yy, z + .08, .36, bw, rnd.uniform(.45, .7), col, col, col); yy += bw + .02
     box(7.3, 6.2, 0, .7, .7, .9, '#3A3A3A', '#2B2B2B', '#1E1E1E')
     # chair + seated man (drawn first: the desk sits in front of him)
@@ -299,13 +300,13 @@ def look2():
     box(4.4, 3.4, 1.14, .5, .1, .1, '#1A1A22', '#1A1A22', '#1A1A22')
     m0 = [I(3.6, 3.5, 1.3), I(5.2, 3.5, 1.3), I(5.2, 3.5, 2.2), I(3.6, 3.5, 2.2)]; r.fill(poly(m0), '#15151C', depth=0)
     sc = [I(3.68, 3.52, 1.36), I(5.12, 3.52, 1.36), I(5.12, 3.52, 2.14), I(3.68, 3.52, 2.14)]; r.fill(poly(sc), '#0E1A2E', depth=0)
-    pts = [I(3.75 + i * .07, 3.53, 1.45 + (i ** 1.3) * .022) for i in range(20)]; ch = skia.Path(); ch.moveTo(*pts[0]); [ch.lineTo(*p) for p in pts[1:]]; c.drawPath(ch, P('#FCA311', stroke=3))
+    pts = [I(3.75 + i * .07, 3.53, 1.45 + (i ** 1.3) * .022) for i in range(20)]; ch = skia.Path(); ch.moveTo(*pts[0]); [ch.lineTo(*p) for p in pts[1:]]; c.drawPath(ch, P(GOLD, stroke=3))
     r.glow(*I(4.4, 3.6, 1.7), 120, '#4FA3FF', 50)
     for (x, y, n) in [(2.7, 5.2, 4), (3.3, 5.4, 3), (2.8, 4.6, 2)]:
         for i in range(n): box(x, y, 1.14 + i * .07, .5, .25, .065, '#5DAA78', '#3E7D55', '#2F6E48')
     # lamp
-    box(2.6, 3.3, 1.14, .25, .25, .05, '#B8892E', '#8C6420', '#6E4E18'); c.drawLine(*I(2.72, 3.42, 1.19), *I(2.72, 3.42, 1.9), P('#B8892E', stroke=5))
-    box(2.5, 3.3, 1.85, .45, .45, .2, '#1F6B4F', '#1F6B4F', '#14483A'); r.glow(*I(2.72, 3.6, 1.2), 200, '#FFC060', 100, 1.2, .6)
+    box(2.6, 3.3, 1.14, .25, .25, .05, OBJ_AMBER_B8892E, '#8C6420', '#6E4E18'); c.drawLine(*I(2.72, 3.42, 1.19), *I(2.72, 3.42, 1.9), P(OBJ_AMBER_B8892E, stroke=5))
+    box(2.5, 3.3, 1.85, .45, .45, .2, '#1F6B4F', '#1F6B4F', '#14483A'); r.glow(*I(2.72, 3.6, 1.2), 200, LAMP_WARM, 100, 1.2, .6)
     # plant
     box(.4, 5.8, 0, .6, .6, .5, '#B85C3A', '#8C4028', '#6E3020')
     for kk in range(10):

@@ -17,6 +17,14 @@ from engine import kit, motion as M
 from engine.cast import CAST
 
 MOTION = False      # a video's shots.py sets engine.actor.MOTION = True to use the upgrade-2 motion for every Actor
+SHADOW = True       # owner, 4 Dec 2026 (note 5): soft contact shadow under the feet of every character, so nobody floats.
+                    # PENDING owner approval of the look; a video can set engine.actor.SHADOW = False.
+
+def contact_shadow(c, x, y, s, k=1.0):
+    """Soft oval shadow on the floor where the feet touch (x, y = feet). k shrinks it when the feet lift (walk bob)."""
+    import skia
+    p = skia.Paint(AntiAlias=True, Color=skia.Color(8, 10, 24, int(95 * k))); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9 * s + 2))
+    c.drawOval(skia.Rect(x - 120 * s * k, y - 14 * s, x + 120 * s * k, y + 16 * s), p)
 
 class Actor:
     def __init__(self, who, x, y, s=1.0, face=0.0, light=-1, rim='#9FB8F0', hat=False, spec=None, motion=None, **expr):
@@ -79,6 +87,7 @@ class Actor:
                 base = e['mouth']; happy = base in ('smile', 'smirk', 'open', 'grin')
                 e['mouth'] = {'open': 'open' if happy else ('o' if base == 'o' else 'mid'), 'mid': 'mid' if happy or base != 'o' else 'o', 'closed': base if base in ('flat', 'smile', 'smirk', 'o') else 'flat'}[m]
         eyes = 'closed' if kit.blink(t, 2.7, self.phase) and e['eyes'] in ('dot', 'wide') else e['eyes']
+        if SHADOW and getattr(self, 'shadow', True): contact_shadow(c, x, y, self.s)
         kit.draw_char(c, x, y, self.s, self.spec, face=self.face, eyes=eyes, mouth=e['mouth'], brow=e['brow'], brow_tilt=e['brow_tilt'],
                       arms=self._arms(t), bob=bob, squash=squash, sweat=(t % 1.0) if e['sweat'] >= 0 else -1.0, light=self.light, rim=self.rim,
                       hat=self.hat, legs=legs, sparkle=e.get('sparkle', 0.0))
@@ -202,6 +211,7 @@ class Actor:
                 e['mouth'] = {'open': 'open' if happy else ('o' if base == 'o' else 'mid'), 'mid': 'mid' if happy or base != 'o' else 'o', 'closed': base if base in ('flat', 'smile', 'smirk', 'o') else 'flat'}[m]
         blink = kit.blink(t, 2.7 + self.sd, self.sd * 2.7) or (surprise and t - tch < .07)
         eyes = 'closed' if blink and e['eyes'] in ('dot', 'wide') else e['eyes']
+        if SHADOW and getattr(self, 'shadow', True): contact_shadow(c, x + swx * self.s, y, self.s, 1 - min(bob, 10) * .02)
         c.save(); c.translate(x + swx * self.s, y); c.rotate(lean); c.translate(-(x + swx * self.s), -y)   # lean pivots at the feet
         kit.draw_char(c, x + swx * self.s, y, self.s, self.spec, face=face, eyes=eyes, mouth=e['mouth'], brow=brow, brow_tilt=brow_tilt,
                       arms=arms, tilt=tilt, bob=bob, squash=squash, sweat=(t % 1.0) if e['sweat'] >= 0 else -1.0, light=self.light, rim=self.rim,

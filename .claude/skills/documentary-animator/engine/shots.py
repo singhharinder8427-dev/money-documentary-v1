@@ -5,7 +5,8 @@ import skia
 from engine.core import W, H
 from engine.sets import get_set
 from engine import widgets as Wd, ambience, stages as ST, depth as DP, foreground as FG
-from engine import brandvig as BV   # background-only brand vignette on flat sets (owner, 3 Dec 2026)
+from engine import brandvig as BV
+from engine.kit import vignette as _kvig   # background-only brand vignette on flat sets (owner, 3 Dec 2026)
 
 VIGNETTE = 0.78   # owner: cinematic vignette on every scene shot (framed stage + cards have their own look)
 def _v(f, k=VIGNETTE, inner=.42):
@@ -30,7 +31,7 @@ def rack_at(rack, t):
         break
     return b
 
-def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None, depth=None, fore=None, subject=None):
+def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=(), drift=0, near=None, rack=None, depth=None, fore=None, subject=None, calm=False):
     """Set + actors (back = behind desks/tables, front = in front). overlay(c, t) draws graphics on top. t0 = shot start (absolute).
     amb = extra living-background layers for this shot (engine/ambience.py; drawn over the set, behind every actor).
     drift = 0 (off) | 1 (planes slide right) | -1 (slide left): foreground drift, see DRIFT_SPEEDS.
@@ -40,7 +41,10 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
     depth = engine upgrade 3 (opt-in): True or dict(far=, near=, fore=) - layers move with the CAMERA (engine/depth.py): the room
     moves less than the characters, near props and foreground pieces more. Use with a moving camera ('cam' keys); replaces drift.
     fore = foreground pieces close to the lens, soft focus (engine/foreground.py), e.g. [('plant', dict(side=-1))].
-    subject = (x, y) the brand vignette centres on (flat sets, engine/brandvig.py); default = the characters' upper bodies."""
+    subject = (x, y) the brand vignette centres on (flat sets, engine/brandvig.py); default = the characters' upper bodies.
+    calm = owner rule, 4 Dec 2026: any explainer / number / document / diagram shot - the room goes soft (blur 10 px) and gets a
+    low-contrast navy wash, so the information on top is the focus. The place stays recognisable."""
+    if calm: rack = rack or [(0, 10)]
     st = get_set(set_name); dp = DP.depths(depth); pieces = fore
     bv = BV.wants(set_name); foc = subject or BV.subject_of(list(back_actors) + list(front_actors))   # background-only brand vignette (owner, 3 Dec 2026)
     def fgimg(c): BV.layer(c, st.fg, *foc) if bv else c.drawImage(st.fg, 0, 0)
@@ -52,9 +56,10 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
             with DP.layer(c, kf, DP.OVERSCAN if kf else 0):
                 c.saveLayer(None, bp); c.drawImage(st.base, 0, 0); ambience.draw(c, t0 + t, set_name, amb)
                 if bv: BV.paint(c, *foc)
+                if calm: c.drawRect(skia.Rect(-W, -H, 2 * W, 2 * H), skia.Paint(Color=skia.Color(12, 18, 44, 118)))
                 c.restore()
             for a in back_actors: a.draw(c, t, t0 + t)
-            if st.fg is not None: fgimg(c)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
+            if st.fg is not None and not calm: fgimg(c)   # podiums / desks / tables stand with the characters: always sharp (owner, 2 Dec)
             for a in front_actors: a.draw(c, t, t0 + t)
             if near:
                 with DP.layer(c, dp['near'] if dp else 0): near(c, t)
@@ -88,6 +93,7 @@ def wide(set_name, back_actors=(), front_actors=(), overlay=None, t0=0.0, amb=()
         if overlay: overlay(c, t)
     draw.amb_sound = (set_name, amb, t0)                                # living-background sounds (make_video audio)
     draw.set_name = set_name   # qa: how long one place stays on screen (owner, 3 Dec 2026)
+    draw.calm = calm
     if bv: return _v(draw, 0)   # brand vignette is in the background itself; no full-frame black vignette over characters / graphics
     return _v(draw, *st.vignette) if st.vignette else _v(draw)
 
@@ -151,8 +157,9 @@ def plain(overlay, bg='#14213D', framed=True, stage=None, set_name=None):
         if stage: ST.bg(c, stage, t, set_name)
         elif framed: Wd.framed_bg(c)
         else: c.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.Color4f.FromColor(int('FF' + bg.lstrip('#'), 16))))
+        _kvig(c, .5, .42)              # owner, 4 Dec 2026: vignette on the BACKGROUND only - never over counters, typed text, tags
         overlay(c, t)
     draw.cap_y = 975 if framed else None
     draw.stage = stage or ('framed' if framed else 'plain')
     draw.framed = framed                                                 # border drawn in screen space (render: Wd.framed_mat)                                 # captions sit above the inner border (owner, 25 Nov)
-    return _v(draw, .5)
+    return _v(draw, 0)

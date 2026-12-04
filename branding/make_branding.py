@@ -7,6 +7,7 @@ from engine import kit, widgets as Wd
 from engine.cast import CAST
 from engine.core import NAVY, GOLD, GOLD_D, ORANGE, WHITE, PAPER, F_TITLE, F_LABEL, F_LABEL2
 from engine.kit import fp, ink, circ, rect, poly, draw_char
+from engine.core import GOLD_DEEP  # theme colours (owner, 4 Dec 2026)
 
 def dotted_bg(w, h, centre=(66, 92, 150), edge=(12, 20, 46), P=9.0):
     yy, xx = np.mgrid[0:h, 0:w].astype(float); d = np.sqrt(((xx - w / 2) / (w * .55)) ** 2 + ((yy - h / 2) / (h * .6)) ** 2)
@@ -18,8 +19,8 @@ def dotted_bg(w, h, centre=(66, 92, 150), edge=(12, 20, 46), P=9.0):
 def coin(c, x, y, r):
     """Big gold coin with a $ and a dirty smudge + crack (the 'dirty dollar')."""
     c.drawCircle(x + r * .06, y + r * .08, r * 1.02, fp((0, 0, 0), 110, blur=r * .08))
-    circ(c, x, y, r, GOLD, r * .07); circ(c, x, y, r * .8, None, r * .035, v='#B07A0A')
-    for i in range(40): a = i / 40 * 2 * math.pi; c.drawLine(x + math.cos(a) * r * .88, y + math.sin(a) * r * .88, x + math.cos(a) * r * .95, y + math.sin(a) * r * .95, ink(r * .02, '#B07A0A'))
+    circ(c, x, y, r, GOLD, r * .07); circ(c, x, y, r * .8, None, r * .035, v=GOLD_DEEP)
+    for i in range(40): a = i / 40 * 2 * math.pi; c.drawLine(x + math.cos(a) * r * .88, y + math.sin(a) * r * .88, x + math.cos(a) * r * .95, y + math.sin(a) * r * .95, ink(r * .02, GOLD_DEEP))
     c.drawOval(skia.Rect(x - r * .62, y - r * .7, x - r * .1, y - r * .38), fp(WHITE, 120, blur=r * .05))      # gloss
     f = skia.Font(F_TITLE, r * 1.25); w = f.measureText('$')
     c.drawString('$', x - w / 2 + r * .04, y + r * .44 + r * .04, f, fp('#8A5A06')); c.drawString('$', x - w / 2, y + r * .44, f, fp(NAVY))

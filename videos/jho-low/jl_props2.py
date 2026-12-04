@@ -11,6 +11,7 @@ from engine.paper import card, T, bars, stamp, squiggle, INK, CORAL, BLUE, GREY,
 from engine.core import F_TITLE, F_TYPE, F_LABEL
 from engine.kit import FONT_HAND
 from detailed import R, P, poly, rr, rect
+from engine.core import OBJ_AMBER_F6D23A  # theme colours (owner, 4 Dec 2026)
 
 def _ease(u): u = min(max(u, 0.0), 1.0); return u * u * (3 - 2 * u)
 
@@ -127,11 +128,14 @@ def stadium(c, x, y, s=1.0, col='#C9CED8', field='#3F7F4A'):
 def silhouette(c, x, base, s=1.0, lit=0.0, suit='#1E2A4A', skin='#E8B48A', cross=0.0, badge=None, hold=None):
     """Flat person: dark navy silhouette (lit 0) -> colour (lit 1). cross 0..1 draws a coral X over it; badge = text on an ID card; hold = bill/None."""
     r = _at(c, x, base, s); _sh(c, 90, 0, 70)
-    mix = lambda a, b: a if lit < .5 else b
+    k = min(max(lit, 0.0), 1.0); k = k * k * (3 - 2 * k)          # owner, 4 Dec 2026: the colour comes up smoothly, no on/off switch
+    def mix(a, b):
+        ca, cb = (tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4)) for h in (a, b))
+        return '#%02X%02X%02X' % tuple(round(x + (y - x) * k) for x, y in zip(ca, cb))
     body = mix('#0E1630', suit); head = mix('#0E1630', skin)
     r.fill(rr(-70, -330, 70, -90, 24), body, depth=.5); r.fill(rect(-50, -90, -6, 0), mix('#0A1026', '#141824'), depth=0); r.fill(rect(6, -90, 50, 0), mix('#0A1026', '#141824'), depth=0)
     r.fill(skia.Path().addCircle(0, -390, 48), head, depth=.4)
-    if lit >= .5: c.drawCircle(-16, -394, 5, P(INK)); c.drawCircle(16, -394, 5, P(INK)); c.drawArc(skia.Rect(-20, -388, 20, -366), 20, 140, False, P(INK, stroke=4))
+    if k > 0: c.drawCircle(-16, -394, 5, P(INK, a=int(255 * k))); c.drawCircle(16, -394, 5, P(INK, a=int(255 * k))); c.drawArc(skia.Rect(-20, -388, 20, -366), 20, 140, False, P(INK, stroke=4, a=int(255 * k)))
     if badge:
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-56, -270, 56, -190), 6, 6), P('#FFFFFF')); T(c, 'ID', 0, -240, 24, GREY, F_LABEL, 'center'); T(c, badge, 0, -208, 22, CORAL, F_TITLE, 'center')
     if hold: c.save(); c.translate(70, -150); c.rotate(-.2); c.drawRect(skia.Rect(-30, -16, 30, 16), P('#7FB77E')); T(c, '$', 0, 8, 22, '#2F6A3C', F_TITLE, 'center'); c.restore()
@@ -183,7 +187,7 @@ def banner(c, x, y, w=1200, txt='HAPPY BIRTHDAY JHO', drop=1.0):
 # ---------------------------------------------------------------- police tape (n085)
 def police_tape(c, x0, y0, x1, y1, t=0.0, txt='POLICE LINE'):
     ang = math.degrees(math.atan2(y1 - y0, x1 - x0)); L = math.hypot(x1 - x0, y1 - y0)
-    c.save(); c.translate(x0, y0); c.rotate(math.radians(ang) + .02 * math.sin(t * 4)); c.drawRect(skia.Rect(0, -30, L, 30), P('#F6D23A'))
+    c.save(); c.translate(x0, y0); c.rotate(math.radians(ang) + .02 * math.sin(t * 4)); c.drawRect(skia.Rect(0, -30, L, 30), P(OBJ_AMBER_F6D23A))
     for i in range(int(L // 70) + 1): T(c, txt, i * 340 + 10, 12, 34, '#1B1B22', F_TITLE)
     c.restore()
 

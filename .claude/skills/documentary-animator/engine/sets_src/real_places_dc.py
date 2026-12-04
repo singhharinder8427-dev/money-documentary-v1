@@ -6,6 +6,7 @@ import math, skia
 from engine.core import W, H
 from engine.sets_src.night_scenes import rect, line, poly, circ, oval, shape, fp, ink, txt, MRK
 from engine.sets_src.real_places import _night, _pl, _ov, LIT, BULB, LAMP, SCREEN
+from engine.core import BRASS_OLD, OBJ_AMBER_B8861E, OBJ_AMBER_B88650, OBJ_AMBER_C99A2E  # theme colours (owner, 4 Dec 2026)
 
 DC_SKY = ('#7E6FAE', '#9384BC', '#AE9CC9')
 FLAG_RED, FLAG_BLUE, FLAG_WHITE = '#B22234', '#3C3B6E', '#FFFFFF'
@@ -17,7 +18,7 @@ def _sky(c, horizon):
 
 def _flag(c, px, top, w=170, h=100):
     """US flag on a pole: 13 stripes + blue canton (true flag colours, owner exception 1)."""
-    line(c, px, top - 20, px, top + 420, 9); circ(c, px, top - 24, 8, '#C9A227', 3)
+    line(c, px, top - 20, px, top + 420, 9); circ(c, px, top - 24, 8, BRASS_OLD, 3)
     sh = h / 13
     for i in range(13): c.drawRect(skia.Rect(px, top + i * sh, px + w, top + (i + 1) * sh + .5), fp(FLAG_RED if i % 2 == 0 else FLAG_WHITE))
     c.drawRect(skia.Rect(px, top, px + w * .42, top + sh * 7), fp(FLAG_BLUE)); rect(c, px, top, px + w, top + h, None, 4)
@@ -66,17 +67,17 @@ def draw_oval_office(c):
     rect(c, -10, 590, W + 10, 760, '#D8CAA3', 0); line(c, -10, 590, W + 10, 590, 4)                       # wainscot
     rect(c, -10, 760, W + 10, H + 10, '#B8A77C', 0)                                                       # floor
     c.save(); c.translate(960, 900)                                                                       # oval rug (blue + gold ring)
-    c.drawOval(skia.Rect(-640, -150, 640, 150), fp('#2B4A7A')); c.drawOval(skia.Rect(-640, -150, 640, 150), ink(5)); c.drawOval(skia.Rect(-560, -118, 560, 118), ink(10, '#C9A227')); c.restore()
+    c.drawOval(skia.Rect(-640, -150, 640, 150), fp('#2B4A7A')); c.drawOval(skia.Rect(-640, -150, 640, 150), ink(5)); c.drawOval(skia.Rect(-560, -118, 560, 118), ink(10, BRASS_OLD)); c.restore()
     for wx in (580, 960, 1340):                                                                           # three tall windows + gold drapes
         rect(c, wx - 90, 150, wx + 90, 590, '#59688A', 6); line(c, wx, 150, wx, 590, 5); line(c, wx - 90, 370, wx + 90, 370, 5)
         for sx in (-1, 1):
-            poly(c, [(wx + sx * 90, 130), (wx + sx * 150, 150), (wx + sx * 160, 620), (wx + sx * 96, 600)], '#C99A2E', 5)
+            poly(c, [(wx + sx * 90, 130), (wx + sx * 150, 150), (wx + sx * 160, 620), (wx + sx * 96, 600)], OBJ_AMBER_C99A2E, 5)
             for k in range(3): line(c, wx + sx * (104 + k * 18), 160, wx + sx * (112 + k * 18), 590, 2, (150, 110, 30), 170)
-        rect(c, wx - 110, 118, wx + 110, 150, '#B8861E', 5)
+        rect(c, wx - 110, 118, wx + 110, 150, OBJ_AMBER_B8861E, 5)
     for (fx, col, canton) in ((300, FLAG_BLUE, True), (1560, None, False)):                              # presidential flag + US flag
-        line(c, fx + 40, 160, fx + 40, 780, 10); circ(c, fx + 40, 150, 10, '#C9A227', 3)
+        line(c, fx + 40, 160, fx + 40, 780, 10); circ(c, fx + 40, 150, 10, BRASS_OLD, 3)
         if canton:
-            poly(c, [(fx + 40, 190), (fx + 240, 190), (fx + 230, 520), (fx + 40, 520)], FLAG_BLUE, 5); circ(c, fx + 134, 340, 42, '#C9A227', 4)
+            poly(c, [(fx + 40, 190), (fx + 240, 190), (fx + 230, 520), (fx + 40, 520)], FLAG_BLUE, 5); circ(c, fx + 134, 340, 42, BRASS_OLD, 4)
         else:
             sh = 25
             for i in range(13): c.drawRect(skia.Rect(fx + 40, 190 + i * sh, fx + 250, 190 + (i + 1) * sh + .5), fp(FLAG_RED if i % 2 == 0 else FLAG_WHITE))
@@ -84,7 +85,7 @@ def draw_oval_office(c):
     for sx in (-1, 1): rect(c, 960 + sx * 700 - 60, 560, 960 + sx * 700 + 60, 760, '#5B4631', 5)          # side tables
     _oval_desk(c)                                                                                         # base layer carries the desk too (fg reuses these pixels)
 def _oval_desk(c):   # the Resolute-style desk, in FRONT of the actor at 'desk'
-    rect(c, 690, 840, 1230, 880, '#9A6A3E', 6, r=6); rect(c, 710, 880, 1210, 1040, '#82552F', 6); rect(c, 740, 900, 1180, 1020, None, 4, r=6, v='#B88650')
+    rect(c, 690, 840, 1230, 880, '#9A6A3E', 6, r=6); rect(c, 710, 880, 1210, 1040, '#82552F', 6); rect(c, 740, 900, 1180, 1020, None, 4, r=6, v=OBJ_AMBER_B88650)
     rect(c, 706, 1040, 760, 1060, '#4A2F1B', 4); rect(c, 1160, 1040, 1214, 1060, '#4A2F1B', 4)
 def oval_office_night():
     return _night([_pl(960, 420, 560, .9), _pl(560, 330, 300, .6), _pl(1360, 330, 300, .6), _ov(960, 900, 700, 200, .55), _pl(960, 940, 380, 1.0)], glows=[], keep=FLAGS, src=(LIT, LAMP, '#59688A'))
@@ -94,7 +95,7 @@ def draw_af1_cabin(c):
     c.drawRect(skia.Rect(0, 0, W, 740), fp('#EFE7D4'))
     rect(c, -10, 120, W + 10, 200, '#D9D2C0', 4)                                                          # overhead bins
     for x in range(40, W, 240): c.drawRect(skia.Rect(x, 138, x + 160, 176), fp(LAMP))                     # cabin lights
-    c.drawRect(skia.Rect(0, 330, W, 352), fp('#4B8FD1')); c.drawRect(skia.Rect(0, 352, W, 364), fp('#C9A227'))   # light-blue cheat stripe + gold line
+    c.drawRect(skia.Rect(0, 330, W, 352), fp('#4B8FD1')); c.drawRect(skia.Rect(0, 352, W, 364), fp(BRASS_OLD))   # light-blue cheat stripe + gold line
     for wx in range(150, W, 300):                                                                         # oval windows, dark sky outside
         c.drawRoundRect(skia.Rect(wx - 62, 230, wx + 62, 400), 60, 80, fp(DC_SKY[0])); c.drawRoundRect(skia.Rect(wx - 62, 230, wx + 62, 400), 60, 80, ink(6, '#CFC8B6'))
         c.drawRoundRect(skia.Rect(wx - 62, 230, wx + 62, 400), 60, 80, ink(2, '#1E2622'))
@@ -127,13 +128,13 @@ def draw_commerce_hq(c):
             rect(c, wx, wy, wx + 50, wy + 120, LIT if (wx // 100) % 3 else '#59688A', 4)                 # upper-floor windows
     rect(c, 80, 520, 1840, 546, '#C9C3B1', 4)
     rect(c, 860, 600, 1060, 780, '#3A3A44', 6, r=6); rect(c, 872, 612, 1048, 776, LIT, 4, r=4); line(c, 960, 612, 960, 776, 4)   # lit entrance
-    circ(c, 960, 570, 26, '#C9A227', 5); circ(c, 960, 570, 14, '#E8D48A', 3)                              # gold department seal
+    circ(c, 960, 570, 26, BRASS_OLD, 5); circ(c, 960, 570, 14, '#E8D48A', 3)                              # gold department seal
     for k in range(5): rect(c, 800 - k * 12, 780 + k * 9, 1120 + k * 12, 790 + k * 9, '#CFC9B8', 3)       # steps
     _flag(c, 330, 560, 150, 90); _flag(c, 1540, 560, 150, 90)
     for lx in (520, 1400): line(c, lx, 700, lx, 900, 8); poly(c, [(lx - 26, 700), (lx + 26, 700), (lx + 16, 676), (lx - 16, 676)], LAMP, 5)
 def commerce_hq_night():
     return _night([_pl(960, 650, 520, 1.0), _pl(520, 700, 260, .8), _pl(1400, 700, 260, .8), _ov(960, 520, 900, 220, .6), _ov(960, 880, 800, 110, .35)],
-                  glows=[(520, 676, 60), (1400, 676, 60)], sky=DC_SKY, keep=FLAGS + ('#C9A227',), src=(LIT, LAMP))
+                  glows=[(520, 676, 60), (1400, 676, 60)], sky=DC_SKY, keep=FLAGS + (BRASS_OLD,), src=(LIT, LAMP))
 
 # ---------- 5. Commerce conference room (long walnut table in FRONT, flags, one empty chair pulled out)
 def draw_commerce_room(c):

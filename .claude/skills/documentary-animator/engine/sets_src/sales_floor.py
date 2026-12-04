@@ -9,6 +9,7 @@ import skia
 
 from engine import kit, looks, widgets
 from engine.core import F_LABEL, GOLD, H, NAVY, PAPER, W
+from engine.core import OBJ_AMBER_A58147, OBJ_AMBER_E7B964  # theme colours (owner, 4 Dec 2026)
 
 
 INK = '#101A31'
@@ -206,7 +207,7 @@ def monitor(canvas, camera, x, z, *, active=True, base_y=.855):
         for n in range(3):
             h=y+.48-n*.086
             segment(canvas,camera,(x-.268,h,z+.020),(x+.16+n*.032,h,z+.020),max(1,w*.56),'#3B577F')
-        face(canvas,camera,x+.215,y+.273,x+.284,y+.507,z+.020,'#E7B964')
+        face(canvas,camera,x+.215,y+.273,x+.284,y+.507,z+.020,OBJ_AMBER_E7B964)
     segment(canvas,camera,(x-.27,y+.597,z+.018),(x-.22,y+.597,z+.018),w*.5,'#A6B9D5')
 
 
@@ -257,7 +258,7 @@ def desktop(canvas,camera,x,z,lit,index):
         box(canvas,camera,x-.83,.855,z+.19,x-.69,1.002,z+.325,'#E1C280','#C4A15F','#92754A',1.45)
     if lit:
         lx=x+.75
-        horizontal(canvas,camera,lx-.12,z+.52,lx+.13,z+.70,.878,'#A58147',INK,1.5)
+        horizontal(canvas,camera,lx-.12,z+.52,lx+.13,z+.70,.878,OBJ_AMBER_A58147,INK,1.5)
         segment(canvas,camera,(lx,.889,z+.61),(lx+.074,1.32,z+.61),3.6,'#3C5174')
         px,py=camera.point((lx+.081,1.32,z+.61)); s=camera.scale(z+.61)
         kit.poly(canvas,[(px-.17*s,py+.032*s),(px+.14*s,py+.032*s),(px+.10*s,py-.106*s),

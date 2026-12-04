@@ -7,12 +7,13 @@ import numpy as np
 from engine import kit
 from engine.core import GOLD
 from engine.sets_src.sales_floor import Camera, box, face, horizontal, polygon, segment, side_wall
+from engine.core import OBJ_AMBER_E1B162  # theme colours (owner, 4 Dec 2026)
 
 CAMERA = Camera(center=1120, horizon=322, eye_x=1.81, eye_y=2.65, focal=960, offset=3.74)
 CHAIR_DEPTHS = (1.12, 2.62, 4.20, 5.78, 7.36, 8.94, 10.52, 12.10)
 INK = '#161820'
 WOOD_DARK = '#68564F'
-BRASS = '#E1B162'
+BRASS = OBJ_AMBER_E1B162
 PAPER = '#F8EDD3'
 
 SPOTS = {

@@ -6,6 +6,31 @@ Run it on the QA sheets (`make_video.py qa`, 3 frames per shot with the real cam
 pulled from the finished video, plus a speech-to-text pass over every voice clip. Log every finding in a numbered list,
 fix them all, re-check the changed shots, then report.
 
+## Visual QA Checklist (owner, 4 Dec 2026 - "Full fix pass + permanent QA upgrade") - before ANY render
+Run `python scripts/qa_check.py videos/<name>` (code only, no render) and fix until every row passes. It writes
+`qa/<name>-qa-report.md`, a pass/fail table with timestamps. Never ask to render while a row fails, unless the owner has
+approved that remaining fail.
+**Automated (the script):**
+- A1 gold-like colours outside the theme (one brand `GOLD` in `engine/core.py`; derived tokens only from it; object colours as named tokens)
+- A2 fonts outside the theme (every font loads in `core.py`, before the first frame)
+- A3 transition budget: never the same type twice in a row; max 2 slides (push/wipe) per 10 s; at least half seamless
+  (match cut, push-through, whip pan, object wipe, flash, zoom); no slide inside a dialogue
+- A4 SFX: the same file max 2 times in a row and max 3 times in any 15 s (`engine/sfxmix.py` varies it); every sound must exist
+- A5 static detector: no stretch over 2.5 s with no new element and no camera move
+- A6 background reuse: a place held over 6 s needs a camera move; a place that comes back later needs a new angle
+- A7 name + role lower-third on every important character's first appearance (and again after a 60 s gap)
+- A8 nothing that appears in a shot's last 10 frames (visible under 12 frames before the cut)
+- A9 the older engine checks (opening pace, counter boxes, stage repeats)
+**Manual (needs stills or a clip: ASK the owner before making any):**
+- M1 contact sheets (first / middle / last frame of every shot)
+- M2 scale against `SCALE_REFERENCE.md`, feet on the floor, contact shadow, z-order
+- M3 a calm, textured background behind every explainer / number / diagram (parchment stage or `calm=True`)
+- M4 gold strip: every on-screen gold matches the brand swatch (no darker gold from overlays or blends)
+- M5 typewriter font (Special Elite) on every typed card
+- M6 dialogue: one shared set, the camera moves between the speakers (shot / reverse-shot, over-the-shoulder, wide two-shot),
+  no slide / swipe / wipe between speakers, the listener reacts, tag on the first line
+- M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
+
 ## 0. Watch on mute (owner, 3 Dec 2026 - `CLAUDE.md` 4c) - do this FIRST
 - [ ] Read only the frames, no script: can you tell what happens, what each number means, and how it links to the shot before?
       Write the "muted, the viewer understands ___" line per beat and compare it with the script line. Any mismatch = fail.

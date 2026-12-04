@@ -6,6 +6,7 @@ import skia
 HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from assets_preview1 import P, hx, poly, rr, rect, text, font, shadow, CAST
 from engine import kit
+from engine.core import BRASS_OLD, BULB, GOLD, OBJ_AMBER_D9A810, OBJ_AMBER_F39A3A, WARM_YELLOW  # theme colours (owner, 4 Dec 2026)
 
 def _path(pts, close=True):
     p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]
@@ -16,11 +17,11 @@ def _path(pts, close=True):
 def lamp_post(r, x, y, s=1.0, t=0, lit=True, style='modern'):
     c = r.c; c.drawLine(x, y, x, y - 300 * s, P('#2B2E44', stroke=10 * s))
     if style == 'classic':
-        r.fill(rr(x - 18 * s, y - 360 * s, x + 18 * s, y - 300 * s, 6 * s), '#FFE2A0' if lit else '#8A90A8', '#FCA311' if lit else '#5A6078', .4)
+        r.fill(rr(x - 18 * s, y - 360 * s, x + 18 * s, y - 300 * s, 6 * s), '#FFE2A0' if lit else '#8A90A8', GOLD if lit else '#5A6078', .4)
         r.fill(_path([(x - 26 * s, y - 360 * s), (x + 26 * s, y - 360 * s), (x, y - 384 * s)]), '#2B2E44', depth=0)
         if lit: r.glow(x, y - 330 * s, 90 * s, '#FFD27A', int(110 + 10 * math.sin(t * 3)))
     else:
-        c.drawLine(x, y - 300 * s, x + 50 * s, y - 310 * s, P('#2B2E44', stroke=8 * s)); r.fill(rr(x + 30 * s, y - 318 * s, x + 84 * s, y - 300 * s, 6 * s), '#FCA311' if lit else '#8A90A8', depth=0)
+        c.drawLine(x, y - 300 * s, x + 50 * s, y - 310 * s, P('#2B2E44', stroke=8 * s)); r.fill(rr(x + 30 * s, y - 318 * s, x + 84 * s, y - 300 * s, 6 * s), GOLD if lit else '#8A90A8', depth=0)
         if lit: r.glow(x + 57 * s, y - 296 * s, 110 * s, '#FFD27A', 110); c.drawPath(_path([(x + 34 * s, y - 300 * s), (x + 80 * s, y - 300 * s), (x + 160 * s, y), (x - 40 * s, y)]), P('#FFD58A', a=26))
 def utility_pole(r, x, y, s=1.0):
     c = r.c; c.drawLine(x, y, x, y - 420 * s, P('#6E4A2E', stroke=12 * s))
@@ -33,11 +34,11 @@ def wires(c, a, b, sag=40, t=0):
 def bird_on_wire(c, x, y, s=1.0, t=0, phase=0):
     hop = max(0, math.sin(t * 2 + phase)) ** 12 * 6 * s
     c.drawOval(skia.Rect(x - 10 * s, y - 16 * s - hop, x + 10 * s, y - hop), P('#2A2C44')); c.drawCircle(x + 8 * s, y - 18 * s - hop, 6 * s, P('#2A2C44'))
-    c.drawPath(_path([(x + 13 * s, y - 19 * s - hop), (x + 19 * s, y - 17 * s - hop), (x + 13 * s, y - 15 * s - hop)]), P('#FCA311')); c.drawLine(x - 10 * s, y - 8 * s - hop, x - 18 * s, y - 4 * s - hop, P('#2A2C44', stroke=4 * s))
+    c.drawPath(_path([(x + 13 * s, y - 19 * s - hop), (x + 19 * s, y - 17 * s - hop), (x + 13 * s, y - 15 * s - hop)]), P(GOLD)); c.drawLine(x - 10 * s, y - 8 * s - hop, x - 18 * s, y - 4 * s - hop, P('#2A2C44', stroke=4 * s))
 def traffic_light(r, x, y, s=1.0, t=0, cycle=6.0):
     c = r.c; c.drawLine(x, y, x, y - 280 * s, P('#2B2E44', stroke=9 * s)); r.fill(rr(x - 24 * s, y - 380 * s, x + 24 * s, y - 260 * s, 8 * s), '#1E2236', depth=.6)
     ph = (t % cycle) / cycle; on = 2 if ph < .45 else (1 if ph < .55 else 0)
-    for k, col in enumerate(('#FF4A3A', '#FFD34E', '#3EE07A')):
+    for k, col in enumerate(('#FF4A3A', BULB, '#3EE07A')):
         cy = y - 356 * s + k * 38 * s; c.drawCircle(x, cy, 13 * s, P(col if k == on else '#3A3E50'))
         if k == on: r.glow(x, cy, 30 * s, col, 160)
 def bus_stop(r, x, y, s=1.0):
@@ -98,7 +99,7 @@ def cyclist(r, x, y, s=1.0, t=0, who='grad'):
         for k in range(4): c.drawLine(x + wx * s, y - 34 * s, x + wx * s + 30 * s * math.cos(a + k * .785), y - 34 * s + 30 * s * math.sin(a + k * .785), P('#9AA0B4', stroke=1.6 * s))
     c.drawPath(_path([(x - 60 * s, y - 34 * s), (x - 10 * s, y - 90 * s), (x + 40 * s, y - 90 * s), (x + 60 * s, y - 34 * s), (x, y - 34 * s)], close=False), P('#C0392B', stroke=6 * s))
     kit.draw_char(c, x - 4 * s, y - 14 * s, s * .5, CAST[who], face=.6, arms=('push', 'push'), legs=((-26, 10 * math.sin(a), 18 + 14 * math.sin(a)), (26, -10 * math.sin(a), 18 - 14 * math.sin(a))), rim='#FFFFFF')
-def balloons(r, x, y, s=1.0, t=0, cols=('#E0392B', '#FCA311', '#4FA3FF', '#3EE07A', '#C07CFF'), n=3):
+def balloons(r, x, y, s=1.0, t=0, cols=('#E0392B', GOLD, '#4FA3FF', '#3EE07A', '#C07CFF'), n=3):
     c = r.c
     for k in range(n):
         bx = x + (k - (n - 1) / 2) * 30 * s + 6 * s * math.sin(t * 1.5 + k); by = y - 150 * s - k % 2 * 24 * s + 5 * s * math.sin(t * 2 + k)
@@ -108,13 +109,13 @@ def vehicle(r, x, y, s=1.0, kind='car', col='#2F5D8C', face=1, t=0):
     c = r.c; X = lambda v: x + v * s * face; Y = lambda v: y + v * s; a = t * 10
     shadow(c, x, y + 4 * s, 170 * s if kind == 'car' else 240 * s, 110)
     if kind in ('car', 'taxi'):
-        col = '#F4C430' if kind == 'taxi' else col
+        col = WARM_YELLOW if kind == 'taxi' else col
         r.fill(_path([(X(-170), Y(-20)), (X(-165), Y(-62)), (X(-90), Y(-74)), (X(-50), Y(-122)), (X(70), Y(-122)), (X(115), Y(-74)), (X(168), Y(-62)), (X(172), Y(-20))]), col, col, .6)
         for a0, a1 in ((-42, 8), (18, 64)): r.fill(_path([(X(a0), Y(-112)), (X(a1), Y(-112)), (X(a1 + (32 if a1 > 40 else 0)), Y(-76)), (X(a0 - (30 if a0 < 0 else 0)), Y(-76))]), '#BFE0F5', '#6E9CC4', 0)
         if kind == 'taxi': r.fill(rr(min(X(-24), X(24)), Y(-140), max(X(-24), X(24)), Y(-122), 4), '#FFFFFF', depth=0)
         wheels, L = (-105, 105), 0
     elif kind == 'bus':
-        r.fill(rr(min(X(-260), X(260)), Y(-190), max(X(-260), X(260)), Y(-20), 18 * s), '#F4C430', '#D9A810', .8)
+        r.fill(rr(min(X(-260), X(260)), Y(-190), max(X(-260), X(260)), Y(-20), 18 * s), WARM_YELLOW, OBJ_AMBER_D9A810, .8)
         for k in range(6): r.fill(rr(min(X(-230 + k * 75), X(-170 + k * 75)), Y(-170), max(X(-230 + k * 75), X(-170 + k * 75)), Y(-110), 6), '#BFE0F5', '#6E9CC4', 0)
         c.drawRect(skia.Rect(min(X(-260), X(260)), Y(-90), max(X(-260), X(260)), Y(-80)), P('#1A1A22')); text(c, 'SCHOOL BUS', x, Y(-56), font('BarlowCondensed-Bold.ttf', 26 * s), '#1A1A22', 'center')
         wheels = (-170, 170)
@@ -151,9 +152,9 @@ def dish(r, x, y, s=1.0):
 def pigeon(c, x, y, s=1.0, t=0, phase=0):
     peck = max(0, math.sin(t * 3 + phase)) ** 6 * 8 * s
     c.drawOval(skia.Rect(x - 16 * s, y - 22 * s, x + 14 * s, y), P('#8A90A8')); c.drawCircle(x + 14 * s, y - 24 * s + peck, 8 * s, P('#6E748C'))
-    c.drawCircle(x + 16 * s, y - 26 * s + peck, 1.8 * s, P('#FFFFFF')); c.drawPath(_path([(x + 20 * s, y - 25 * s + peck), (x + 27 * s, y - 22 * s + peck), (x + 20 * s, y - 20 * s + peck)]), P('#FCA311'))
+    c.drawCircle(x + 16 * s, y - 26 * s + peck, 1.8 * s, P('#FFFFFF')); c.drawPath(_path([(x + 20 * s, y - 25 * s + peck), (x + 27 * s, y - 22 * s + peck), (x + 20 * s, y - 20 * s + peck)]), P(GOLD))
     c.drawArc(skia.Rect(x - 12 * s, y - 20 * s, x + 6 * s, y - 6 * s), 180, 180, False, P('#6E748C', stroke=3 * s))
-def hot_air_balloon(r, x, y, s=1.0, t=0, cols=('#E0392B', '#FCA311', '#F4C430', '#3EE07A', '#4FA3FF')):
+def hot_air_balloon(r, x, y, s=1.0, t=0, cols=('#E0392B', GOLD, WARM_YELLOW, '#3EE07A', '#4FA3FF')):
     c = r.c; y = y + 8 * s * math.sin(t * .8)
     env = skia.Path(); env.moveTo(x - 30 * s, y + 100 * s); env.cubicTo(x - 130 * s, y + 20 * s, x - 120 * s, y - 120 * s, x, y - 120 * s)
     env.cubicTo(x + 120 * s, y - 120 * s, x + 130 * s, y + 20 * s, x + 30 * s, y + 100 * s); env.close(); c.save(); c.clipPath(env, True)
@@ -168,7 +169,7 @@ def kite(r, x, y, s=1.0, t=0, col='#E0392B', anchor=None):
     tail = skia.Path(); tail.moveTo(x, y + 60 * s)
     for k in range(1, 7): tail.lineTo(x + 14 * s * math.sin(t * 3 + k), y + 60 * s + k * 18 * s)
     c.drawPath(tail, P('#3A3A48', stroke=2))
-    for k in (2, 4, 6): c.drawCircle(x + 14 * s * math.sin(t * 3 + k), y + 60 * s + k * 18 * s, 5 * s, P('#FCA311'))
+    for k in (2, 4, 6): c.drawCircle(x + 14 * s * math.sin(t * 3 + k), y + 60 * s + k * 18 * s, 5 * s, P(GOLD))
     if anchor: c.drawLine(x, y + 10 * s, anchor[0], anchor[1], P('#3A3A48', stroke=1.2))
 def banner_plane(r, x0, y, s=1.0, t=0, msg='SALE! 50% OFF', speed=90, span=1920):
     c = r.c; x = (x0 + speed * t) % (span + 600) - 300
@@ -191,7 +192,7 @@ def blimp(r, x, y, s=1.0, t=0, msg='GOODTIMES'):
     r.fill(rr(x - 40 * s, y + 54 * s, x + 40 * s, y + 80 * s, 8), '#2B2E3A', depth=0); text(c, msg, x, y + 14 * s, font('AlfaSlabOne-Regular.ttf', 36 * s), '#2F5D8C', 'center')
 
 # =============================================================== NATURE + SEASONS
-SEASON = {'spring': ('#FFD3E2', '#F29BBB'), 'summer': ('#5EAE5E', '#2E6B40'), 'autumn': ('#F39A3A', '#B8501A'), 'winter': ('#F3F6FF', '#C9D2E8')}
+SEASON = {'spring': ('#FFD3E2', '#F29BBB'), 'summer': ('#5EAE5E', '#2E6B40'), 'autumn': (OBJ_AMBER_F39A3A, '#B8501A'), 'winter': ('#F3F6FF', '#C9D2E8')}
 def sway_tree(r, x, y, s=1.0, t=0, season='summer'):
     c = r.c; sw = 6 * s * math.sin(t * 1.2 + x * .01)
     r.fill(_path([(x - 14 * s, y), (x + 14 * s, y), (x + 8 * s + sw * .3, y - 160 * s), (x - 6 * s + sw * .3, y - 160 * s)]), '#5A3A2E', '#3A2418', .5)
@@ -202,7 +203,7 @@ def sway_tree(r, x, y, s=1.0, t=0, season='summer'):
     a, b = SEASON[season]; p = skia.Path()
     for dx, dy, rad in ((0, -250, 80), (-70, -210, 64), (74, -205, 66), (-30, -300, 56), (40, -290, 58)): p.addCircle(x + dx * s + sw, y + dy * s, rad * s)
     r.fill(p, a, b, .8)
-def falling_leaves(c, rnd_seed, t, area=(0, 0, 1920, 1080), n=40, cols=('#F39A3A', '#E0592B', '#F4C430', '#B8501A')):
+def falling_leaves(c, rnd_seed, t, area=(0, 0, 1920, 1080), n=40, cols=(OBJ_AMBER_F39A3A, '#E0592B', WARM_YELLOW, '#B8501A')):
     rnd = random.Random(rnd_seed); x0, y0, x1, y1 = area
     for k in range(n):
         bx, sp, ph = rnd.uniform(x0, x1), rnd.uniform(40, 90), rnd.uniform(0, 100); y = y0 + (ph + t * sp) % (y1 - y0); x = bx + 30 * math.sin(t * 1.4 + k)
@@ -212,7 +213,7 @@ def snowfall(c, rnd_seed, t, area=(0, 0, 1920, 1080), n=200):
     for k in range(n):
         bx, sp, ph, rad = rnd.uniform(x0, x1), rnd.uniform(25, 60), rnd.uniform(0, 100), rnd.uniform(1.5, 4.5)
         c.drawCircle(bx + 14 * math.sin(t + k), y0 + (ph + t * sp) % (y1 - y0), rad, P('#FFFFFF', a=200))
-def butterfly(c, x, y, s=1.0, t=0, col='#FCA311'):
+def butterfly(c, x, y, s=1.0, t=0, col=GOLD):
     x += 60 * s * math.sin(t * .7); y += 30 * s * math.sin(t * 1.3); f = abs(math.sin(t * 14))
     for k in (-1, 1): c.drawOval(skia.Rect(x + min(0, k * 22 * s * f), y - 16 * s, x + max(0, k * 22 * s * f), y + 4 * s), P(col)); c.drawOval(skia.Rect(x + min(0, k * 14 * s * f), y, x + max(0, k * 14 * s * f), y + 14 * s), P(col, a=200))
     c.drawLine(x, y - 14 * s, x, y + 12 * s, P('#2A2A33', stroke=2.5 * s))
@@ -227,7 +228,7 @@ def pond(r, x, y, w=420, t=0):
 def duck(r, x, y, s=1.0, t=0, phase=0):
     c = r.c; x += 40 * s * math.sin(t * .4 + phase); bob = 2 * s * math.sin(t * 3 + phase)
     r.fill(skia.Path().addOval(skia.Rect(x - 30 * s, y - 22 * s + bob, x + 24 * s, y + bob)), '#F3EEE2', '#C9C4BA', .2); c.drawCircle(x + 20 * s, y - 30 * s + bob, 12 * s, P('#2E7A4E'))
-    c.drawPath(_path([(x + 30 * s, y - 32 * s + bob), (x + 42 * s, y - 28 * s + bob), (x + 30 * s, y - 25 * s + bob)]), P('#FCA311')); c.drawCircle(x + 23 * s, y - 33 * s + bob, 2 * s, P('#1A1A22'))
+    c.drawPath(_path([(x + 30 * s, y - 32 * s + bob), (x + 42 * s, y - 28 * s + bob), (x + 30 * s, y - 25 * s + bob)]), P(GOLD)); c.drawCircle(x + 23 * s, y - 33 * s + bob, 2 * s, P('#1A1A22'))
 def fountain(r, x, y, s=1.0, t=0):
     c = r.c; r.fill(skia.Path().addOval(skia.Rect(x - 160 * s, y - 40 * s, x + 160 * s, y + 20 * s)), '#C9CFE0', '#8E96B0', .6); r.fill(skia.Path().addOval(skia.Rect(x - 140 * s, y - 34 * s, x + 140 * s, y + 6 * s)), '#4FA3D8', depth=0)
     r.fill(rect(x - 14 * s, y - 140 * s, x + 14 * s, y - 20 * s), '#C9CFE0', depth=.3); r.fill(skia.Path().addOval(skia.Rect(x - 60 * s, y - 150 * s, x + 60 * s, y - 126 * s)), '#C9CFE0', depth=0)
@@ -243,7 +244,7 @@ def ceiling_fan(r, x, y, s=1.0, t=0):
     for k in range(4):
         ang = a + k * math.pi / 2; L = 150 * s; ex = x + L * math.cos(ang); ey = y + L * .18 * math.sin(ang)
         c.drawPath(_path([(x, y - 4 * s), (ex, ey - 6 * s), (ex, ey + 6 * s), (x, y + 4 * s)]), P('#8A5E3A'))
-    r.fill(skia.Path().addOval(skia.Rect(x - 26 * s, y - 12 * s, x + 26 * s, y + 18 * s)), '#C9A227', depth=.2)
+    r.fill(skia.Path().addOval(skia.Rect(x - 26 * s, y - 12 * s, x + 26 * s, y + 18 * s)), BRASS_OLD, depth=.2)
 def wall_clock(r, x, y, s=1.0, t=0, base=(10, 10)):
     c = r.c; r.fill(skia.Path().addCircle(x, y, 60 * s), '#F3EEE2', depth=1); c.drawCircle(x, y, 60 * s, P('#5A4A2A', stroke=7 * s))
     for k in range(12): a = k * math.pi / 6; c.drawLine(x + 48 * s * math.cos(a), y + 48 * s * math.sin(a), x + 54 * s * math.cos(a), y + 54 * s * math.sin(a), P('#3A2E1A', stroke=3 * s))
@@ -261,7 +262,7 @@ def fish_tank(r, x, y, s=1.0, t=0):
     c.drawRect(tank, skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, tank.top()), (0, tank.bottom())], [hx('#7FD0F0'), hx('#2E8AB8')])))
     c.save(); c.clipRect(tank)
     for k in range(3): c.drawLine(x - 80 * s + k * 60 * s, y, x - 80 * s + k * 60 * s + 10 * s * math.sin(t * 2 + k), y - 90 * s, P('#3E9A5E', stroke=7 * s))
-    for k, col in enumerate(('#FCA311', '#E0392B', '#F4C430')):
+    for k, col in enumerate((GOLD, '#E0392B', WARM_YELLOW)):
         fx = x + 90 * s * math.sin(t * .6 + k * 2); fy = y - 50 * s - k * 30 * s + 6 * s * math.sin(t * 1.5 + k); d = 1 if math.cos(t * .6 + k * 2) > 0 else -1
         c.drawOval(skia.Rect(fx - 16 * s, fy - 9 * s, fx + 16 * s, fy + 9 * s), P(col)); c.drawPath(_path([(fx - d * 14 * s, fy), (fx - d * 28 * s, fy - 10 * s), (fx - d * 28 * s, fy + 10 * s)]), P(col))
     for k in range(5): ph = (t * .6 + k / 5) % 1.0; c.drawCircle(x + 70 * s, y - ph * 160 * s, 4 * s, P('#FFFFFF', stroke=1.5, a=180))

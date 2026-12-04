@@ -3,23 +3,20 @@ import numpy as np, skia, soundfile as sf
 
 W, H, FPS = 1920, 1080, 30
 from engine.core import FONT_DIR as FD
-FONT_HAND = skia.Typeface.MakeFromFile(FD + "CaveatBrush-Regular.ttf")
-KALAM = skia.Typeface.MakeFromFile(FD + "Kalam-Bold.ttf")
-_RUPEE = {}
+from engine.core import F_HAND as FONT_HAND, F_KALAM as KALAM, F_MARKER as MARKER, JEWEL
+from engine.core import FLAG_NAURU_GOLD, GOLD as BRAND_GOLD, GOLD_DEEP, GOLD_SHADOW, OBJ_AMBER_C99A2E  # theme colours (owner, 4 Dec 2026); kit.GOLD below = JEWEL (cast details)
 def _rf(f):
-    """Our locked fonts have no rupee sign (Hindi videos, owner 26 Nov 2026): draw just the sign with a system font of the same weight."""
-    w = f.getTypeface().fontStyle().weight()
-    if w not in _RUPEE: _RUPEE[w] = skia.FontMgr().matchFamilyStyleCharacter('', skia.FontStyle(w, 5, skia.FontStyle.kUpright_Slant), [], 0x20B9) or f.getTypeface()
-    return skia.Font(_RUPEE[w], f.getSize())
+    """Our locked fonts have no rupee sign (Hindi videos, owner 26 Nov 2026): draw just the sign with core.rupee_face."""
+    from engine.core import rupee_face
+    return skia.Font(rupee_face(f.getTypeface().fontStyle().weight()) or f.getTypeface(), f.getSize())
 def mw(f, s): return sum((_rf(f) if p == '₹' else f).measureText(p) for p in re.split('(₹)', s) if p)   # measureText that knows the rupee sign
 def ds(c, s, x, y, f, paint):
     """c.drawString that also draws the rupee sign."""
     if '₹' not in s: c.drawString(s, x, y, f, paint); return
     for p in re.split('(₹)', s):
         if p: ff = _rf(f) if p == '₹' else f; c.drawString(p, x, y, ff, paint); x += ff.measureText(p)
-MARKER = skia.Typeface.MakeFromFile(FD + "PermanentMarker-Regular.ttf")
 INK = (24, 22, 27); LW = 6.0
-GOLD = '#F2C14E'; RED = '#C8242C'; LIME = '#B8F04A'; CREAM = '#FFF6DC'
+GOLD = JEWEL; RED = '#C8242C'; LIME = '#B8F04A'; CREAM = '#FFF6DC'
 
 def C(rgb, a=255): return skia.Color(int(rgb[0]), int(rgb[1]), int(rgb[2]), int(a))
 def hx(h, a=255):
@@ -171,7 +168,7 @@ def _star(c, x, y, r, fill, lw):   # 5-point star (police rank stars)
 
 def _body_acc(c, spec, lw):
     """Optional accessories on the torso (flat-vector test, 1 Dec 2026). All default off -> LOCKED looks unchanged."""
-    gold_d = '#B07A0A'
+    gold_d = GOLD_DEEP
     if spec.get('rank_stars'):   # police / security epaulettes with rank stars
         n = int(spec['rank_stars'])
         for sx in (-1, 1):
@@ -241,7 +238,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         lp = skia.Path(); lp.moveTo(sx * 36, BODY_TOP - 2); lp.lineTo(sx * 2, BODY_TOP + 98); lp.lineTo(sx * 2, BODY_BOT); c.drawPath(lp, ink(lw * .75))
         c.drawLine(sx * 22, BODY_TOP + 58, sx * 40, BODY_TOP + 44, ink(lw * .6))
      if spec.get('pin') == 'nauru':   # Nauru flag lapel pin (Ocean Floor, 30 Nov 2026): blue, gold stripe, white star
-        rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#002B7F', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 57, 54, BODY_TOP + 59), fp('#FFC61E')); circ(c, 39, BODY_TOP + 62, 1.8, '#FFFFFF', 0)
+        rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#002B7F', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 57, 54, BODY_TOP + 59), fp(FLAG_NAURU_GOLD)); circ(c, 39, BODY_TOP + 62, 1.8, '#FFFFFF', 0)
      elif spec.get('pin'):   # small flag lapel pin (viewer's right lapel)
         rect(c, 34, BODY_TOP + 52, 54, BODY_TOP + 64, '#F4EFE2', lw * .4); c.drawRect(skia.Rect(34, BODY_TOP + 55, 54, BODY_TOP + 58), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 61, 54, BODY_TOP + 64), fp('#B3202A')); c.drawRect(skia.Rect(34, BODY_TOP + 52, 44, BODY_TOP + 58), fp('#2B4A7A'))
      if spec.get('hanky') and spec.get('hanky_style') == 'puff':
@@ -262,7 +259,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             for k_ in (1, 2): c.drawLine(sx * 22 * k_, BODY_TOP + 70, sx * 26 * k_, BODY_BOT - 4, ink(lw * .4, (70, 70, 84)))
      if outfit == 'vest':   # hi-vis vest (gold) with grey reflective stripes
         for sx in (-1, 1):
-            poly(c, [(sx * 10, BODY_TOP + 4), (sx * 62, BODY_TOP + 4), (sx * 86, BODY_BOT), (sx * 10, BODY_BOT)], spec.get('vest_col', '#FCA311'), lw * .8)
+            poly(c, [(sx * 10, BODY_TOP + 4), (sx * 62, BODY_TOP + 4), (sx * 86, BODY_BOT), (sx * 10, BODY_BOT)], spec.get('vest_col', BRAND_GOLD), lw * .8)
             if spec.get('vest_stripes', True):   # hi-vis stripes (off for a waistcoat, Jho Low video 3 Dec 2026)
                 for yy in (BODY_TOP + 118, BODY_TOP + 146): c.drawLine(sx * 12, yy, sx * 84, yy, ink(lw * 1.5, '#D9DCE4'))
         c.drawLine(0, BODY_TOP + 20, 0, BODY_BOT, ink(lw * .6))
@@ -270,7 +267,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawLine(-30, BODY_TOP + 4, -40, BODY_TOP + 60, ink(lw * .6, spec['apron'])); c.drawLine(30, BODY_TOP + 4, 40, BODY_TOP + 60, ink(lw * .6, spec['apron']))
         rect(c, -60, BODY_TOP + 60, 60, BODY_BOT + 4, spec['apron'], lw * .7, r=8); rect(c, -30, BODY_TOP + 120, 30, BODY_TOP + 160, None, lw * .4, r=4)
      if spec.get('badge'):   # police badge on the left chest
-        circ(c, 44, BODY_TOP + 70, 16, GOLD, lw * .55); circ(c, 44, BODY_TOP + 70, 8, None, lw * .3, v='#B07A0A')
+        circ(c, 44, BODY_TOP + 70, 16, GOLD, lw * .55); circ(c, 44, BODY_TOP + 70, 8, None, lw * .3, v=GOLD_DEEP)
      if spec.get('chest'):   # company logo badge on the left chest (owner, 24 Nov 2026: main characters carry their company mark)
         from engine import logos; logos.badge(c, spec['chest'], 44, BODY_TOP + 70)
      if spec.get('lanyard'):   # lanyard + ID card
@@ -289,15 +286,15 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             dx_, dy_ = hx_ - ex, hy_ - ey; dl = math.hypot(dx_, dy_) or 1; ux, uy = dx_ / dl, dy_ / dl
             wx_, wy_ = hx_ - ux * 26, hy_ - uy * 26                       # wrist, just behind the hand
             if spec.get('cufflinks') and spec.get('outfit', 'suit') in ('suit', 'open'):
-                circ(c, wx_ + ux * 4, wy_ + uy * 4, 3.0, GOLD, lw * .25, v='#B07A0A')
+                circ(c, wx_ + ux * 4, wy_ + uy * 4, 3.0, GOLD, lw * .25, v=GOLD_DEEP)
             if spec.get('watch') and side == spec.get('watch_side', 1):   # wrist watch: strap across the wrist + round face
-                band = '#C99A2E' if spec['watch'] == 'gold' else ('#9AA0B0' if spec['watch'] == 'steel' else '#3A2A20')
+                band = OBJ_AMBER_C99A2E if spec['watch'] == 'gold' else ('#9AA0B0' if spec['watch'] == 'steel' else '#3A2A20')
                 c.drawLine(wx_ - uy * 9, wy_ + ux * 9, wx_ + uy * 9, wy_ - ux * 9, ink(6, band))
                 circ(c, wx_, wy_, 6.0, '#F4EFE2', lw * .45, v='#5A4A2A' if spec['watch'] != 'steel' else '#4A4E5E')
                 c.drawLine(wx_, wy_, wx_ - uy * 3.5, wy_ + ux * 3.5, ink(1.2, '#1A1A1A'))
             circ(c, hx_, hy_, 13, spec['skin'], lw * .8)
             if spec.get('ring') and side != spec.get('watch_side', 1):   # gold ring on the hand
-                circ(c, hx_ + ux * 6 - uy * 4, hy_ + uy * 6 + ux * 4, 3.6, GOLD, lw * .3, v='#B07A0A')
+                circ(c, hx_ + ux * 6 - uy * 4, hy_ + uy * 6 + ux * 4, 3.6, GOLD, lw * .3, v=GOLD_DEEP)
     front = [(sd, a) for sd, a in ((-1, arms[0]), (1, arms[1])) if (a if isinstance(a, str) else a[1]) in FRONT_POSES]
     for side, a in ((-1, arms[0]), (1, arms[1])):
         if (side, a) not in front: _draw_arm(side, a)
@@ -323,7 +320,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawOval(skia.Rect(-72, -86, -8, -48), fp((255, 255, 255), 95, blur=7)); c.drawOval(skia.Rect(-60, -80, -34, -64), fp((255, 255, 255), 150, blur=3))
     c.restore()
     if spec.get('earrings'):   # small gold earrings at the ear line
-        for sx in (-1, 1): circ(c, sx * (R + 2), 46, 5.5, GOLD, lw * .3, v='#B07A0A')
+        for sx in (-1, 1): circ(c, sx * (R + 2), 46, 5.5, GOLD, lw * .3, v=GOLD_DEEP)
     if hair == 'silver':
         fs = face * 10; hc = spec.get('hair_col', '#E9E9EE'); c.save(); c.clipPath(head, doAntiAlias=True)
         hp = skia.Path(); hp.moveTo(-R - 10, -R - 10); hp.lineTo(R + 10, -R - 10); hp.lineTo(R + 10, -34)
@@ -404,9 +401,9 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         vz = skia.Path(); vz.moveTo(-R + 2, -66); vz.quadTo(0, -36, R - 2, -66); vz.close(); shape(c, vz, '#14141A', lw * .8)
     elif hat and spec.get('hat_style') == 'hard':   # safety hard hat (Ocean Floor, 30 Nov 2026): dome, centre ridge, short brim
         dome = skia.Path(); dome.moveTo(-R - 6, -60); dome.cubicTo(-R - 8, -R - 70, R + 8, -R - 70, R + 6, -60); dome.close()
-        shape(c, dome, spec.get('hat_col', '#FCA311'), lw)
-        rd = skia.Path(); rd.addRRect(skia.RRect.MakeRectXY(skia.Rect(-14, -R - 50, 14, -62), 10, 10)); shape(c, rd, spec.get('hat_band', '#D68408'), lw * .6)
-        oval(c, -R - 26, -72, R + 26, -50, spec.get('hat_col', '#FCA311'), lw)
+        shape(c, dome, spec.get('hat_col', BRAND_GOLD), lw)
+        rd = skia.Path(); rd.addRRect(skia.RRect.MakeRectXY(skia.Rect(-14, -R - 50, 14, -62), 10, 10)); shape(c, rd, spec.get('hat_band', GOLD_SHADOW), lw * .6)
+        oval(c, -R - 26, -72, R + 26, -50, spec.get('hat_col', BRAND_GOLD), lw)
     elif hat and spec.get('hat_style') == 'songkok':   # Malaysian songkok (Jho Low video, 3 Dec 2026): black velvet oval cap, flat top, straight sides
         sk = skia.Path(); sk.moveTo(-R + 2, -58); sk.lineTo(-R + 10, -R - 34); sk.quadTo(0, -R - 44, R - 10, -R - 34); sk.lineTo(R - 2, -58); sk.quadTo(0, -48, -R + 2, -58); sk.close()
         shape(c, sk, spec.get('hat_col', '#15141A'), lw)
@@ -443,7 +440,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             oval(c, ex - 26*sq, eyy - 26, ex + 26*sq, eyy + 26, '#FBFBF7', lw * .7)
             fd = skia.Font(KALAM_DOLLAR(), 48); dw = fd.measureText('$')
             c.save(); c.translate(ex, eyy); c.scale(sq, 1)
-            c.drawString('$', -dw / 2, 17, fd, ink(lw * .9)); c.drawString('$', -dw / 2, 17, fd, fp('#FCA311')); c.restore()
+            c.drawString('$', -dw / 2, 17, fd, ink(lw * .9)); c.drawString('$', -dw / 2, 17, fd, fp(BRAND_GOLD)); c.restore()
         elif eyes == 'wide':
             oval(c, ex - 17*sq, eyy - 17, ex + 17*sq, eyy + 17, '#FBFBF7', lw * .7)
             c.drawOval(skia.Rect(ex - 5.5*sq + pupil*6, eyy - 5.5, ex + 5.5*sq + pupil*6, eyy + 5.5), fp(INK))
@@ -521,7 +518,7 @@ def cane(c, x, y, s, arms, side=1, bob=0.0):
     c.drawLine(hx, hy + 6 * s, hx + side * 6 * s, y, ink(13 * s, INK)); c.drawLine(hx, hy + 6 * s, hx + side * 6 * s, y, ink(7 * s, (40, 26, 18)))
     p = skia.Path(); p.addArc(skia.Rect(hx - 4 * s, hy - 16 * s, hx + 26 * s * side if side > 0 else hx + 4 * s, hy + 14 * s), 180, 180)
     hd = skia.Path(); hd.moveTo(hx, hy + 8 * s); hd.quadTo(hx, hy - 16 * s, hx + side * 18 * s, hy - 14 * s); hd.quadTo(hx + side * 32 * s, hy - 12 * s, hx + side * 30 * s, hy + 2 * s)
-    c.drawPath(hd, ink(15 * s, INK)); c.drawPath(hd, ink(9 * s, '#FCA311'))
+    c.drawPath(hd, ink(15 * s, INK)); c.drawPath(hd, ink(9 * s, BRAND_GOLD))
 
 def hand_pos(x, y, s, arms, side, bob=0.0):
     """World position of a character's hand (side -1 = screen-left hand, 1 = screen-right) for props held in hand."""

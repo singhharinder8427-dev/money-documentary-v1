@@ -6,6 +6,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parents[1] / '.claude' / 'skills' / 'documentary-animator'))
 from detailed import W, H, R, P, hx, poly, rr, rect, text, font, label, office, cash_stack, MODE
 from engine.actor import Actor
+from engine.core import BRASS, BRASS_OLD, GOLD, LAMP_WARM, OBJ_AMBER_9A6A34, OBJ_AMBER_C08C4C, OBJ_AMBER_C97A10, OBJ_AMBER_C98A2A, OBJ_AMBER_FFB347, WINDOW_LIT  # theme colours (owner, 4 Dec 2026)
 
 def save(s, n):
     if MODE.on: MODE.surf = s; return
@@ -36,7 +37,7 @@ def flat2():
         bw = rnd.uniform(70, 140); bh = rnd.uniform(220, 420); r.fill(rect(x, 640 - bh, x + bw, 700), '#232660', depth=0)
         for wy in range(int(640 - bh + 16), 630, 22):
             for wx in range(int(x + 10), int(x + bw - 10), 18):
-                if rnd.random() < .3: c.drawRect(skia.Rect(wx, wy, wx + 8, wy + 11), P('#FFC85C', a=110))
+                if rnd.random() < .3: c.drawRect(skia.Rect(wx, wy, wx + 8, wy + 11), P(WINDOW_LIT, a=110))
         x += bw + rnd.uniform(4, 16)
     # sidewalk + road
     grad(c, skia.Rect(0, 820, W, 900), '#4A4F6E', '#353A56'); c.drawRect(skia.Rect(0, 818, W, 828), P('#6A7090'))
@@ -50,8 +51,8 @@ def flat2():
     for i in range(6):
         x = bx0 + 50 + i * 128; grad(c, skia.Rect(x, 420, x + 48, 790), '#FFFFFF', '#B8AFD6'); c.drawRect(skia.Rect(x + 32, 420, x + 48, 790), P('#8D84B8', a=110))
     c.drawRect(skia.Rect(bx0 - 20, 790, bx1 + 20, 820), P('#BDB3DD'))
-    r.glow(510, 700, 170, '#FFB347', 120, 1, .8); r.fill(rr(450, 600, 570, 790, 10), '#FFD58A', '#FFB347')
-    c.drawLine(510, 600, 510, 790, P('#C98A2A', stroke=3)); c.drawOval(skia.Rect(380, 805, 640, 845), P('#FFC060', blur=20, a=90))
+    r.glow(510, 700, 170, OBJ_AMBER_FFB347, 120, 1, .8); r.fill(rr(450, 600, 570, 790, 10), '#FFD58A', OBJ_AMBER_FFB347)
+    c.drawLine(510, 600, 510, 790, P(OBJ_AMBER_C98A2A, stroke=3)); c.drawOval(skia.Rect(380, 805, 640, 845), P(LAMP_WARM, blur=20, a=90))
     # PAWN SHOP (right)
     px0, px1 = 1060, 1840
     r.fill(rect(px0, 330, px1, 820), '#8A4A3A', '#5E2E24'); for_bricks = [(x, y) for y in range(345, 600, 26) for x in range(px0 + 10 + (13 if (y // 26) % 2 else 0), px1 - 20, 52)]
@@ -59,21 +60,21 @@ def flat2():
     r.fill(rect(px0 - 20, 600, px1 + 20, 620), '#3A2018', depth=0)
     aw = skia.Path(); aw.moveTo(px0 - 10, 600); aw.lineTo(px1 + 10, 600); aw.lineTo(px1 + 40, 660); aw.lineTo(px0 - 40, 660); aw.close(); r.fill(aw, '#C0392B', '#8E2A20')
     for k in range(0, 14, 2): c.drawPath(poly([(px0 - 10 + k * 56, 600), (px0 + 46 + k * 56, 600), (px0 + 30 + k * 59, 660), (px0 - 30 + k * 59, 660)]), P('#F3EEE2', a=200))
-    win = skia.Rect(px0 + 40, 670, px0 + 470, 805); r.glow(win.centerX(), win.centerY(), 260, '#FFC060', 90, 1, .5); r.fill(skia.Path().addRect(win), '#FFE2A0', '#FFC060')
-    for k, (ix, col) in enumerate([(px0 + 100, '#C9A227'), (px0 + 190, '#B0B0B8'), (px0 + 280, '#7A2E3B'), (px0 + 380, '#2F5D8C')]):
+    win = skia.Rect(px0 + 40, 670, px0 + 470, 805); r.glow(win.centerX(), win.centerY(), 260, LAMP_WARM, 90, 1, .5); r.fill(skia.Path().addRect(win), '#FFE2A0', LAMP_WARM)
+    for k, (ix, col) in enumerate([(px0 + 100, BRASS_OLD), (px0 + 190, '#B0B0B8'), (px0 + 280, '#7A2E3B'), (px0 + 380, '#2F5D8C')]):
         r.fill(rr(ix - 30, 730, ix + 30, 800, 8), col, depth=0); c.drawRect(skia.Rect(ix - 34, 798, ix + 34, 805), P('#3A2018'))
     text(c, '$', px0 + 100, 778, font('AlfaSlabOne-Regular.ttf', 34), '#7A5A0A', 'center')
-    r.fill(rr(px0 + 520, 670, px0 + 640, 820, 8), '#3A2018', depth=0); r.glow(px0 + 580, 745, 60, '#FFC060', 70)
+    r.fill(rr(px0 + 520, 670, px0 + 640, 820, 8), '#3A2018', depth=0); r.glow(px0 + 580, 745, 60, LAMP_WARM, 70)
     # neon sign
     sg = rr(px0 + 140, 420, px0 + 640, 540, 18); r.fill(sg, '#1A1A28', depth=0)
     for blur, a in ((16, 160), (0, 255)): c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(px0 + 156, 436, px0 + 624, 524), 12, 12), P('#FF6B9A', stroke=6, blur=blur, a=a))
     for blur, a in ((14, 200), (0, 255)):
         p = P('#FFE08A', blur=blur, a=a); w = font('AlfaSlabOne-Regular.ttf', 58).measureText('PAWN  &  LOAN'); c.drawString('PAWN  &  LOAN', px0 + 390 - w / 2, 502, font('AlfaSlabOne-Regular.ttf', 58), p)
-    for k in range(3): c.drawCircle(px0 + 700 + k * 40, 470 + (k % 2) * 30, 22, P('#E6B54A')); c.drawCircle(px0 + 700 + k * 40, 470 + (k % 2) * 30, 22, P('#8C6420', stroke=3))
+    for k in range(3): c.drawCircle(px0 + 700 + k * 40, 470 + (k % 2) * 30, 22, P(BRASS)); c.drawCircle(px0 + 700 + k * 40, 470 + (k % 2) * 30, 22, P('#8C6420', stroke=3))
     # street lamp
     for lx in (980, 60):
         c.drawLine(lx, 900, lx, 470, P('#2B2E44', stroke=12)); c.drawLine(lx, 480, lx + 50, 470, P('#2B2E44', stroke=10))
-        r.glow(lx + 60, 490, 150, '#FFD27A', 120, 1, 1.2); r.fill(rr(lx + 35, 468, lx + 90, 490, 8), '#FCA311', depth=0)
+        r.glow(lx + 60, 490, 150, '#FFD27A', 120, 1, 1.2); r.fill(rr(lx + 35, 468, lx + 90, 490, 8), GOLD, depth=0)
         c.drawPath(poly([(lx + 40, 490), (lx + 85, 490), (lx + 170, 900), (lx - 50, 900)]), P('#FFD58A', a=30))
     # cast: the saver outside the pawn shop, the agent watching from the bank steps
     actor('saver', 1770, 925, .7, ('down', 'phone'), face=-.3, mouth='flat', brow=.4, sweat=0).draw(c, 1.0)
@@ -93,7 +94,7 @@ def flat3():
         r.fill(rect(x, 540 - h, x + 90, 540), '#22265A', depth=0)
         for wy in range(int(540 - h + 12), 530, 20):
             for wx in range(x + 10, x + 80, 16):
-                if rnd.random() < .35: c.drawRect(skia.Rect(wx, wy, wx + 7, wy + 10), P('#FFC85C', a=180))
+                if rnd.random() < .35: c.drawRect(skia.Rect(wx, wy, wx + 7, wy + 10), P(WINDOW_LIT, a=180))
     c.drawRect(skia.Rect(420, 140, 432, 540), P('#E9E4D6')); c.drawRect(skia.Rect(170, 336, 680, 348), P('#E9E4D6'))
     r.fill(rect(130, 555, 720, 585), '#D9D2C0', depth=0)
     for k, x in enumerate((210, 300)): r.fill(rr(x, 500, x + 50, 556, 8), '#B85C3A', depth=0); [r.fill(poly([(x + 25, 500), (x + 25 + 40 * math.cos(a), 500 - 50 * abs(math.sin(a)) - 10), (x + 25 + 20 * math.cos(a + .3), 480)]), '#3E7D55') for a in (-2.6, -2.0, -1.2, -.5)]
@@ -102,11 +103,11 @@ def flat3():
     for x in range(1080, 1820, 185): c.drawRect(skia.Rect(x + 10, 100, x + 175, 290), P('#8C7A55', stroke=3)); c.drawCircle(x + 150, 270, 6, P('#5A4A2A'))
     r.fill(rect(1080, 560, 1680, 760), '#C9B48C', '#A8946C'); r.fill(rect(1070, 545, 1690, 565), '#E9E4D6', depth=0)
     r.fill(rr(1700, 160, 1900, 760, 14), '#E3E6EE', '#B8BDCC'); c.drawLine(1710, 380, 1890, 380, P('#9AA0B4', stroke=3)); c.drawRect(skia.Rect(1720, 200, 1730, 340), P('#7A8098'))
-    for (x, y, col) in [(1760, 230, '#FCA311'), (1820, 280, '#C0392B'), (1780, 450, '#2F5D8C')]: r.fill(rr(x, y, x + 50, y + 60, 4), '#F3EEE2', depth=0); c.drawCircle(x + 25, y + 6, 7, P(col))
+    for (x, y, col) in [(1760, 230, GOLD), (1820, 280, '#C0392B'), (1780, 450, '#2F5D8C')]: r.fill(rr(x, y, x + 50, y + 60, 4), '#F3EEE2', depth=0); c.drawCircle(x + 25, y + 6, 7, P(col))
     r.fill(rect(0, 760, W, H), '#4A3A30', '#2E241C', 0)
     # hanging lamp over the table
-    c.drawLine(960, 0, 960, 260, P('#1A1A22', stroke=4)); r.glow(960, 560, 520, '#FFC060', 120, 1.2, .7)
-    lamp = poly([(900, 260), (1020, 260), (1080, 330), (840, 330)]); r.fill(lamp, '#FCA311', '#C97A10'); r.glow(960, 336, 70, '#FFF0C0', 220, 1.5, .4)
+    c.drawLine(960, 0, 960, 260, P('#1A1A22', stroke=4)); r.glow(960, 560, 520, LAMP_WARM, 120, 1.2, .7)
+    lamp = poly([(900, 260), (1020, 260), (1080, 330), (840, 330)]); r.fill(lamp, GOLD, OBJ_AMBER_C97A10); r.glow(960, 336, 70, '#FFF0C0', 220, 1.5, .4)
     c.drawPath(poly([(850, 330), (1070, 330), (1400, 870), (520, 870)]), P('#FFD58A', a=34))
     # the retiree at the table, worried
     actor('retiree', 960, 1030, 1.0, ('facepalm', 'down'), face=.15, eyes='half', mouth='flat', brow=.6, sweat=0).draw(c, 1.0)
@@ -132,21 +133,21 @@ def flat4():
     def shadow(x, y, w): c.drawOval(skia.Rect(x - w, y - 12, x + w, y + 12), P('#000000', blur=10, a=110))
     # 1 AI chip
     x, y = 240, 280; shadow(x, y + 110, 120)
-    for k in range(10): c.drawRect(skia.Rect(x - 95 + k * 20, y - 120, x - 87 + k * 20, y + 120), P('#C9A227')); c.drawRect(skia.Rect(x - 120, y - 95 + k * 20, x + 120, y - 87 + k * 20), P('#C9A227'))
+    for k in range(10): c.drawRect(skia.Rect(x - 95 + k * 20, y - 120, x - 87 + k * 20, y + 120), P(BRASS_OLD)); c.drawRect(skia.Rect(x - 120, y - 95 + k * 20, x + 120, y - 87 + k * 20), P(BRASS_OLD))
     r.fill(rr(x - 100, y - 100, x + 100, y + 100, 16), '#2A3570', '#151B40'); r.fill(rr(x - 60, y - 60, x + 60, y + 60, 10), '#3E4FA8', '#24306A')
-    r.glow(x, y, 60, '#FCA311', 80); text(c, 'AI', x, y + 20, font('AlfaSlabOne-Regular.ttf', 54), '#FCA311', 'center'); tag(x, y + 160, 'AI CHIP')
+    r.glow(x, y, 60, GOLD, 80); text(c, 'AI', x, y + 20, font('AlfaSlabOne-Regular.ttf', 54), GOLD, 'center'); tag(x, y + 160, 'AI CHIP')
     # 2 server rack
     x, y = 620, 300; shadow(x, y + 190, 110)
     r.fill(rr(x - 95, y - 180, x + 95, y + 190, 10), '#2B2E3A', '#16181F')
     for k in range(9):
         yy = y - 160 + k * 38; r.fill(rr(x - 80, yy, x + 80, yy + 30, 4), '#3A3E50', '#262936', 0)
-        for j in range(5): c.drawCircle(x + 20 + j * 12, yy + 15, 4, P('#FCA311' if (j + k) % 3 else '#4FA3FF'))
+        for j in range(5): c.drawCircle(x + 20 + j * 12, yy + 15, 4, P(GOLD if (j + k) % 3 else '#4FA3FF'))
         c.drawRect(skia.Rect(x - 70, yy + 10, x - 10, yy + 20), P('#1A1C25'))
     tag(x, y + 235, 'SERVER RACK')
     # 3 sealed crate
     x, y = 1000, 330; shadow(x, y + 120, 150)
-    r.fill(poly([(x - 140, y - 60), (x + 60, y - 60), (x + 140, y - 120), (x - 60, y - 120)]), '#D9A866', '#C08C4C')
-    r.fill(rect(x - 140, y - 60, x + 60, y + 120), '#C08C4C', '#9A6A34'); r.fill(poly([(x + 60, y - 60), (x + 140, y - 120), (x + 140, y + 60), (x + 60, y + 120)]), '#9A6A34', '#7A5024')
+    r.fill(poly([(x - 140, y - 60), (x + 60, y - 60), (x + 140, y - 120), (x - 60, y - 120)]), '#D9A866', OBJ_AMBER_C08C4C)
+    r.fill(rect(x - 140, y - 60, x + 60, y + 120), OBJ_AMBER_C08C4C, OBJ_AMBER_9A6A34); r.fill(poly([(x + 60, y - 60), (x + 140, y - 120), (x + 140, y + 60), (x + 60, y + 120)]), OBJ_AMBER_9A6A34, '#7A5024')
     for k in range(4): c.drawLine(x - 140, y - 30 + k * 45, x + 60, y - 30 + k * 45, P('#8C5E2C', stroke=3))
     c.drawLine(x - 140, y - 60, x + 60, y + 120, P('#E9D9A6', stroke=14)); c.drawLine(x + 60, y - 60, x - 140, y + 120, P('#E9D9A6', stroke=14))
     text(c, 'FRAGILE', x - 40, y + 40, font('AlfaSlabOne-Regular.ttf', 30), '#7A1F1F', 'center'); tag(x, y + 190, 'SEALED CRATE')
@@ -155,8 +156,8 @@ def flat4():
     r.fill(rr(x - 150, y - 120, x + 150, y + 120, 8), '#E2C28A', '#C9A66A'); r.fill(rr(x - 150, y - 140, x - 40, y - 110, 6), '#E2C28A', depth=0)
     r.fill(rr(x - 130, y - 100, x + 140, y + 100, 4), '#F6F2E8', '#E2DCCB', .4); c.drawRect(skia.Rect(x - 150, y - 30, x + 150, y + 10), P('#14213D'))
     text(c, 'TOP SECRET', x, y - 2, font('AlfaSlabOne-Regular.ttf', 30), '#F6F2E8', 'center')
-    c.save(); c.rotate(-12, x + 40, y + 60); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 40, y + 30, x + 130, y + 90), 8, 8), P('#14213D', stroke=8)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 40, y + 30, x + 130, y + 90), 8, 8), P('#FCA311', stroke=4))
-    text(c, 'REPORTED', x + 45, y + 72, font('AlfaSlabOne-Regular.ttf', 28), '#FCA311', 'center'); c.restore(); tag(x, y + 180, 'MEMO FOLDER + STAMP')
+    c.save(); c.rotate(-12, x + 40, y + 60); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 40, y + 30, x + 130, y + 90), 8, 8), P('#14213D', stroke=8)); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 40, y + 30, x + 130, y + 90), 8, 8), P(GOLD, stroke=4))
+    text(c, 'REPORTED', x + 45, y + 72, font('AlfaSlabOne-Regular.ttf', 28), GOLD, 'center'); c.restore(); tag(x, y + 180, 'MEMO FOLDER + STAMP')
     # 5 calendar
     x, y = 1720, 300; shadow(x, y + 120, 110)
     r.fill(rr(x - 100, y - 110, x + 100, y + 110, 12), '#F6F2E8', '#DCD5C4'); r.fill(rr(x - 100, y - 110, x + 100, y - 40, 12), '#C0392B', '#8E2A20', 0)
@@ -180,8 +181,8 @@ def flat4():
     x, y = 1000, 740; shadow(x, y + 160, 90); r.glow(x, y, 160, '#4FA3FF', 70)
     r.fill(rr(x - 85, y - 160, x + 85, y + 160, 26), '#15151C', depth=0); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 72, y - 140, x + 72, y + 140), 14, 14), skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, y - 140), (0, y + 140)], [hx('#1E3A6E'), hx('#0E1A36')])))
     text(c, 'WITHDRAWAL', x, y - 80, font('BarlowCondensed-Bold.ttf', 26), '#BFD7FF', 'center'); text(c, '$48,000', x, y - 40, font('AlfaSlabOne-Regular.ttf', 32), '#FFFFFF', 'center')
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 55, y + 10, x + 55, y + 26), 8, 8), P('#2A3A60')); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 55, y + 10, x - 10, y + 26), 8, 8), P('#FCA311'))
-    text(c, 'PROCESSING...', x, y + 64, font('BarlowCondensed-Bold.ttf', 24), '#FCA311', 'center'); tag(x, y + 200, 'PHONE SCREEN')
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 55, y + 10, x + 55, y + 26), 8, 8), P('#2A3A60')); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 55, y + 10, x - 10, y + 26), 8, 8), P(GOLD))
+    text(c, 'PROCESSING...', x, y + 64, font('BarlowCondensed-Bold.ttf', 24), GOLD, 'center'); tag(x, y + 200, 'PHONE SCREEN')
     # 9 police car
     x, y = 1420, 800; shadow(x, y + 60, 230)
     body = skia.Path(); body.moveTo(x - 220, y + 40); body.lineTo(x - 220, y - 10); body.lineTo(x - 120, y - 30); body.lineTo(x - 70, y - 90); body.lineTo(x + 90, y - 90); body.lineTo(x + 150, y - 30); body.lineTo(x + 220, y - 15); body.lineTo(x + 220, y + 40); body.close()
@@ -196,7 +197,7 @@ def flat4():
     x, y = 1760, 800; shadow(x, y + 70, 140)
     bag = skia.Path(); bag.moveTo(x - 60, y - 70); bag.cubicTo(x - 150, y - 10, x - 140, y + 70, x, y + 70); bag.cubicTo(x + 140, y + 70, x + 150, y - 10, x + 60, y - 70); bag.close(); r.fill(bag, '#C9A66A', '#8C6A3A')
     r.fill(rr(x - 50, y - 92, x + 50, y - 66, 10), '#8C6A3A', depth=0); text(c, '$', x, y + 36, font('AlfaSlabOne-Regular.ttf', 70), '#5A3E14', 'center')
-    for k, (cx_, cy_) in enumerate([(x - 110, y + 60), (x - 80, y + 72), (x + 100, y + 66)]): c.drawCircle(cx_, cy_, 20, P('#FCA311')); c.drawCircle(cx_, cy_, 13, P('#FFD27A', stroke=3))
+    for k, (cx_, cy_) in enumerate([(x - 110, y + 60), (x - 80, y + 72), (x + 100, y + 66)]): c.drawCircle(cx_, cy_, 20, P(GOLD)); c.drawCircle(cx_, cy_, 13, P('#FFD27A', stroke=3))
     tag(x, y + 130, 'MONEY BAG + COINS')
     label(c, 'LIBRARY PROPS  -  flat vector + soft shading'); save(s, 4)
 

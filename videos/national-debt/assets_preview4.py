@@ -7,6 +7,7 @@ HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 from assets_preview1 import W, H, R, P, hx, poly, rr, rect, text, font, label, grad, vignette, shadow, sp, act, CAST, ROLES
 from assets_preview2 import cloud, bird
 import bglife as B
+from engine.core import OBJ_AMBER_9A7A30, OBJ_AMBER_C9A04A, OBJ_AMBER_F39A3A, WARM_YELLOW  # theme colours (owner, 4 Dec 2026)
 OUT = HERE / 'previews'
 def save(s, n): s.makeImageSnapshot().save(str(OUT / f'b4_{n}.png'), skia.kPNG); print('saved b4', n)
 def tag(c, x, y, t): text(c, t, x, y, font('BarlowCondensed-Bold.ttf', 22), '#FFFFFF', 'center')
@@ -16,7 +17,7 @@ def day_sky(c, r, top='#5FB0F0', bot='#CFE8FA', y1=700):
     grad(c, skia.Rect(0, 0, W, y1), [top, bot])
 def street_base(c, r, y=860):
     grad(c, skia.Rect(0, y - 40, W, y + 30), ['#C9C4BC', '#A8A39A']); grad(c, skia.Rect(0, y + 30, W, H), ['#5A5E6E', '#3E4250'])
-    for x in range(0, W, 240): c.drawRect(skia.Rect(x + 40, y + 120, x + 170, y + 130), P('#F4C430'))
+    for x in range(0, W, 240): c.drawRect(skia.Rect(x + 40, y + 120, x + 170, y + 130), P(WARM_YELLOW))
 
 def street(t=2.0, labels=True):
     s = skia.Surface(W, H); c = s.getCanvas(); r = R(c, 'vector'); day_sky(c, r)
@@ -83,13 +84,13 @@ def b4():
         elif kind == 'winter': grad(sc_, skia.Rect(0, 0, 960, 540), ['#A8B4CC', '#E6ECF6'])
         elif kind == 'autumn': grad(sc_, skia.Rect(0, 0, 960, 540), ['#F7C08A', '#FFE8C8'])
         else: grad(sc_, skia.Rect(0, 0, 960, 540), ['#6FBCF2', '#DDF0FC'])
-        gcol = {'autumn': ('#C9A04A', '#9A7A30'), 'winter': ('#F3F6FF', '#D9E0EE'), 'summer': ('#7CC36A', '#4E9A50'), 'night': ('#1E3A2E', '#14281E')}[kind if kind != 'night' else 'night']
+        gcol = {'autumn': (OBJ_AMBER_C9A04A, OBJ_AMBER_9A7A30), 'winter': ('#F3F6FF', '#D9E0EE'), 'summer': ('#7CC36A', '#4E9A50'), 'night': ('#1E3A2E', '#14281E')}[kind if kind != 'night' else 'night']
         grad(sc_, skia.Rect(0, 360, 960, 540), list(gcol))
         season = {'autumn': 'autumn', 'winter': 'winter', 'summer': 'summer', 'night': 'summer'}[kind]
         for (x, scl) in ((120, .7), (420, .55), (800, .75)): B.sway_tree(rr_, x, 420, scl, t, season)
         if kind == 'autumn':
             B.falling_leaves(sc_, 3, t, (0, 0, 960, 540), 45); B.bench(rr_, 600, 470, .9)
-            for k in range(14): sc_.drawOval(skia.Rect(80 + k * 60, 470 + (k % 3) * 14, 98 + k * 60, 478 + (k % 3) * 14), P(['#F39A3A', '#E0592B', '#F4C430'][k % 3]))
+            for k in range(14): sc_.drawOval(skia.Rect(80 + k * 60, 470 + (k % 3) * 14, 98 + k * 60, 478 + (k % 3) * 14), P([OBJ_AMBER_F39A3A, '#E0592B', WARM_YELLOW][k % 3]))
         if kind == 'winter':
             B.snowfall(sc_, 4, t, (0, 0, 960, 540), 220); B.lamp_post(rr_, 600, 470, .8, t, lit=True, style='classic')
             for x in range(0, 960, 120): sc_.drawOval(skia.Rect(x - 70, 440, x + 90, 480), P('#FFFFFF'))

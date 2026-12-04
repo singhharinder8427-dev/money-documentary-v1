@@ -10,6 +10,7 @@ import math, random, skia
 from engine import widgets as w
 from engine.core import F_TITLE, F_TYPE, F_LABEL
 from engine.kit import FONT_HAND
+from engine.core import GOLD, GOLD_HI, STICKY_SHADE  # theme colours (owner, 4 Dec 2026)
 
 def hx(h, a=255): h = h.lstrip('#'); return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 def P(col, a=255, blur=0, stroke=0):
@@ -48,7 +49,9 @@ def bars(c, x0, y0, x1, n, h=10, col='#D5DEEA', gap=26, seed=1):   # grey "text 
 def stamp(c, s, x, y, col=CORAL, rot=-12, size=60):
     f = skia.Font(F_TITLE, size); tw = f.measureText(s); c.save(); c.translate(x, y); c.rotate(rot)
     rr = skia.RRect.MakeRectXY(skia.Rect(-tw / 2 - 24, -size * .78, tw / 2 + 24, size * .42), 12, 12)
-    c.drawRRect(rr, P(col, 235, stroke=7)); T(c, s, 0, size * .2, size, col, F_TITLE, 'center'); c.restore()
+    c.drawRRect(rr, P(INK, 235, stroke=13)); c.drawRRect(rr, P(col, 235, stroke=7))   # thick ink outline (standing rule)
+    f = skia.Font(F_TITLE, size); c.drawString(s, -f.measureText(s) / 2, size * .2, f, P(INK, 235, stroke=max(5, size * .09)))
+    T(c, s, 0, size * .2, size, col, F_TITLE, 'center'); c.restore()
 def squiggle(c, x, y, wdt, col=INK):   # a signature
     p = skia.Path(); p.moveTo(x, y)
     for i in range(1, 9): p.cubicTo(x + wdt * (i - .7) / 8, y - 30, x + wdt * (i - .3) / 8, y + 22, x + wdt * i / 8, y - 4)
@@ -88,7 +91,7 @@ def final_notice(c, x, y, rot=0):
     c.drawRect(skia.Rect(500, 30, 580, 120), P('#F2C2B2')); stamp(c, 'FINAL NOTICE', 440, 290, rot=-8, size=50); c.restore()
 
 def sticky_note(c, x, y, rot=-4, text=('SELL', 'EVERYTHING', 'BY FRIDAY')):
-    card(c, x, y, 360, 340, rot, YEL, '#FFD95E', r=4)
+    card(c, x, y, 360, 340, rot, YEL, STICKY_SHADE, r=4)
     c.drawRect(skia.Rect(120, -18, 240, 26), P('#FFFFFF', 150))   # tape
     for i, s in enumerate(text): T(c, s, 180, 110 + i * 82, 64, INK, FONT_HAND, 'center')
     c.restore()
@@ -128,7 +131,7 @@ def contract(c, x, y, rot=0):
     card(c, x, y, 460, 600, rot)
     T(c, 'AGREEMENT', 230, 70, 46, INK, F_TITLE, 'center'); bars(c, 40, 110, 420, 9, gap=30, seed=7)
     c.drawLine(40, 470, 260, 470, P(INK, stroke=2)); squiggle(c, 50, 456, 190); T(c, 'SIGNATURE', 40, 500, 24, GREY)
-    c.drawCircle(360, 480, 62, P('#E8A01C')); c.drawCircle(360, 480, 48, P('#F7C35C', stroke=4)); T(c, 'SEAL', 360, 492, 32, '#8A5A00', F_TITLE, 'center')
+    c.drawCircle(360, 480, 62, P(GOLD)); c.drawCircle(360, 480, 48, P(GOLD_HI, stroke=4)); T(c, 'SEAL', 360, 492, 32, '#8A5A00', F_TITLE, 'center')
     c.restore()
 
 def iou_note(c, x, y, rot=3):
@@ -168,7 +171,7 @@ def eviction_notice(c, x, y, rot=2):
 
 def debt_meter(c, x, y, rot=0, level=.86, label='DEBT METER'):
     card(c, x, y, 560, 400, rot, kind='grid'); cx, cy, r = 280, 300, 200
-    for i, col in enumerate((BLUE, '#E8A01C', CORAL)):
+    for i, col in enumerate((BLUE, GOLD, CORAL)):
         p = skia.Path(); p.addArc(skia.Rect(cx - r, cy - r, cx + r, cy + r), 180 + i * 60, 60); c.drawPath(p, P(col, stroke=44))
     a = math.pi * (1 + level); c.drawLine(cx, cy, cx + (r - 30) * math.cos(a), cy + (r - 30) * math.sin(a), P(INK, stroke=10)); c.drawCircle(cx, cy, 20, P(INK))
     T(c, label, cx, 370, 40, INK, F_TITLE, 'center'); c.restore()
@@ -178,7 +181,7 @@ def bond_certificate(c, x, y, rot=0):
     for k, col in ((16, '#C9A45C'), (28, '#E2C98E')): c.drawRect(skia.Rect(k, k, 680 - k, 440 - k), P(col, stroke=4))
     T(c, 'TREASURY BOND', 340, 110, 56, INK, F_TITLE, 'center'); T(c, 'PAYS THE BEARER', 340, 170, 30, GREY, align='center')
     T(c, '$1,000', 340, 280, 110, BLUE, F_TITLE, 'center'); T(c, '4.5% • 30 YEARS', 340, 340, 34, INK, align='center')
-    c.drawCircle(580, 360, 46, P('#E8A01C')); squiggle(c, 70, 380, 180); c.restore()
+    c.drawCircle(580, 360, 46, P(GOLD)); squiggle(c, 70, 380, 180); c.restore()
 
 def loan_letter(c, x, y, rot=0):
     card(c, x, y, 480, 600, rot)

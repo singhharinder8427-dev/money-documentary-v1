@@ -9,10 +9,11 @@ from engine.core import W, H, F_TITLE, F_LABEL
 from engine.sets_src.night_scenes import rect, line, poly, circ, fp, ink, txt
 from engine.sets_src.real_places import _night, _pl, LIT, LAMP
 from engine import logos
+from engine.core import JEWEL  # theme colours (owner, 4 Dec 2026)
 
 NQ = logos.BRAND['nasdaq'][0]
 SKY = ('#2A2F5A', '#363C6E', '#454B80')
-BILL = ('#E2574C', '#F2C14E', '#4FA3E0', '#B45FD0', '#F4EFE2')          # Times Square billboards (real, saturated: light sources)
+BILL = ('#E2574C', JEWEL, '#4FA3E0', '#B45FD0', '#F4EFE2')          # Times Square billboards (real, saturated: light sources)
 
 def _sky(c, horizon):
     for k, (y0, y1) in enumerate(((0, horizon * .45), (horizon * .45, horizon * .75), (horizon * .75, horizon))):
@@ -85,8 +86,7 @@ def draw_openai_hq(c):
     for k in range(10): rect(c, 220 + k * 150, 812, 350 + k * 150, 876, LIT if k in (4, 5) else '#4E6A86', 3)
     rect(c, 600, 136, 1320, 240, '#000000', 5, r=6)                                                                # sign at the top of the building (owner, 25 Nov)
     logos.openai(c, 690, 188, 40)
-    # shortcut: OpenAI's wordmark is a plain sans; Arial (Windows) is the closest font we have, Barlow is the fallback - add a free geometric sans to fonts/ for cloud renders
-    sans = skia.Typeface.MakeFromName('Arial', skia.FontStyle.Normal()) or F_LABEL
+    sans = F_LABEL   # channel font only (owner, 4 Dec 2026: no system fonts)
     c.drawString('OpenAI', 760, 218, skia.Font(sans, 84), fp('#FFFFFF'))
     rect(c, -10, 880, W + 10, 910, '#9A9890', 4); rect(c, -10, 910, W + 10, H + 10, '#3A3D4A', 0)                  # pavement + street
     for x in range(40, W, 260): rect(c, x, 995, x + 120, 1003, '#D8D6CC', 0)
