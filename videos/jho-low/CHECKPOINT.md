@@ -1,5 +1,10 @@
 # Checkpoint - The $4.5 Billion Heist That Paid for The Wolf of Wall Street (3 Dec 2026, evening IST)
 
+## LATEST (4 Dec 2026) - ready; owner renders on the PC
+All shots coded and QA clean (layout probe incl. scale = 0 findings; qa_check A1-A11 PASS). Real narration in `narration.mp3`.
+Cloud test render OK (9:35, speech match 0.931). The final render runs on the owner's PC: voices -> FORCE=1 render -> audio
+-> final -> check. Then: watch once, feedback, thumbnails, youtube.md. Older notes below.
+
 English, US audience, 8-10 min (~9:45 with cards + 10 s end screen), render on the **owner's Windows PC**. Nothing rendered.
 
 ## Done

@@ -1,6 +1,20 @@
 # Checkpoint - 4 Dec 2026 (read this right after START_HERE.md)
 
-## LATEST (4 Dec 2026) - Jho Low FULL FIX PASS done in code, nothing rendered
+## LATEST (4 Dec 2026, IST afternoon) - Jho Low DONE in code, QA all clean, cloud render made, owner renders on the PC
+Branch `claude/affectionate-ptolemy-kb25wu` (10+ commits ahead of `main`, not merged - ask the owner before merging).
+- Video: `videos/jho-low` - "The $4.5 Billion Heist That Paid for The Wolf of Wall Street", 109 shots, 9:35, end screen
+  'The Coin', real ElevenLabs narration (`narration.mp3`).
+- QA before render: layout probe 0 findings (now incl. SCALE OFF), `scripts/qa_check.py` A1-A11 PASS, stage + beat checks ok.
+  Issue log `qa/jho-low-issue-log.md`. FIXES.md 63 (layout probe), 64 (real-world scale check).
+- A cloud test render was made (owner OK, 4 Dec): speech match 0.931, frames sheet checked. Files are NOT in git (`out/` is
+  ignored). Lesson: `make_video.py render` SKIPS shot files that already exist in `out/` - use `FORCE=1` (or delete
+  `out/shot_*.mp4`) after code changes, or old shots end up in the video.
+- Owner renders the final on the Windows PC (commands: voices -> render (FORCE) -> audio -> final -> check).
+- New PENDING asset: `flat/jl_street_close` (street_day with the painted-in cars removed, n028). Other PENDING assets as below.
+- Next: owner watches the PC render once for timing -> feedback -> thumbnails (ask for reference thumbnails, 3 prompts,
+  `thumbnail-prompt` skill) -> `youtube.md` (title, description with chapters + sources, tags).
+
+## EARLIER (4 Dec 2026) - Jho Low FULL FIX PASS done in code, nothing rendered
 Owner task "Full fix pass + permanent QA upgrade" (Parts A-F) + "Fix every flaw right now and give me log".
 Branch `claude/affectionate-ptolemy-kb25wu`.
 - Issue log with "Fixed how": `qa/jho-low-issue-log.md`. Automated QA: `qa/jho-low-qa-report.md` (A1-A9 all PASS).
