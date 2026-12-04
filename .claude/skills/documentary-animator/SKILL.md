@@ -240,6 +240,12 @@ QA with the upgrades: `make_video.py qa` now also flags beat GAPS inside a shot 
 `QA_FROZEN=1 make_video.py qa` measures the real picture change (flags > 3.5 s of almost the same picture). Fix every finding.
 Chapter titles: plan about 4 s each (`chapter_dur` in the timeline) so the live title has a long readable hold - confirm with the owner.
 
+## Engine upgrade 7: engine3d (owner, 4 Dec 2026) - the camera moves into 3D places
+Remotion + three.js picture engine for "flow" scenes (CLAUDE.md 4e): real perspective places, the camera travels through doors,
+windows, screens and photos, one hero object, a sound bed that never stops. Our locked cast, paper props, tags, captions and sound
+still come from Python via `bridge3d.py`. Read `engine3d/README.md`. A scene = `videos/<slug>/scenes3d/<scene>.py` +
+`engine3d/src/scenes/<Scene>.tsx` + a `<Composition>` in `engine3d/src/Root.tsx`. Renders on the owner's PC (`--video-bitrate=24M`).
+
 ## Speed
 
 About 8 frames per second per process at 1080p on a laptop-class CPU; shots render in parallel on all cores.

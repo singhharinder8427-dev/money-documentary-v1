@@ -564,3 +564,19 @@ Preview: `python videos/jho-low/jl_props2.py` -> `previews/props2_1.jpg` (local)
 | Premiere press pen | `jl_sets.L_premiere` `PRESS` | Six photographers behind the rope posts, each flashing their own camera | PENDING |
 | Walking silhouettes + fund ID card | `shots.py` `walker()`, `id_card()` (n011-n012) | Figures walk in / out; ID card JOB TITLE: NONE slides up | PENDING |
 | Quiet street (day) | `flat/jl_street_close` (`jl_sets._quiet_road`) | The locked `flat/street_day` picture with its two painted-in cars taken out; far-sidewalk walkers only. For close shots where big characters stand on the crossing (n028) | PENDING |
+
+## engine3d places + pieces (Jho Low hook test, 4 Dec 2026) - PENDING the owner's look approval
+3D, flat-vector look (soft gradients, no outlines, warm lights on navy nights). Code: `engine3d/src/places.tsx`, `engine3d/src/kit3d.tsx`,
+scenes in `engine3d/src/scenes/JhoLowHook.tsx`. Python side (cast frames, papers, tags, sound): `videos/jho-low/scenes3d/hook.py`.
+| Name | Code key | What it is | Status |
+|---|---|---|---|
+| Premiere red carpet (NY) | `JhoLowHook.tsx` `Carpet` | Theatre facade, marquee with chasing bulbs, glass doors that open, rope posts, faceless photographers with flashes, W 54 ST sign, a yellow cab passing the lens, lit NY skyline | PENDING |
+| Cinema auditorium | `Cinema` | Rows of red seats with silhouette heads, wall sconces, projector beam with dust, screen with a live 2D movie (generic broker grabbing cash) | PENDING |
+| Projection booth | `Booth` | Projector with spinning reels, desk lamp, film can, DOJ case file + film budget (paper.py), gold STOLEN FUNDS - ALLEGED stamp drop, rear window to the city | PENDING |
+| Wall Street at night | `Manhattan` | Street canyon of lit towers, columned exchange facade (no logo), WALL ST / BROAD ST signs, street lamps; the camera cranes up into the sky | PENDING |
+| Globe | `Globe` | Navy 3D Earth with our 2D map's continents (`hook.py` `globe_tex`), turns from America to Malaysia, gold Malaysia highlight + MALAYSIA label | PENDING |
+| Kuala Lumpur skyline | `KL` | Petronas twin towers (tiers + spires + skybridge) over a lit city, night | PENDING |
+| FBI case board | `Board` | Cork board with three photos (movie, KL, 1MDB vault), red strings drawn live, blinds, US flag, filing cabinet, clock; Agent + Analyst (locked cast) | PENDING |
+| 1MDB vault (HERO OBJECT) | `Vault` | Round steel door that swings open, 1MDB plate + Malaysian flag, empty shelves, flickering lamps, orange counter on the vault's own display | PENDING |
+| Through-object hand-over | `JhoLowHook` segment list `into: 'push' / 'dissolve'` | The camera pushes into an object (door, window, photo) and the next place opens from it | PENDING |
+| Reusable 3D pieces | `places.tsx`: `Tower`, `Skyline`, `Sign`, `Bulbs`, `Silhouette`, `Wall`; `kit3d.tsx`: `Glow`, `Beam`, `Pic`, `BrandVig`, `Captions`, `LowerThird` | Building blocks for every engine3d place | PENDING |

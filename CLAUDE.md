@@ -204,6 +204,17 @@ enough; every visual has to SHOW what the line says, at the moment it is said.
 `make_video.py qa` enforces 1 and 7 (`out/qa_beats.txt`: SLOW OPENING, SLOW HOOK, COUNTER NO BOX); 2-6 are checked by eye
 with the sound off (QA_CHECKLIST section 0). Fix everything before asking to render.
 
+## 4e. The 3D engine and the "flow" style (owner, 4 Dec 2026 - from the "MEGASPEED" competitor study)
+The owner's 5 points: (1) the camera moves INTO real 3D places, (2) one continuous action - every place hands over to the next
+THROUGH an object (door, window, screen, photo, beam; the owner's favourite), (3) one hero object per video that keeps coming
+back changed, (4) simpler frames - the camera does the work, (5) sound never stops (music + room / city beds, -14 LUFS).
+Built as `engine3d` (Remotion + three.js, `.claude/skills/documentary-animator/engine3d/README.md`) + `bridge3d.py` (our locked cast,
+paper props, tags, captions and sound come from the Python engine; characters are never redrawn). Owner choices (4 Dec 2026):
+Remotion + 3D, final renders on the Windows PC, cloud check stills allowed while building. **Rules loosened for engine3d scenes
+(owner: "yes, loosen them"):** a camera move or the continuing action counts as the "new thing" (the 3 s element rule and the beat
+checker apply to the 2D engine only); tags only where a viewer truly needs a name; text stages are not required. Name + role tags,
+"watch on mute" (4c) and the brand / colour / paper rules stay. STATUS: first test = the Jho Low hook (n001-n008), PENDING the owner's look.
+
 ## 4b. Quality check BEFORE any render (hard rule, owner-set 22 Nov 2026)
 After the shots are coded and before asking to render: run `make_video.py qa` (3 frames per shot, real camera), review every sheet against SKILL.md step 5, fix, re-check changed shots, and tell the owner what was found.
 **How:** follow `QA_CHECKLIST.md` EVERY time (owner's standard, 22 Nov 2026): picture matches the line, props held / grounded, faces match

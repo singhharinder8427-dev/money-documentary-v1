@@ -184,6 +184,12 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     Background traffic is checked for scale only (it may drive off the frame edge). Fix by moving the background thing back (smaller,
     higher), or by a quiet variant of the set (e.g. `flat/jl_street_close`, the same street with the cars taken out).
 
+65. **"Why can't we make videos like theirs?" (owner, 4 Dec 2026, competitor "MEGASPEED" video, 193 shots / 10.6 min studied).**
+    Their camera travels INTO 3D rooms and through doors / windows / photos, one hero object (a door) carries the story, frames are
+    simple, the sound bed never stops. Ours slid over flat pictures and stacked many elements. Fix: `engine3d` (Remotion + three.js)
+    with `bridge3d.py` for our locked cast / papers / tags / sound; through-object hand-overs between every place; a hero object per
+    video; CLAUDE.md 4e. First test: `videos/jho-low/scenes3d/hook.py` + `engine3d/src/scenes/JhoLowHook.tsx`.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.

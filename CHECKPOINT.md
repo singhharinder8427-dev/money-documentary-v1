@@ -1,5 +1,19 @@
 # Checkpoint - 4 Dec 2026 (read this right after START_HERE.md)
 
+## LATEST (4 Dec 2026, evening IST) - NEW 3D ENGINE (engine3d) built, Jho Low hook test ready for the owner's PC render
+Branch `claude/hopeful-einstein-yitvcx`. Owner studied a competitor ("MEGASPEED", Paper Billions / Atlas Napkin style) and asked
+for its 5 qualities in our engine "any how" (CLAUDE.md 4e, FIXES.md 65).
+- Built `engine3d` (Remotion + three.js, `.claude/skills/documentary-animator/engine3d/README.md`) + `bridge3d.py` (our locked cast,
+  papers, tags, captions, voices + music + beds + SFX at -14 LUFS from Python).
+- Test scene = the Jho Low hook n001-n008 as one camera ride: red carpet -> doors -> cinema -> beam -> booth + gold DOJ stamp ->
+  WALL ST -> sky -> globe -> Malaysia -> KL -> photo on the FBI board (Agent + Analyst) -> vault photo -> the 1MDB vault (hero object).
+  Files: `videos/jho-low/scenes3d/hook.py`, `engine3d/src/scenes/JhoLowHook.tsx`.
+- Cloud check stills done on estimated timing (owner OK); preview sheet `videos/jho-low/previews/engine3d_hook_preview.jpg` (not in git).
+- Owner decisions: Remotion + 3D; rules loosened for engine3d scenes; final test render on the Windows PC (needs Node.js once).
+- Next: owner renders the test on the PC (bridge3d.py hook -> npx remotion render), watches, gives feedback -> approve the look
+  (ASSET_LIBRARY.md "engine3d places", PENDING) -> plan the next video in the flow style.
+
+
 ## LATEST (4 Dec 2026, IST afternoon) - Jho Low DONE in code, QA all clean, cloud render made, owner renders on the PC
 Branch `claude/affectionate-ptolemy-kb25wu` (10+ commits ahead of `main`, not merged - ask the owner before merging).
 - Video: `videos/jho-low` - "The $4.5 Billion Heist That Paid for The Wolf of Wall Street", 109 shots, 9:35, end screen
