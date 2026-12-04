@@ -135,7 +135,7 @@ def silhouette(c, x, base, s=1.0, lit=0.0, suit='#1E2A4A', skin='#E8B48A', cross
     body = mix('#0E1630', suit); head = mix('#0E1630', skin)
     r.fill(rr(-70, -330, 70, -90, 24), body, depth=.5); r.fill(rect(-50, -90, -6, 0), mix('#0A1026', '#141824'), depth=0); r.fill(rect(6, -90, 50, 0), mix('#0A1026', '#141824'), depth=0)
     r.fill(skia.Path().addCircle(0, -390, 48), head, depth=.4)
-    if k > 0: c.drawCircle(-16, -394, 5, P(INK, a=int(255 * k))); c.drawCircle(16, -394, 5, P(INK, a=int(255 * k))); c.drawArc(skia.Rect(-20, -388, 20, -366), 20, 140, False, P(INK, stroke=4, a=int(255 * k)))
+    # no face on generic silhouette people (owner, 4 Dec 2026: no smiley faces) - real people use their locked cast character
     if badge:
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(-56, -270, 56, -190), 6, 6), P('#FFFFFF')); T(c, 'ID', 0, -240, 24, GREY, F_LABEL, 'center'); T(c, badge, 0, -208, 22, CORAL, F_TITLE, 'center')
     if hold: c.save(); c.translate(70, -150); c.rotate(-.2); c.drawRect(skia.Rect(-30, -16, 30, 16), P('#7FB77E')); T(c, '$', 0, 8, 22, '#2F6A3C', F_TITLE, 'center'); c.restore()

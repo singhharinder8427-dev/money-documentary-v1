@@ -225,6 +225,8 @@ approved that remaining fail.
 - A7 name + role lower-third on every important character's first appearance (and again after a 60 s gap)
 - A8 nothing that appears in a shot's last 10 frames (visible under 12 frames before the cut)
 - A9 the older engine checks (opening pace, counter boxes, stage repeats)
+- A10 every tag that names a person or role ("A BROKER...", "DENIES WRONGDOING") has a person on screen in that shot
+- A11 every story object the line names that we have a prop for (cake, gavel, jet, passport...) is drawn in that shot or its neighbours
 **Manual (needs stills or a clip: ASK the owner before making any):**
 - M1 contact sheets (first / middle / last frame of every shot)
 - M2 scale against `SCALE_REFERENCE.md`, feet on the floor, contact shadow, z-order
@@ -234,6 +236,12 @@ approved that remaining fail.
 - M6 dialogue: one shared set, the camera moves between the speakers (shot / reverse-shot, over-the-shoulder, wide two-shot),
   no slide / swipe / wipe between speakers, the listener reacts, tag on the first line
 - M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
+**Layout probe (automatic on every QA still, owner 4 Dec 2026):** `make_video.py qa` re-draws every tag, name tag, stamp, counter,
+prop, typed text and character onto masks with the real camera and writes `out/qa_layout.txt`: FACE COVERED, TAG HIDDEN, TAGS OVERLAP,
+PROPS PILE UP, PROPS OVERLAP, COVERS TEXT, CUT AT EDGE, UNDER CAPTION. Every finding is fixed and the changed shots re-checked
+(`QA_ONLY=...`) BEFORE the sheets go to the owner; the owner never has to point out one of these. Then review the sheets by eye for what a
+probe cannot judge (picture matches the line, props grounded on a surface, scale, emotion) and fix those too - never leave a flaw "for the owner's call".
+Generic silhouette people never have faces; a real person is always their locked cast character.
 Details and the full list of rules behind it: `QA_CHECKLIST.md` (same section), `SCALE_REFERENCE.md`, `qa/<name>-issue-log.md`.
 
 ## 5. Never render without consent

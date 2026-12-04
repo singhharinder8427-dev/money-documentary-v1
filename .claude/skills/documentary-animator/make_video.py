@@ -185,15 +185,21 @@ def cmd_qa():
     tl, allsh = shot_list(); stage_repeats(allsh); _beat_check(allsh, os.environ.get('QA_FROZEN') == '1'); only = set(filter(None, os.environ.get('QA_ONLY', '').split(',')))
     idx = {id(x): i for i, x in enumerate(allsh)}; sh = [x for x in allsh if not only or x['name'] in only]
     per = 6; cw, chh = 640, 360
+    from engine import layout_probe as LP
+    LP.install(V); found = []                                              # owner, 4 Dec 2026: layout probe on every QA still
     for si in range(0, len(sh), per):
         grp = sh[si:si + per]; S = Image.new('RGB', (cw * 3 + 150, chh * len(grp)), (12, 18, 36)); d = ImageDraw.Draw(S)
         for r, x in enumerate(grp):
             i = idx[id(x)]; dur = x['dur']; tr = x.get('trans'); kw = _cam_kw(x, i)
             d.text((8, r * chh + 8), f"{x['name']}\n{dur:.1f}s" + (f"\nin: {tr if isinstance(tr, str) else tr[0]}" if tr else ''), fill=(252, 163, 17))
             for k, tt in enumerate((min(.25, dur * .2), dur / 2, max(dur - .25, dur * .8))):   # first frame lands inside the transition when there is one
+                if k: LP.start()                                                       # frame 0 sits inside the transition: not probed
                 img = render.frame_at(x['draw'], tt, dur, hud=x.get('hud'), trans=tr, prev=_prev(allsh, i), caps=_caps(tl, x), **kw)
+                if k: found += LP.finish(x['name'], tt)
                 tmp = str(OUT / '_qa.png'); img.save(tmp, __import__('skia').kPNG); S.paste(Image.open(tmp).convert('RGB').resize((cw, chh)), (150 + k * cw, r * chh))
         p = OUT / f'qa_sheet_{si // per + 1}.jpg'; S.save(p, quality=86); print(p)
+    (OUT / 'qa_layout.txt').write_text('\n'.join(found) + '\n' if found else 'layout probe: no findings\n')
+    print(f'layout probe: {len(found)} finding(s) -> out/qa_layout.txt' if found else 'layout probe: ok')
 
 def cmd_check():
     from engine import voices as Vc

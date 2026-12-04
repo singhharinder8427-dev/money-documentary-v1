@@ -173,6 +173,12 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
 62. **One gold, channel fonts.** Every gold is a token from `engine/core.py`, and every font loads there. Typed text is always
     Special Elite. Overlays never sit on top of graphics (that is what darkened the gold).
 
+63. **QA catches the small mistakes itself (owner, 4 Dec 2026: "none of these small mistakes can happen again").** The QA stills run the
+    layout probe (`engine/layout_probe.py` -> `out/qa_layout.txt`: covered faces, hidden / overlapping tags, piled-up props, props over
+    typed text, items cut at the frame edge or under the caption) and `scripts/qa_check.py` adds A10 (a tag naming a person needs a person
+    on screen) and A11 (an object the line names must be drawn). Fix every finding and re-check before showing the owner; never leave a
+    seen flaw for the owner to decide. Generic silhouettes have no faces; real people use their locked cast character.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.
