@@ -99,9 +99,9 @@ export const Captions: React.FC<{t: number; caps: Cap[]; y?: number}> = ({t, cap
   </div>;
 };
 /** name + role tag (engine/widgets.lower_third look, exported as an image by the bridge): scales in, holds, slides out */
-export const LowerThird: React.FC<{t: number; at: number; src: string; x?: number; y?: number; hold?: number}> = ({t, at, src, x = 80, y = 790, hold = 3.6}) => {
-  const u = t - at; if (u < 0 || u > hold + 0.5) return null;
-  const k = u < 0.4 ? backOut(u / 0.4) : 1; const out = u > hold ? smooth((u - hold) / 0.5) : 0;
+export const LowerThird: React.FC<{t: number; at: number; src: string; x?: number; y?: number; hold?: number; out?: number}> = ({t, at, src, x = 80, y = 790, hold = 3.6, out: od = 0.5}) => {
+  const u = t - at; if (u < 0 || u > hold + od) return null;
+  const k = u < 0.4 ? backOut(u / 0.4) : 1; const out = u > hold ? smooth((u - hold) / od) : 0;
   return <Img src={staticFile(src)} style={{position: 'absolute', left: x - 120 * out, top: y, transformOrigin: '0 0', transform: `scaleX(${k})`, opacity: 1 - out}} />;
 };
 const backOut = (u: number) => { u = clamp(u); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };

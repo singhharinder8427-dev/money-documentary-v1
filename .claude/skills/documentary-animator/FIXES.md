@@ -190,6 +190,15 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     with `bridge3d.py` for our locked cast / papers / tags / sound; through-object hand-overs between every place; a hero object per
     video; CLAUDE.md 4e. First test: `videos/jho-low/scenes3d/hook.py` + `engine3d/src/scenes/JhoLowHook.tsx`.
 
+66. **First engine3d test, owner review (4 Dec 2026: "mind blowing", the stamp-table angles and the 25 s camera move are perfect).**
+    Fixed in code (not rendered yet): (a) the cinema doors opened onto a dark box and a brown blur -> the real auditorium is built
+    behind the doors and the camera arrives on the Cinema place's first framing (seamless). (b) The turn to the projector beam "has
+    no meaning" -> FOLLOW THE MONEY: a banknote flutters out of the screen, the camera chases it over the audience into the booth and
+    it lands on the film's budget sheet before the gold stamp (sets up "We followed the money"). (c) Red flicker at ~25 s -> thicker,
+    unlit red strings; no shadow stripes on the cork board. (d) Name tags leave before the camera turns away from that person; the
+    rise to the vault photo goes high first so no head pokes into the frame. Rule: every through-object move must MEAN something in
+    the story (follow the money, the photo, the door), never motion for its own sake.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.
