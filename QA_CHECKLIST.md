@@ -29,8 +29,9 @@ approved that remaining fail.
 - M3 a calm, textured background behind every explainer / number / diagram (parchment stage or `calm=True`)
 - M4 gold strip: every on-screen gold matches the brand swatch (no darker gold from overlays or blends)
 - M5 typewriter font (Special Elite) on every typed card
-- M6 dialogue: one shared set, the camera moves between the speakers (shot / reverse-shot, over-the-shoulder, wide two-shot),
-  no slide / swipe / wipe between speakers, the listener reacts, tag on the first line
+- M6 dialogue: one shared set where the fact happens, the speakers busy with the scene's action (no commentators), the camera
+  moves between them (shot / reverse-shot, over-the-shoulder, from behind, a hand in frame, split screen for a call), no slide /
+  swipe / wipe between speakers, the listener reacts; a name tag only for a real person (generic roles: none, CLAUDE.md 2)
 - M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
 **Layout probe (automatic on every QA still, owner 4 Dec 2026):** `make_video.py qa` re-draws every tag, name tag, stamp, counter,
 prop, typed text and character onto masks with the real camera and writes `out/qa_layout.txt`: FACE COVERED, TAG HIDDEN, TAGS OVERLAP,

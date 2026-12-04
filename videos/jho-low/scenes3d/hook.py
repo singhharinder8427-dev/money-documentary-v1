@@ -22,7 +22,7 @@ CAST = {'agent': dict(who='agent', side='left', face=.35, pose=('down', 'down'),
                         exprs=[('n006', 0.0, dict(mouth='o', brow=.6)), ('n007', 0.4, dict(mouth='flat', brow=.35))])}
 SPEAKERS = {'n005': 'agent', 'n006': 'analyst', 'n007': 'agent'}
 CAST_SPAN = ('n005', 'n007')
-TAGS = {'agent': ('THE AGENT', 'Dramatised'), 'analyst': ('THE ANALYST', 'Dramatised')}
+TAGS = {}   # owner, 4 Dec 2026: no name tags on generic roles (CLAUDE.md section 2, point 5) - the FBI room and the case board show who they are
 
 # ---- picture events: (line, 'start' | 'end' | fraction of the line, offset s) -> scene seconds (timing.json "ev")
 EVENTS = {

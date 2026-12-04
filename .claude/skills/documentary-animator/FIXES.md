@@ -199,6 +199,13 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     rise to the vault photo goes high first so no head pokes into the frame. Rule: every through-object move must MEAN something in
     the story (follow the money, the photo, the door), never motion for its own sake.
 
+67. **Dialogue people looked "lame" (owner, 4 Dec 2026).** Our generic pairs (THE AGENT / THE ANALYST, pit boss / dealer...) stood
+    still in front of a board and commented, each with a "THE <ROLE> - Dramatised" tag, and a new pair came every scene. The
+    MEGASPEED study found ~20 exchanges (45 lines) done differently: speakers inside the action (reporter knocking, banker at the
+    loans desk, inspector counting), the same few people returning, 1-6 word lines where the answer is the fact, people busy
+    while they talk, no tags on generic people. New rule: CLAUDE.md section 2 "Dialogue moments" points 1-5; name tags only for
+    real people (section 4); QA M6 updated; the script skill writes a recurring `"cast"` into script.json.
+
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.

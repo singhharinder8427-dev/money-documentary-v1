@@ -169,6 +169,15 @@ Total ~1,500 words for 10 minutes.
 - Use short verbatim quotes for real people, or a clearly labeled paraphrase of a documented exchange.
   Use short, conversational dialogue for generic dramatized roles (officer, accountant, banker, investor,
   clerk) to illustrate a sourced fact. Mark dramatized lines with `"dramatised": true`.
+- **How dialogue is written (owner, 4 Dec 2026, CLAUDE.md section 2 "Dialogue moments"):**
+  - The speakers are IN the action, in the place where the fact happens (the banker at the loans desk, the inspector
+    counting boxes, the reporter at the door). Never two commentators discussing the story.
+  - Pick a **recurring cast of 2-4 generic roles** for the whole video and list it in `script.json` as
+    `"cast": {"investigator": "follows the money from start to end", ...}`. Reuse them; no new pair every scene.
+  - **Lines of 1-6 words. The answer delivers the fact**: "Who lent you the money?" / "Also, Alibaba."
+  - Put the action they do while talking in `shot_hint` (knocking, typing, stamping, counting, signing).
+  - No name tags for generic roles; `youtube.md` says "Some scenes are dramatized; the dialogue between generic
+    characters is illustrative." 
 
 ## 7. Numbers
 - At most one big number per 30 s. Every big number gets: a source + date, a relatable conversion ("about $1,700 for

@@ -62,11 +62,22 @@ lesson chapter (Template A Ch5, day-print lesson sets, red-flags board). Every v
 frame to the last, motion never stops, the viewer never looks away; any money point is woven into the story itself.
 This overrides Template A, BRAND.md and the skills wherever they mention Ch5 / the lesson part.
 
-**Dialogue moments (standing rule, every script):** like the Ponzi video, about a quarter of the lines are short
-dialogue moments (each <= 10 s, 2-4 lines, two speakers, usually ending on a sting or a joke) that turn a fact into a
-scene. Use generic roles (analyst, inspector, clerk, trader, director, saver...) marked `"dramatised": true`. Real people
-only speak short real quotes or paraphrases of documented exchanges; never invent claims in their mouths. Never skip
-this and never wait for the owner to ask.
+**Dialogue moments (standing rule, every script; updated by the owner 4 Dec 2026 after the MEGASPEED study):** about a quarter
+of the lines are short dialogue moments that turn a fact into a scene. Real people only speak short real quotes or paraphrases
+of documented exchanges; never invent claims in their mouths. Never skip this and never wait for the owner to ask. HOW
+(owner-approved 4 Dec 2026, `research/competitor-style/megaspeed_full_analysis.md`):
+1. **The speakers are part of the scene's action, in the place where the fact happens** - the reporter knocking on the door,
+   the banker at the loans desk, the inspector counting boxes, the customs officer waving trucks through. **No commentators**
+   (no pair standing in front of a board talking about the story).
+2. **A small recurring cast per video** (2-4 generic roles, e.g. one investigator who follows the money from start to end, one
+   reporter, one saver), listed in `script.json` `"cast"`. They come back across the video instead of a new pair every scene.
+3. **Lines of 1-6 words, and the answer delivers the fact** ("Who lent you the money?" - "Also, Alibaba."). 2-4 lines per
+   exchange, under 10 s, often ending on a sting.
+4. **People act while they talk** (knock, type, stamp, count, sign, hand something over); filmed simply: over the shoulder,
+   from behind, a hand in frame, a split screen for a phone call.
+5. **No name tags on generic roles.** Costume, props and place make the role clear (press badge, police uniform, LOANS sign,
+   clicker). The description says "Some scenes are dramatized; the dialogue between generic characters is illustrative."
+   Mark dramatised lines `"dramatised": true` in `script.json` as before.
 
 ## 3. When the script is final: re-read the engine, then plan the assets BEFORE any shot is coded
 Re-read `engine/` + `videos/ponzi-full/shots.py` + `FIXES.md` against this script, then tell the owner exactly which new
@@ -160,8 +171,9 @@ subscribe right, see BRAND.md). Never redesign it per video.
 **Name + role tag (standing rule, owner-set 22 Nov 2026):** every time an important character appears (first appearance, and
 again when they return after a long gap), show their name and role in a lower-third tag, exactly like the Ponzi video
 (`widgets.lower_third(c, name, role, u)`, e.g. `'Charles Ponzi', 'Boston, 1920'`). Real people get their real name and role;
-Alice Huang is always tagged "alleged"; generic dramatised roles get "THE <ROLE>". Put the tag in each shot's `hud` and
-record it in the shot hint. Never skip it and never wait for the owner to ask.
+Alice Huang is always tagged "alleged". **Generic dramatised roles get NO tag** (owner, 4 Dec 2026: the "THE <ROLE> - Dramatised"
+tags looked lame; the role shows through costume, props and place, and the description carries the "dramatized" note).
+Put the tag in each shot's `hud` and record it in the shot hint. Never skip it for a real person and never wait for the owner to ask.
 
 ("Shorts" in the owner's point 3 means SHOTS - the shot plan - not YouTube Shorts.)
 
@@ -259,8 +271,9 @@ approved that remaining fail.
 - M3 a calm, textured background behind every explainer / number / diagram (parchment stage or `calm=True`)
 - M4 gold strip: every on-screen gold matches the brand swatch (no darker gold from overlays or blends)
 - M5 typewriter font (Special Elite) on every typed card
-- M6 dialogue: one shared set, the camera moves between the speakers (shot / reverse-shot, over-the-shoulder, wide two-shot),
-  no slide / swipe / wipe between speakers, the listener reacts, tag on the first line
+- M6 dialogue: one shared set where the fact happens, the speakers busy with the scene's action (no commentators), the camera
+  moves between them (shot / reverse-shot, over-the-shoulder, from behind, a hand in frame, split screen for a call), no slide /
+  swipe / wipe between speakers, the listener reacts; a name tag only for a real person (generic roles: none)
 - M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element
 **Layout probe (automatic on every QA still, owner 4 Dec 2026):** `make_video.py qa` re-draws every tag, name tag, stamp, counter,
 prop, typed text and character onto masks with the real camera and writes `out/qa_layout.txt`: FACE COVERED, TAG HIDDEN, TAGS OVERLAP,
