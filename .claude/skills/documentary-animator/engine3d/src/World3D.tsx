@@ -168,7 +168,7 @@ const Canvas3: React.FC<{cam: Cam3; light: Required<Light>; shadows: boolean; dp
 /** one of OUR locked characters (or any flat drawing exported by the Python bridge) standing in the 3D place.
  *  src = image of this frame (feet at footX/footY of the image, image height = imgH px for heightM metres of figure). */
 export type Actor3 = {at: V3; src: string; heightM?: number; figPx?: number; imgW: number; imgH: number; footX: number; footY: number; shadow?: boolean; lift?: number; key?: string;
-  hideBelowM?: number};   // hideBelowM: hide the figure below this height (metres) - e.g. a teller standing behind a counter
+  hideBelowM?: number; overFront?: boolean};   // overFront: drawn ABOVE the `front` layer (a person standing nearer the camera than the counter)   // hideBelowM: hide the figure below this height (metres) - e.g. a teller standing behind a counter
 export type WorldProps = {
   cam: Cam3; light?: Light; sky?: [string, string];      // sky = [top, horizon] gradient behind the 3D scene (use a wall colour pair indoors)
   scene: React.ReactNode;                                 // 3D meshes: the whole set and its props
@@ -186,21 +186,23 @@ export const World: React.FC<WorldProps> = ({cam, light, sky = ['#0B1230', '#2E3
   const sorted = [...cels].sort((a, b) => depthOf(b) - depthOf(a));
   const placed = actors.map((a) => ({a, p: toScreen(cam, [a.at[0], a.at[1] + (a.lift ?? 0), a.at[2]])})).filter((x) => x.p).sort((x, y) => y.p!.depth - x.p!.depth);
   const canvas = (body: React.ReactNode, shadows: boolean) => <Canvas3 cam={cam} light={L} shadows={shadows} dpr={dpr}>{body}</Canvas3>;
+  const drawActors = (list: typeof placed) => list.map(({a, p}, i) => {
+        const sc = p!.s * (a.heightM ?? 1.75) / (a.figPx ?? a.imgH);          // screen px per image px
+        const cut = a.hideBelowM ? ((a.imgH - a.footY) + a.hideBelowM / (a.heightM ?? 1.75) * (a.figPx ?? a.imgH)) / a.imgH * 100 : 0;
+        return <Img key={a.key ?? i} src={a.src} style={{position: 'absolute', left: p!.x - a.footX * sc, top: p!.y - a.footY * sc, width: a.imgW * sc, height: a.imgH * sc, clipPath: cut ? `inset(0 0 ${cut}% 0)` : undefined}} />;
+  });
   return (
     <AbsoluteFill style={{background: `linear-gradient(${sky[0]} 0%, ${sky[1]} 62%)`}}>
       {canvas(<>{scene}{front}
         {cels.map((k, i) => { const p = k.props as CelProps; return p.shadow === false ? null : <CelShadow key={'c' + i} at={p.at} h={p.h ?? 1.7} lift={p.lift ?? 0} sun={L.sun} />; })}
         {actors.map((a, i) => a.shadow === false || a.hideBelowM ? null : <CelShadow key={'a' + i} at={a.at} h={a.heightM ?? 1.75} lift={a.lift ?? 0} sun={L.sun} />)}</>, true)}
       {between}
-      {placed.map(({a, p}, i) => {
-        const sc = p!.s * (a.heightM ?? 1.75) / (a.figPx ?? a.imgH);          // screen px per image px
-        const cut = a.hideBelowM ? ((a.imgH - a.footY) + a.hideBelowM / (a.heightM ?? 1.75) * (a.figPx ?? a.imgH)) / a.imgH * 100 : 0;
-        return <Img key={a.key ?? i} src={a.src} style={{position: 'absolute', left: p!.x - a.footX * sc, top: p!.y - a.footY * sc, width: a.imgW * sc, height: a.imgH * sc, clipPath: cut ? `inset(0 0 ${cut}% 0)` : undefined}} />;
-      })}
+      {drawActors(placed.filter((x) => !x.a.overFront))}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <CamCtx.Provider value={cam}>{sorted}{rest}</CamCtx.Provider>
       </svg>
       {front ? canvas(front, false) : null}
+      {drawActors(placed.filter((x) => x.a.overFront))}
     </AbsoluteFill>);
 };
 

@@ -65,7 +65,31 @@ def main(name):
     # ---- the cast: our locked characters, one transparent frame per video frame of the span (lip-sync from the voice clips)
     AC.MOTION = True; AC.SHADOW = False                                   # the 3D world draws the real ground shadow
     mouths = tl.mouths(); cast_meta = {}
-    if getattr(sc, 'CAST', None):
+    if getattr(sc, 'CAST', None) and getattr(sc, 'SPANS', None):
+        # multi-span mode (full videos): ONE actor per cast key drawn in ABSOLUTE timeline seconds, so poses / expressions / lip-sync stay
+        # consistent; frames are exported only for the speaking windows (SPANS) + a 2 s idle loop per key (IDLE) the 3D scene loops anywhere
+        actors = {}
+        for k, cf in sc.CAST.items():
+            a = AC.Actor(cf['who'], FOOT_X, FOOT_Y, CAST_S, face=cf.get('face', 0.0), rim=cf.get('rim', '#9FB8F0'))
+            a.pose(-99.0, cf.get('pose', ('down', 'down'))).expression(-99.0, **cf.get('expr', {})); a.shadow = False; actors[k] = a
+        for lid, k in sc.SPEAKERS.items(): actors[k].say(tl, lid, mouths)
+        for k, cf in sc.CAST.items():
+            for lid, word, pose, side in cf.get('gestures', ()): actors[k].gesture_on(lid, word, pose, side)
+            for lid, off, kw in cf.get('exprs', ()): actors[k].expression(tl.start(lid) + off, **kw)
+            for lid, off, pose in cf.get('poses', ()): actors[k].pose(tl.start(lid) + off, pose)
+        for k, a in actors.items():
+            meta = dict(imgW=IMG_W, imgH=IMG_H, footX=FOOT_X, footY=FOOT_Y, figPx=FIG_PX, spans=[], idle=0)
+            for i, (la, lb) in enumerate(sc.SPANS.get(k, ())):
+                s0 = tl.start(la) - 0.5; s1 = tl.end(lb) + 0.6; n = int(round((s1 - s0) * FPS)); d = out / 'cast' / k / f's{i}'
+                for f in range(n):
+                    t = s0 + f / FPS; png(d / f'f_{f:05d}.png', IMG_W, IMG_H, lambda c: a.draw(c, t, t))
+                meta['spans'].append(dict(n=n, t0=rel(s0), dir=f'cast/{k}/s{i}'))
+            if k in getattr(sc, 'IDLE', ()):
+                d = out / 'cast' / k / 'idle'; meta['idle'] = 60
+                for f in range(60):
+                    t = f / FPS; png(d / f'f_{f:05d}.png', IMG_W, IMG_H, lambda c: a.draw(c, t, -500.0 + t))
+            cast_meta[k] = meta; print('cast', k, sum(x['n'] for x in meta['spans']), 'span frames,', meta['idle'], 'idle')
+    elif getattr(sc, 'CAST', None):
         a0, a1 = sc.CAST_SPAN; s0 = tl.start(a0) - 0.6; s1 = tl.end(a1) + 0.6; n = int(round((s1 - s0) * FPS))
         actors = {}
         for k, cf in sc.CAST.items():
@@ -119,8 +143,11 @@ def main(name):
     fi = np.minimum(np.arange(len(mus)) / (0.4 * A.SR), 1); mus = mus * fi
     A.mix(voice, mus, sfx, str(out / 'mix.wav'))
 
+    ex = dict(chapters=[dict(t0=rel(e['t0']), t1=rel(e['t1']), title=e['title']) for e in tl.events if e['kind'] == 'chapter'],
+              title=next(([rel(e['t0']), rel(e['t1'])] for e in tl.events if e['kind'] == 'title'), None), outro=next(([rel(e['t0']), rel(e['t1'])] for e in tl.events if e['kind'] == 'outro'), None),
+              endscreen=next(([rel(e['t0']), rel(e['t1'])] for e in tl.events if e['kind'] == 'endscreen'), None))
     est = 'estimate' in str(VO)
-    json.dump(dict(video=slug, scene=name, fps=FPS, dur=dur, estimate=est, lines=lines, ev=ev, caps=caps, cast=cast_meta, papers=paper_meta, tags=tag_meta),
+    json.dump(dict(video=slug, scene=name, fps=FPS, dur=dur, estimate=est, lines=lines, ev=ev, caps=caps, **ex, cast=cast_meta, papers=paper_meta, tags=tag_meta),
               open(out / 'timing.json', 'w'), indent=1)
     print(f'{slug}/{name}: {dur:.1f} s, {len(ev)} events, {len(cast_meta)} cast, {len(paper_meta)} papers', '(ESTIMATED timing - silent voices)' if est else '')
 

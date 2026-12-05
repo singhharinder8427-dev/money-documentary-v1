@@ -121,18 +121,18 @@ export const Zip2Office: React.FC = () => <>
   {Array.from({length: 6}, (_, i) => <Cyl key={i} pos={[-1.2 + i * 0.5, 0.008, -2.0]} rot={[0, 0, Math.PI / 2]} r={0.012} h={0.8} color="#1E1E22" />)}
   <pointLight position={[0, 2.8, -1]} intensity={14} distance={9} decay={2} color="#FFF3DC" />
 </>;
-export const LaunchPad: React.FC<{t: number; fire?: boolean}> = ({t, fire = false}) => <>
+export const LaunchPad: React.FC<{t: number; fire?: boolean; rocket?: boolean; tally?: string}> = ({t, fire = false, rocket = true, tally = '0 FOR 3'}) => <>
   <mesh position={[0, -0.02, -40]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[220, 160]} /><meshStandardMaterial color="#2FA3C8" roughness={0.25} metalness={0.1} /></mesh>
   <mesh position={[0, 0.01, -2]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[17, 48]} /><meshStandardMaterial color="#E8D8A8" roughness={1} /></mesh>
   <mesh position={[0, 0.02, -2]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[16, 17.6, 48]} /><meshStandardMaterial color="#F4F0DC" roughness={1} /></mesh>
   <Box pos={[0, 0, -5]} size={[8, 0.25, 8]} r={0.03} color="#9A9A9E" /><mesh position={[0, 0.27, -5]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[1.6, 32]} /><meshBasicMaterial color="#2A2A2E" /></mesh>
   {[[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]].map(([x, z], i) => <Box key={i} pos={[x * 0.9, 0.25, -5 + z * 0.9]} size={[0.2, 3.2, 0.2]} r={0.01} color="#C0392B" />)}
-  <Rocket pos={[0, 0.25, -5]} h={6.5} />
+  {rocket && <Rocket pos={[0, 0.25, -5]} h={6.5} />}
   {fire && <><Glow pos={[0, 0.5, -5]} size={9} color="#FFB347" a={0.9} /><Cyl pos={[0, 0.25, -5]} r={0.25} rTop={0.7} h={-1.2} color="#FFD58A" emissive="#FF9A2E" glow={1.5} cast={false} /></>}
   {/* hangar, antenna mast, tally board on posts, palms, tool shed */}
   <group position={[-9, 0, -8]}><Box pos={[0, 0, 0]} size={[6, 3.4, 4]} r={0.05} color="#D8D8DC" /><mesh position={[0, 3.4, 0]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[2.1, 2.1, 4.1]} /><meshStandardMaterial color="#C9CED8" metalness={0.3} roughness={0.5} /></mesh><Box pos={[0, 0, 2.02]} size={[3.2, 2.8, 0.08]} r={0} color="#5E6678" /></group>
   <Cyl pos={[10, 0, -6]} r={0.08} h={9} color="#C9CED8" metal={0.6} />{[2, 4.5, 7].map((y) => <Box key={y} pos={[10, y, -6]} size={[1.2 - y * 0.08, 0.05, 0.05]} r={0} color="#C9CED8" />)}<Ball pos={[10, 9.1, -6]} r={0.12} color="#E63946" emissive="#E63946" glow={1.5} cast={false} />
-  <Cyl pos={[2.6, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Cyl pos={[4.8, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Sign3 pos={[3.7, 1.25, 3.4]} size={[2.4, 0.9]} txt="0 FOR 3" bg="#F4EFE2" fg="#C0392B" px={150} />
+  <Cyl pos={[2.6, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Cyl pos={[4.8, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Sign3 pos={[3.7, 1.25, 3.4]} size={[2.4, 0.9]} txt={tally} bg="#F4EFE2" fg="#C0392B" px={150} />
   {[[-12, 2, 1], [12, -3, 2], [-6, 4, 3], [14, 3, 5]].map(([x, z, sd], i) => <group key={i} position={[x, 0, z]}><Cyl pos={[0, 0, 0]} r={0.2} rTop={0.12} h={4.4} color="#7A5A3A" rot={[0, 0, (i % 2 ? 0.1 : -0.1)]} />{[0, 1, 2, 3, 4, 5].map((k) => <Box key={k} pos={[Math.cos(k * 1.05) * 1.2, 4.4 - Math.abs(Math.sin(k * 1.05)) * 0.2, Math.sin(k * 1.05) * 1.2]} rot={[0, -k * 1.05, 0.5]} size={[2.2, 0.06, 0.4]} r={0} color="#3E7A45" />)}</group>)}
   <Box pos={[3.4, 0.25, -2.8]} size={[2.2, 0.01, 1.4]} r={0} color="#3A3A3E" opacity={0.6} />
 </>;

@@ -600,3 +600,7 @@ generic tax return, stock certificate, FAX "FUNDING CLOSED".
 3D places: `Farm` (Saskatchewan: barn, grain bin, tractor, fence, farmhouse), `Sawmill`, `Dorm`, `Zip2Office` (couch + CRT desks), `LaunchPad` (atoll, rocket, 0 FOR 3 board, optional fire),
 `TeslaShop` (2008, Christmas lights), `NasaOffice`, `ShareholderHall` (FOR / AGAINST screen, voting cards), `NasdaqTower` (SPCX); earlier: `BankLobby` + `BankFront` (LOCKED), `PretoriaStreet`,
 `SchoolStairs`, `HospitalRoom`, `KidBedroom` (`ElonChildhood.tsx`). QA log: `qa/elon-issue-log.md`.
+
+## Elon video - small items + full composition (6 Dec 2026) - CREATED (Claude)
+`engine3d/src/scenes/ElonItems.tsx`: `Corridor3` (SPACEX / TESLA / SOLARCITY doors), `VaultRoom` (full / empty, round door, cash carts), `Nursery`, `ShopOffice` (desk, phone, payroll window), `DeskPhone`, `FaxMachine`, `classPhotoTex` + `Frame`, `Kitchen`, `CourtDesk`, `Airplane`, `CampusGate`, `SchoolHall`, `TwitterTower` (crane + hoisted sign), `RocketLaunch` (lift / wobble / explode), `Confetti`, `ClapSilhouette`, `MarkSign` (rough company plates). Preview: composition `ElonItemsPreview`.
+`ElonKit.tsx` (overlays: paper props with counters ON them, date tags, typed cards, stamps, chapter cards, hero-TV states) + `ElonFull.tsx` (70-shot composition `ElonFull`); Python side `videos/elon-trillionaire/scenes3d/full.py`, `export_endscreen.py`.

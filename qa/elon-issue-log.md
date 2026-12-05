@@ -30,3 +30,15 @@ Cause: the character sprite is drawn over the 3D scene, so the desk (nearer the 
 layer (`NasaDesk`), the official sits in his chair behind it (desk hides his lower body). Same-class check on every place: shareholder was standing among the front rows ->
 moved in front of all rows in the aisle and the camera re-framed; farm, sawmill, dorm, Zip2, launch pad, Tesla shop, bedroom: characters are nearer than the furniture - OK.
 New standing rule: CLAUDE.md 3f "Depth order".
+
+## Shot coding + QA rounds (6 Dec 2026): ElonFull.tsx, 70 shots, stills only (no video rendered)
+Round 1 (contact sheets of all 70 shots) found and fixed:
+- No characters in most shots -> `ac` list per shot: Elon at 4 ages (kid / teen / adult / worried) idle-looped, shareholder, NASA official.
+- Launch tally board always "0 FOR 3" and a second rocket standing behind the launching one -> `LaunchPad` got `rocket` + `tally` props (0 FOR 1 / 2 / 3).
+- Counters not on an object (n002 floating over the counter, n028 under the Zip2 sign, n060 Twitter) -> counter now ON the hero TV (n002), a COMPAQ sign plate drops over the ZIP2 sign with the counter under it (n028), counter right under the hoisted sign (n060).
+- Cash carts never visible in the vault run (n033) -> they roll from the door into the vault.
+- Shareholder cut in half by the teller counter (depth order, `front` layer) -> new `overFront` flag on Actor3 (World3D.tsx): a person nearer the camera than a counter is drawn above the front layer.
+- Kid too big / cropped in bedroom, stairs, map shots -> moved back; Elon in the 1989 plane left out (seat shot, tag only).
+- Dark, unreadable phone (n049) and fax (n053) shots -> phone macro on the shop-office desk, fax machine recoloured and re-framed.
+- Airplane window hidden behind a seat; Nasdaq screen cropped at the end of n068 -> cameras re-framed.
+Round 2: re-checked every changed shot on stills - fixed. NOT yet checked: motion between frames (only mid-shot stills), caption timing with REAL voice files (the cloud run uses silent estimated clips), sound mix by ear.

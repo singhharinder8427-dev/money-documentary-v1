@@ -5,6 +5,8 @@ import {FPS, W, H} from './World3D';
 import {JhoLowHook, Timing} from './scenes/JhoLowHook';
 import {ElonLobbyPreview} from './scenes/ElonPlaces';
 import {ElonChildhoodPreview} from './scenes/ElonChildhood';
+import {ElonFull} from './scenes/ElonFull';
+import {ElonItemsPreview} from './scenes/ElonItems';
 import {ElonPlaces2Preview, ElonProps3DPreview} from './scenes/ElonPlaces2';
 /* Dirty Dollar engine3d - one composition per 3D scene. Its timing comes from the Python bridge (bridge3d.py ->
  * public/<video>/<scene>/timing.json), so the picture always follows the real voice lengths. LOCKED output: 1920x1080, 30 fps. */
@@ -20,4 +22,7 @@ export const Root: React.FC = () => (<>
   <Composition id="ElonChildhoodPreview" component={Gate(ElonChildhoodPreview)} width={W} height={H} fps={FPS} durationInFrames={Math.round(10 * FPS)} />
   <Composition id="ElonPlaces2Preview" component={Gate(ElonPlaces2Preview)} width={W} height={H} fps={FPS} durationInFrames={Math.round(18 * FPS)} />
   <Composition id="ElonProps3DPreview" component={Gate(ElonProps3DPreview)} width={W} height={H} fps={FPS} durationInFrames={Math.round(3 * FPS)} />
+<Composition id="ElonItemsPreview" component={Gate(ElonItemsPreview)} width={W} height={H} fps={FPS} durationInFrames={Math.round(28 * FPS)} />
+<Composition id="ElonFull" component={Gate(ElonFull)} width={W} height={H} fps={FPS} durationInFrames={300} defaultProps={{timing: null as any, audio: true, captions: true}}
+    calculateMetadata={async ({props}) => { const T = await (await fetch(staticFile('elon-trillionaire/full/timing.json'))).json(); return {durationInFrames: Math.ceil(((T.endscreen ? T.endscreen[1] : T.dur) + 0.2) * FPS), props: {...props, timing: T}}; }} />
 </>);

@@ -1,0 +1,184 @@
+/* "How Elon Musk Became the First Trillionaire" - the whole video, 70 shots (shot_plan.md), one composition. Data-driven: each shot = lines it covers,
+ * a place, two/three camera poses eased over the shot, the cast standing in the place, and 2D overlays that live ON story objects (paper props with counters,
+ * date tags, typed cards, stamps). Hard cuts on sentence ends; the hero TV in the bank lobby returns in 11 shots, changed every time. */
+import React from 'react';
+import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
+import * as THREE from 'three';
+import {World, cam3At, Cam3Key, V3, FPS, W, H, Actor3} from '../World3D';
+import {BrandVig, Captions, LowerThird, Glow, drawTex, FONT, GOLD, ORANGE, NAVY} from '../kit3d';
+import {Ground, Box, Wall} from '../places';
+import {eio, eout, prog, lerp, clamp, bump} from '../math';
+import {BankLobby, BankFront} from './ElonPlaces';
+import {PretoriaStreet, SchoolStairs, HospitalRoom, KidBedroom} from './ElonChildhood';
+import {Farm, Sawmill, Dorm, Zip2Office, LaunchPad, TeslaShop, NasaOffice, NasaDesk, ShareholderHall, NasdaqTower, CashCart, Plate, Roadster} from './ElonPlaces2';
+import {Corridor3, VaultRoom, Nursery, ShopOffice, FaxMachine, DeskPhone, Frame, classPhotoTex, Kitchen, CourtDesk, Airplane, CampusGate, SchoolHall, TwitterTower, RocketLaunch, Confetti, ClapSilhouette, ClosedDoor, MarkSign} from './ElonItems';
+import {Timing, BASE, ts, cast, Paper, PaperSpec, DateTag, TypedCard, Stamp, BigCounter, Chapter, tvTex, TVSpec, R20, R21, R22, R22b, R26, CounterPlate, money} from './ElonKit';
+
+type Pose = [V3, V3, number];
+const c = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, f: number): Pose => [[px, py, pz], [lx, ly, lz], f];
+type Ctx = {t: number; u: number; k: number; T: Timing; tv: THREE.Texture | null};
+type Place = {scene: React.ReactNode; front?: React.ReactNode; light: any; sky: [string, string]; vig?: [number, number]; actors?: Actor3[]};
+type Overlay = PaperSpec | {k: 'date'; at: string; text: string; hold?: number; col?: string} | {k: 'card'; at: string; text: string; gold?: string; x?: number; y?: number; w?: number; px?: number; dark?: boolean; hold?: number} |
+  {k: 'stamp'; at: string; txt: string; x?: number; y?: number; col?: string} | {k: 'tag'; key: string; at: string} | {k: 'sign'; at: string; text: string; bg: string; fg: string; x: number; y: number; w?: number} | {k: 'count'; at: string; to: number; from?: number; col?: string; x?: number; y?: number; px?: number; unit?: string};
+type Shot = {id: number; a: string; place: string; cam: Pose[]; tv?: TVSpec; ov?: Overlay[]; x?: (c: Ctx) => any; hold?: boolean; ac?: [string, V3, number?][]};
+
+// ------------------------------------------------------------------------------------------------ lights
+const DAY = {sun: [-5, 8, 6] as V3, sunColor: '#FFF4DE', sunI: 2.2, sky: '#CFE6FF', bounce: '#B8A88E', ambI: 1.2};
+const IN = {sun: [-3, 7, 5] as V3, sunColor: '#FFF1D8', sunI: 1.0, sky: '#F4EEE0', bounce: '#B8A88E', ambI: 1.1};
+const NIGHT = {sun: [-3, 6, 5] as V3, sunColor: '#9FB2F0', sunI: 0.8, sky: '#5A68B0', bounce: '#2A2350', ambI: 0.95};
+const LOBBY = {sun: [-4, 7, 6] as V3, sunColor: '#FFF3DC', sunI: 1.6, sky: '#FFF6E6', bounce: '#C8B494', ambI: 1.15, fog: ['#1D2B52', 24, 70], focus: [0, 0, -4] as V3, span: 12};
+const room = (extra: any = {}, fog = '#E4E0D4', span = 5) => ({...IN, fog: [fog, 9, 22], focus: [0, 0, -1.5] as V3, span, ...extra});
+const flat = (col: string): [string, string] => [col, col];
+
+// ------------------------------------------------------------------------------------------------ the places (each returns scene + light + sky)
+const PL: Record<string, (x: Ctx & {A: Actor3[]; o: any}) => Place> = {
+  lobby: ({t, tv, A, o}) => ({scene: <BankLobby t={t} board={tv ?? tvTexDefault} />, front: <BankFront />, light: LOBBY, sky: flat('#1D2B52'), vig: [0.55, 0.1], actors: A}),
+  street: ({t, A}) => ({scene: <PretoriaStreet t={t} />, light: {...DAY, fog: ['#CFE6FF', 30, 90], focus: [0, 0, -3], span: 14}, sky: ['#7FB8F0', '#CFE6FF'], vig: [0.4, 0.08], actors: A}),
+  stairs: ({t, A}) => ({scene: <SchoolStairs t={t} />, light: {...DAY, sunI: 1.6, fog: ['#E8E0C8', 12, 40], focus: [0, 0, -3], span: 8}, sky: flat('#E8E0C8'), vig: [0.6, 0.05], actors: A}),
+  hospital: ({t, A}) => ({scene: <HospitalRoom t={t} />, light: {...DAY, sunI: 1.2, ambI: 1.1, fog: ['#D8E6DA', 8, 20], focus: [0, 0, -1.5], span: 4}, sky: flat('#D8E6DA'), vig: [0.6, 0.05], actors: A}),
+  bedroom: ({t, A}) => ({scene: <KidBedroom t={t} />, light: {...DAY, sunI: 0.9, ambI: 0.9, fog: ['#E4D7B8', 8, 20], focus: [0, 0, -1.5], span: 4}, sky: flat('#E4D7B8'), vig: [0.55, 0.06], actors: A}),
+  farm: ({A}) => ({scene: <Farm />, light: {...DAY, fog: ['#CFE6FF', 40, 130], focus: [0, 0, -8], span: 22}, sky: ['#7FB8F0', '#CFE6FF'], actors: A}),
+  sawmill: ({u, A}) => ({scene: <Sawmill t={u} />, light: {...DAY, sunI: 1.6, ambI: 1.5, fog: ['#B89C6C', 20, 60], focus: [0, 0, -6], span: 14}, sky: flat('#CFE6FF'), actors: A}),
+  dorm: ({A}) => ({scene: <Dorm />, light: room(), sky: flat('#E4E0D4'), actors: A}),
+  zip2: ({A}) => ({scene: <Zip2Office />, light: room({}, '#E2DED2'), sky: flat('#E2DED2'), actors: A}),
+  pad: ({u, A, o}) => ({scene: <LaunchPad t={u} fire={!!o.fire} />, light: {...DAY, fog: ['#9FD8EC', 50, 160], focus: [0, 0, -4], span: 20}, sky: ['#7FC4EC', '#BFE6F4'], actors: A}),
+  tesla: ({A}) => ({scene: <TeslaShop />, light: {...NIGHT, sunI: 1.0, ambI: 1.6, fog: ['#6A6C78', 30, 80], focus: [0, 0, -4], span: 12}, sky: flat('#6A6C78'), actors: A}),
+  nasa: ({A}) => ({scene: <NasaOffice />, front: <NasaDesk />, light: room({}, '#E4E4EA'), sky: flat('#E4E4EA'), vig: [0.5, 0.06], actors: A}),
+  hall: ({A, o}) => ({scene: <ShareholderHall cards={o.cards ?? 0} />, light: {...NIGHT, sunI: 0.5, ambI: 1.0, fog: ['#202A48', 24, 60], focus: [0, 0, -5], span: 14}, sky: flat('#202A48'), actors: A}),
+  nasdaq: ({u, A, o}) => ({scene: <><NasdaqTower t={u} />{o.party && <><Confetti t={u} area={[-6, 6, -2, 4]} y0={9} /></>}</>, light: {...NIGHT, fog: ['#2A2440', 40, 120], focus: [0, 0, -4], span: 16}, sky: ['#0B1230', '#3A2E6E'], vig: [0.7, 0.1], actors: A}),
+  corridor: ({u, k, A, o}) => ({scene: <Corridor3 open={o.open ?? [0, 0, 0]} />, light: {...IN, fog: ['#E4DCCB', 18, 50], focus: [0, 0, -6], span: 14}, sky: flat('#E4DCCB'), actors: A}),
+  vault: ({A, o}) => ({scene: <VaultRoom fill={o.fill ?? 1} door={o.door ?? 1} carts={o.carts ?? []} />, light: {...IN, sunI: 0.7, fog: ['#6A7080', 18, 50], focus: [0, 0, -8], span: 12}, sky: flat('#4A4F5C'), vig: [0.5, 0.08], actors: A}),
+  nursery: ({u}) => ({scene: <Nursery t={u} />, light: {...IN, sunI: 0.15, ambI: 0.55, fog: ['#1E2646', 8, 20], focus: [0, 0, -1.5], span: 6}, sky: flat('#1E2646'), vig: [0.7, 0.1]}),
+  shopoffice: ({u, A, o}) => ({scene: <ShopOffice ring={o.ring ?? 0} />, light: room({}, '#E4DCCB', 8), sky: flat('#E4DCCB'), actors: A}),
+  fax: ({u, o}) => ({scene: <><Ground size={[8, 8]} color="#6A6C78" /><Wall pos={[0, 1.6, -1.2]} size={[8, 3.2]} top="#8A8C98" bot="#6A6C78" /><Box pos={[0, 0, 0]} size={[1.6, 0.8, 0.9]} color="#6B4429" /><FaxMachine pos={[0, 0.8, 0]} feed={o.feed ?? 0} /><Box pos={[1.6, 0, 0]} size={[0.9, 0.6, 0.6]} color="#4A2E1B" /><DeskPhone pos={[1.6, 0.6, 0]} ring={o.ring ?? 0} />
+    {[-2.2, 2.2].map((x, i) => <Glow key={i} pos={[x, 2.4, -1.1]} size={2} color="#FFD58A" a={0.5} />)}</>, light: {...IN, sunI: 1.4, ambI: 1.4, fog: ['#6A6C78', 10, 30], focus: [0, 0, 0], span: 5}, sky: flat('#6A6C78'), vig: [0.6, 0.08]}),
+  kitchen: ({o}) => ({scene: <Kitchen plate={o.plate ?? true} />, light: room({}, '#E8DEC2', 6), sky: flat('#E8DEC2'), vig: [0.5, 0.06]}),
+  court: () => ({scene: <CourtDesk />, light: room({sunI: 1.0}, '#5A4A3A', 7), sky: flat('#5A4A3A'), vig: [0.6, 0.08]}),
+  plane: ({u}) => ({scene: <Airplane t={u} />, light: room({sunI: 0.8}, '#E8E8EC', 6), sky: flat('#E8E8EC'), vig: [0.5, 0.06]}),
+  gate: () => ({scene: <CampusGate />, light: {...DAY, sunI: 2.0, fog: ['#BFD8EC', 30, 90], focus: [0, 0, -3], span: 12}, sky: ['#BFD8EC', '#E8EEF4'], vig: [0.4, 0.06]}),
+  schoolhall: ({A}) => ({scene: <SchoolHall />, light: room({}, '#E8E0C8', 12), sky: flat('#E8E0C8'), actors: A}),
+  twitter: ({u, k}) => ({scene: <TwitterTower hoist={clamp(k * 1.2)} />, light: {...NIGHT, sunI: 0.3, ambI: 0.7, fog: ['#0B1230', 30, 90], focus: [0, 8, -8], span: 24}, sky: ['#0B1230', '#3A2E6E'], vig: [0.7, 0.1]}),
+  door: () => ({scene: <ClosedDoor />, light: room({sunI: 0.8}, '#2A2A30', 6), sky: flat('#2A2A30'), vig: [0.7, 0.1]}),
+  launch: ({u, o, A}) => ({scene: <><LaunchPad t={u} fire={false} rocket={!o.rocket} tally={o.tally ?? '0 FOR 3'} />{o.rocket && <RocketLaunch t={o.rocket(u)} pos={[0, 0.25, -5]} failAt={1.6} />}</>, light: {...DAY, fog: ['#9FD8EC', 50, 160], focus: [0, 0, -4], span: 20}, sky: ['#7FC4EC', '#BFE6F4'], actors: A}),
+};
+let tvTexDefault: THREE.Texture;
+
+// ------------------------------------------------------------------------------------------------ the 70 shots
+const X = (n: string, at: string, o: Partial<PaperSpec> = {}): PaperSpec => ({k: 'paper', n, at, ...o});
+const BANKER: V3 = [2.2, 0.42, -9.0], TELLER: V3 = [-6.6, 0.42, -9.0], SAVER: V3 = [-0.7, 0, -4.9];
+const lobbyA = (T: Timing, t: number, who: string[] = ['teller', 'banker']): Actor3[] => who.map((w) => w === 'teller' ? cast(T, t, 'teller', TELLER, 1.72, {hide: 0.6}) : w === 'banker' ? cast(T, t, 'banker', BANKER, 1.72, {hide: 0.6}) : cast(T, t, 'shareholder', SAVER, 1.65, {over: true}));
+const LOB_TV: Pose[] = [c(0.2, 2.6, 2.5, 0, 4.8, -10, 46), c(0.2, 3.0, -3.6, 0, 5.0, -10, 36)];
+const LOB_CTR: Pose[] = [c(-3.5, 1.7, -2.5, -6.6, 2.4, -9, 48), c(-5.0, 1.7, -5.5, -6.6, 2.3, -9, 38)];
+const LOB_BNK: Pose[] = [c(4.5, 1.7, -2.5, 2.2, 2.3, -9, 48), c(3.2, 1.7, -5.5, 2.2, 2.3, -9, 38)];
+const LOB_Q: Pose[] = [c(-3.8, 1.8, 3.5, -0.7, 1.7, -6.5, 46), c(-2.8, 1.7, 1.5, -0.7, 1.6, -7, 42)];
+const LOB_WIDE: Pose[] = [c(7.5, 2.0, 7.5, -3.5, 2.6, -6, 52), c(1.2, 1.75, 0.6, -0.5, 2.6, -9, 40)];
+const SHOTS: Shot[] = [
+  {id: 1, a: 'n001', place: 'nasdaq', cam: [c(3, 2.6, 22, 0, 7, -8, 56), c(1, 4, 14, 0, 9, -6.6, 40), c(0, 8, 4, 0, 9.5, -6.6, 30)], ov: [{k: 'date', at: 'n001', text: 'JUN 12 2026', hold: 2.6}]},
+  {id: 2, a: 'n002', place: 'lobby', cam: [c(0.2, 2.6, 3.5, 0, 5.0, -10, 48), c(0.2, 3.1, -2.0, 0, 5.2, -10, 38)], tv: {m: 'counter', to: 1100000000000, at: 'n002+0.4', sub: 'NET WORTH · MUSK'}},
+  {id: 3, a: 'n003', place: 'lobby', cam: [c(0.2, 3.1, -2.0, 0, 5.2, -10, 38), c(0.1, 3.3, -3.4, 0, 5.2, -10, 34)], tv: {m: 'card', text: 'NOBODY HAS EVER BEEN WORTH THAT MUCH', gold: 'EVER', at: 'n003+0.2'}},
+  {id: 4, a: 'n004', place: 'lobby', cam: LOB_CTR, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker'])},
+  {id: 5, a: 'n006', place: 'lobby', cam: [c(0.2, 3.0, -3.6, 0, 5.0, -10, 36), c(0, 4.6, -7.6, 0, 5.2, -10, 22)], tv: {m: 'photo'}, ov: [{k: 'date', at: 'n006+0.6', text: '1980s'}, {k: 'tag', key: 'elon_kid', at: 'n006+0.5'}]},
+  {id: 6, a: 'n007', place: 'lobby', cam: [c(0.2, 3.4, -2.0, 0, 5.2, -10, 40), c(0.1, 3.4, -4.6, 0, 5.2, -10, 32)], tv: {m: 'card', text: 'THE FIRST TRILLIONAIRE', gold: 'TRILLIONAIRE', at: 'n007'}},
+  {id: 7, a: 'n008', place: 'street', cam: [c(2, 5, 15, 0, 3, -4, 50), c(1.0, 1.8, 10.5, 0, 2.6, -4, 46)], ov: [{k: 'date', at: 'n008+0.2', text: '1971'}], ac: [['elon_kid', [-0.6, 0, 3.2], 1.35]]},
+  {id: 8, a: 'n009', place: 'bedroom', cam: [c(0.6, 1.5, 2.2, -0.6, 1.1, -2.4, 56), c(0.7, 1.25, 0.2, 0.6, 1.0, -2.6, 40)], ac: [['elon_kid', [0.0, 0, -1.6], 1.35]]},
+  {id: 9, a: 'n010', place: 'street', cam: [c(-2, 1.6, 12, 0, 2.2, -4, 42), c(2.5, 1.5, 6, 2, 2.0, -4, 42)], ac: [['elon_kid', [2.4, 0, 4.0], 1.35]]},
+  {id: 10, a: 'n012', place: 'door', cam: [c(0, 1.5, 4.5, 0, 1.3, -1, 42), c(0, 1.45, 2.8, 0, 1.3, -1, 36)], ov: [{k: 'card', at: 'n012+0.3', text: '"A TERRIBLE HUMAN BEING"  - Rolling Stone, 2017', gold: 'TERRIBLE', x: 0.5, y: 0.3, w: 1250, px: 54, dark: true}, {k: 'card', at: 'n012@.62', text: 'ERROL MUSK DISPUTES IT', x: 0.5, y: 0.82, w: 820, px: 46, dark: true}]},
+  {id: 11, a: 'n013', place: 'schoolhall', cam: [c(0, 1.6, 1, 0, 1.4, -14, 56), c(0, 1.6, -5, 0, 1.4, -14, 52)], ac: [['elon_kid', [0.4, 0, -6.0], 1.35]]},
+  {id: 12, a: 'n014', place: 'stairs', cam: [c(1.2, 0.9, 3.6, 1.2, 2.6, -6, 52), c(1.1, 0.8, 2.8, 1.2, 2.2, -6, 48)], ac: [['elon_kid', [1.0, 0, 0.0], 1.35]]},
+  {id: 13, a: 'n015', place: 'hospital', cam: [c(1.8, 1.6, 2.2, -0.3, 0.7, -1.8, 48), c(1.3, 1.4, 1.6, -0.6, 0.7, -1.6, 42)]},
+  {id: 14, a: 'n016', place: 'hospital', cam: [c(1.0, 1.3, 1.2, -1.4, 1.4, -2.2, 46), c(0.2, 1.3, 1.0, -1.4, 1.4, -2.2, 40)], ov: [{k: 'card', at: 'n016+0.4', text: 'BIOGRAPHER SAYS: HE CALLED HIM WORTHLESS', gold: 'WORTHLESS', x: 0.5, y: 0.2, w: 1100, px: 46, dark: true, hold: 3}, {k: 'card', at: 'n016@.6', text: 'ERROL MUSK DENIES IT', x: 0.5, y: 0.85, w: 900, px: 46, dark: true, hold: 3}]},
+  {id: 15, a: 'n017', place: 'bedroom', cam: [c(0.6, 1.5, 2.2, -0.6, 1.1, -2.4, 56), c(0.0, 1.2, -0.6, 0.6, 1.0, -2.6, 36)], ac: [['elon_kid', [-0.1, 0, -1.6], 1.35]]},
+  {id: 16, a: 'n018', place: 'bedroom', cam: [c(0.0, 1.2, -0.6, 0.6, 1.0, -2.6, 36), c(0.7, 1.25, 0.2, 0.6, 1.0, -2.6, 40)], ov: [X('blastar_check', 'n018@.35', {x: 0.5, y: 0.55, s: 0.85, rot: -3, from: 'b', counter: {to: 500, at: 0.5, px: 60, dy: 12}}), {k: 'date', at: 'n018', text: 'AGE 12'}]},
+  {id: 17, a: 'n019', place: 'bedroom', cam: [c(0.7, 1.25, 0.2, 0.6, 1.0, -2.6, 40), c(0.5, 1.2, -0.6, 0.6, 1.0, -2.6, 34)], ov: [X('blastar_check', 'n019', {x: 0.78, y: 0.7, s: 0.5, rot: 4, from: 'pop'})]},
+  {id: 18, a: 'n020', place: 'bedroom', cam: [c(-0.3, 1.7, 2.0, -1.0, 1.7, -2.8, 50), c(-0.6, 1.8, 0.0, -1.0, 1.7, -2.8, 40)], ac: [['elon_kid', [0.2, 0, -0.2], 1.35]]},
+  {id: 19, a: 'n021', place: 'plane', cam: [c(0.2, 1.5, 1.6, -1.55, 1.3, -0.8, 50), c(-0.6, 1.4, 0.6, -1.55, 1.3, -0.8, 44)], ov: [{k: 'date', at: 'n021', text: 'JUN 1989'}, X('boarding_pass', 'n021+0.3', {x: 0.7, y: 0.62, s: 0.75, rot: -4, stamp: {txt: 'ONE WAY', at: 'n021@.6', dy: 22}}), {k: 'tag', key: 'elon_teen', at: 'n021+0.3'}]},
+  {id: 20, a: 'n022', place: 'farm', cam: [c(4, 1.8, 12, -2, 2.5, -14, 50), c(3, 1.7, 9, -2, 2.2, -14, 46)], ac: [['elon_teen', [0.5, 0, 6], 1.7]]},
+  {id: 21, a: 'n023', place: 'dorm', cam: [c(1.5, 1.5, 3.6, 0, 1.0, -2.4, 54), c(1.2, 1.4, 3.0, 0.2, 1.0, -2.4, 50)], ac: [['elon_teen', [0.2, 0, -0.6], 1.7]]},
+  {id: 22, a: 'n024', place: 'gate', cam: [c(0, 1.4, 9, 0, 2.4, -3, 50), c(0, 1.2, 6, 0, 2.4, -3, 46)], ov: [{k: 'date', at: 'n024', text: '1995'}, X('student_id', 'n024+1.2', {x: 0.5, y: 0.55, s: 0.7, rot: -6, from: 'pop', counter: {to: 2, at: 0.3, px: 54, dy: 28, unit: 'DAY '}})], ac: [['elon_teen', [-1.6, 0, 3.0], 1.7]]},
+  {id: 23, a: 'n025', place: 'zip2', cam: [c(1.5, 1.6, 3.8, 0, 1.0, -2.2, 56), c(1.2, 1.5, 3.2, 0, 1.0, -2.2, 52)], ov: [{k: 'tag', key: 'elon', at: 'n025+0.4'}], ac: [['elon', [0.8, 0, -1.0], 1.85]]},
+  {id: 24, a: 'n026', place: 'zip2', cam: [c(1.2, 1.5, 3.2, 0, 1.0, -2.2, 52), c(2.2, 1.6, 2.6, -0.5, 1.2, -2.2, 48)], ac: [['elon', [0.8, 0, -1.0], 1.85]]},
+  {id: 25, a: 'n027', place: 'zip2', cam: [c(2.2, 1.6, 2.6, -0.5, 1.2, -2.2, 48), c(0.5, 1.2, 1.4, -0.8, 0.8, -2.4, 42)], ac: [['elon', [-0.9, 0, -1.2], 1.85]]},
+  {id: 26, a: 'n028', place: 'zip2', cam: [c(0, 1.8, 3.0, -1.6, 2.4, -3.3, 40), c(-0.6, 2.0, 1.2, -1.6, 2.4, -3.3, 34)], ov: [{k: 'date', at: 'n028', text: '1999'}, {k: 'sign', at: 'n028+0.3', text: 'COMPAQ', bg: '#F4EFE2', fg: '#B22234', x: 0.5, y: 0.52, w: 400}, {k: 'count', at: 'n028@.5', to: 307000000, x: 0.5, y: 0.66, px: 56}], ac: [['elon', [0.8, 0, -1.0], 1.85]]},
+  {id: 27, a: 'n029', place: 'lobby', cam: LOB_BNK, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker']), ov: [X('check_22m', 'n029', {x: 0.5, y: 0.66, s: 0.85, rot: -3, from: 'l', counter: {to: 22000000, at: 0.7, px: 54, dy: 8}}), {k: 'date', at: 'n029+0.4', text: 'AGE 28'}]},
+  {id: 28, a: 'n030', place: 'lobby', cam: LOB_BNK, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker']), ov: [X('business_card', 'n031+0.2', {x: 0.5, y: 0.6, s: 0.62, rot: 3, from: 'pop'})]},
+  {id: 29, a: 'n032', place: 'lobby', cam: [c(0.2, 2.6, 2.5, 0, 4.8, -10, 46), c(0.2, 2.6, 0.5, 0, 4.9, -10, 40)], tv: {m: 'card', text: 'X.COM  >>  PAYPAL', gold: 'PAYPAL', at: 'n032+0.3'}, ov: [X('business_card', 'n032', {x: 0.5, y: 0.78, s: 0.45, from: 'b', rot: 2})]},
+  {id: 30, a: 'n033', place: 'vault', cam: [c(0, 2.6, 3.5, 0, 2.4, -12, 52), c(0, 2.4, -1.0, 0, 2.2, -12, 50)], x: (x) => ({fill: 1, door: 1, carts: [{pos: [-1.2, 0, -1 - x.k * 7]}, {pos: [1.4, 0, -2 - x.k * 7], load: 2}]}), ov: [{k: 'date', at: 'n033', text: '2002'}, {k: 'count', at: 'n033@.35', to: 1500000000, x: 0.5, y: 0.84, px: 64}]},
+  {id: 31, a: 'n034', place: 'nursery', cam: [c(1.2, 1.6, 2.4, 0, 0.9, -1.8, 52), c(0.5, 1.3, 1.3, 0, 0.7, -2.0, 46)]},
+  {id: 32, a: 'n035', place: 'vault', cam: [c(0, 3.0, 4.0, 0, 2.4, -12, 52), c(0, 2.4, 1.0, 0, 2.2, -12, 50)], x: () => ({fill: 1, door: 1, carts: [{pos: [-1.6, 0, -4]}, {pos: [0, 0, -5.5]}, {pos: [1.6, 0, -4]}]})},
+  {id: 33, a: 'n036', place: 'vault', cam: [c(0, 2.4, -6, 0, 2.4, 4, 48), c(0, 2.4, -2, 0, 2.4, 4, 44)], x: (x) => ({fill: 1, door: 1, carts: [{pos: [-1.0, 0, -4 + x.k * 8]}, {pos: [1.0, 0, -5 + x.k * 8]}]}), ov: [{k: 'card', at: 'n036+0.2', text: 'ALL IN', x: 0.5, y: 0.2, w: 560, px: 110, dark: true, hold: 2}]},
+  {id: 34, a: 'n037', place: 'corridor', cam: [c(0, 1.7, 3, 0, 1.8, -13, 50), c(0, 1.7, -8, 0, 1.8, -13, 44)], x: (x) => ({open: [clamp(prog(x.u, 1.4, 1.9)), clamp(prog(x.u, 0.7, 1.2)), clamp(prog(x.u, 2.1, 2.6))]})},
+  {id: 35, a: 'n038', place: 'vault', cam: [c(0, 2.6, 3.5, 0, 2.4, -12, 52), c(0, 2.4, 0.5, 0, 2.2, -12, 48)], x: () => ({fill: 0.06, door: 1, carts: [{pos: [1.2, 0, -3], load: 1}]})},
+  {id: 36, a: 'n040', place: 'launch', cam: [c(5, 2.2, 12, 0, 3, -5, 54), c(4, 2.0, 10, 0, 3, -5, 50)], x: () => ({rocket: (u: number) => u - 1.0, tally: '0 FOR 1'}), ov: [{k: 'date', at: 'n040', text: '2006'}], ac: [['elon', [-2.5, 0, 3.5], 1.85]]},
+  {id: 37, a: 'n041', place: 'launch', cam: [c(3, 2.0, 9, 0, 3, -5, 52), c(2, 1.8, 7.5, 0, 3, -5, 48)], x: () => ({rocket: (u: number) => u - 0.8, tally: '0 FOR 2'}), ov: [{k: 'date', at: 'n041', text: '2007'}], ac: [['elon', [-2.5, 0, 3.5], 1.85]]},
+  {id: 38, a: 'n042', place: 'launch', cam: [c(1, 0.9, 7, 0, 3.5, -5, 56), c(0.5, 0.8, 6, 0, 3.8, -5, 50)], x: () => ({rocket: (u: number) => u - 0.6, tally: '0 FOR 3'}), ov: [{k: 'date', at: 'n042', text: 'AUG 2008'}], ac: [['elon', [-2.5, 0, 3.5], 1.85]]},
+  {id: 39, a: 'n043', place: 'tesla', cam: [c(6, 2.2, 6, -1, 1.6, -5, 56), c(5, 2.0, 5, -1, 1.5, -5, 52)], ac: [['elon_worried', [-1.2, 0, 0.5], 1.85]]},
+  {id: 40, a: 'n044', place: 'tesla', cam: [c(1.5, 1.4, 2.5, -1, 0.9, -4, 40), c(0.5, 1.2, 1.2, -1, 0.9, -4, 36)]},
+  {id: 41, a: 'n045', place: 'tesla', cam: [c(6, 2.2, 6, -1, 1.6, -5, 56), c(3, 1.8, 3, -1, 1.5, -5, 50)], ov: [{k: 'date', at: 'n045', text: 'DEC 2008'}], ac: [['elon_worried', [-1.2, 0, 0.5], 1.85]]},
+  {id: 42, a: 'n046', place: 'shopoffice', cam: [c(1.5, 2.0, 3.4, -0.5, 1.0, -2.8, 52), c(0.8, 1.6, 1.4, -0.4, 0.9, -2.7, 46)], x: (x) => ({}), ov: [{k: 'tag', key: 'elon_worried', at: 'n046+0.3'}], ac: [['elon_worried', [1.6, 0, -2.0], 1.85]]},
+  {id: 43, a: 'n047', place: 'lobby', cam: [c(7, 1.7, -2.5, 6, 2.3, -9, 48), c(5, 1.7, -5.5, 6, 2.3, -9, 38)], x: (x) => lobbyA(x.T, x.t, ['teller', 'banker']), ov: [X('loan_form', 'n047+0.2', {x: 0.5, y: 0.62, s: 0.7, rot: -3, from: 'b', counter: {to: 5000000, at: 0.5, px: 48, dy: -4}, stamp: {txt: 'DENIED', at: 'n048@.7', dy: 18}})]},
+  {id: 44, a: 'n049', place: 'shopoffice', cam: [c(0.4, 1.6, 0.6, -0.7, 0.85, -2.55, 36), c(-0.2, 1.25, -0.6, -0.7, 0.85, -2.55, 28)], x: (x) => ({ring: x.u}), ov: [{k: 'date', at: 'n049+0.6', text: 'DEC 23'}]},
+  {id: 45, a: 'n050', place: 'nasa', cam: [c(1.2, 1.6, 3.4, 0, 1.2, -2, 54), c(1.0, 1.5, 3.0, 0, 1.2, -2, 50)], x: (x) => [cast(x.T, x.t, 'nasa', [0, -0.05, -2.5], 1.75)]},
+  {id: 46, a: 'n051', place: 'nasa', cam: [c(0.8, 2.0, 2.4, 0, 0.9, -2.0, 46), c(0.4, 1.8, 1.6, 0, 0.9, -2.0, 40)], x: (x) => [cast(x.T, x.t, 'nasa', [0, -0.05, -2.5], 1.75)], ov: [X('nasa_folder', 'n051+0.2', {x: 0.5, y: 0.6, s: 0.8, rot: -2, from: 'b', counter: {to: 1600000000, at: 0.9, px: 56, dy: 22}}), {k: 'date', at: 'n051+0.5', text: 'DEC 23, 2008', hold: 3}]},
+  {id: 47, a: 'n052', place: 'kitchen', cam: [c(2.4, 2.4, 4.4, 0, 0.9, -1.2, 50), c(1.2, 1.8, 3.2, 0, 0.9, -1.2, 44)], x: () => ({plate: false}), ov: [X('tax_form', 'n052', {x: 0.5, y: 0.55, s: 0.62, rot: -2, from: 'b'}), {k: 'card', at: 'n052+1.2', text: 'THE MONEY THAT SAVED SPACEX CAME FROM AMERICAN TAXPAYERS', gold: 'TAXPAYERS', x: 0.5, y: 0.14, w: 1500, px: 52, dark: true, hold: 3.6}]},
+  {id: 48, a: 'n053', place: 'fax', cam: [c(1.4, 1.7, 3.6, 0.3, 0.9, 0, 40), c(1.0, 1.5, 2.8, 0.3, 0.9, 0, 36)], x: (x) => ({feed: clamp((x.u - 0.8) / 2.0), ring: 0}), ov: [{k: 'date', at: 'n053', text: 'DEC 24'}, X('fax', 'n053+1.6', {x: 0.74, y: 0.55, s: 0.7, rot: 2, from: 'pop'})]},
+  {id: 49, a: 'n054', place: 'tesla', cam: [c(3, 1.8, 3, -1, 1.5, -5, 50), c(7, 2.4, 8, -1, 1.6, -5, 56)], ac: [['elon', [-1.2, 0, 0.5], 1.85]]},
+  {id: 50, a: 'n055', place: 'shopoffice', cam: [c(-0.5, 1.8, 3.2, -3.2, 1.2, -2.0, 48), c(-1.5, 1.7, 1.2, -3.4, 1.1, -2.0, 42)], ov: [X('payroll_stub', 'n055+0.6', {x: 0.55, y: 0.62, s: 0.7, rot: 3, from: 'l'})], ac: [['elon', [-1.2, 0, -0.5], 1.85]]},
+  {id: 51, a: 'n056', place: 'shopoffice', cam: [c(1.0, 2.0, 0.6, 0, 0.8, -2.6, 40), c(0.5, 1.7, -0.2, 0, 0.8, -2.6, 36)], ov: [{k: 'date', at: 'n056+0.4', text: '2018'}, X('pay_contract', 'n056+0.2', {x: 0.5, y: 0.55, s: 0.6, rot: -2, from: 'b'})], ac: [['elon', [1.7, 0, -2.0], 1.85]]},
+  {id: 52, a: 'n057', place: 'lobby', cam: LOB_TV, tv: {m: 'list', year: 'JAN 2021', from: R20, to: R21, at: 'n057+1.0', hi: 0}, ov: [{k: 'date', at: 'n057', text: 'JAN 2021'}]},
+  {id: 53, a: 'n058', place: 'lobby', cam: LOB_Q, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker', 'shareholder'])},
+  {id: 54, a: 'n060', place: 'twitter', cam: [c(-2, 8, 14, -1.2, 20, -8, 50), c(-1.5, 12, 10, -1.2, 21, -8, 40)], x: (x) => ({}), ov: [{k: 'date', at: 'n060', text: '2022'}, {k: 'count', at: 'n060@.5', to: 44000000000, x: 0.5, y: 0.6, px: 56}]},
+  {id: 55, a: 'n061', place: 'lobby', cam: LOB_Q, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker', 'shareholder']), ov: [X('stock_certificate', 'n062', {x: 0.3, y: 0.66, s: 0.5, rot: -4, from: 'b'})]},
+  {id: 56, a: 'n063', place: 'lobby', cam: LOB_TV, tv: {m: 'list', year: 'DEC 2022', from: R22b, to: R22, at: 'n063+0.8', hi: 0}, ov: [{k: 'date', at: 'n063', text: '2022'}]},
+  {id: 57, a: 'n064', place: 'court', cam: [c(0, 1.8, 4.2, 0, 1.4, -1.4, 48), c(0.3, 1.6, 3.0, 0, 1.4, -1.4, 40)], ov: [{k: 'date', at: 'n064+0.2', text: 'JAN 2024'}, X('pay_contract_canceled', 'n064', {x: 0.5, y: 0.6, s: 0.68, rot: -2, from: 'b'})]},
+  {id: 58, a: 'n065', place: 'hall', cam: [c(0.4, 2.7, 8.6, 0.4, 2.2, -11, 54), c(0.6, 2.5, 7.0, 0.6, 2.2, -11, 50)], x: (x) => ({cards: x.k > 0.35 ? 1 : 0}), ov: [{k: 'date', at: 'n065', text: 'NOV 2025'}, {k: 'count', at: 'n065@.6', to: 1000000000000, x: 0.5, y: 0.82, px: 60}], ac: [['shareholder', [1.6, 0, 1.9], 1.65]]},
+  {id: 59, a: 'n066', place: 'court', cam: [c(0.3, 1.6, 3.0, 0, 1.4, -1.4, 40), c(0, 1.8, 4.0, 0, 1.4, -1.4, 46)], ov: [X('pay_contract_restored', 'n066', {x: 0.5, y: 0.6, s: 0.68, rot: -2, from: 'b', counter: {to: 139000000000, at: 1.0, px: 46, dy: 30}})]},
+  {id: 60, a: 'n067', place: 'pad', cam: [c(5, 2.2, 12, 0, 3, -5, 54), c(4, 2.0, 9, 0, 3, -5, 50)], ac: [['elon', [-2.5, 0, 3.5], 1.85]]},
+  {id: 61, a: 'n068', place: 'nasdaq', cam: [c(3, 3, 20, 0, 8, -6.6, 50), c(0.5, 5, 10, 0, 9, -6.6, 38)], x: () => ({party: true}), ov: [{k: 'date', at: 'n068', text: 'JUN 2026'}]},
+  {id: 62, a: 'n069', place: 'lobby', cam: LOB_TV, tv: {m: 'counter', to: 1100000000000, at: 'n069+0.3', sub: 'NET WORTH · MUSK'}},
+  {id: 63, a: 'n070', place: 'lobby', cam: LOB_Q, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker', 'shareholder']), ov: [X('stock_certificate', 'n071', {x: 0.7, y: 0.68, s: 0.5, rot: 3, from: 'b'})]},
+  {id: 64, a: 'n072', place: 'lobby', cam: LOB_TV, tv: {m: 'list', year: 'JUN 2026', from: R26, to: R26, at: 'n072', hi: 0}},
+  {id: 65, a: 'n073', place: 'lobby', cam: LOB_TV, tv: {m: 'counter', to: 79700000000, at: 'n073+0.6', col: 'o', neg: true, sub: 'ONE-DAY LOSS'}, ov: [{k: 'date', at: 'n073', text: 'NOV 5 2026'}]},
+  {id: 66, a: 'n074', place: 'kitchen', cam: [c(0.3, 4.0, 1.2, 0, 0.8, -1.2, 40), c(0.2, 3.0, 0.4, 0, 0.8, -1.2, 36)], x: (x) => ({plate: x.u < 4.6}), ov: [{k: 'count', at: 'n074+0.2', to: 234, x: 0.5, y: 0.2, px: 70}]},
+  {id: 67, a: 'n075', place: 'lobby', cam: [c(0.2, 3.0, -3.0, 0, 5.2, -10, 36), c(7.5, 2.0, 7.5, -3.5, 2.6, -6, 52)], tv: {m: 'list', year: 'DEC 2026', from: R26, to: R26, at: 'n075', hi: 0}, ov: [{k: 'date', at: 'n075', text: 'DEC 2026'}]},
+  {id: 68, a: 'n076', place: 'stairs', cam: [c(1.2, 0.9, 3.6, 1.2, 2.6, -6, 52), c(1.1, 0.6, 2.2, 1.2, 1.4, -6, 48)], ov: [{k: 'card', at: 'n076+0.4', text: 'THE KID THEY THREW DOWN THE STAIRS NOW HAS MORE MONEY, ON PAPER, THAN ANYONE EVER', gold: 'ON PAPER', x: 0.5, y: 0.2, w: 1500, px: 50, dark: true}]},
+  {id: 69, a: 'n077', place: 'lobby', cam: LOB_TV, tv: {m: 'dark', at: 'n077+0.8'}},
+  {id: 70, a: 'n078', place: 'lobby', cam: [c(0.2, 3.0, -3.6, 0, 5.0, -10, 36), c(0.2, 3.4, -1.0, 0, 5.0, -10, 44)], tv: {m: 'counter', to: 1000000000000, from: 887000000000, at: 'n078+0.2', sub: 'NET WORTH · MUSK'}},
+];
+SHOTS.push({id: 71, a: 'END', place: 'lobby', cam: []});
+SHOTS.pop();
+
+const SignPlate: React.FC<{t: number; at: number; o: any}> = ({t, at, o}) => { if (t < at) return null; const k = eout(prog(t, at, at + 0.4));
+  return <div style={{position: 'absolute', left: o.x * W, top: o.y * H, transform: `translate(-50%,-50%) translateY(${(1 - k) * -160}px) scale(${0.9 + 0.1 * k})`, opacity: k}}>
+    <div style={{width: o.w ?? 340, padding: '6px 0', textAlign: 'center', background: o.bg, border: `5px solid ${o.fg}`, borderRadius: 6, font: `62px "${FONT.title}"`, color: o.fg, letterSpacing: 3, boxShadow: '0 10px 22px rgba(0,0,0,.45)'}}>{o.text}</div></div>; };
+// ------------------------------------------------------------------------------------------------ composition
+const K = (t: number, ps: Pose[]) => cam3At(t, ps.map(([p, l, f], i) => [i / Math.max(1, ps.length - 1), {pos: p, look: l, fov: f}] as Cam3Key), eio);
+const shotAt = (T: Timing, t: number) => { let n = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= ts(T, SHOTS[i].a) - 0.12) n = i; return n; };
+export const ElonFull: React.FC<{timing: Timing; audio?: boolean; captions?: boolean}> = ({timing: T, audio = true, captions = true}) => {
+  const t = useCurrentFrame() / FPS, i = shotAt(T, t), S = SHOTS[i];
+  const t0 = i === 0 ? 0 : ts(T, S.a) - 0.12, t1 = i === SHOTS.length - 1 ? (T.outro ? T.outro[0] : T.dur) : ts(T, SHOTS[i + 1].a) - 0.12;
+  const u = t - t0, k = clamp(u / Math.max(0.1, t1 - t0)); const tv = S.tv ? tvTex(t, T, S.tv) : null;
+  const ctx: Ctx = {t, u, k, T, tv}; const xo = S.x ? S.x(ctx) : {}; const A: Actor3[] = [...(Array.isArray(xo) ? xo : []), ...(S.ac ?? []).map(([key, at, h]) => cast(T, t, key, at, h ?? 1.75))];
+  const o = Array.isArray(xo) ? {} : xo; if (S.tv === undefined && S.place === 'lobby') tvTexDefault = tvTex(t, T, {m: 'list', year: 'LIVE', from: R21, to: R21, at: 'n001+999', hi: 0});
+  if (S.tv) tvTexDefault = tv!;
+  const P = PL[S.place]({...ctx, A, o}); const cam = K(k, S.cam.length ? S.cam : [c(0, 2, 5, 0, 2, 0, 50)]);
+  const ev = (T.title && t >= T.title[0] && t < T.title[1]) ? 'title' : null; const ch = T.chapters.findIndex((e) => t >= e.t0 && t < e.t1);
+  const outro = T.outro && t >= T.outro[0] && t < T.outro[1]; const endS = T.endscreen && t >= T.endscreen[0];
+  const tags = S.ov?.filter((x) => x.k === 'tag') as any[] | undefined;
+  return <AbsoluteFill style={{background: '#000'}}>
+    {!endS && <World cam={cam} light={P.light} sky={P.sky} scene={P.scene} front={P.front} actors={P.actors ?? []} between={<BrandVig k={P.vig?.[0] ?? 0.4} gold={P.vig?.[1] ?? 0.06} />} />}
+    {!endS && <AbsoluteFill>{S.ov?.map((x, j) => x.k === 'paper' ? <Paper key={j} t={t} T={T} o={x} /> : x.k === 'date' ? <DateTag key={j} t={t} at={ts(T, x.at)} text={x.text} hold={x.hold} col={x.col} /> :
+      x.k === 'card' ? <TypedCard key={j} t={t} at={ts(T, x.at)} text={x.text} gold={x.gold} x={x.x} y={x.y} w={x.w} px={x.px} dark={x.dark} hold={x.hold} /> :
+      x.k === 'sign' ? <SignPlate key={j} t={t} at={ts(T, x.at)} o={x} /> :
+      x.k === 'stamp' ? <Stamp key={j} t={t} at={ts(T, x.at)} txt={x.txt} x={x.x} y={x.y} col={x.col} /> :
+      x.k === 'count' ? <BigCounter key={j} t={t} at={ts(T, x.at)} to={x.to} from={x.from} col={x.col} x={x.x} y={x.y} px={x.px} unit={x.unit} hold={4.2} /> :
+      <LowerThird key={j} t={t} at={ts(T, x.at)} src={T.tags[x.key].src} />)}</AbsoluteFill>}
+    {!endS && T.chapters.map((e, j) => <Chapter key={j} t={t} t0={e.t0} t1={e.t1} title={e.title} n={j + 1} />)}
+    {ev === 'title' && T.title && <AbsoluteFill style={{background: NAVY, alignItems: 'center', justifyContent: 'center'}}><div style={{textAlign: 'center', transform: `scale(${0.94 + 0.06 * eout(prog(t, T.title[0], T.title[0] + 0.5))})`}}>
+      <div style={{font: `64px "${FONT.label}"`, color: '#9FB2D8', letterSpacing: 12}}>HOW ELON MUSK BECAME</div><div style={{font: `170px "${FONT.title}"`, color: GOLD, textShadow: '0 8px 0 #7A5A20', marginTop: 10}}>THE FIRST TRILLIONAIRE</div></div></AbsoluteFill>}
+    {outro && <AbsoluteFill style={{background: NAVY, alignItems: 'center', justifyContent: 'center'}}><div style={{font: `64px "${FONT.label}"`, color: '#F4EFE2', textAlign: 'center', letterSpacing: 4, lineHeight: 1.4}}>NET WORTH CHANGES EVERY DAY.<br /><span style={{color: GOLD}}>SOURCES IN THE DESCRIPTION.</span></div></AbsoluteFill>}
+    {endS && T.endscreen && <Img src={staticFile(`${BASE}/endscreen/f_${String(Math.min(299, Math.floor((t - T.endscreen[0]) * 30))).padStart(5, '0')}.jpg`)} style={{width: W, height: H}} />}
+    {captions && !endS && !ev && !outro && ch < 0 && <Captions t={t} caps={T.caps} />}
+    {audio && <Audio src={staticFile(`${BASE}/mix.wav`)} />}
+  </AbsoluteFill>;
+};
+export const SHOT_COUNT = SHOTS.length;

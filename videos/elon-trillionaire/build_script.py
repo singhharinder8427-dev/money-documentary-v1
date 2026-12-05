@@ -3,7 +3,7 @@ import json, re
 N, B, SH, ST = 'NARRATOR', 'BANKER', 'SHAREHOLDER', 'TELLER'
 L = []  # (beat, chapter, speaker, text, opts)
 def a(beat, ch, sp, text, **o): L.append((beat, ch, sp, text, o))
-H, C1, C2, C3, TW, C4, E = 'HOOK', 'CH1', 'CH2', 'CH3', 'TWIST', 'CH4', 'END'
+H, C1, C2, C3, TW, C4, E = 'HOOK', 'CH1', 'CH2', 'CH3', 'CH4', 'CH5', 'END'
 c1, c2, c3, tw, c4 = 'The Kid From Pretoria', 'One-Way Ticket', 'All In', 'Christmas 2008', 'Paid in Stock'
 # ---------------- HOOK
 a(H, None, N, "June 12, 2026. A rocket company rings the opening bell at the Nasdaq in New York.", src=['S1'], hint="OPENING: Nasdaq tower at dawn, the SPCX ticker lights up; date on a desk calendar")
