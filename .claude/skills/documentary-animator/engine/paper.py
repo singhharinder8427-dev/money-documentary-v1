@@ -29,6 +29,7 @@ def fill(c, path, col, col2=None, shadow=0):
     else: c.drawPath(path, P(col))
 
 INK, CORAL, BLUE, LINE, GREY, PAPER, YEL = '#1B2340', '#E0592A', '#2F80C8', '#BFD6EA', '#9AA6B8', '#FFFFFF', '#FFE48A'
+STAMP_RED = '#C8102E'   # stamps are red, not the brand orange (owner, 5 Dec 2026: "use red instead, it looks perfect")
 
 def card(c, x, y, w_, h_, rot=0, col=PAPER, col2='#F4F7FB', kind=None, r=10):
     """Paper card centred at (x, y); leaves the canvas in card coords (0,0 top-left). Caller calls c.restore()."""
@@ -46,12 +47,42 @@ def T(c, s, x, y, size, col=INK, tf=F_LABEL, align='left'): w.text(c, s, x, y, s
 def bars(c, x0, y0, x1, n, h=10, col='#D5DEEA', gap=26, seed=1):   # grey "text lines" filler
     rnd = random.Random(seed)
     for i in range(n): c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0 + i * gap, x0 + (x1 - x0) * rnd.uniform(.55, 1), y0 + i * gap + h), 5, 5), P(col))
-def stamp(c, s, x, y, col=CORAL, rot=-12, size=60):
+def stamp(c, s, x, y, col=STAMP_RED, rot=-12, size=60):
     f = skia.Font(F_TITLE, size); tw = f.measureText(s); c.save(); c.translate(x, y); c.rotate(rot)
     rr = skia.RRect.MakeRectXY(skia.Rect(-tw / 2 - 24, -size * .78, tw / 2 + 24, size * .42), 12, 12)
     c.drawRRect(rr, P(INK, 235, stroke=13)); c.drawRRect(rr, P(col, 235, stroke=7))   # thick ink outline (standing rule)
     f = skia.Font(F_TITLE, size); c.drawString(s, -f.measureText(s) / 2, size * .2, f, P(INK, 235, stroke=max(5, size * .09)))
     T(c, s, 0, size * .2, size, col, F_TITLE, 'center'); c.restore()
+def round_stamp(c, ring_top, word, x, y, r=140, col=STAMP_RED, rot=-12, ring_bottom='stars', word2=None, seed=3):
+    """Circular rubber stamp (owner, 5 Dec 2026: the flat red stamp was not visible -> "a circular one, which is visible").
+    Two thick red rings, the ring text round the top (and bottom), a solid red band across the middle with the word in paper
+    colour, ink speckle so it reads as a real stamp. Centred at (x, y), radius r."""
+    c.save(); c.translate(x, y); c.rotate(rot)
+    ink = P(col, 245); c.drawCircle(0, 0, r, P(col, 245, stroke=r * .095)); c.drawCircle(0, 0, r * .72, P(col, 245, stroke=r * .04))
+    def arc_text(txt, rad, top=True):
+        f = skia.Font(F_LABEL, r * .2); f.setEmbolden(True); widths = [f.measureText(ch) for ch in txt]; total = sum(widths) + r * .02 * len(txt)
+        ang = -total / rad / 2
+        for ch, wd in zip(txt, widths):
+            a = ang + (wd / 2) / rad; c.save()
+            if top: c.rotate(math.degrees(a)); c.translate(0, -rad); c.drawString(ch, -wd / 2, r * .07, f, ink)
+            else: c.rotate(-math.degrees(a)); c.translate(0, rad); c.drawString(ch, -wd / 2, r * .07, f, ink)
+            c.restore(); ang += (wd + r * .02) / rad
+    arc_text(ring_top, r * .855, True)
+    if ring_bottom == 'stars':                                                    # three small stars along the bottom of the ring
+        for k in (-1, 0, 1):
+            a = math.pi / 2 + k * .32; sx, sy, sr = r * .86 * math.cos(a), r * .86 * math.sin(a), r * .075
+            c.drawPath(poly([(sx + (sr if i % 2 == 0 else sr * .45) * math.cos(-math.pi / 2 + i * math.pi / 5), sy + (sr if i % 2 == 0 else sr * .45) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)]), ink)
+    elif ring_bottom: arc_text(ring_bottom, r * .86, False)
+    bh = r * (.46 if word2 else .34); c.drawRect(skia.Rect(-r * 1.02, -bh / 2, r * 1.02, bh / 2), ink)          # the band across the middle
+    for i, wd_ in enumerate([word] + ([word2] if word2 else [])):
+        size = r * (.26 if word2 else .3); f = skia.Font(F_TITLE, size)
+        while f.measureText(wd_) > r * 1.8: size *= .92; f = skia.Font(F_TITLE, size)
+        yy = (size * .36) if not word2 else (-bh / 2 + size * 1.0 + i * size * 1.05)
+        c.drawString(wd_, -f.measureText(wd_) / 2, yy, f, P(PAPER if False else '#FBF6E8'))
+    rnd = random.Random(seed)                                                     # worn ink: little paper-coloured gaps
+    for _ in range(int(r * .9)):
+        a = rnd.uniform(0, 2 * math.pi); d = r * math.sqrt(rnd.uniform(0, 1.05)); c.drawCircle(d * math.cos(a), d * math.sin(a), rnd.uniform(.6, 2.2) * r / 140, P('#FBF6E8', 150))
+    c.restore()
 def squiggle(c, x, y, wdt, col=INK):   # a signature
     p = skia.Path(); p.moveTo(x, y)
     for i in range(1, 9): p.cubicTo(x + wdt * (i - .7) / 8, y - 30, x + wdt * (i - .3) / 8, y + 22, x + wdt * i / 8, y - 4)

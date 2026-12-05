@@ -60,7 +60,7 @@ BED = [(('n001', 'start', -0.6), ('n003', 'end', 0), 'amb:murmur', .5), (('n004'
        (('n068', 'start', 0), ('n069', 'end', 0), 'amb:murmur', .55), (('n070', 'start', 0), ('n078', 'end', 0), 'amb:hum', .35)]
 BED = [((a if isinstance(a, tuple) else a), b, nm, g) for a, b, nm, g in BED]
 SFX = []
-_ABS = {'n%03d' % i for i in range(1, 21)}   # opening + Chapter 1 (flat 2.5D): a number = seconds after the line starts (elsewhere: fraction of the line)
+_ABS = {'n%03d' % i for i in range(1, 79)}   # opening + Chapter 1 (flat 2.5D): a number = seconds after the line starts (elsewhere: fraction of the line)
 _SX = [('n001', 2.1, 'lib:whoosh-fast', .45), ('n001', 3.3, 'lib:boxing-bell', .7), ('n001', 3.65, 'lib:camera-shutter', .5), ('n001', 4.75, 'lib:display-digits-1', .5),
        ('n002', 'start', 'lib:whoosh-clean', .6), ('n002', 0.2, 'lib:clock-ticking-fast', .45), ('n002', 1.9, 'lib:digital-counting-short', .55), ('n002', 3.15, 'lib:cash-register-kaching', .55),
        ('n003', .2, 'low_tone', .6), ('n003', 0.7, 'lib:camera', .45), ('n004', 0.4, 'lib:click-mouse', .5), ('n005', 0.75, 'lib:display-digits-2', .55), ('n005', 1.57, 'lib:bell-ding', .5),
@@ -76,11 +76,60 @@ _SX = [('n001', 2.1, 'lib:whoosh-fast', .45), ('n001', 3.3, 'lib:boxing-bell', .
        ('n017', .54, 'lib:typing-keyboard', .55), ('n017', 2.15, 'lib:whoosh-short', .35), ('n018', 1.34, 'lib:scifi-ui', .45), ('n018', 3.44, 'lib:paper-slide', .5),
        ('n018', 4.46, 'lib:paper-flip', .45), ('n018', 4.76, 'lib:digital-counting-short', .45), ('n018', 6.0, 'cash', .55), ('n019', .44, 'lib:chaching', .5),
        ('n019', 1.23, 'lib:whoosh-fast-2', .4), ('n019', 1.68, 'boom', .5), ('n019', 3.3, 'lib:whoosh-plain', .35), ('n020', 1.68, 'lib:whoosh-long', .4), ('n020', 2.76, 'pop', .4),
-       ('n021', .6, 'stamp', .8), ('n024', .5, 'lib:paper-flip', .5), ('n028', .5, 'cash', .5), ('n029', .3, 'lib:paper-slide', .6),
-       ('n033', .2, 'lib:money', .6), ('n036', .5, 'lib:thud-heavy', .8), ('n037', .2, 'lib:whoosh-deep', .6), ('n040', .55, 'boom', .8), ('n041', .55, 'boom', .6), ('n042', .55, 'boom', .6),
-       ('n047', .1, 'lib:paper-slide', .5), ('n048', .6, 'stamp', 1.0), ('n049', 'start', 'buzz', .7), ('n051', .4, 'lib:paper-slide', .5), ('n052', .1, 'low_tone', .6),
-       ('n053', .3, 'lib:typing-digital', .6), ('n056', .5, 'pop', .5), ('n057', .3, 'lib:kids-yay', .5), ('n060', .4, 'lib:whoosh-wind', .5), ('n064', .5, 'stamp', 1.0), ('n066', .5, 'stamp', 1.0),
-       ('n068', .2, 'lib:boxing-bell', .8), ('n069', .3, 'lib:digital-counting-short', .6), ('n073', .3, 'lib:digital-counting-short', .6), ('n078', .4, 'low_tone', .6)]
+       ]
+# ---- Chapters 2-5 (flat_ch2/3/4.py, 5 Dec 2026): every movement has its sound, placed ON the real word it belongs to (flat_words_all.json)
+import re as _re
+_WD = json.load(open(HERE.parent / 'flat_words_all.json', encoding='utf-8'))
+_N = {}; _o = 0
+for _l in _S['lines']: _N[_l['id']] = (_o, _l['text'].split()); _o += len(_l['text'].split())
+_nm = lambda x: _re.sub(r'[^a-z0-9]', '', x.lower())
+def wo(lid, word, n=1, off=0.0):
+    """Seconds after the line starts at which `word` (n-th time) is spoken, + off."""
+    o, ws = _N[lid]; seg = _WD[o:o + len(ws)]; a = [x for x in seg if _nm(x[0]) == _nm(word)][n - 1][1]
+    return round(a - seg[0][1] + off, 3)
+_CUES = [
+ ('n021', 'plane', 'lib:whoosh-long', .5), ('n021', 'Canada,', 'lib:ping', .35), ('n022', 'farm.', 'pop', .35), ('n022', 'lumber', 'lib:whoosh-short', .4),
+ ('n023', 'college.', 'lib:paper-flip', .4), ('n023', 'Pennsylvania.', 'lib:pop-2', .4), ('n024', '1995.', 'lib:paper-flip', .4), ('n024', 'quits', 'lib:paper-crumple', .5),
+ ('n024', 'two', 'lib:whoosh-short', .35), ('n025', 'Zip2.', 'lib:click', .4), ('n025', 'maps', 'lib:paper-slide', .4), ('n025', 'newspapers.', 'lib:paper-slide', .45),
+ ('n026', 'apartment.', 'lib:paper-flip', .4), ('n027', 'couch', 'pop', .3), ('n027', 'showers', 'lib:whoosh-plain', .3),
+ ('n028', 'Compaq', 'lib:click', .4), ('n028', 'three', 'lib:digital-counting-short', .55), ('n028', 'dollars.', 'lib:cash-register-kaching', .55, True),
+ ('n029', 'share', 'lib:paper-slide', .5), ('n029', 'twenty-two', 'lib:digital-counting-short', .5), ('n029', 'twenty-eight.', 'lib:chaching', .5),
+ ('n031', 'start', 'lib:paper-slide', .4), ('n032', 'X.com,', 'lib:paper-flip', .4), ('n032', 'PayPal.', 'lib:bell-ding', .5),
+ ('n033', 'eBay', 'lib:whoosh-short', .4), ('n033', 'one', 'lib:digital-counting-short', .5), ('n033', 'half', 'lib:cash-register-kaching', .6), ('n033', 'hundred', 'lib:digital-counting-short', .45),
+ ('n033', 'million.', 'lib:chaching', .5), ('n034', 'year,', 'lib:whoosh-plain', .35), ('n034', 'son', 'lib:pop-2', .35),
+ ('n035', 'hundred', 'lib:digital-counting-short', .5), ('n035', 'stop', 'lib:thud-heavy', .5), ('n036', 'Musk', 'lib:whoosh-short', .4), ('n036', 'all', 'lib:thud-heavy', .8),
+ ('n036', 'in.', 'lib:boxing-bell', .5), ('n037', 'start', 'lib:whoosh-deep', .5), ('n037', 'Rockets.', 'lib:click', .45), ('n037', 'cars.', 'lib:click', .45), ('n037', 'panels.', 'lib:click', .45),
+ ('n038', 'keeping?', 'lib:pop-2', .3), ('n039', 'none.', 'lib:whoosh-short', .25),
+ ('n040', '2006.', 'lib:camera-shutter', .4), ('n040', 'launches', 'lib:riser-reverse', .55), ('n040', 'blows', 'boom', .8),
+ ('n041', '2007.', 'lib:camera-shutter', .4), ('n041', 'Another', 'lib:riser-reverse', .5), ('n041', 'failure.', 'lib:bass-drop', .6),
+ ('n042', 'August', 'lib:camera-shutter', .4), ('n042', 'three', 'lib:riser-reverse', .5), ('n042', 'fails', 'lib:braaam-easy', .7),
+ ('n043', 'Tesla', 'lib:paper-slide', .4), ('n043', 'economy', 'lib:whoosh-fast', .4), ('n043', 'apart.', 'lib:paper-crumple', .5),
+ ('n044', 'marriage', 'lib:pop-2', .4), ('n044', 'ends.', 'lib:thud-heavy', .5),
+ ('n045', 'Christmas', 'lib:camera-shutter', .4), ('n045', 'weeks', 'lib:clock-ticking-fast', .4), ('n045', 'money.', 'lib:click', .4),
+ ('n046', 'again,', 'lib:paper-slide', .4), ('n046', 'last', 'lib:pop-2', .4), ('n047', 'Another', 'lib:paper-slide', .45), ('n047', 'loan?', 'pop', .4),
+ ('n048', 'Not', 'stamp', 1.0), ('n049', 'December', 'lib:camera-shutter', .4), ('n049', 'phone', 'buzz', .7),
+ ('n050', 'got', 'lib:click', .4), ('n050', 'contract.', 'lib:bell-ding', .6),
+ ('n051', 'NASA', 'lib:paper-slide', .5), ('n051', 'billion', 'lib:digital-counting-short', .55), ('n051', 'dollars.', 'lib:chaching', .5, True),
+ ('n052', 'money', 'lib:whoosh-short', .4), ('n052', 'saved', 'lib:paper-flip', .4), ('n052', 'taxpayers.', 'lib:pop-2', .4),
+ ('n053', 'next', 'lib:camera-shutter', .4), ('n053', 'rescue', 'lib:typing-digital', .55), ('n053', 'moment.', 'lib:ping', .5),
+ ('n054', 'Instead,', 'lib:whoosh-plain', .3), ('n054', 'keep', 'lib:ascending', .5),
+ ('n055', 'salary.', 'lib:paper-slide', .5), ('n056', '2018,', 'lib:camera-shutter', .4), ('n056', 'deal', 'lib:paper-slide', .5), ('n056', 'Only', 'lib:click', .5),
+ ('n057', 'January', 'lib:camera-shutter', .4), ('n057', 'passes', 'lib:swish-jump', .55), ('n057', 'Richest', 'lib:ascending', .4),
+ ('n058', 'owns', 'lib:pop-2', .3), ('n059', 'helped.', 'pop', .3),
+ ('n060', '2022,', 'lib:camera-shutter', .4), ('n060', 'buys', 'lib:whoosh-wind', .5), ('n060', 'forty-four', 'lib:digital-counting-short', .55), ('n060', 'dollars.', 'lib:chaching', .5, True),
+ ('n061', 'sold', 'lib:paper-flip', .4), ('n062', 'Billions', 'lib:whoosh-short', .35), ('n063', 'drops.', 'lib:bass-drop', .5), ('n063', 'loses', 'lib:swish-jump', .45),
+ ('n064', 'cancels', 'stamp', 1.0), ('n065', 'November', 'lib:camera-shutter', .4), ('n065', 'approve', 'lib:kids-yay', .5), ('n065', 'trillion', 'lib:digital-counting-short', .55),
+ ('n066', 'Supreme', 'lib:paper-slide', .4), ('n066', 'back.', 'stamp', .9), ('n066', 'hundred', 'lib:digital-counting-short', .5),
+ ('n067', 'jump', 'lib:riser-reverse', .5), ('n067', 'rockets.', 'lib:whoosh-deep', .6),
+ ('n068', 'June', 'lib:camera-shutter', .4), ('n068', 'public.', 'lib:boxing-bell', .8), ('n068', 'biggest', 'lib:kids-yay', .4),
+ ('n069', 'forty-two', 'lib:pop-2', .4), ('n069', 'paper,', 'lib:digital-counting-short', .55), ('n069', 'first', 'lib:chaching', .5),
+ ('n070', 'spend', 'lib:pop-2', .3), ('n071', 'sells.', 'lib:thud-heavy', .4), ('n072', 'stock.', 'lib:paper-slide', .4), ('n072', 'moves.', 'lib:whoosh-wind', .4),
+ ('n073', 'November', 'lib:camera-shutter', .4), ('n073', 'tumble', 'lib:bass-drop', .55), ('n073', 'loses', 'lib:digital-counting-short', .55),
+ ('n074', 'thirty', 'lib:pop-2', .4), ('n074', 'Gone', 'lib:whoosh-plain', .45), ('n075', 'eighty-seven', 'lib:digital-counting-short', .5), ('n075', 'half', 'lib:ascending', .4),
+ ('n076', 'stairs', 'lib:thud-heavy', .35), ('n076', 'more', 'lib:typing-keyboard', .5), ('n077', 'All', 'lib:braaam-easy', .5),
+ ('n078', 'stays', 'low_tone', .6), ('n078', 'market.', 'lib:ping', .3)]
+for _c in _CUES:
+    _l, _w, _nmz, _g = _c[:4]; _SX.append((_l, 0.0 if _w == 'start' else wo(_l, _w, 1, 0.0), _nmz, _g))
 SFX = [((l, 'start', w) if isinstance(w, float) and l in _ABS else (l, w, 0.0), nm, None, g) for l, w, nm, g in _SX]
 MUSIC = 'suspense'
 PADS = {'n006': 1.0}   # room for the zero-count insert before the rewind (voices move with it)

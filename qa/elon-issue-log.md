@@ -164,3 +164,18 @@ the bedroom computer -> the wall map -> chapter card "ONE-WAY TICKET". 74 check 
     monitor ping, highlighter, stamp, typing, sci-fi blip, magazine, counter, cash, ka-ching, laser whoosh, boom, pin flight).
     Mix rebuilt, line timing unchanged. Sound rule check: Ch1 clean. Pre-existing, later chapter: 'boom' 3 in a row at ~181 s (n040-n042).
 Not yet done: a video render of Chapter 1 (needs the owner's OK), the PC run on the real ElevenLabs narration, Chapters 2-5.
+
+## Owner feedback on `flat_ch1_v1.mp4` (5 Dec 2026)
+1. 0:06 (38.5 s) "the tree is leaking inside window": the jacaranda behind the bedroom window spilled onto the wall and below the sill
+   -> every window view is now clipped to its glass (`flat25.window_view`), bedroom + hall windows fixed; permanent rule FIXES.md 68,
+   QA_CHECKLIST M2, CLAUDE.md grounding check. Other windows checked: father's hall, hospital, school landing (only the light glow
+   spills onto the wall, which is the intended lamp/moon light).
+2. Chapter / title card background with stars -> the next place out of focus under a navy grade + gold light, focus pull into it
+   (opening title + "The Kid From Pretoria" + "One-Way Ticket"); FIXES 69. While checking: a hard edge in the jacaranda canopy
+   at the start of the street (camera above the top of the picture) -> street camera now kept inside the picture too.
+3. Stamps in the brand orange -> red `#C8102E` (`paper.STAMP_RED`, default of `paper.stamp`); FIXES 70, BRAND.md.
+4. Red stamp still hard to read (thin outline) -> circular rubber stamp `paper.round_stamp` ("ERROL MUSK" ring, "DENIES IT" on a solid red band), placed fully on the bio card at 71.5 s; FIXES 70, BRAND.md.
+5. Full-video pass (5 Dec 2026): Ch3-5 built; fixes while checking: fax/phone close-ups too dark (desk lamp + wider camera), shop vignette centred on the camera,
+   payroll / contract props kept above the caption band, court contract on the foreground table, hall camera pulled back, ranking TV ties (Musk/Ellison, Bezos/Arnault)
+   removed, typed note on the stairs no longer cut at the edge, letterbox opens smoothly at the chapter-5 hand-over. Seam stills at every chapter hand-over checked.
+   Sound: every new movement has a cue on its real word (scenes3d/full.py `_CUES`), no sound 3x in a row, mix -14.0 LUFS.

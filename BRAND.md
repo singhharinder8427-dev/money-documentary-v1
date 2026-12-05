@@ -101,7 +101,7 @@ Never change it per video; a new paper, colour or font only when the owner asks.
 - Text navy `#1B2340`; CORAL `#E0592A` = bad / loss; BLUE `#2F80C8` = good / gain; grey `#9AA6B8` small print; grid lines `#BFD6EA`.
 - Papers: white card, graph paper, dotted paper, ruled notebook (red margin), sticky yellow `#FFE48A`, cream envelope / newspaper / bond, torn receipt.
 - Fonts: Alfa Slab big numbers and titles, Barlow labels, Special Elite typed forms, Caveat Brush handwriting.
-- Soft drop shadow under every paper; stamps are coral outline + coral Alfa Slab, tilted.
+- Soft drop shadow under every paper; stamps are RED (`#C8102E`, owner 5 Dec 2026, FIXES 70): the circular rubber stamp `paper.round_stamp` (double ring, ring text, stars, solid red band with the word in cream), tilted, fully on the paper.
 - 3D icons only when a shot really needs one - never as decoration. Never the old print sets (`day/*`, `night/*`) for these scenes.
 - New props are built only from the `engine/paper.py` helpers, so they match the approved 20.
 

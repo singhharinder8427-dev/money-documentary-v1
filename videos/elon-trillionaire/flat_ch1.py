@@ -211,7 +211,7 @@ def suitcase(c, x, y, s=1.0, col='#7A4E2C'):                       # small case,
     box(c, x - 34 * s, y + 6 * s, x + 34 * s, y + 66 * s, col, '#5A361E', r=6 * s); c.drawRect(skia.Rect(x - 34 * s, y + 30 * s, x + 34 * s, y + 34 * s), P('#4A2A16'))
 
 def street_frame(c, t, path, actors=(), extra=None):
-    z, fx, fy = cam(path, t, SW, top=False)
+    z, fx, fy = cam(path, t, SW)
     STREET.layer(c, 'sky', z, fx, fy)
     STREET.layer(c, 'main', z, fx, fy, live=lambda k: (nursery(k, t), plate_text(k, t), extra and extra(k, t)))
     vignette(c, 960, 500)
@@ -223,7 +223,7 @@ def street_frame(c, t, path, actors=(), extra=None):
     c.restore()
     STREET.layer(c, 'fore', z, fx, fy); petals(c, t)
 
-P_ST1 = [(T_START, 3.2, 1080, 120), (C['pretoria'] + .3, 1.55, 1080, 430), (C['born'] - .4, 1.12, 1050, 560),
+P_ST1 = [(T_START, 3.2, 1080, 280), (C['pretoria'] + .3, 1.55, 1080, 430), (C['born'] - .4, 1.12, 1050, 560),
          (C['y1971'], 2.2, 1290, 690), (L['n009'] - .05, 5.4, 1290, 680)]                                     # canopy -> street -> nursery window
 P_ST2 = [(L['n011'] - .4, 1.6, 1760, 720), (L['n011'] + .4, 1.9, 1880, 760), (C['father11'], 2.0, 2060, 770), (C['errol'] - .3, 2.2, 2200, 770),
          (C['errol'] + .35, 3.0, 2325, 790), (L['n012'] - .5, 3.15, 2350, 785), (L['n012'], 4.6, 2515, 700)]                  # walk -> kid + plate -> father's door   # walk -> plate -> father's door
@@ -279,9 +279,11 @@ def bd_main(c):
     box(c, 0, 806, BW, 822, '#E8E0CC'); grad(c, skia.Rect(0, 822, BW, H), '#7A5636', '#4E3420')   # skirting + wooden floor
     for y in (860, 920, 1000): c.drawLine(0, y, BW, y, P('#5E4028', stroke=2))
     c.drawOval(skia.Rect(400, 940, 1300, 1060), P('#8E2F3A')); c.drawOval(skia.Rect(450, 955, 1250, 1045), P('#B5464F'))   # rug
-    grad(c, skia.Rect(120, 230, 470, 570), '#0B1230', '#2A2E66')                # window: night sky + jacaranda
-    for k in range(30): c.drawCircle(130 + (k * 97) % 330, 240 + (k * 53) % 200, 1.8, P('#FFFFFF', a=170))
-    c.drawCircle(380, 300, 24, P('#F4EBD0')); jacaranda(c, 200, 600, 300, 5, trunk=True)
+    def bd_view(k):                                                             # window: night sky + jacaranda, only inside the glass
+        grad(k, skia.Rect(120, 230, 470, 570), '#0B1230', '#2A2E66')
+        for i in range(30): k.drawCircle(130 + (i * 97) % 330, 240 + (i * 53) % 200, 1.8, P('#FFFFFF', a=170))
+        k.drawCircle(380, 300, 24, P('#F4EBD0')); jacaranda(k, 230, 640, 300, 5, trunk=True)
+    window_view(c, (120, 230, 470, 570), bd_view)
     c.drawRect(skia.Rect(108, 218, 482, 230), P('#E8E4DA')); c.drawRect(skia.Rect(108, 566, 482, 580), P('#E8E4DA'))
     c.drawLine(295, 230, 295, 566, P('#E8E4DA', stroke=8)); c.drawLine(120, 398, 470, 398, P('#E8E4DA', stroke=6))
     for x0 in (70, 440): box(c, x0, 200, x0 + 70, 640, '#2E5A8A', '#1F3E64', r=8)          # curtains
@@ -468,8 +470,8 @@ def hall_main(c):
     box(c, 0, 806, W, 822, '#E8E0CC'); grad(c, skia.Rect(0, 822, W, H), '#6E4A2E', '#4A2E1C')
     for k in range(-20, 30):                                                         # parquet
         x = k * 90; c.drawLine(x, 822, x + 160, H, P('#5A3A22', stroke=2)); c.drawLine(x + 90, 822, x - 70, H, P('#5A3A22', stroke=2))
-    grad(c, skia.Rect(820, 330, 1050, 650), '#0B1230', '#2A2E66')                    # window beside the door
-    jacaranda(c, 900, 720, 260, 9, trunk=True)
+    window_view(c, (820, 330, 1050, 650), lambda k: (grad(k, skia.Rect(820, 330, 1050, 650), '#0B1230', '#2A2E66'),   # window beside the door
+                                                      jacaranda(k, 930, 760, 260, 9, trunk=True)))
     c.drawRect(skia.Rect(808, 318, 1062, 330), P('#E8E4DA')); c.drawRect(skia.Rect(808, 646, 1062, 660), P('#E8E4DA')); c.drawLine(935, 330, 935, 646, P('#E8E4DA', stroke=7))
     c.drawRect(skia.Rect(1138, 286, 1462, 822), P('#E8E0CC')); box(c, 1150, 298, 1450, 822, '#5A3420', '#3E2214')   # front door
     grad(c, skia.Rect(1210, 340, 1390, 520), '#1A2250', '#2A3366'); c.drawCircle(1420, 590, 9, P(GOLD))
@@ -689,7 +691,7 @@ def bio_page(c, t):                                                     # n016: 
     if v > 0: c.drawLine(70, 420, 70 + fo.measureText('worthless') * v, 420, P(PP.CORAL, stroke=8))
     c.restore(); c.restore()
     k = pop(t, C['errol16'], .25)
-    if k > 0: c.save(); c.translate(1280, 620 + 40 * (1 - u)); c.scale(k, k); PP.stamp(c, 'ERROL MUSK DENIES IT', 0, 0, rot=-9, size=58); c.restore()
+    if k > 0: c.save(); c.translate(1390, 612 + 40 * (1 - u)); c.scale(k, k); PP.round_stamp(c, 'ERROL MUSK', 'DENIES IT', 0, 0, r=112, rot=-12); c.restore()   # round red stamp ON the page
     c.restore()
 
 def hospital_frame(c, t, blur=0.0):
@@ -704,11 +706,11 @@ def hospital_frame(c, t, blur=0.0):
     else: scene(c)
 
 # ================================================================== the timeline: one camera per place, hand-overs through objects
-def card_open(c, t):                                                    # the chapter page exactly as the opening leaves it
-    cine_bg(c, t, T_TITLE); cine_text(c, t, CH1['t0'], 999, [(CH1['title'].upper(), 540, 120, WHITE, AL), ('PRETORIA, SOUTH AFRICA', 640, 46, SOFT, BC)])
-    u = ease((t - CH1['t0'] - .3) / .6); c.drawRect(skia.Rect(960 - 260 * u, 576, 960 + 260 * u, 580), P(GOLD))
-def card_ch2(c, t):
-    cine_bg(c, t, CH2['t0']); cine_text(c, t, CH2['t0'], 999, [(CH2['title'].upper(), 540, 120, WHITE, AL), ('SOUTH AFRICA TO CANADA', 640, 46, SOFT, BC)])
+def card_open(c, t):                                                    # the chapter page exactly as the opening leaves it: Pretoria out of focus behind
+    cine_bg(c, t, T_TITLE, lambda k: s_street1(k, t), 24 * (1 - ease((t - T_START - .05) / .45)));    cine_text(c, t, CH1['t0'], T_START + .1, [(CH1['title'].upper(), 540, 120, WHITE, AL), ('PRETORIA, SOUTH AFRICA', 640, 46, SOFT, BC)])
+    u = ease((t - CH1['t0'] - .3) / .6) * (1 - ease((t - T_START - .1) / .35)); c.drawRect(skia.Rect(960 - 260 * u, 576, 960 + 260 * u, 580), P(GOLD))
+def card_ch2(c, t):                                                     # behind: the map he is leaving, out of focus
+    cine_bg(c, t, CH2['t0'], lambda k: s_bed2(k, min(t, CH2['t0'] + .3))); cine_text(c, t, CH2['t0'], 999, [(CH2['title'].upper(), 540, 120, WHITE, AL), ('SOUTH AFRICA TO CANADA', 640, 46, SOFT, BC)])
     u = ease((t - CH2['t0'] - .3) / .6); c.drawRect(skia.Rect(960 - 260 * u, 576, 960 + 260 * u, 580), P(GOLD))
 
 def s_street1(c, t): street_frame(c, t, P_ST1)

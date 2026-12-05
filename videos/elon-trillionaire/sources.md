@@ -42,3 +42,8 @@
 8. Son's death: the "died in my arms" quote is disputed by his first wife - left out; only the date and age are used.
 9. S24 (Tesla in the S&P 500) and S26 (population) need a primary link in the description.
 10. "First trillionaire for X months": exact dates he dipped below $1T vary by index - the script avoids a number.
+
+## Brand colours used (rule 3b, rough 2D marks drawn fresh in code)
+Tesla red #E82127 (rough "T" + wordmark) - SolarCity red #D5242B - SpaceX black/white - NASA blue #0B3D91 + red #FC3D21 - Compaq red #E2231A -
+PayPal #003087 / #009CDE - eBay red/blue/yellow/green wordmark - Twitter blue #1D9BF0 (rough bird) - Queen's / Penn pennants (rough).
+Figures shown on screen: $44B Twitter, $139B old pay deal, up to $1T new pay deal, 42% of SpaceX, -$79.7B on Nov 5 2026, $887B today, about $234 per American (79.7B / ~340M).

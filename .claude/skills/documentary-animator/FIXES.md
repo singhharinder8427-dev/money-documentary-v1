@@ -205,7 +205,24 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
     loans desk, inspector counting), the same few people returning, 1-6 word lines where the answer is the fact, people busy
     while they talk, no tags on generic people. New rule: CLAUDE.md section 2 "Dialogue moments" points 1-5; name tags only for
     real people (section 4); QA M6 updated; the script skill writes a recurring `"cast"` into script.json.
+68. **A tree leaked out of the window (owner, 5 Dec 2026, Elon Ch1 at 0:06: "the tree is leaking inside window ... it can't happen
+    again").** The jacaranda seen through the bedroom window was drawn without a clip, so its blossoms spilled onto the wall and the
+    trunk ran below the sill. Rule from now on: everything seen THROUGH a window, door, screen or frame (sky, moon, stars, trees,
+    street, people outside) is drawn only inside the glass - flat 2.5D: `flat25.window_view(c, rect, draw)`, then the frame, bars and
+    curtains on top; 2D engine: `c.clipRect` on the glass. Checked on every still (QA_CHECKLIST M2, CLAUDE.md grounding check).
+69. **Chapter / title card background (owner, 5 Dec 2026: "the chapter title bg with stars, I don't like it, choose something good").**
+    The drifting white dust read as stars. Now (`flat25.cine_bg(c, t, t0, behind, blur)`): the NEXT place, out of focus (blur 24),
+    under a deep navy grade with a soft gold light behind the title; the card then pulls focus into that place (Ch1: Pretoria street).
+    The title card sits over the blurred price screen it came from. No stars, dust or particles on cards.
+70. **Stamps are RED, not the brand orange (owner, 5 Dec 2026: "use red instead, it looks perfect").** `paper.STAMP_RED = '#C8102E'`
+    Owner follow-up (5 Dec 2026: "the red stamp is still not visible... use a circular one"): story stamps on paper are now the CIRCULAR rubber stamp `paper.round_stamp(c, ring_top, word, x, y, r=..)` - double red ring, ring text on top, three stars at the bottom, a solid red band across the middle with the word in cream, worn-ink speckles. Keep it fully on the paper and clear of the typed text.
+    is the default colour of `paper.stamp()` (coral stays only for underlines / loss marks on paper).
 
 ## Next
 - Make the **full-length Ponzi video** (full Template A script, ~10 min) with the `documentary-script` skill, then
   animate it with all fixes above applied. Ask the owner PC or cloud before rendering.
+
+## 71. Elon video, whole video in flat 2.5D (5 Dec 2026)
+Owner: "render the whole video at once, don't repeat the mistakes." `flat_ch2/3/4.py` + `flat_full.py`. Every rule from 66-70 applied to all chapters: window views clipped,
+chapter pages = next place blurred, round red stamps, `cam()` clamps, front layer for furniture, numbers sit on their objects (TV, contract, sign, plate, tag cards).
+Sound cues are placed on real word times (`wo()` in `scenes3d/full.py`); re-mix without the 3D cast with the bridge3d wrapper (load_scene patched: CAST/TAGS/papers empty).

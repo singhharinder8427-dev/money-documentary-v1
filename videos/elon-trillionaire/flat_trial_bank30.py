@@ -378,16 +378,7 @@ def terminal(c, t):                                               # her terminal
     if lit >= 11: txt(c, '11 ZEROS', 960, 820, 110, WHITE)
 
 # ------------------------------------------------------------------ cinematic dark cards (owner: no "chapter N", just what it is about)
-_CINE = []
-def cine_bg(c, t, t0):
-    if not _CINE:
-        b = surf(); k = b.getCanvas(); k.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1100, [_rgb('#1C2A5A'), _rgb('#070A16')])))
-        glow(k, 960, 520, 520, GOLD, 26); _CINE.append(b.makeImageSnapshot())
-    c.drawImage(_CINE[0], 0, 0)
-    rnd = random.Random(9)
-    for k in range(60):                                          # slow drifting dust in the light
-        x = (rnd.uniform(0, W) + (t - t0) * rnd.uniform(-12, 12)) % W; y = (rnd.uniform(0, H) - (t - t0) * rnd.uniform(8, 26)) % H
-        c.drawCircle(x, y, rnd.uniform(1.5, 3.5), P(WHITE, a=int(rnd.uniform(30, 90))))
+from flat25 import cine_bg                                       # shared card background (owner, 5 Dec 2026: no stars; next place out of focus)
 def cine_text(c, t, t_in, t_out, lines):
     """Lines fade + rise in, slow push, a light sweep passes across; fade out at t_out."""
     a = ease((t - t_in) / .6) * (1 - ease((t - t_out) / .35)); s = 1 + .04 * min(1, max(0, (t - t_in) / 3))
@@ -400,8 +391,16 @@ def cine_text(c, t, t_in, t_out, lines):
 def letterbox(c, t, t0):
     k = ease((t - t0) / .5) * 96
     c.drawRect(skia.Rect(0, 0, W, k), P('#000000')); c.drawRect(skia.Rect(0, H - k, W, H), P('#000000'))
+_CH1 = []
+def _ch1():                                                       # Chapter 1 module (its Pretoria street is the chapter card's background)
+    if not _CH1: import flat_ch1; _CH1.append(flat_ch1)
+    return _CH1[0]
 def cards(c, t):
-    cine_bg(c, t, T_TITLE)
+    def behind(k):                                               # title: the price screen it came from; chapter: Pretoria (Chapter 1's first place)
+        if t < T_CHAP: k.save(); k.translate(960, 540); k.scale(1.06, 1.06); k.translate(-960, -540); screen(k, t); k.restore()
+        else: _ch1().s_street1(k, t)
+        if T_CHAP - .35 < t < T_CHAP: k.drawRect(skia.Rect(0, 0, W, H), P('#05070F', a=int(255 * min(1, (t - T_CHAP + .35) / .2))))
+    cine_bg(c, t, T_TITLE, behind)
     cine_text(c, t, T_TITLE + .3, T_TITLE_END - .1, [('HOW ELON MUSK BECAME', 490, 96, WHITE, AL), ('THE FIRST TRILLIONAIRE', 630, 112, GOLD, AL)])
     cine_text(c, t, T_CHAP, 99, [(CHAPTER.upper(), 540, 120, WHITE, AL), ('PRETORIA, SOUTH AFRICA', 640, 46, SOFT, BC)])
     if t >= T_CHAP:                                              # thin gold rule grows under the chapter title

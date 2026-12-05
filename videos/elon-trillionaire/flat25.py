@@ -122,6 +122,11 @@ class Place:
         c.save(); c.scale(1 / SC, 1 / SC); c.drawImage(self.bake()[nm], 0, 0); c.restore()
         if live: live(c)
         c.restore()
+def window_view(c, rect, draw):
+    """Everything seen THROUGH a window (sky, moon, stars, trees, street) is drawn only inside the glass (owner, 5 Dec 2026:
+    a tree leaked out of the bedroom window onto the wall). Draw the frame / bars / curtains AFTER this call, on top."""
+    c.save(); c.clipRect(skia.Rect(*rect)); draw(c); c.restore()
+
 def vignette(c, x=960, y=520):
     """Brand vignette (LOCKED) in screen space, over the background layers only (call before characters / papers / graphics)."""
     brandvig.paint(c, x, y, atop=False)
@@ -144,15 +149,20 @@ def sil(c, x, feet, h, arm_up=0.0, push=0.0, step=None, a=SIL):
 
 # ------------------------------------------------------------------ cinematic dark cards (owner: no "chapter N", just what it is about)
 _CINE = []
-def cine_bg(c, t, t0):
+def cine_bg(c, t, t0, behind=None, blur=24.0):
+    """Title / chapter card background (owner, 5 Dec 2026: no stars / dust). The next place, out of focus (`behind` draws it), under a
+    deep navy grade with a soft gold light behind the title; the card then pulls focus into that place. No `behind`: the plain grade."""
+    if behind is not None:
+        if blur > .5: c.saveLayer(None, skia.Paint(ImageFilter=skia.ImageFilters.Blur(blur, blur))); behind(c); c.restore()
+        else: behind(c)
     if not _CINE:
-        b = surf(); k = b.getCanvas(); k.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1100, [_rgb('#1C2A5A'), _rgb('#070A16')])))
+        b = surf(); k = b.getCanvas()
+        k.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 540), 1150, [_rgba('#0B1230', 165), _rgba('#05070F', 238)])))
+        glow(k, 960, 560, 560, GOLD, 30); _CINE.append(b.makeImageSnapshot())
+        b = surf(); k = b.getCanvas()
+        k.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 520), 1100, [_rgb('#1C2A5A'), _rgb('#070A16')])))
         glow(k, 960, 520, 520, GOLD, 26); _CINE.append(b.makeImageSnapshot())
-    c.drawImage(_CINE[0], 0, 0)
-    rnd = random.Random(9)
-    for k in range(60):
-        x = (rnd.uniform(0, W) + (t - t0) * rnd.uniform(-12, 12)) % W; y = (rnd.uniform(0, H) - (t - t0) * rnd.uniform(8, 26)) % H
-        c.drawCircle(x, y, rnd.uniform(1.5, 3.5), P(WHITE, a=int(rnd.uniform(30, 90))))
+    c.drawImage(_CINE[0] if behind is not None else _CINE[1], 0, 0)
 def cine_text(c, t, t_in, t_out, lines):
     a = ease((t - t_in) / .6) * (1 - ease((t - t_out) / .35)); s = 1 + .04 * min(1, max(0, (t - t_in) / 3))
     if a <= 0: return
@@ -168,3 +178,61 @@ def chapter_card(c, t, t0, title, sub, rule_t=None):
     """The chapter page exactly as at the end of the opening: dark radial page, drifting dust, title + gold rule + place line."""
     cine_bg(c, t, t0); cine_text(c, t, t0, 999, [(title.upper(), 540, 120, WHITE, AL), (sub.upper(), 640, 46, SOFT, BC)])
     u = ease((t - t0 - .3) / .6); c.drawRect(skia.Rect(960 - 260 * u, 576, 960 + 260 * u, 580), P(GOLD))
+
+# ------------------------------------------------------------------ chapter-file helpers (Chapters 2-5 use these; Chapter 1 has its own copies)
+def cam(path, t, wd, top=True):
+    """The camera of a place, kept inside its picture (never shows past an edge - FIXES 69 'black strips')."""
+    z, fx, fy = cam_path(path, t); hw, hh = 960 / z, 540 / z
+    fx = min(max(fx, hw), wd - hw)
+    if top: fy = min(max(fy, hh), H - hh)
+    return z, fx, fy
+def talk(actor, lid, rest='flat'):
+    """Mouth shapes on the REAL word times of a dialogue line (open / mid / closed per word), then the resting mouth."""
+    for wd, a, b in line_words(lid):
+        k = 0
+        while a + k * .12 < b - .04: actor.expression(a + k * .12, mouth=('mid', 'o', 'flat')[k % 3]); k += 1
+        actor.expression(b - .04, mouth='flat')
+    actor.expression(line_words(lid)[-1][2] + .02, mouth=rest)
+    return actor
+def fading(c, t, t0, t1, fn, fade=.3):
+    """HUD item shown from t0 to t1 (fades out over `fade`); fn(u) gets the 0..1 entry progress."""
+    a = clamp((t1 - t) / fade)
+    if t0 <= t < t1 and a > 0: c.saveLayerAlpha(None, int(255 * a)); fn(clamp((t - t0) / .6)); c.restore()
+def run_seq(c, t, seq):
+    """Draw every SEQ entry live at t; overlapping entries dissolve (the later one fades in over the overlap)."""
+    live = [(a, b, f) for a, b, f in seq if a <= t < b]
+    for i, (a, b, f) in enumerate(live):
+        if i == 0: f(c, t); continue
+        al = ease((t - a) / max(live[i - 1][1] - a, 1e-3)); c.saveLayerAlpha(None, int(255 * al)); f(c, t); c.restore()
+def in_world(c, z, fx, fy, k, fn):
+    c.save(); cam_scene(c, z, fx, fy, k); fn(c); c.restore()
+def star(c, x, y, r, col, a=255, inner=.45):
+    c.drawPath(poly([(x + (r if i % 2 == 0 else r * inner) * math.cos(-math.pi / 2 + i * math.pi / 5), y + (r if i % 2 == 0 else r * inner) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)]), P(col, a=a))
+def money(v): return '$' + f'{int(round(v)):,}'
+def counter_text(c, v, x, y, size, col=GOLD, f=AL): return txt(c, money(v), x, y, size, col, f)
+def chapter_page(c, t, ch, sub, behind, blur_out=None, t_end=999):
+    """Chapter page: the next place out of focus behind (owner, 5 Dec 2026), title + gold rule; blur_out=(t0, d) pulls focus into it."""
+    b = 24.0 if blur_out is None else 24 * (1 - ease((t - blur_out[0]) / blur_out[1]))
+    cine_bg(c, t, ch['t0'], behind, b); cine_text(c, t, ch['t0'], t_end, [(ch['title'].upper(), 540, 120, WHITE, AL), (sub.upper(), 640, 46, SOFT, BC)])
+    u = ease((t - ch['t0'] - .3) / .6) * (1 - ease((t - t_end) / .35)); c.drawRect(skia.Rect(960 - 260 * u, 576, 960 + 260 * u, 580), P(GOLD))
+def render_segment(mod, name):
+    """Render one chapter module (frame, T_START, T_END, SEQ, PLACES) to previews/<name>.mp4 with the mix cut at T_START, or stills."""
+    import time, subprocess
+    t0 = time.time(); s = skia.Surface(W, H); c = s.getCanvas(); out = HERE / 'previews'; out.mkdir(exist_ok=True)
+    if sys.argv[1:2] == ['still']:
+        for a in sys.argv[2:]:
+            t = float(a); mod.frame(c, t); p = out / f'{name}_{t:06.2f}.png'; s.makeImageSnapshot().save(str(p), skia.kPNG); print(p)
+        return
+    path = out / f'{name}.mp4'; n = int(round((mod.T_END - mod.T_START) * FPS))
+    ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-ss', str(mod.T_START), '-i', str(FULL / 'mix.wav'), '-map', '0:v', '-map', '1:a', '-t', str(mod.T_END - mod.T_START),
+                           '-c:v', 'libx264', '-preset', 'medium', '-b:v', '24M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', str(path)], stdin=subprocess.PIPE)
+    for f in range(n):
+        t = mod.T_START + f / FPS; free_places(mod, t); mod.frame(c, t); ff.stdin.write(s.toarray(colorType=skia.kBGRA_8888_ColorType).data)
+    ff.stdin.close(); ff.wait(); print(path, f'{n} frames in {time.time() - t0:.1f} s')
+_LAST = {}
+def free_places(mod, t):
+    """Free the baked layers of places that are not on screen now (memory: every place is ~4 big images at 2x)."""
+    cur = {mod.PLACES.get(fn) for a, b, fn in mod.SEQ if a - 1.0 <= t < b}
+    for pl in set(mod.PLACES.values()):
+        if pl is not None and pl.img is not None and pl not in cur: pl.drop()
