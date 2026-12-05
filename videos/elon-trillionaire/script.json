@@ -1,0 +1,1137 @@
+{
+ "title": "How Elon Musk Became the First Trillionaire",
+ "working_title": "The First Trillionaire",
+ "title_after": "n007",
+ "end_screen": 10.0,
+ "cast": {
+  "banker": "works at the bank where Musk's money comes and goes: takes the Zip2 check, watches the cash roll out, turns down the 2008 loan, explains paper wealth",
+  "teller": "the banker's colleague at the next window; says out loud what the money is doing",
+  "shareholder": "a regular saver with Tesla in her 401(k); watches the board, votes on his pay",
+  "nasa_official": "makes the December 23, 2008 call"
+ },
+ "hero_object": "the richest-people scoreboard (split-flap board in the bank lobby)",
+ "metaphors": {
+  "scoreboard": "the richest-people board (hero object, returns 8+ times)",
+  "all_in": "cash carts wheeled out of the vault into three doors",
+  "stairs": "the school bag at the bottom of the stairs (opening of CH1, last image)",
+  "paper": "stock certificate vs cash"
+ },
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "June 12, 2026. A rocket company rings the opening bell at the Nasdaq in New York.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "OPENING: Nasdaq tower at dawn, the SPCX ticker lights up; date on a desk calendar"
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "By the closing bell, one man is worth more than a trillion dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1100000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "the HERO SCOREBOARD (richest-people split-flap board in a bank lobby) flips: MUSK climbs past $1,000,000,000,000"
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Nobody in history has ever been worth that much.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "board holds; every other name tiny below"
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "TELLER",
+   "text": "Is that a typo?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "teller at her window looks up at the lobby board, pen frozen mid-stamp",
+   "voice": "teller"
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "BANKER",
+   "text": "Count the zeros.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker walking past with a coffee, taps the glass of the board",
+   "voice": "banker"
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Forty-five years earlier, he was the skinny kid other kids loved to pick on.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "through-object: the board's flap flips to a 1980s school photo, camera pushes into it"
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "This is how he got from there to here.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "title card: THE FIRST TRILLIONAIRE (on the scoreboard itself)"
+  },
+  {
+   "id": "n008",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "Pretoria, South Africa. Elon Musk is born in 1971.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "Pretoria street, jacaranda trees, a 1970s house; date tag 1971 on a wall calendar"
+  },
+  {
+   "id": "n009",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "He reads all the time. Science fiction. Comic books. Even the encyclopedia.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "kid's bedroom, a stack of books and an encyclopedia volume, flashlight under the covers"
+  },
+  {
+   "id": "n010",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "When he's about nine, his parents split up.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "the house: one suitcase at the door, a car pulling away"
+  },
+  {
+   "id": "n011",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "He chooses to live with his father, Errol.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "boy walks to the other house with a small bag"
+  },
+  {
+   "id": "n012",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "Years later, he'd call his father \"a terrible human being.\" His father tells it differently.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6",
+    "S7"
+   ],
+   "shot_hint": "quote card types on (Rolling Stone, 2017); small tag ERROL MUSK DISPUTES IT"
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "School isn't any better.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "school corridor, big boys by the stairs"
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "One day, a group of boys throws him down a concrete staircase and beats him until he blacks out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5",
+    "S8"
+   ],
+   "shot_hint": "from the top of the stairs, a dropped school bag tumbles down (no violence shown, only the bag and the boys' shadows)"
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "He ends up in the hospital.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "hospital bed, a bandage, the school bag on the chair"
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "According to his biographer, his father took the other boy's side and called Elon worthless. Errol denies it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "shot_hint": "tags BIOGRAPHER SAYS / ERROL DENIES IT on a closed bedroom door"
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "So he hides in code.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "push into a glowing early home computer screen"
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "At twelve, he writes a space game called Blastar. A magazine buys it for about five hundred dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 500,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "the computer screen shows the game; a magazine check for $500 slides out of an envelope"
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "His first paycheck came from blowing up spaceships.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the tiny ship on screen explodes; dry joke beat"
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "The Kid From Pretoria",
+   "speaker": "NARRATOR",
+   "text": "And he already knows he isn't staying.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "a world map on the bedroom wall, a pin pushed into North America"
+  },
+  {
+   "id": "n021",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "June 1989. He's seventeen, and he gets on a plane to Canada, mostly on his own.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "shot_hint": "through-object: through the map into an airplane window; date tag JUNE 1989"
+  },
+  {
+   "id": "n022",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "He works on a farm. He works at a lumber mill.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Canadian farm at dawn, then a lumber mill, sawdust in the light"
+  },
+  {
+   "id": "n023",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "Then college. First in Canada, then the University of Pennsylvania.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "college dorm, a desk lamp, physics and business books"
+  },
+  {
+   "id": "n024",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "1995. He starts a Ph.D. at Stanford. He quits after two days.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "Stanford-style campus gate; a student ID card dropped in a trash can; date tag 1995"
+  },
+  {
+   "id": "n025",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "He and his brother Kimbal start a company called Zip2. Online maps and business listings for newspapers.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10",
+    "S12"
+   ],
+   "shot_hint": "a tiny rented office, two desks, an old monitor showing a city map"
+  },
+  {
+   "id": "n026",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "They can't afford an apartment.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "same office at night, lights off except one lamp"
+  },
+  {
+   "id": "n027",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "So he sleeps on a couch in the office and showers at the Y.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "a couch with a pillow under the desk lamp, a YMCA towel on the chair"
+  },
+  {
+   "id": "n028",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "1999. Compaq buys Zip2 for about three hundred seven million dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "shot_hint": "the office door gets a new COMPAQ sign; date tag 1999"
+  },
+  {
+   "id": "n029",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "His share is about twenty-two million. He's twenty-eight.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 22000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "shot_hint": "a check for $22,000,000 slides across the BANK counter (introduces the bank = recurring place)"
+  },
+  {
+   "id": "n030",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "BANKER",
+   "text": "Want to put that somewhere safe?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker behind the desk, holding the check up to the light",
+   "voice": "banker"
+  },
+  {
+   "id": "n031",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "TELLER",
+   "text": "He wants to start a bank.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "teller at the next window reads a business card: X.COM - ONLINE BANK",
+   "voice": "teller"
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "That online bank, X.com, turns into PayPal.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "the business card flips: X.COM becomes a rough PayPal-style logo"
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "In 2002, eBay buys PayPal for one and a half billion dollars. Musk walks away with more than a hundred sixty million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 165000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "shot_hint": "a stack of cash pallets rolls into the bank vault"
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "One-Way Ticket",
+   "speaker": "NARRATOR",
+   "text": "That same year, his first son dies. He was ten weeks old.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "quiet hold: a small empty crib in a dark room, a night light; music drops (no words on screen)"
+  },
+  {
+   "id": "n035",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "Most people with a hundred sixty million dollars would stop working.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the bank vault full of cash, door half open"
+  },
+  {
+   "id": "n036",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "Musk goes all in.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the vault door swings wide: the cash is wheeled OUT"
+  },
+  {
+   "id": "n037",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "Rockets. Electric cars. Solar panels.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "three doors in a corridor: SPACEX, TESLA, SOLARCITY; the cash carts split three ways"
+  },
+  {
+   "id": "n038",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "BANKER",
+   "text": "How much is he keeping?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker at the vault door, clipboard",
+   "voice": "banker"
+  },
+  {
+   "id": "n039",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "TELLER",
+   "text": "Almost none.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "teller wheels out the last cart",
+   "voice": "teller"
+  },
+  {
+   "id": "n040",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "2006. SpaceX launches its first rocket. It blows up.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "tiny island launch pad, rocket lifts, a puff and debris; date tag 2006"
+  },
+  {
+   "id": "n041",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "2007. Another failure.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "same pad, second rocket wobbles and falls"
+  },
+  {
+   "id": "n042",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "August 2008. Number three fails too.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "third rocket, red flash; scoreboard-style tally on the pad wall: 0 FOR 3"
+  },
+  {
+   "id": "n043",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "Meanwhile, Tesla is burning through cash, and the whole economy is falling apart.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "Tesla workshop, half-built cars; a TV on the wall shows a falling stock chart (2008 crash)"
+  },
+  {
+   "id": "n044",
+   "beat": "CH3",
+   "chapter": "All In",
+   "speaker": "NARRATOR",
+   "text": "That same year, his marriage ends.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "a wedding photo turned face down on a desk"
+  },
+  {
+   "id": "n045",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "By Christmas 2008, both companies are weeks from running out of money.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "Tesla factory at night, Christmas lights on one desk; calendar flips to DEC 2008"
+  },
+  {
+   "id": "n046",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "He goes all in again, with almost the last money he has.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "a personal checkbook, the last checks torn out"
+  },
+  {
+   "id": "n047",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "BANKER",
+   "text": "Another loan?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker at his desk, a LOAN APPLICATION in front of him",
+   "voice": "banker"
+  },
+  {
+   "id": "n048",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "TELLER",
+   "text": "Not in this economy.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "teller stamps it DENIED (gold stamp)",
+   "voice": "teller"
+  },
+  {
+   "id": "n049",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "Then, on December 23rd, the phone rings.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19",
+    "S20"
+   ],
+   "shot_hint": "a desk phone ringing in a dark SpaceX office; calendar DEC 23"
+  },
+  {
+   "id": "n050",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NASA OFFICIAL",
+   "text": "You've got the contract.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S19",
+    "S20"
+   ],
+   "shot_hint": "NASA office, official on the phone, a space-station model on the shelf",
+   "voice": "nasa_official"
+  },
+  {
+   "id": "n051",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "NASA hires SpaceX to fly supplies to the International Space Station. One point six billion dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1600000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "the contract slides out of a NASA folder: 12 FLIGHTS - $1.6 BILLION"
+  },
+  {
+   "id": "n052",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "The money that saved SpaceX came from American taxpayers.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19",
+    "S20"
+   ],
+   "shot_hint": "HOLD + music drop: a single tax form on a kitchen table, a gold line runs from it to the rocket pad"
+  },
+  {
+   "id": "n053",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "The next day, Christmas Eve, Tesla's investors close a rescue deal at the last possible moment.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "Tesla office: a fax machine prints FUNDING CLOSED; Christmas Eve clock near midnight"
+  },
+  {
+   "id": "n054",
+   "beat": "TWIST",
+   "chapter": "Christmas 2008",
+   "speaker": "NARRATOR",
+   "text": "He was days from losing it all. Instead, he got to keep going.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the factory lights come on, row by row"
+  },
+  {
+   "id": "n055",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "Here's the strange part. At Tesla, he doesn't take a salary.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "a payroll envelope with $0 on the desk"
+  },
+  {
+   "id": "n056",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "In 2018, the board offers him a deal with no salary at all. Only stock, if the company grows like crazy.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "shot_hint": "contract with 12 boxes (tranches), a pen ticks the first one"
+  },
+  {
+   "id": "n057",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "It does. In January 2021, he passes Jeff Bezos. Richest person on Earth.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "BACK TO THE HERO SCOREBOARD: BEZOS flips down, MUSK flips to #1; date tag JAN 2021"
+  },
+  {
+   "id": "n058",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "SHAREHOLDER",
+   "text": "My 401(k) owns Tesla.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S24"
+   ],
+   "shot_hint": "shareholder at the bank counter, phone showing her 401(k) app",
+   "voice": "shareholder"
+  },
+  {
+   "id": "n059",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "BANKER",
+   "text": "So you helped.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker hands her a pen, smiles",
+   "voice": "banker"
+  },
+  {
+   "id": "n060",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "In 2022, he buys Twitter for forty-four billion dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23",
+    "S27"
+   ],
+   "shot_hint": "a giant blue bird-shaped sign (generic, no logo copy) is hoisted onto an office tower"
+  },
+  {
+   "id": "n061",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "SHAREHOLDER",
+   "text": "He sold Tesla stock?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S27"
+   ],
+   "shot_hint": "shareholder at the bank counter, phone shows TSLA falling",
+   "voice": "shareholder"
+  },
+  {
+   "id": "n062",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "BANKER",
+   "text": "Billions of it.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [
+    "S27"
+   ],
+   "shot_hint": "banker stacks sold stock certificates into a box marked TWITTER",
+   "voice": "banker"
+  },
+  {
+   "id": "n063",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "Tesla's stock drops. He loses the top spot.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "scoreboard: MUSK slides to #2, ARNAULT flips to #1"
+  },
+  {
+   "id": "n064",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "Then a Delaware judge cancels his 2018 pay deal.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "the 12-box contract gets a red CANCELED stamp (orange = loss)"
+  },
+  {
+   "id": "n065",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "In November 2025, Tesla shareholders approve a new one, worth up to a trillion dollars, if he hits some wild targets.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "shareholder raises her voting card in a big meeting hall"
+  },
+  {
+   "id": "n066",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "And a month later, Delaware's Supreme Court gives him the old one back. By then, it's worth about a hundred thirty-nine billion.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "the CANCELED stamp is crossed out, RESTORED stamp in gold"
+  },
+  {
+   "id": "n067",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "But the biggest jump comes from rockets.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "through-object: push through the meeting-hall window to a rocket on the pad"
+  },
+  {
+   "id": "n068",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "June 2026. SpaceX goes public. The biggest stock debut in history.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Nasdaq again (callback to the opening), the SPCX ticker"
+  },
+  {
+   "id": "n069",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "He owns about forty-two percent. On paper, that makes him the first trillionaire.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1100000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "SCOREBOARD: MUSK crosses $1,000,000,000,000"
+  },
+  {
+   "id": "n070",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "SHAREHOLDER",
+   "text": "Can he spend it?",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "shareholder at the bank counter again, looking at the board",
+   "voice": "shareholder"
+  },
+  {
+   "id": "n071",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "BANKER",
+   "text": "Only if he sells.",
+   "card": false,
+   "counter": null,
+   "dramatised": true,
+   "sources": [],
+   "shot_hint": "banker taps a stock certificate, not cash",
+   "voice": "banker"
+  },
+  {
+   "id": "n072",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "Because almost none of it is cash. It's stock. And stock moves.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "the board's digits shiver"
+  },
+  {
+   "id": "n073",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "November 5, 2026. Tesla and SpaceX shares tumble. He loses almost eighty billion dollars in one day.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 79700000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "SCOREBOARD drops; orange counter on the board itself"
+  },
+  {
+   "id": "n074",
+   "beat": "CH4",
+   "chapter": "Paid in Stock",
+   "speaker": "NARRATOR",
+   "text": "That's about two hundred thirty dollars for every person in America. Gone by dinner.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3",
+    "S26"
+   ],
+   "shot_hint": "a dinner plate with $234 on it, then empty"
+  },
+  {
+   "id": "n075",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Today, the board says about eight hundred eighty-seven billion dollars. Still number one, by more than half a trillion.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "HERO SCOREBOARD, December 2026: MUSK $887B, BEZOS far below"
+  },
+  {
+   "id": "n076",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The kid they threw down the stairs in Pretoria now has more money, on paper, than anyone who's ever lived.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "callback: the school bag at the bottom of the staircase, push in on it"
+  },
+  {
+   "id": "n077",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "He got there the same way every time. All in.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the scoreboard lights go out one by one except his row"
+  },
+  {
+   "id": "n078",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Whether he stays the first trillionaire is up to the stock market.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "last frame: the board's top row flickers between $887,000,000,000 and $1,000,000,000,000"
+  }
+ ]
+}

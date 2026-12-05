@@ -5,7 +5,8 @@ Colours checked 24 Nov 2026 (videos/trillion-morning/sources.md):
   OpenAI     black / white only (openai.com/brand: no added colours on the Blossom)
   Nasdaq     #0092BC Nasdaq Blue (PMS 313 C, brand-guideline summary)
   Prince Holding Group  crown: maroon #700E10, gold #B79561, navy #202F50; name grey #3D3E3C (colours sampled from the
-             logo file on Wikipedia, 29 Nov 2026 - the company site is offline; videos/bitcoin-seizure/sources.md)"""
+             logo file on Wikipedia, 29 Nov 2026 - the company site is offline; videos/bitcoin-seizure/sources.md)
+  Tesla      #E82127 Tesla red (the red widely listed for the Tesla 'T'; Tesla publishes no public brand sheet - videos/elon-trillionaire/sources.md)"""
 import math, skia
 from engine.kit import fp, ink
 
@@ -96,6 +97,15 @@ def isa(c, x, y, r):
     c.drawCircle(x, y, r, fp('#1F3F7A')); isa_emblem(c, x, y, r * .8)
 
 MARKS = {'anthropic': anthropic, 'openai': openai, 'nasdaq': nasdaq, 'prince': prince, 'cn_flag': cn_flag, 'noaa': noaa, 'tmc': tmc, 'isa': isa}
+
+def tesla(c, x, y, r):
+    """Tesla-red roundel with a rough white 'T': a slightly arched top bar with a gap under it, and a tapered stem (simplified, drawn fresh)."""
+    c.drawCircle(x, y, r, fp('#E82127')); wt = fp('#FFFFFF')
+    bar = skia.Path(); bar.moveTo(x - r * .72, y - r * .52); bar.quadTo(x, y - r * .78, x + r * .72, y - r * .52)
+    bar.lineTo(x + r * .66, y - r * .38); bar.quadTo(x, y - r * .58, x - r * .66, y - r * .38); bar.close(); c.drawPath(bar, wt)
+    st = skia.Path(); st.moveTo(x - r * .2, y - r * .42); st.lineTo(x + r * .2, y - r * .42); st.lineTo(x + r * .07, y + r * .72); st.lineTo(x - r * .07, y + r * .72); st.close()
+    c.drawPath(st, wt)
+MARKS['tesla'] = tesla
 
 def badge(c, name, x, y, r=15):
     """Chest badge: the company mark with a thin white rim (reads on dark jackets)."""

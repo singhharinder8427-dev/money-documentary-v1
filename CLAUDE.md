@@ -156,6 +156,19 @@ creativity without me limiting it." From now on:
 - **Still fixed (not part of this freedom):** the locked cast and every real person's character (`engine/cast.py`), BRAND.md colours
   and fonts, paper props (3e), company logo / colour rule (3b), name tags, captions, "watch on mute" (4c), facts from the sources,
   never rendering without consent (5), and asking "save now or later?".
+- **Research first, build once (owner, 5 Dec 2026: "search first what it consists of and how it looks, then create something meaningful -
+  we don't have time to waste 30 min on one prop").** Before coding ANY place or prop, write its checklist: what the real thing is made
+  of and the 5-10 details that make it recognisable at a glance (a US bank = tellers BEHIND glass windows at a counter, a queue rope,
+  product posters HOME LOANS / STUDENT LOANS / SAVINGS, NEW ACCOUNTS desks, a vault, ATM, guard; never a departures board). Research the
+  real thing when unsure (photos, descriptions, period details). Check the logic: who stands where, what is in front of what, what a
+  viewer would expect to see there. Only then build, and check the first still against the checklist before showing the owner.
+  **Grounding check on every still (owner, 5 Dec 2026, "make sure nothing is floating"):** every person stands on a floor with a contact
+  shadow, every object rests on a surface or hangs from something visible (hook, bracket, rope), nothing intersects or hides inside
+  another thing (a door behind a bookshelf), and furniture is complete (a desk has a chair, a bed has a pillow). Fix before showing.
+  **Depth order (owner, 5 Dec 2026: "the table is behind the character, looks odd"):** characters are flat images drawn ABOVE the 3D scene, so
+  anything that must hide part of a character (a desk or counter he stands/sits behind, a table edge, a rail) goes in the World `front`
+  layer (see `BankFront`, `NasaDesk`), never in `scene`; and a character standing near furniture must be nearer to the camera than it, or
+  clearly behind it in `front`. Check this on every still with a character.
 - **Library:** every place / prop Claude creates goes into `ASSET_LIBRARY.md` straight away with status **CREATED (Claude)**, so any
   video can reuse it. It becomes LOCKED when the owner approves the video it appears in; the owner can veto or ask for changes at any time.
 

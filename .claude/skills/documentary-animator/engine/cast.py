@@ -245,3 +245,25 @@ for _k in ('jholow', 'najib', 'leissner', 'rogerng', 'pras'): CAST[_k] = REAL[_k
 for _k in ('pitboss', 'dealer', 'bartender', 'mypolice', 'spokesman'): CAST[_k] = ARCHETYPES[_k]
 NAMES.update({'jholow': 'JHO LOW', 'najib': 'NAJIB RAZAK', 'leissner': 'TIM LEISSNER', 'rogerng': 'ROGER NG', 'pras': 'PRAS MICHEL',
               'pitboss': 'THE PIT BOSS', 'dealer': 'THE DEALER', 'bartender': 'THE BARTENDER', 'mypolice': 'THE OFFICER', 'spokesman': 'THE SPOKESMAN'})
+
+# ---- "How Elon Musk Became the First Trillionaire" (5 Dec 2026) - LOCKED by the owner 5 Dec 2026 ("approve them"; Tesla logo on adult Musk's chest) (preview: videos/elon-trillionaire/character_preview.py)
+# Elon Musk designed from public descriptions, signature traits only, never a photo likeness, always with a name tag. Three ages.
+REAL.update({
+ # adult: tall, broad, fair skin, thick dark-brown hair swept back, longer jaw, black crew-neck T-shirt (his usual look) or dark jacket for events
+ 'musk': dict(skin='#F2D2B4', skin_d='#D8B494', suit='#17171C', suit_d='#0E0E12', shirt='#17171C', tie=None, outfit='sweater', pants='#2F3A55', chest='tesla',
+              hair='quiff', hair_col='#3A2A20', face_shape=(.98, 1.05), brow_col='#2E2018'),
+ # teen (17, 1989): skinny, messy lighter-brown hair, grey hoodie - the one-way ticket to Canada
+ 'musk_teen': dict(skin='#F2D2B4', skin_d='#D8B494', suit='#8A8F9C', suit_d='#6E7380', shirt='#F4EFE2', tie=None, outfit='hoodie',
+                   pants='#2F3A55', hair='tousled', hair_col='#5A3E28', face_shape=(.94, 1.0), brow_col='#4A3020'),
+ # kid (about 12, Pretoria): school uniform - navy blazer, white shirt, striped-look gold/navy tie, messy light-brown hair
+ 'musk_kid': dict(skin='#F4D6BA', skin_d='#DAB89A', suit='#1F2E55', suit_d='#142040', shirt='#FFFFFF', tie='#C9A23A',
+                  pants='#5E6678', hair='tousled', hair_col='#7A5638', face_shape=(1.02, .94), brow_col='#5A3E28'),
+})
+ARCHETYPES.update({
+ # NASA official: navy suit, white shirt, NASA-blue tie + lanyard badge (NASA blue #0B3D91, a real agency colour on its own badge, rule 3b)
+ 'nasa': dict(skin='#C98E62', skin_d='#A8714A', suit='#1E2A44', suit_d='#141C30', shirt='#FFFFFF', tie='#0B3D91', hair='slick', hair_col='#2A2622',
+              glasses=True, glasses_style='rect', lanyard='#0B3D91'),
+})
+for _k in ('musk', 'musk_teen', 'musk_kid'): CAST[_k] = REAL[_k]
+CAST['nasa'] = ARCHETYPES['nasa']
+NAMES.update({'musk': 'ELON MUSK', 'musk_teen': 'ELON MUSK, 17', 'musk_kid': 'ELON MUSK, 12', 'nasa': 'THE NASA OFFICIAL'})
