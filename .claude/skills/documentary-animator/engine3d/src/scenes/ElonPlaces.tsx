@@ -4,37 +4,36 @@ import React from 'react';
 import {AbsoluteFill, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {World, cam3At, Cam3Key, V3, FPS, W, H, Actor3} from '../World3D';
-import {BrandVig, Glow, drawTex, FONT, GOLD, ORANGE, seeded} from '../kit3d';
+import {BrandVig, Glow, drawTex, FONT, GOLD, ORANGE, seeded, LT, gridPaper} from '../kit3d';
 import {Wall, Box, Cyl, Ball, Ground} from '../places';
-import {clamp, eio, prog, smooth} from '../math';
+import {clamp, eio, prog, smooth, lerp} from '../math';
 
 // ------------------------------------------------------------------------------------------------ the richest-list TV (hero object)
 // Owner, 5 Dec 2026: the split-flap board looked like a train station. A bank has a flat wall TV with financial news, so the
 // hero object is a news-style TV graphic: navy, gold title bar, rows that slide up and numbers that roll when the list changes.
 export type Row = [string, string];   // [name, net worth]
 export const boardTex = (t: number, title: string, year: string, from: Row[], to: Row[], at: number, hi = 0) => {
-  const u = t - at; const still = u < 0 || u > 1.6; const key = `tv/${title}/${year}/${JSON.stringify(to)}/${u < 0 ? 'a' : u > 1.6 ? 'b' : Math.round(t * 30)}`;
+  const u = t - at; const still = u < 0 || u > 1.6; const key = `tvL/${title}/${year}/${JSON.stringify(to)}/${u < 0 ? 'a' : u > 1.6 ? 'b' : Math.round(t * 30)}`;
+  // LIGHT screen (owner, 5 Dec 2026, Elon video): graph paper, blue header, dark names, blue amounts, the leader's row tinted
   return drawTex(key, 1600, 900, (g, w, h) => {
-    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#16244A'); bg.addColorStop(1, '#0B1230'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    g.fillStyle = GOLD; g.fillRect(0, 0, w, 120); g.font = `70px "${FONT.title}"`; g.fillStyle = '#0B1230'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(title, 50, 64);
-    g.font = `56px "${FONT.label}"`; g.textAlign = 'right'; g.fillText(year, w - 50, 66);
-    g.fillStyle = '#E63946'; g.beginPath(); g.arc(w - 290, 62, 14, 0, 7); g.fill();                                        // LIVE dot
+    gridPaper(g, w, h, 56); g.fillStyle = LT.blue; g.fillRect(0, 0, w, 120); g.font = `72px "${FONT.label}"`; g.fillStyle = '#FFFFFF'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(title, 50, 64);
+    g.font = `58px "${FONT.label}"`; g.textAlign = 'right'; g.fillText(year, w - 110, 66);
+    g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(w - 60, 62, 15, 0, 7); g.fill(); g.fillStyle = LT.coral; g.beginPath(); g.arc(w - 60, 62, 10, 0, 7); g.fill();
     const rows = Math.max(from.length, to.length);
     for (let r = 0; r < rows; r++) {
       const v = clamp((u - r * 0.12) / 0.5); const A = from[r] ?? ['', ''], B = to[r] ?? ['', ''];
-      const y0 = 190 + r * 138;
-      g.fillStyle = r % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.08)'; g.fillRect(40, y0 - 10, w - 80, 120);
-      g.save(); g.beginPath(); g.rect(40, y0 - 10, w - 80, 120); g.clip();
+      const y0 = 160 + r * 132; const lead = r === hi && u > 0;
+      g.fillStyle = lead ? LT.blueBg : r % 2 ? '#FFFFFF' : '#F3F5F9'; g.beginPath(); g.roundRect(40, y0 - 4, w - 80, 116, 14); g.fill();
+      if (lead) { g.fillStyle = LT.blue; g.fillRect(40, y0 - 4, 14, 116); }
+      g.save(); g.beginPath(); g.rect(40, y0 - 4, w - 80, 116); g.clip();
       for (const [R, off, isB] of [[A, -v * 120, false], [B, (1 - v) * 120, true]] as [Row, number, boolean][]) {
         if ((isB && v <= 0) || (!isB && v >= 1)) continue;
-        const gold = isB && r === hi && u > 0;
-        g.font = `70px "${FONT.label}"`; g.textAlign = 'left'; g.fillStyle = gold ? GOLD : '#F4EFE2'; g.fillText(`${r + 1}`, 80, y0 + 52 + off);
-        g.fillText(R[0], 170, y0 + 52 + off); g.textAlign = 'right'; g.fillText(R[1], w - 80, y0 + 52 + off);
+        g.font = `76px "${FONT.label}"`; g.textAlign = 'left'; g.fillStyle = LT.soft; g.fillText(`${r + 1}`, 84, y0 + 56 + off);
+        g.fillStyle = LT.ink; g.fillText(R[0], 170, y0 + 56 + off); g.textAlign = 'right'; g.fillStyle = LT.blue; g.fillText(R[1], w - 84, y0 + 56 + off);
       }
       g.restore();
     }
-    g.fillStyle = '#0B1230'; g.fillRect(0, h - 70, w, 70); g.font = `40px "${FONT.label}"`; g.fillStyle = '#9FB2D8'; g.textAlign = 'left';
-    g.fillText('NET WORTH  ·  BLOOMBERG BILLIONAIRES INDEX', 50, h - 34);
+    g.font = `40px "${FONT.label}"`; g.fillStyle = LT.soft; g.textAlign = 'left'; g.fillText('NET WORTH  ·  BLOOMBERG BILLIONAIRES INDEX', 50, h - 34);
   }, still);
 };
 
@@ -82,11 +81,7 @@ export const BankLobby: React.FC<{t: number; board: THREE.Texture}> = ({t, board
   <Box pos={[4.2, 0, -3.4]} size={[2.2, 1.05, 0.9]} r={0.05} color={WALNUT} />
   <Box pos={[4.2, 1.05, -3.4]} size={[2.35, 0.06, 1.0]} r={0.02} color="#3E2717" />
   {[-0.6, 0, 0.6].map((x) => <Box key={x} pos={[4.2 + x, 1.11, -3.4]} size={[0.32, 0.005, 0.2]} r={0} color="#F4EFE2" />)}
-  {/* queue rope in front of the counter */}
-  {[-4.6, -2.2, 0.2].map((x) => <group key={x}><Cyl pos={[x, 0, -5.4]} r={0.05} h={1.0} color={GOLD} metal={0.6} /><Ball pos={[x, 1.03, -5.4]} r={0.07} color={GOLD} metal={0.6} /></group>)}
-  {[-3.4, -1.0].map((x) => <Box key={x} pos={[x, 0.78, -5.4]} size={[2.4, 0.07, 0.07]} r={0.03} color="#8E1B2A" />)}
-  {/* faceless customers waiting (no faces - CLAUDE.md 4d) */}
-  {[[-4.0, -4.8, 3], [-2.9, -4.7, 5], [-1.8, -4.85, 8]].map(([x, z, sd], i) => <Silhouette3 key={i} pos={[x, 0, z]} seed={sd} />)}
+  {/* the queue rope + waiting customers live in BankFront: they stand IN FRONT of the counter, so they must share its depth layer */}
   {/* everyday US bank words: posters with simple icons on both side walls, hanging desk signs, brochure rack, standee */}
   {([['HOME LOANS', 'house', -10.93, -2.2, 1], ['STUDENT LOANS', 'cap', -10.93, 0.8, 1], ['AUTO LOANS', 'car', -10.93, 3.8, 1],
      ['SAVINGS & CDs', 'pig', 10.93, -3.2, -1], ['CHECKING', 'card', 10.93, 0.2, -1], ['CREDIT CARDS', 'card2', 10.93, 3.4, -1]] as [string, string, number, number, number][]).map(([txt, icon, x, z, sgn]) =>
@@ -113,7 +108,14 @@ export const BankLobby: React.FC<{t: number; board: THREE.Texture}> = ({t, board
   <pointLight position={[0, 6, 1]} intensity={40} distance={16} decay={2} color="#FFE2B0" />
 </>;
 /** the teller counter + glass windows, drawn IN FRONT of the tellers so they stand behind it (World `front` slot) */
-export const BankFront: React.FC = () => <>
+export const BankFront: React.FC<{mon?: THREE.Texture | null; phones?: number; t?: number}> = ({mon, phones = 0, t = 0}) => <>
+  {mon && <TellerMonitor tex={mon} />}
+  {/* queue rope in front of the counter */}
+  {[-4.6, -2.2, 0.2].map((x) => <group key={x}><Cyl pos={[x, 0, -5.4]} r={0.05} h={1.0} color={GOLD} metal={0.6} /><Ball pos={[x, 1.03, -5.4]} r={0.07} color={GOLD} metal={0.6} /></group>)}
+  {[-3.4, -1.0].map((x) => <Box key={x} pos={[x, 0.78, -5.4]} size={[2.4, 0.07, 0.07]} r={0.03} color="#8E1B2A" />)}
+  {/* faceless customers waiting (no faces - CLAUDE.md 4d) */}
+  {[[-4.0, -4.8, 3], [-2.9, -4.7, 5], [-1.8, -4.85, 8]].map(([x, z, sd], i) => <Silhouette3 key={i} pos={[x, 0, z]} seed={sd} up={clamp(phones * 1.6 - i * 0.3)} t={t} />)}
+
   <Box pos={[0, 0, -8.5]} size={[18, 0.98, 0.8]} r={0.04} color={WALNUT} />
   <Box pos={[0, 0.98, -8.5]} size={[18.2, 0.08, 1.0]} r={0.02} color="#3E2717" />
   {[-8.8, -4.4, 0, 4.4, 8.8].map((x) => <Box key={x} pos={[x, 1.04, -8.5]} size={[0.12, 1.76, 0.12]} r={0.02} color={GOLD} metal={0.6} rough={0.35} />)}
@@ -125,6 +127,13 @@ export const BankFront: React.FC = () => <>
     {[0, 1, 2].map((k) => <Box key={k} pos={[x + 0.9, 1.02 + k * 0.035, -8.3]} size={[0.32, 0.035, 0.15]} r={0.005} color="#8FBF7A" />)}
   </group>)}
 </>;
+/** the teller's terminal on the counter at window 1 (front layer: it hides the teller where it stands in front of her). The screen
+ *  faces the teller; the insert camera looks over her shoulder at it (monitorTex). Screen 0.56 x 0.35 m, centre about (-5.75, 1.38, -8.7). */
+export const MON = {pos: [-5.75, 1.06, -8.7] as V3, ry: -1.91};
+const TellerMonitor: React.FC<{tex: THREE.Texture}> = ({tex}) => <group position={MON.pos} rotation={[0, MON.ry, 0]}>
+  <Box pos={[0, 0, 0]} size={[0.26, 0.02, 0.18]} r={0.008} color="#3A3F4C" /><Box pos={[0, 0.02, -0.02]} size={[0.05, 0.12, 0.04]} r={0.01} color="#3A3F4C" />
+  <Box pos={[0, 0.11, -0.03]} size={[0.62, 0.41, 0.045]} r={0.015} color="#2B2F3A" />
+  <mesh position={[0, 0.315, -0.005]}><planeGeometry args={[0.56, 0.35]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh></group>;
 /** a bank wall poster: navy card, gold frame, a simple icon, the product name (everyday US bank words) */
 const posterTex = (txt: string, icon: string) => drawTex('poster/' + txt, 440, 580, (g, w, h) => {
   g.fillStyle = '#F4EFE2'; g.fillRect(0, 0, w, h); g.fillStyle = '#0B1230'; g.fillRect(14, 14, w - 28, h - 28);
@@ -139,9 +148,18 @@ const posterTex = (txt: string, icon: string) => drawTex('poster/' + txt, 440, 5
   g.font = `34px "${FONT.label}"`; g.fillStyle = GOLD; g.fillText('ASK A BANKER', cx, 500);
 });
 /** a faceless waiting customer: rounded coat body + head + legs, muted colours */
-const Silhouette3: React.FC<{pos: V3; seed: number}> = ({pos, seed}) => {
+const Silhouette3: React.FC<{pos: V3; seed: number; up?: number; t?: number}> = ({pos, seed, up = 0, t = 0}) => {
   const cols = ['#3A4466', '#5A4A5E', '#4E5A48', '#6A5640'], c = cols[seed % cols.length], hgt = 1.0 + seeded(seed) * 0.12;
+  // up > 0: the customer lifts a phone above the head to film the TV (arm from the shoulder to the phone; a flash now and then)
+  const S: V3 = [0.2, 0.78 + 0.62 * hgt, 0], P: V3 = [0.16, lerp(1.15, 2.05, smooth(up)), lerp(-0.12, -0.26, smooth(up))];
+  const dy = P[1] - S[1], dz = P[2] - S[2], len = Math.hypot(dy, dz), flash = up > 0.9 && ((t * 1.3 + seeded(seed) * 5) % 1) < 0.07;
   return <group position={pos}>
+    {up > 0.01 && <><Box pos={S} rot={[Math.atan2(dz, dy), 0, 0]} size={[0.075, len, 0.075]} r={0.035} color={c} rough={1} />
+      {/* the phone faces its owner, so from behind we see the lit screen filming the TV (white page, red BREAKING band) */}
+      <group position={P} rotation={[0.25, 0, 0]}><Box pos={[0, 0, 0]} size={[0.09, 0.17, 0.016]} r={0.008} color="#15171E" />
+        <mesh position={[0, 0.085, 0.0095]}><planeGeometry args={[0.078, 0.15]} /><meshBasicMaterial color="#F4F6FA" toneMapped={false} /></mesh>
+        <mesh position={[0, 0.142, 0.0105]}><planeGeometry args={[0.078, 0.028]} /><meshBasicMaterial color={LT.coral} toneMapped={false} /></mesh></group>
+      {flash && <Glow pos={[P[0], P[1] + 0.08, P[2] - 0.05]} size={0.9} color="#FFFFFF" a={0.9} />}</>}
     {[-0.09, 0.09].map((x) => <Box key={x} pos={[x, 0, 0]} size={[0.13, 0.82, 0.14]} r={0.05} color="#23262F" rough={1} />)}
     <Box pos={[0, 0.78, 0]} size={[0.5, 0.75 * hgt, 0.3]} r={0.14} color={c} rough={1} />
     <Ball pos={[0, 0.78 + 0.75 * hgt + 0.2, 0]} r={0.17} color="#2A2422" rough={1} />

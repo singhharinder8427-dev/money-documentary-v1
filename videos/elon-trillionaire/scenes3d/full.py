@@ -7,8 +7,16 @@ import props_elon as PE
 _S = json.load(open(V / 'script.json', encoding='utf-8'))
 LINES = [l['id'] for l in _S['lines']]
 # ---- cast (LOCKED characters). Generic roles: no tags (CLAUDE.md section 2). Elon variants only idle (the camera does the work).
-CAST = {'banker': dict(who='banker', face=.3, pose=('down', 'down'), expr=dict(mouth='flat')),
-        'teller': dict(who='clerk', face=-.3, pose=('down', 'down'), expr=dict(mouth='flat')),
+# the opening (round 4): the teller squints at her terminal (image-right), points at it on "typo"; the banker behind her raises a counting
+# hand on "zeros" - acting is drawn every frame inside SPANS, then both go back to their neutral pose for their later scenes
+_RESET = dict(eyes='dot', mouth='flat', brow=0, brow_tilt=0)
+CAST = {'banker': dict(who='banker', face=.3, pose=('down', 'down'), expr=dict(mouth='flat'),
+                       poses=[('n005', -0.25, ('down', 'count')), ('n005', 1.5, ('down', 'down'))],
+                       exprs=[('n005', -0.3, dict(mouth='smirk', brow=-.25, eyes='dot')), ('n005', 1.6, _RESET)], looks=[('n005', -0.4, .45), ('n005', 1.6, .3)]),
+        'teller': dict(who='clerk', face=-.3, pose=('down', 'down'), expr=dict(mouth='flat'),
+                       poses=[('n004', -0.5, ('chin', 'down')), ('n004', 0.42, ('chin', 'point')), ('n004', 1.9, ('down', 'down'))],
+                       exprs=[('n004', -0.5, dict(eyes='half', brow=.45, brow_tilt=.35, mouth='flat')), ('n004', 0.45, dict(eyes='wide', brow=.75, brow_tilt=0)), ('n004', 2.0, _RESET)],
+                       looks=[('n004', -0.5, .5), ('n004', 2.0, -.3)]),
         'shareholder': dict(who='saver', face=-.25, pose=('down', 'down'), expr=dict(mouth='flat')),
         'nasa': dict(who='nasa', face=.2, pose=('down', 'down'), expr=dict(mouth='flat')),
         'elon_kid': dict(who='musk_kid', face=.2, expr=dict(mouth='flat', brow=.3)),
@@ -39,7 +47,7 @@ SPANS = {'banker': [('n005', 'n005'), ('n030', 'n030'), ('n038', 'n038'), ('n047
          'shareholder': [('n058', 'n058'), ('n061', 'n061'), ('n070', 'n070')], 'nasa': [('n050', 'n050')]}
 IDLE = set(CAST)
 CAST_SPAN = None
-TAGS = {'elon_kid': ('Elon Musk', 'Pretoria, age 12'), 'elon_teen': ('Elon Musk', 'Age 17'), 'elon': ('Elon Musk', 'Zip2 founder'), 'elon_zip2': ('Elon Musk', 'Zip2 founder'), 'elon_worried': ('Elon Musk', 'Christmas 2008')}
+TAGS = {'elon_kid': ('Elon Musk', 'Pretoria, South Africa'), 'elon_teen': ('Elon Musk', 'Age 17'), 'elon': ('Elon Musk', 'Zip2 founder'), 'elon_zip2': ('Elon Musk', 'Zip2 founder'), 'elon_worried': ('Elon Musk', 'Christmas 2008')}
 EVENTS = {}
 # ---- sound: a room bed per place (ranges by line id), music that follows the story, SFX are placed from the shot table in ElonFull.tsx's
 # sibling list SFX_AT below (line id, offset s, sound, gain)
@@ -52,16 +60,20 @@ BED = [(('n001', 'start', -0.6), ('n003', 'end', 0), 'amb:murmur', .5), (('n004'
        (('n068', 'start', 0), ('n069', 'end', 0), 'amb:murmur', .55), (('n070', 'start', 0), ('n078', 'end', 0), 'amb:hum', .35)]
 BED = [((a if isinstance(a, tuple) else a), b, nm, g) for a, b, nm, g in BED]
 SFX = []
-_SX = [('n001', .3, 'lib:camera-shutter', .6), ('n002', 'start', 'lib:whoosh-clean', .6), ('n003', .2, 'low_tone', .6), ('n004', 'start', 'stamp', .5), ('n006', 'start', 'lib:whoosh-memory', .5),
-       ('n007', 'start', 'boom', .6), ('n010', .5, 'lib:whoosh-short', .4), ('n014', .7, 'lib:thud-heavy', .6), ('n015', 'start', 'lib:ping', .4), ('n017', .2, 'lib:typing-keyboard', .6),
+_ABS = {'n001', 'n002', 'n003', 'n004', 'n005', 'n006', 'n007'}   # opening lines: a number = seconds after the line starts (elsewhere: fraction of the line)
+_SX = [('n001', 2.1, 'lib:whoosh-fast', .45), ('n001', 3.3, 'lib:boxing-bell', .7), ('n001', 3.65, 'lib:camera-shutter', .5), ('n001', 4.75, 'lib:display-digits-1', .5),
+       ('n002', 'start', 'lib:whoosh-clean', .6), ('n002', 0.2, 'lib:clock-ticking-fast', .45), ('n002', 1.9, 'lib:digital-counting-short', .55), ('n002', 3.15, 'lib:cash-register-kaching', .55),
+       ('n003', .2, 'low_tone', .6), ('n003', 0.7, 'lib:camera', .45), ('n004', 0.4, 'lib:click-mouse', .5), ('n005', 0.75, 'lib:display-digits-2', .55), ('n005', 1.57, 'lib:bell-ding', .5),
+       ('n006', 0.0, 'lib:riser-reverse', .55), ('n006', 1.45, 'lib:whoosh-memory', .45), ('n006', 1.9, 'lib:highlighter', .6), ('n006', 2.75, 'lib:swish-jump', .5), ('n006', 3.3, 'lib:paper-crumple', .5),
+       ('n006', 3.75, 'pop', .6), ('n007', 0.2, 'lib:whoosh-short', .4), ('n007', 1.6, 'lib:ascending', .4), ('n007', 'end', 'boom', .6), ('n010', .5, 'lib:whoosh-short', .4), ('n014', .7, 'lib:thud-heavy', .6), ('n015', 'start', 'lib:ping', .4), ('n017', .2, 'lib:typing-keyboard', .6),
        ('n018', .5, 'cash', .6), ('n019', .3, 'boom', .5), ('n021', .6, 'stamp', .8), ('n024', .5, 'lib:paper-flip', .5), ('n028', .5, 'cash', .5), ('n029', .3, 'lib:paper-slide', .6),
        ('n033', .2, 'lib:money', .6), ('n036', .5, 'lib:thud-heavy', .8), ('n037', .2, 'lib:whoosh-deep', .6), ('n040', .55, 'boom', .8), ('n041', .55, 'boom', .6), ('n042', .55, 'boom', .6),
        ('n047', .1, 'lib:paper-slide', .5), ('n048', .6, 'stamp', 1.0), ('n049', 'start', 'buzz', .7), ('n051', .4, 'lib:paper-slide', .5), ('n052', .1, 'low_tone', .6),
        ('n053', .3, 'lib:typing-digital', .6), ('n056', .5, 'pop', .5), ('n057', .3, 'lib:kids-yay', .5), ('n060', .4, 'lib:whoosh-wind', .5), ('n064', .5, 'stamp', 1.0), ('n066', .5, 'stamp', 1.0),
        ('n068', .2, 'lib:boxing-bell', .8), ('n069', .3, 'lib:digital-counting-short', .6), ('n073', .3, 'lib:digital-counting-short', .6), ('n078', .4, 'low_tone', .6)]
-SFX = [((l, w, 0.0), nm, None, g) for l, w, nm, g in _SX]
+SFX = [((l, 'start', w) if isinstance(w, float) and l in _ABS else (l, w, 0.0), nm, None, g) for l, w, nm, g in _SX]
 MUSIC = 'suspense'
-PADS = {}
+PADS = {'n006': 1.0}   # room for the zero-count insert before the rewind (voices move with it)
 def papers():
     out = {}
     for n, (w, h, fn) in PE.PROPS.items(): out[n] = (w, h, (lambda fn_, w_, h_: (lambda c: fn_(c, w_ / 2, h_ / 2, 0)))(fn, w, h))

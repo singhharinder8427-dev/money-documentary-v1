@@ -157,9 +157,11 @@ const CelShadow: React.FC<{at: V3; h: number; lift: number; sun: V3}> = ({at, h,
 const Canvas3: React.FC<{cam: Cam3; light: Required<Light>; shadows: boolean; dpr: number; children?: React.ReactNode}> = ({cam, light, shadows, dpr, children}) => {
   const frame = useCurrentFrame(); const sync = useRef<Sync>({done: -1, pending: null});
   useLayoutEffect(() => { if (sync.current.done !== frame && sync.current.pending === null) sync.current.pending = delayRender('3D frame ' + frame); });
-  useLayoutEffect(() => () => { if (sync.current.pending !== null) continueRender(sync.current.pending); }, []);
+  const gl = useRef<THREE.WebGLRenderer | null>(null);
+  // free the WebGL context when this layer unmounts (front layers come and go per place); otherwise Chrome runs out of contexts mid-render
+  useLayoutEffect(() => () => { if (sync.current.pending !== null) continueRender(sync.current.pending); gl.current?.dispose(); gl.current?.forceContextLoss(); }, []);
   return (
-    <ThreeCanvas width={W} height={H} dpr={dpr} flat frameloop="never" shadows={shadows} gl={{antialias: true, alpha: true, preserveDrawingBuffer: true}} style={{position: 'absolute', left: 0, top: 0}}>
+    <ThreeCanvas width={W} height={H} dpr={dpr} flat frameloop="never" shadows={shadows} onCreated={(s) => { gl.current = s.gl; }} gl={{antialias: true, alpha: true, preserveDrawingBuffer: true}} style={{position: 'absolute', left: 0, top: 0}}>
       <Rig cam={cam} light={light} shadows={shadows} frame={frame} sync={sync} />{children}
     </ThreeCanvas>);
 };
@@ -201,7 +203,7 @@ export const World: React.FC<WorldProps> = ({cam, light, sky = ['#0B1230', '#2E3
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
         <CamCtx.Provider value={cam}>{sorted}{rest}</CamCtx.Provider>
       </svg>
-      {front ? canvas(front, false) : null}
+      {canvas(front ?? null, false)/* always mounted: remounting per place leaks WebGL contexts on the PC's GPU */}
       {drawActors(placed.filter((x) => x.a.overFront))}
     </AbsoluteFill>);
 };

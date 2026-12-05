@@ -87,3 +87,44 @@ Fixed how (round 3, re-checked on 213 new stills, then 16 shots again, then S18 
 31. Corridor, school hall and sawmill lights toned down.  32. S04 camera lowered; set signs at the frame edge otherwise accepted.
 33. S67 pull-out ends with the bank sign inside the frame.
 Not checked yet: motion between frames, timing with the real narration, sound (stills only, estimated timing).
+
+## Round 4 (5 Dec 2026): 213 stills on the owner's real ElevenLabs narration (5:42)
+Timing: pictures, cards, tallies and counters land on their words on the real voice. One fix:
+1. TV titles showed "Â·" instead of "·" (NET WORTH · MUSK, ONE-DAY LOSS · NOV 5 2026) - a text-encoding slip from a round-3
+   edit; restored in `ElonFull.tsx` (S02, S62, S65, S70) and re-checked on stills.
+
+## Round 5 (5 Dec 2026): owner watched the 30 s test - "still a slideshow"; graphics too dark (opening 30 s only)
+Owner: "the 3D world looks good but it is still like a slide show ... we did the research on one of the videos from Paper Billions";
+"ignore the brand colour for once and make things easy to read, easy on the eyes". The 3D places stay as they are.
+1. **Story through action (MEGASPEED study).** Each opening line is now acted out on its words instead of a card on a TV:
+   n001 the Nasdaq screen shows the date, then a rocket climbs ("rocket company"), the bell swings with confetti and phone flashes
+   ("rings the opening bell"), then the price jumps $135 -> $161 ("at the Nasdaq"), and the camera pushes INTO the screen; n002
+   comes out of the bank TV showing the same screen: a closing-bell clock runs to 4:00, Musk's portrait appears on "one man", the
+   counter crosses $1 trillion on "trillion"; n003 seen from behind the queue, customers lift phones to film FIRST PERSON EVER;
+   n004/n005 the teller squints at her terminal and points ("typo?"), the banker behind her lifts a counting hand ("Count the
+   zeros"), insert over her shoulder: the 12 zeros light up one by one; n006 the TV rewinds 2026 -> 1981 and $1.1T -> $0, the
+   1981 class photo, our kid circled on "he", shoved on "other kids", hit by a paper ball on "pick on"; n007 pull out: the photo
+   (1981) -> dotted road -> the trillion (2026). 0.6 s pause added before n006 for the zero-count insert.
+2. **Light, easy-to-read graphics (this video only).** Graph-paper / white screens, dark ink text, blue = money up, coral =
+   losses; TV screens, date pages, typed cards, stamps, counters, name tags, chapter page, title card and outro restyled
+   (`kit3d.tsx` `LT`, `gridPaper`, `LightTag`; `ElonKit.tsx`). The 3D world is unchanged.
+3. Queue customers moved into the counter's front layer so they stay in front of it; teller terminal added at window 1.
+4. Sounds on every new action (bell, shutter, clock, counter, ka-ching, clicks, rewind riser, highlighter, crumple, pop).
+QA on the first stills (48 frames, 0-31 s), all fixed:
+5. S01 ended on a blurry, cut-off close-up and the crowd's phone flashes were never in frame -> split into 3 cuts (wide push-in on date +
+   rocket; low among the crowd for the bell with flashes + glowing confetti; straight on for the price, ending on the full SPCX page).
+6. The tower screen and the bank TV now draw the SAME SPCX page (`drawSpcx`), so the S01 -> S02 cut is a match cut; tower screen 2048 px.
+7. S03 "WORTH" and "$1 TRILLION" overlapped -> measured layout. Raised arms looked like poles -> thinner, and the phones show their lit
+   screens (white page, red BREAKING band) to the camera behind.
+8. S04 / S04b: the window-1 wall lamp sat exactly on the banker's head (looked like a light bulb) -> banker moved clear of it, S04b re-aimed.
+   The terminal hid the teller's pointing hand -> terminal moved right.
+9. S04c said "12 ZEROS" but $1,100,000,000,000 has 11 zeros (fact error) -> counts the zeros of the shown number: "11 ZEROS".
+   Pause before n006 0.6 -> 1.0 s so the banker's line plays fully and "11 ZEROS" stays readable.
+10. Counter digits (thin 7-segment, "$ 1, 100") -> clear bold digits, sized so they do not jump while counting.
+11. S05 class-photo caption line was cut at the bottom and repeated the name tag -> removed (plain print border).
+12. S06 money box cut at the right edge (pull-back happened under the title) -> the camera now pans along the arrow from the photo
+    (THERE) to the trillion (HERE) and lands on "here", before the title.
+13. Second check (66 stills): S01b re-framed (whole bell in frame, crowd heads + phone flashes along the bottom); S04 push-in ends with
+    the wall lamp clear of the teller's head; S06 holds on the photo through "there", then pans to the trillion on "here".
+14. Bridge fix: a scene pause (`PADS`) moved the voices but not the title / chapter cards, so the title covered the word "here" ->
+    `bridge3d.py` now moves every card that comes after a pause by the same amount.

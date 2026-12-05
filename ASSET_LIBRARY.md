@@ -606,3 +606,14 @@ Round 3 (5 Dec 2026), CREATED (Claude): paper props `check_ebay` ($1.5B PayPal s
 ## Elon video - small items + full composition (6 Dec 2026) - CREATED (Claude)
 `engine3d/src/scenes/ElonItems.tsx`: `Corridor3` (SPACEX / TESLA / SOLARCITY doors), `VaultRoom` (full / empty, round door, cash carts), `Nursery`, `ShopOffice` (desk, phone, payroll window), `DeskPhone`, `FaxMachine`, `classPhotoTex` + `Frame`, `Kitchen`, `CourtDesk`, `Airplane`, `CampusGate`, `SchoolHall`, `TwitterTower` (crane + hoisted sign), `RocketLaunch` (lift / wobble / explode), `Confetti`, `ClapSilhouette`, `MarkSign` (rough company plates). Preview: composition `ElonItemsPreview`.
 `ElonKit.tsx` (overlays: paper props with counters ON them, date tags, typed cards, stamps, chapter cards, hero-TV states) + `ElonFull.tsx` (70-shot composition `ElonFull`); Python side `videos/elon-trillionaire/scenes3d/full.py`, `export_endscreen.py`.
+
+## Elon video - flat 2.5D "fake 3D" style (5 Dec 2026) - LOCKED (owner: "mindblowing ... everything on point", on `previews/flat_trial_bank30_v4.mp4`)
+Replaces engine3d for this video (no Chrome / GPU; ~2 min per 30 s on the PC). Code: `videos/elon-trillionaire/flat_trial_bank30.py` (opening 0-32.5 s).
+| Name | Code key | What it is | Status |
+|---|---|---|---|
+| First City Bank lobby (flat 2.5D, night) | `far()` `near()` `fore()` + `build()` | navy walls, brass cornice, pendant lamps, gold FIRST CITY BANK, open vault with gold bars, wall TV, loan posters, walnut + brass counter with 4 glass windows, marble floor, red velvet rope; drawn once at 2x, brand vignette baked | LOCKED |
+| One continuous camera | `cam_scene()` `cam_path()` `mono()` + `SHOTS` | layers move at different speeds (far .75, actors 1.0, near 1.12, fore 1.6); dives INTO the TV / terminal and back out, never a cut | LOCKED |
+| Dark monitor screens | `dark()` `topbar()` `ticker()` `screen_body()` `terminal()` | navy grid that drifts, white text, gold money; calendar flip, rocket, bell, price line, clock, net-worth counter, rewind, zero counter | LOCKED |
+| Translucent black silhouettes | `sil()` `people()` | faceless, all the same, arms + legs, contact shadow; phones + flashes | LOCKED |
+| Cinematic title / chapter card | `cards()` `cine_bg()` `cine_text()` `letterbox()` | dark radial background, drifting dust, letterbox bars, light sweep; just the chapter title, no "Chapter N" | LOCKED |
+| Real-voice timing | `flat_words_0_33.json` + `wt()` `_real_caps()` | Whisper word times from the real mix; every picture and caption sits on its spoken word | LOCKED |

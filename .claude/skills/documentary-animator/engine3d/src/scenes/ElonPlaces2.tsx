@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import {World, cam3At, Cam3Key, V3, FPS, W, H, Actor3} from '../World3D';
 import {BrandVig, Glow, drawTex, FONT, GOLD, ORANGE, seeded} from '../kit3d';
 import {Wall, Box, Cyl, Ball, Ground, Silhouette, Tower, Skyline} from '../places';
-import {eio, clamp} from '../math';
+import {eio, clamp, lerp} from '../math';
 
 const DAY = {sun: [-5, 8, 6] as V3, sunColor: '#FFF4DE', sunI: 2.2, sky: '#CFE6FF', bounce: '#B8A88E', ambI: 1.2};
 const IN = {sun: [-3, 7, 5] as V3, sunColor: '#FFF1D8', sunI: 1.0, sky: '#F4EEE0', bounce: '#B8A88E', ambI: 1.1};
@@ -189,11 +189,32 @@ export const ShareholderHall: React.FC<{cards?: number}> = ({cards = 0}) => <>
   {[-8, 0, 8].map((x) => <group key={x}><Box pos={[x, 7.3, -5]} size={[1.2, 0.2, 0.4]} r={0.03} color="#1E1E22" /><Glow pos={[x, 6.9, -5]} size={4} color="#FFF3D0" a={0.4} /></group>)}
   <pointLight position={[0, 6, -4]} intensity={60} distance={22} decay={2} color="#FFE9C8" />
 </>;
-export const NasdaqTower: React.FC<{t: number}> = ({t}) => {
-  const screen = drawTex(`nq/${Math.floor(t * 6)}`, 1024, 1024, (g, w, h) => {
+/** the SPCX price page - drawn the same on the Times Square screen and on the bank TV, so the cut between them matches */
+export const drawSpcx = (g: CanvasRenderingContext2D, w: number, h: number, k = 1) => {
+  g.fillStyle = '#0092BC'; g.fillRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.22)'); gr.addColorStop(1, 'rgba(0,0,0,.22)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${Math.round(h * 0.2)}px "${FONT.title}"`; g.fillText('SPCX', w / 2, h * 0.34);
+  g.font = `${Math.round(h * 0.13)}px "${FONT.label}"`; g.fillText(`$135 → $${Math.round(lerp(135, 161, k))}`, w / 2, h * 0.56); g.fillStyle = '#FFE08A'; g.fillText(`+${Math.round(19 * k)}%`, w / 2, h * 0.72); };
+/** show (opening, round 4): the screen tells n001 word by word - date, the rocket company, the bell rings, the price jumps.
+ *  Values are progress 0..1 per phase; without show the screen holds the final price (the n068 return). */
+export type NqShow = {date: number; rocket: number; bell: number; price: number; flash?: boolean};
+export const NasdaqTower: React.FC<{t: number; show?: NqShow}> = ({t, show}) => {
+  const ph = !show ? 'price' : show.price > 0 ? 'price' : show.bell > 0 ? 'bell' : show.rocket > 0 ? 'rocket' : 'date';
+  const pk = !show ? 1 : show.price, key = `nq/${ph}/${Math.floor(t * 15)}/${pk.toFixed(2)}/${show ? show.rocket.toFixed(2) : 1}`;
+  const screen = drawTex(key, 2048, 2048, (g) => { g.scale(2, 2); const w = 1024, h = 1024;
     g.fillStyle = '#0092BC'; g.fillRect(0, 0, w, h); const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#FFFFFF'; g.font = `130px "${FONT.title}"`; g.textAlign = 'center'; g.fillText('SPCX', w / 2, 330); g.font = `100px "${FONT.label}"`; g.fillText('$135 → $161', w / 2, 480); g.fillStyle = GOLD; g.fillText('+19%', w / 2, 600);
-    g.fillStyle = '#FFFFFF'; g.fillRect(0, 760, w, 6); g.font = `60px "${FONT.label}"`; for (let i = 0; i < 4; i++) g.fillText(['TSLA  ▲', 'SPCX  ▲', 'NVDA  ▲', 'MSFT  ▼'][i], 130 + i * 250 - ((t * 120) % 250), 860); }, false);
+    g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (ph === 'date') { g.font = `150px "${FONT.title}"`; g.fillText('JUNE 12', w / 2, 330); g.fillText('2026', w / 2, 500); g.font = `56px "${FONT.label}"`; g.fillText('NASDAQ  ·  NEW YORK', w / 2, 650); }
+    if (ph === 'rocket') { const r = show!.rocket, y = 700 - 420 * r;                            // the rocket company: a rocket climbs the screen
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(w / 2 - 10, y + 120, 20, Math.max(0, 700 - y)); g.fillStyle = '#FFD58A'; g.beginPath(); g.moveTo(w / 2 - 30, y + 110); g.lineTo(w / 2, y + 190 + Math.sin(t * 40) * 14); g.lineTo(w / 2 + 30, y + 110); g.fill();
+      g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(w / 2, y - 120); g.quadraticCurveTo(w / 2 + 46, y - 40, w / 2 + 40, y + 110); g.lineTo(w / 2 - 40, y + 110); g.quadraticCurveTo(w / 2 - 46, y - 40, w / 2, y - 120); g.fill();
+      g.font = `120px "${FONT.title}"`; g.fillText('SPCX', w * 0.24, 300); g.font = `52px "${FONT.label}"`; g.fillText('SPACEX', w * 0.24, 390); g.fillText('DEBUT', w * 0.76, 390); g.font = `120px "${FONT.title}"`; g.fillText('IPO', w * 0.76, 300); }
+    if (ph === 'bell') { const sw = Math.sin(t * 13) * 0.45 * Math.exp(-(show!.bell) * 1.2), cx = w / 2, cy = 430;   // the opening bell swings and rings
+      g.save(); g.translate(cx, cy - 170); g.rotate(sw); g.fillStyle = '#FFD58A'; g.beginPath(); g.moveTo(-150, 250); g.quadraticCurveTo(-140, 0, 0, -10); g.quadraticCurveTo(140, 0, 150, 250); g.closePath(); g.fill();
+      g.fillRect(-175, 240, 350, 40); g.beginPath(); g.arc(0, 300, 34, 0, 7); g.fill(); g.restore();
+      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 12; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { const rr = 230 + i * 60 + ((t * 300) % 60); g.beginPath(); g.arc(cx, cy, rr, -0.5, 0.5); g.stroke(); g.beginPath(); g.arc(cx, cy, rr, Math.PI - 0.5, Math.PI + 0.5); g.stroke(); }
+      g.fillStyle = '#FFFFFF'; g.font = `96px "${FONT.title}"`; g.fillText('OPENING BELL', w / 2, 740); }
+    if (ph === 'price') { drawSpcx(g, w, 760, pk); g.fillStyle = '#FFFFFF'; }
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 760, w, 6); g.font = `60px "${FONT.label}"`; g.textAlign = 'left'; for (let i = 0; i < 5; i++) g.fillText(['TSLA  ▲', 'SPCX  ▲', 'NVDA  ▲', 'MSFT  ▼', 'AAPL  ▲'][i], 60 + i * 250 - ((t * 120) % 250), 860); }, false);
   return <>
     <Ground size={[60, 50]} at={[0, -8]} color="#2A2B33" rough={0.9} /><Ground size={[60, 7]} at={[0, 6]} y={0.01} color="#34353E" />
     {Array.from({length: 7}, (_, i) => <Box key={i} pos={[-6 + i * 2, 0.02, 6]} size={[1.0, 0.01, 6]} r={0} color="#F4F4F0" />)}
@@ -206,6 +227,7 @@ export const NasdaqTower: React.FC<{t: number}> = ({t}) => {
     <Skyline n={20} x={[-45, 45]} z={[-50, -22]} h={[20, 70]} seed={4} /><Tower pos={[-14, 0, -14]} size={[9, 30, 8]} seed={31} /><Tower pos={[15, 0, -15]} size={[10, 36, 8]} seed={32} />
     {[[-12, 'AI', '#7A3EC8'], [11, 'TSLA', '#E82127'], [-8, 'SPCX', '#0B1230']].map(([x, txt, bg], i) => <Sign3 key={i} pos={[x as number, 6 + (i % 2) * 3, -9]} size={[3, 1.6]} txt={txt as string} bg={bg as string} fg="#FFFFFF" px={120} />)}
     {Array.from({length: 16}, (_, i) => <Silhouette key={i} pos={[-10 + (i % 8) * 2.6 + seeded(i) * 0.5, 0, 1.5 + Math.floor(i / 8) * 1.6]} h={1.7 + seeded(i + 7) * 0.2} seed={i} col={['#141B38', '#2A2440', '#1E2E3E'][i % 3]} />)}
+    {show?.flash && Array.from({length: 16}, (_, i) => ((t * 1.7 + seeded(i + 40) * 9) % 1) < 0.06 ? <Glow key={'f' + i} pos={[-10 + (i % 8) * 2.6 + seeded(i) * 0.5 + 0.2, 2.15, 1.5 + Math.floor(i / 8) * 1.6 - 0.3]} size={1.6} color="#FFFFFF" a={0.95} /> : null)}
     {[-9, -3, 3, 9].map((x) => <group key={x}><Cyl pos={[x, 0, 2.2]} r={0.06} h={4.6} color="#2A2E3A" /><Glow pos={[x, 4.7, 2.2]} size={2.4} color="#FFD58A" a={0.8} /><pointLight position={[x, 4.6, 2.2]} intensity={20} distance={9} decay={2} color="#FFC060" /></group>)}
   </>;
 };

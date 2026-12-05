@@ -45,9 +45,13 @@ def png(path, w, h, draw):
 
 def main(name):
     sc = load_scene(name); tl, script = timeline(); slug = V.name; out = E3 / 'public' / slug / name
-    shift = 0.0                                                               # scene pauses: move this scene's lines (and captions, cast, voices) later
+    shift, marks, pads = 0.0, [], getattr(sc, 'PADS', {})                    # scene pauses: move this scene's lines (and captions, cast, voices) later
     for lid in sc.LINES:
-        shift += getattr(sc, 'PADS', {}).get(lid, 0.0); st, d = tl.cues[lid]; tl.cues[lid] = (st + shift, d)
+        st, d = tl.cues[lid]
+        if lid in pads: shift += pads[lid]; marks.append((st, shift))
+        tl.cues[lid] = (st + shift, d)
+    for e in tl.events:                                                       # title / chapter / outro cards after a pause move with the lines
+        k = max((sh for st, sh in marks if st <= e['t0'] + 1e-6), default=0.0); e['t0'] += k; e['t1'] += k
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
     fonts = E3 / 'public' / 'fonts'; fonts.mkdir(parents=True, exist_ok=True)
@@ -77,6 +81,7 @@ def main(name):
             for lid, word, pose, side in cf.get('gestures', ()): actors[k].gesture_on(lid, word, pose, side)
             for lid, off, kw in cf.get('exprs', ()): actors[k].expression(tl.start(lid) + off, **kw)
             for lid, off, pose in cf.get('poses', ()): actors[k].pose(tl.start(lid) + off, pose)
+            for lid, off, d in cf.get('looks', ()): actors[k].look_at(tl.start(lid) + off, actors[k].x + (1 if d > 0 else -1), abs(d))   # head + eyes turn image-right (+) / left (-)
         for k, a in actors.items():
             meta = dict(imgW=IMG_W, imgH=IMG_H, footX=FOOT_X, footY=FOOT_Y, figPx=FIG_PX, spans=[], idle=0)
             for i, (la, lb) in enumerate(sc.SPANS.get(k, ())):
@@ -119,7 +124,7 @@ def main(name):
     tag_meta = {}
     for k, (nm, role) in getattr(sc, 'TAGS', {}).items():
         f1, f2 = skia.Font(Wd.F_LABEL, 84), skia.Font(Wd.F_LABEL2, 48); w = int(max(f1.measureText(nm.upper()), f2.measureText(role.upper())) + 90)
-        png(out / 'tags' / f'{k}.png', w + 20, 190, lambda c: Wd.lower_third(c, nm, role, 1.0, x=10, y=50)); tag_meta[k] = dict(src=f'{slug}/{name}/tags/{k}.png', w=w + 20, h=190)
+        png(out / 'tags' / f'{k}.png', w + 20, 190, lambda c: Wd.lower_third(c, nm, role, 1.0, x=10, y=50)); tag_meta[k] = dict(src=f'{slug}/{name}/tags/{k}.png', w=w + 20, h=190, name=nm, role=role)
 
     # ---- sound: voices + code music (never stops) + room / city beds + SFX on picture events, mixed to -14 LUFS
     n_s = int(dur * A.SR) + A.SR; voice = np.zeros(n_s); sfx = np.zeros(n_s)

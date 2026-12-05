@@ -8,6 +8,31 @@ import {W, H, V3} from './World3D';
 import {clamp, eout, smooth} from './math';
 
 export const NAVY = '#0B1230', NAVY2 = '#14213D', GOLD = '#FCA311', ORANGE = '#F35B04', WHITE = '#FFFFFF', INK = '#1B2340';
+/** LIGHT graphics (owner, 5 Dec 2026, Elon video: "ignore the brand colour for once, easy to read, easy on the eyes"): paper-white
+ *  grounds, dark ink type, blue = money up, coral = loss / alert (the owner's picked stills: still3_3, still4_2/3/4). */
+export const LT = {paper: '#FBF8F1', card: '#FFFFFF', ink: '#1E2433', soft: '#5B6478', line: '#D9DEE8', grid: '#E4ECF6', blue: '#2563C9', blueBg: '#E8F0FC', coral: '#E5484D', coralBg: '#FDECEC'};
+/** graph-paper ground (the owner's favourite text background) drawn into a canvas */
+export const gridPaper = (g: CanvasRenderingContext2D, w: number, h: number, step = 48) => {
+  g.fillStyle = LT.paper; g.fillRect(0, 0, w, h); g.strokeStyle = LT.grid; g.lineWidth = 2;
+  for (let x = step; x < w; x += step) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (let y = step; y < h; y += step) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+};
+/** CSS version of the graph-paper ground for HTML cards */
+export const gridCss = (step = 48) => `linear-gradient(${LT.grid} 2px, transparent 2px) 0 0 / ${step}px ${step}px, linear-gradient(90deg, ${LT.grid} 2px, transparent 2px) 0 0 / ${step}px ${step}px, ${LT.paper}`;
+
+// ------------------------------------------------------------------------------------------------ images for canvas textures
+const imgEls = new Map<string, HTMLImageElement>();
+/** preload images from public/ so canvas textures can draw them (our cast frames on a TV, a photo); delays the frame until loaded */
+export const useImages = (paths: string[]) => {
+  const [, bump] = useState(0);
+  useEffect(() => {
+    const miss = paths.filter((p) => !imgEls.has(p)); if (!miss.length) return; const h = delayRender('images');
+    Promise.all(miss.map((p) => new Promise<void>((ok) => { const im = new Image(); im.onload = () => { imgEls.set(p, im); ok(); }; im.onerror = () => { console.error('missing image', p); ok(); }; im.src = staticFile(p); })))
+      .then(() => { bump((x) => x + 1); continueRender(h); });
+  }, [paths.join('|')]);
+  return paths.every((p) => imgEls.has(p));
+};
+export const img = (p: string) => imgEls.get(p) ?? null;
 export const NIGHT = {sky: '#0B1230', sky2: '#3A2E6E', wall: '#2E3770', warm: '#FFC060', warm2: '#FFD58A'};
 
 // ------------------------------------------------------------------------------------------------ fonts (locked, BRAND.md)
@@ -32,10 +57,12 @@ export const drawTex = (key: string, w: number, h: number, draw: (g: CanvasRende
   const hit = canvasCache.get(key); if (hit) return hit;
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g = cv.getContext('2d')!; draw(g, w, h);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  if (keep) canvasCache.set(key, t);
-  if (canvasCache.size > 400) { const k0 = canvasCache.keys().next().value; if (k0) { canvasCache.get(k0)?.dispose(); canvasCache.delete(k0); } }
+  // per-frame textures (2048 px screens) must be freed or Chrome runs out of GPU memory mid-render; a disposed one re-uploads if still used
+  const q = keep ? canvasCache : transient; q.set(key, t);
+  if (q.size > (keep ? 80 : 16)) { const k0 = q.keys().next().value; if (k0) { q.get(k0)?.dispose(); q.delete(k0); } }
   return t;
 };
+const transient = new Map<string, THREE.CanvasTexture>();
 /** soft radial light (for glows, lamp halos, flashes) */
 export const glowTex = (col = '#FFD58A') => drawTex('glow/' + col, 128, 128, (g) => {
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, col); r.addColorStop(0.25, col + 'AA'); r.addColorStop(1, col + '00');
@@ -103,6 +130,13 @@ export const LowerThird: React.FC<{t: number; at: number; src: string; x?: numbe
   const u = t - at; if (u < 0 || u > hold + od) return null;
   const k = u < 0.4 ? backOut(u / 0.4) : 1; const out = u > hold ? smooth((u - hold) / od) : 0;
   return <Img src={staticFile(src)} style={{position: 'absolute', left: x - 120 * out, top: y, transformOrigin: '0 0', transform: `scaleX(${k})`, opacity: 1 - out}} />;
+};
+/** LIGHT name + role tag (Elon video): white card, dark name, blue role line, a blue edge bar; scales in, holds, slides out */
+export const LightTag: React.FC<{t: number; at: number; name: string; role: string; x?: number; y?: number; hold?: number}> = ({t, at, name, role, x = 80, y = 800, hold = 3.6}) => {
+  const u = t - at; if (u < 0 || u > hold + 0.5) return null; const k = u < 0.4 ? backOut(u / 0.4) : 1, out = u > hold ? smooth((u - hold) / 0.5) : 0;
+  return <div style={{position: 'absolute', left: x - 120 * out, top: y, transformOrigin: '0 0', transform: `scaleX(${k})`, opacity: 1 - out, background: LT.card, borderLeft: `14px solid ${LT.blue}`, borderRadius: 10, padding: '14px 34px 16px 26px', boxShadow: '0 10px 26px rgba(20,30,60,.28)'}}>
+    <div style={{font: `76px "${FONT.label}"`, color: LT.ink, lineHeight: 1, letterSpacing: 1}}>{name.toUpperCase()}</div>
+    <div style={{font: `42px "${FONT.label2}"`, color: LT.blue, lineHeight: 1.1, marginTop: 6, letterSpacing: 1}}>{role.toUpperCase()}</div></div>;
 };
 const backOut = (u: number) => { u = clamp(u); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 

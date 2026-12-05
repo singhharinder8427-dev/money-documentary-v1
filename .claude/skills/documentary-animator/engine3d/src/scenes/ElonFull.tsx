@@ -5,17 +5,17 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 import {World, cam3At, Cam3Key, V3, FPS, W, H, Actor3} from '../World3D';
-import {BrandVig, Captions, LowerThird, Glow, drawTex, FONT, GOLD, ORANGE, NAVY} from '../kit3d';
+import {BrandVig, Captions, LowerThird, LightTag, Glow, drawTex, FONT, GOLD, ORANGE, NAVY, LT, gridCss, useImages} from '../kit3d';
 import {Ground, Box, Wall} from '../places';
 import {eio, eout, prog, lerp, clamp, bump} from '../math';
-import {BankLobby, BankFront} from './ElonPlaces';
+import {BankLobby, BankFront, MON} from './ElonPlaces';
 import {PretoriaStreet, SchoolStairs, HospitalRoom, KidBedroom} from './ElonChildhood';
 import {Farm, Sawmill, Dorm, Zip2Office, LaunchPad, TeslaShop, NasaOffice, NasaDesk, ShareholderHall, NasdaqTower, CashCart, Plate, Roadster} from './ElonPlaces2';
 import {Corridor3, VaultRoom, Nursery, ShopOffice, FaxMachine, DeskPhone, Frame, classPhotoTex, Kitchen, CourtDesk, Airplane, CampusGate, SchoolHall, TwitterTower, RocketLaunch, Confetti, ClapSilhouette, ClosedDoor, MarkSign} from './ElonItems';
-import {Timing, BASE, ts, cast, Paper, PaperSpec, DateTag, TypedCard, Stamp, BigCounter, Chapter, tvTex, TVSpec, R20, R21, R22, R22b, R26, CounterPlate, money} from './ElonKit';
+import {Timing, BASE, ts, cast, castImg, Paper, PaperSpec, DateTag, TypedCard, Stamp, BigCounter, Chapter, tvTex, monitorTex, TVSpec, R20, R21, R22, R22b, R26, CounterPlate, money} from './ElonKit';
 
-type Pose = [V3, V3, number];
-const c = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, f: number): Pose => [[px, py, pz], [lx, ly, lz], f];
+type Pose = [V3, V3, number, number?];   // [position, look-at, fov, optional key time 0..1 within the shot (default: evenly spaced)]
+const c = (px: number, py: number, pz: number, lx: number, ly: number, lz: number, f: number, at?: number): Pose => [[px, py, pz], [lx, ly, lz], f, at];
 type Ctx = {t: number; u: number; k: number; T: Timing; tv: THREE.Texture | null};
 type Place = {scene: React.ReactNode; front?: React.ReactNode; light: any; sky: [string, string]; vig?: [number, number]; actors?: Actor3[]};
 type Overlay = PaperSpec | {k: 'date'; at: string; text: string; hold?: number; col?: string} | {k: 'card'; at: string; text: string; gold?: string; x?: number; y?: number; w?: number; px?: number; dark?: boolean; hold?: number} |
@@ -32,7 +32,7 @@ const flat = (col: string): [string, string] => [col, col];
 
 // ------------------------------------------------------------------------------------------------ the places (each returns scene + light + sky)
 const PL: Record<string, (x: Ctx & {A: Actor3[]; o: any}) => Place> = {
-  lobby: ({t, tv, A, o}) => ({scene: <BankLobby t={t} board={tv ?? tvTexDefault} />, front: <BankFront />, light: LOBBY, sky: flat('#1D2B52'), vig: [0.55, 0.1], actors: A}),
+  lobby: ({t, tv, A, o}) => ({scene: <BankLobby t={t} board={tv ?? tvTexDefault} />, front: <BankFront mon={o.mon ?? null} phones={o.phones ?? 0} t={t} />, light: LOBBY, sky: flat('#1D2B52'), vig: [0.55, 0.1], actors: A}),
   street: ({t, A}) => ({scene: <PretoriaStreet t={t} />, light: {...DAY, fog: ['#CFE6FF', 30, 90], focus: [0, 0, -3], span: 14}, sky: ['#7FB8F0', '#CFE6FF'], vig: [0.4, 0.08], actors: A}),
   stairs: ({t, A}) => ({scene: <SchoolStairs t={t} />, light: {...DAY, sunI: 1.6, fog: ['#E8E0C8', 12, 40], focus: [0, 0, -3], span: 8}, sky: flat('#E8E0C8'), vig: [0.6, 0.05], actors: A}),
   hospital: ({t, A}) => ({scene: <HospitalRoom t={t} />, light: {...DAY, sunI: 1.2, ambI: 1.1, fog: ['#D8E6DA', 8, 20], focus: [0, 0, -1.5], span: 4}, sky: flat('#D8E6DA'), vig: [0.6, 0.05], actors: A}),
@@ -45,7 +45,7 @@ const PL: Record<string, (x: Ctx & {A: Actor3[]; o: any}) => Place> = {
   tesla: ({A, o}) => ({scene: <><TeslaShop />{o.frameDown && <Frame pos={[-0.4, 0.68, -1.2]} down />}</>, light: {...NIGHT, sunI: 1.0, ambI: 1.6, fog: ['#6A6C78', 30, 80], focus: [0, 0, -4], span: 12}, sky: flat('#6A6C78'), actors: A}),
   nasa: ({A}) => ({scene: <NasaOffice />, front: <NasaDesk />, light: room({}, '#E4E4EA'), sky: flat('#E4E4EA'), vig: [0.5, 0.06], actors: A}),
   hall: ({A, o}) => ({scene: <ShareholderHall cards={o.cards ?? 0} />, light: {...NIGHT, sunI: 0.5, ambI: 1.0, fog: ['#202A48', 24, 60], focus: [0, 0, -5], span: 14}, sky: flat('#202A48'), actors: A}),
-  nasdaq: ({u, A, o}) => ({scene: <><NasdaqTower t={u} />{o.party && <><Confetti t={u} area={[-6, 6, -2, 4]} y0={9} /></>}</>, light: {...NIGHT, fog: ['#2A2440', 40, 120], focus: [0, 0, -4], span: 16}, sky: ['#0B1230', '#3A2E6E'], vig: [0.7, 0.1], actors: A}),
+  nasdaq: ({u, A, o}) => ({scene: <><NasdaqTower t={u} show={o.show} />{o.party && <><Confetti t={u} area={[-6, 6, -2, 4]} y0={9} /></>}{o.burst !== undefined && o.burst >= 0 && <Confetti t={o.burst + 2} n={90} area={[-7, 7, -3, 4]} y0={11} />}</>, light: {...NIGHT, fog: ['#2A2440', 40, 120], focus: [0, 0, -4], span: 16}, sky: ['#0B1230', '#3A2E6E'], vig: [0.7, 0.1], actors: A}),
   corridor: ({u, k, A, o}) => ({scene: <Corridor3 open={o.open ?? [0, 0, 0]} />, light: {...IN, fog: ['#E4DCCB', 18, 50], focus: [0, 0, -6], span: 14}, sky: flat('#E4DCCB'), actors: A}),
   vault: ({A, o}) => ({scene: <VaultRoom fill={o.fill ?? 1} door={o.door ?? 1} carts={o.carts ?? []} />, light: {...IN, sunI: 0.7, fog: ['#6A7080', 18, 50], focus: [0, 0, -8], span: 12}, sky: flat('#4A4F5C'), vig: [0.5, 0.08], actors: A}),
   nursery: ({u}) => ({scene: <Nursery t={u} />, light: {...IN, sunI: 0.15, ambI: 0.55, fog: ['#1E2646', 8, 20], focus: [0, 0, -1.5], span: 6}, sky: flat('#1E2646'), vig: [0.7, 0.1]}),
@@ -84,13 +84,39 @@ const LOB_Q: Pose[] = [c(-3.8, 1.8, 3.5, -0.7, 1.7, -6.5, 46), c(-2.8, 1.7, 1.5,
 const LOB_Q_R: Pose[] = [c(2.8, 1.6, -0.6, -1.0, 1.5, -6.5, 44), c(1.9, 1.6, -2.0, -1.0, 1.5, -6.5, 40)];
 const LOB_Q_HIGH: Pose[] = [c(-4.6, 2.8, 0.4, -0.5, 1.4, -6.5, 46), c(-3.4, 2.3, -1.6, -0.5, 1.4, -6.5, 42)];
 const PAD_ELON: V3 = [-1.6, 0, 2.5];
+const TELLER_A: V3 = [-6.6, 0.42, -9.0], BANKER_A: V3 = [-8.3, 0.42, -9.35];   // banker clear of the window-1 wall lamp (x -7.5)
+/** n001 on the Times Square screen: date, rocket on "rocket company", bell on "rings the opening bell", price on "Nasdaq"; flashes + confetti from the bell */
+const nqX = (x: Ctx) => ({show: {date: 1, rocket: clamp((x.t - ts(x.T, 'n001+2.1')) / 1.1), bell: x.t > ts(x.T, 'n001+3.3') ? clamp((x.t - ts(x.T, 'n001+3.3')) / 1.4) + 0.001 : 0,
+  price: x.t > ts(x.T, 'n001+4.75') ? clamp((x.t - ts(x.T, 'n001+4.75')) / 1.2) + 0.001 : 0, flash: x.t > ts(x.T, 'n001+3.6')}, burst: x.t - ts(x.T, 'n001+3.6')});
+const openA = (T: Timing, t: number): Actor3[] => [cast(T, t, 'teller', TELLER_A, 1.72, {hide: 0.6}), cast(T, t, 'banker', BANKER_A, 1.78, {hide: 0.6})];
+/** camera d metres in front of the teller's terminal screen, looking straight at it (over her shoulder) */
+const monCam = (d: number): Pose => { const n: V3 = [Math.sin(MON.ry), 0, Math.cos(MON.ry)], m: V3 = [MON.pos[0], MON.pos[1] + 0.315, MON.pos[2]];
+  return [[m[0] + n[0] * d, m[1] + 0.03, m[2] + n[2] * d], m, 34]; };
 const SHOTS: Shot[] = [
-  {id: 1, a: 'n001', place: 'nasdaq', cam: [c(3, 2.6, 22, 0, 7, -8, 56), c(1, 4, 14, 0, 9, -6.6, 40), c(0.5, 5.2, 10, 0, 9, -6.6, 38)], ov: [{k: 'date', at: 'n001', text: 'JUN 12 2026', hold: 2.6}]},
-  {id: 2, a: 'n002', place: 'lobby', cam: TV_PUSH, tv: {m: 'counter', to: 1100000000000, at: 'n002+0.4', sub: 'NET WORTH Â· MUSK'}},
-  {id: 3, a: 'n003', place: 'lobby', cam: TV_TRUCK_L, tv: {m: 'card', text: 'NOBODY HAS EVER BEEN WORTH THAT MUCH', gold: 'EVER', at: 'n003+0.2'}},
-  {id: 4, a: 'n004', place: 'lobby', cam: LOB_CTR, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker'])},
-  {id: 5, a: 'n006', place: 'lobby', cam: [c(0.2, 3.0, -3.6, 0, 5.0, -10, 36), c(-0.3, 4.8, -6.2, -0.5, 5.0, -10, 28)], tv: {m: 'photo'}, ov: [{k: 'date', at: 'n006+0.6', text: '1980s'}, {k: 'tag', key: 'elon_kid', at: 'n006+0.5'}]},
-  {id: 6, a: 'n007', place: 'lobby', cam: TV_LEFT_LOW, tv: {m: 'card', text: 'THE FIRST TRILLIONAIRE', gold: 'TRILLIONAIRE', at: 'n007'}},
+  // OPENING (owner round 4, 5 Dec 2026: "still a slideshow" -> every shot shows the action of its line, on the word; light graphics)
+  // n001: the Nasdaq screen tells the line in 3 cuts - date + rocket (push in), the bell (in the crowd), the price (push into the page)
+  {id: 1, a: 'n001', place: 'nasdaq', cam: [c(3, 2.6, 24, 0, 8, -8, 56), c(1.2, 4.0, 13.5, 0, 9.6, -6.6, 40)], x: nqX},
+  // cut-in on the bell: low among the crowd, phones flashing, confetti
+  {id: 101, a: 'n001+3.42', place: 'nasdaq', cam: [c(-0.6, 1.4, 11.0, 0, 8.0, -6.6, 56), c(-0.4, 1.45, 10.4, 0, 8.1, -6.6, 56)], x: nqX},
+  // straight on: the price jumps; the camera pushes in until the SPCX page fills the frame (same page as the bank TV in S02)
+  {id: 102, a: 'n001+4.77', place: 'nasdaq', cam: [c(0, 8.6, 15.5, 0, 10.6, 0.4, 34), c(0, 10.94, 10.1, 0, 10.94, 0.4, 34)], x: nqX},
+  // n002: out of the bank TV (same teal screen) -> the closing-bell clock runs to 4:00 -> Musk's portrait on "one man" -> the counter crosses $1 trillion on "trillion"
+  {id: 2, a: 'n002', place: 'lobby', cam: [c(0, 5.21, -6.01, 0, 5.21, -9.85, 34, 0), c(0.15, 4.7, -3.4, 0, 5.1, -10, 40, 0.28), c(0.35, 4.3, -1.9, 0, 5.0, -10, 42, 1)],
+    tv: {m: 'worth', spcx: 'n002', clock: 'n002+0.2', man: 'n002+1.5', count: 'n002+1.9', badge: 'n002+3.15', to: 1100000000000}},
+  // n003: behind the waiting customers - the TV flashes FIRST PERSON EVER, they lift their phones to film it
+  {id: 3, a: 'n003', place: 'lobby', cam: [c(-3.6, 1.35, -1.9, -1.2, 4.7, -10, 46), c(-3.2, 1.45, -2.7, -0.8, 4.9, -10, 42)], tv: {m: 'first', at: 'n003+0.15'}, x: (x) => ({phones: clamp((x.t - ts(x.T, 'n003+0.5')) / 1.5)})},
+  // n004 / n005: the teller squints at her terminal and points ("Is that a typo?"); the banker behind her raises a counting hand ("Count the zeros.");
+  // insert over her shoulder: the 12 zeros light up one by one
+  {id: 4, a: 'n004', place: 'lobby', cam: [c(-4.5, 1.8, -5.0, -6.4, 1.75, -9.0, 34), c(-5.25, 1.78, -5.8, -6.5, 1.75, -9.0, 30)], x: (x) => ({mon: monitorTex(x.t, 1e9), actors: openA(x.T, x.t)})},
+  {id: 41, a: 'n005', place: 'lobby', cam: [c(-8.6, 1.85, -5.6, -8.0, 1.9, -9.4, 32), c(-8.45, 1.85, -6.2, -8.0, 1.9, -9.4, 28)], x: (x) => ({mon: monitorTex(x.t, 1e9), actors: openA(x.T, x.t)})},
+  {id: 42, a: 'n005+0.65', place: 'lobby', cam: [monCam(0.74), monCam(0.6)], x: (x) => ({mon: monitorTex(x.t, ts(x.T, 'n005+0.75'))})},
+  // n006: back on the hero TV - REWIND: the year runs 2026 -> 1981 and the money runs back to $0; the class photo; push in; our kid circled on "he";
+  // the boys beside him shove him on "other kids", a paper ball bonks him on "pick on"
+  {id: 5, a: 'n006', place: 'lobby', cam: [c(0.2, 3.7, -1.6, 0, 5.2, -10, 40, 0), c(0, 5.1, -5.7, 0, 5.2, -10, 40, 0.33), c(-0.45, 4.75, -7.0, -0.5, 4.8, -10, 38, 1)],
+    tv: {m: 'kid', rew: 'n006', photo: 'n006+1.45', circle: 'n006+1.9', shove: 'n006+2.75', bonk: 'n006+3.3'}, ov: [{k: 'tag', key: 'elon_kid', at: 'n006+2.1'}]},
+  // n007: pull back out of the TV: the photo (THERE, 1981) -> a dotted road -> the trillion (HERE, 2026)
+  // camera follows the road: on the photo (THERE) -> pans along the arrow -> lands on the trillion (HERE) on "here", before the title
+  {id: 6, a: 'n007', place: 'lobby', cam: [c(-1.83, 5.02, -6.6, -1.83, 5.02, -9.85, 36, 0), c(-1.75, 5.02, -6.85, -1.75, 5.02, -9.85, 36, 0.218), c(1.6, 5.15, -6.6, 1.6, 5.15, -9.85, 36, 0.277), c(1.6, 5.15, -6.9, 1.6, 5.15, -9.85, 36, 1)], tv: {m: 'there', at: 'n007', there: 'n007+1.5', here: 'n007+2.25'}},
   {id: 7, a: 'n008', place: 'street', cam: [c(2, 5, 15, 0, 3, -4, 50), c(1.0, 1.8, 10.5, 0, 2.6, -4, 46)], ov: [{k: 'date', at: 'n008+0.2', text: '1971'}], ac: [['elon_kid', [-0.6, 0, 3.2], 1.35]]},
   {id: 8, a: 'n009', place: 'bedroom', cam: [c(0.6, 1.5, 2.2, -0.6, 1.1, -2.4, 56), c(0.7, 1.3, 0.6, 0.4, 1.0, -2.6, 42)], ac: [['elon_kid_read', [0.0, 0, -1.6], 1.35]]},
   {id: 9, a: 'n010', place: 'street', cam: [c(-2, 1.6, 12, 0, 1.6, -4, 42), c(2.4, 1.5, 7.0, 1.6, 1.2, -4, 42)], ac: [['elon_kid_sad', [1.6, 0, 3.4], 1.35]]},
@@ -148,15 +174,15 @@ const SHOTS: Shot[] = [
   {id: 59, a: 'n066', place: 'court', cam: [c(0.3, 1.7, 3.2, 0, 1.5, -1.4, 42), c(0, 1.8, 4.0, 0, 1.5, -1.4, 46)], ov: [X('pay_contract_restored', 'n066', {x: 0.72, y: 0.58, s: 0.55, rot: -2, from: 'b', counter: {to: 139000000000, at: 1.0, px: 46, dy: 30}})], ac: [['judge', [-0.4, 0.55, -2.3], 1.8]]},
   {id: 60, a: 'n067', place: 'pad', cam: [c(5, 2.2, 12, 0, 3, -5, 54), c(4, 2.0, 9, 0, 3, -5, 50)], ac: [['elon_proud', PAD_ELON, 1.85]]},
   {id: 61, a: 'n068', place: 'nasdaq', cam: [c(3, 3, 20, 0, 8, -6.6, 50), c(0.5, 5, 10, 0, 9, -6.6, 38)], x: () => ({party: true}), ov: [{k: 'date', at: 'n068', text: 'JUN 2026'}]},
-  {id: 62, a: 'n069', place: 'lobby', cam: TV_LOW, tv: {m: 'counter', to: 1100000000000, at: 'n069+0.3', sub: 'NET WORTH Â· MUSK'}},
+  {id: 62, a: 'n069', place: 'lobby', cam: TV_LOW, tv: {m: 'counter', to: 1100000000000, at: 'n069+0.3', sub: 'NET WORTH · MUSK'}},
   {id: 63, a: 'n070', place: 'lobby', cam: LOB_Q_HIGH, x: (x) => lobbyA(x.T, x.t, ['teller', 'banker', 'shareholder']), ov: [X('stock_certificate', 'n071', {x: 0.8, y: 0.6, s: 0.42, rot: 3, from: 'r'})]},
   {id: 64, a: 'n072', place: 'lobby', cam: TV_RIGHT_HIGH, tv: {m: 'list', year: 'JUN 2026', from: R26, to: R26, at: 'n072', hi: 0}},
-  {id: 65, a: 'n073', place: 'lobby', cam: TV_LEFT_HIGH, tv: {m: 'counter', to: 79700000000, at: 'n073+0.6', col: 'o', neg: true, sub: 'ONE-DAY LOSS Â· NOV 5 2026'}},
+  {id: 65, a: 'n073', place: 'lobby', cam: TV_LEFT_HIGH, tv: {m: 'counter', to: 79700000000, at: 'n073+0.6', col: 'o', neg: true, sub: 'ONE-DAY LOSS · NOV 5 2026'}},
   {id: 66, a: 'n074', place: 'kitchen', cam: [c(1.6, 2.4, 2.4, -0.2, 0.8, -1.2, 44), c(1.0, 2.0, 1.6, -0.2, 0.8, -1.2, 38)], x: (x) => ({plate: x.u < 4.6}), ac: [['saver_shock', [-1.0, 0, -0.3], 1.65]]},
   {id: 67, a: 'n075', place: 'lobby', cam: [c(0.2, 3.0, -3.0, 0, 5.2, -10, 36), c(7.5, 2.0, 7.5, -1.5, 3.0, -7, 54)], tv: {m: 'list', year: 'DEC 2026', from: R26, to: R26, at: 'n075', hi: 0}},
   {id: 68, a: 'n076', place: 'stairs', cam: [c(1.2, 0.9, 3.6, 1.2, 2.6, -6, 52), c(1.1, 0.8, 2.6, 1.2, 2.4, -6, 48)], ov: [{k: 'card', at: 'n076+0.4', text: 'THE KID THEY THREW DOWN THE STAIRS NOW HAS MORE MONEY, ON PAPER, THAN ANYONE EVER', gold: 'ON PAPER', x: 0.5, y: 0.87, w: 1500, px: 40, dark: true}], ac: [['elon_proud', [-0.2, 0, -2.8], 1.85]]},
   {id: 69, a: 'n077', place: 'lobby', cam: TV_LEFT_LOW, tv: {m: 'card', text: 'ALL IN', gold: 'ALL IN', at: 'n077+0.4'}},
-  {id: 70, a: 'n078', place: 'lobby', cam: [c(0.2, 3.0, -3.6, 0, 5.0, -10, 36), c(0.2, 2.6, 3.5, 0, 4.2, -10, 50)], tv: {m: 'counter', to: 1000000000000, from: 887000000000, at: 'n078+0.2', sub: 'NET WORTH Â· MUSK'}},
+  {id: 70, a: 'n078', place: 'lobby', cam: [c(0.2, 3.0, -3.6, 0, 5.0, -10, 36), c(0.2, 2.6, 3.5, 0, 4.2, -10, 50)], tv: {m: 'counter', to: 1000000000000, from: 887000000000, at: 'n078+0.2', sub: 'NET WORTH · MUSK'}},
 ];
 SHOTS.push({id: 71, a: 'END', place: 'lobby', cam: []});
 SHOTS.pop();
@@ -165,14 +191,15 @@ const SignPlate: React.FC<{t: number; at: number; o: any}> = ({t, at, o}) => { i
   return <div style={{position: 'absolute', left: o.x * W, top: o.y * H, transform: `translate(-50%,-50%) translateY(${(1 - k) * -160}px) scale(${0.9 + 0.1 * k})`, opacity: k}}>
     <div style={{width: o.w ?? 340, padding: '6px 0', textAlign: 'center', background: o.bg, border: `5px solid ${o.fg}`, borderRadius: 6, font: `62px "${FONT.title}"`, color: o.fg, letterSpacing: 3, boxShadow: '0 10px 22px rgba(0,0,0,.45)'}}>{o.text}</div></div>; };
 // ------------------------------------------------------------------------------------------------ composition
-const K = (t: number, ps: Pose[]) => cam3At(t, ps.map(([p, l, f], i) => [i / Math.max(1, ps.length - 1), {pos: p, look: l, fov: f}] as Cam3Key), eio);
+const K = (t: number, ps: Pose[]) => cam3At(t, ps.map(([p, l, f, a], i) => [a ?? i / Math.max(1, ps.length - 1), {pos: p, look: l, fov: f}] as Cam3Key), eio);
 const shotAt = (T: Timing, t: number) => { let n = 0; for (let i = 0; i < SHOTS.length; i++) if (t >= ts(T, SHOTS[i].a) - 0.12) n = i; return n; };
 export const ElonFull: React.FC<{timing: Timing; audio?: boolean; captions?: boolean}> = ({timing: T, audio = true, captions = true}) => {
+  const ready = useImages([castImg('elon'), castImg('elon_kid'), castImg('elon_kid_hurt')]);
   const t = useCurrentFrame() / FPS, i = shotAt(T, t), S = SHOTS[i];
   const t0 = i === 0 ? 0 : ts(T, S.a) - 0.12, t1 = i === SHOTS.length - 1 ? (T.outro ? T.outro[0] : T.dur) : ts(T, SHOTS[i + 1].a) - 0.12;
   const u = t - t0, k = clamp(u / Math.max(0.1, t1 - t0)); const tv = S.tv ? tvTex(t, T, S.tv) : null;
   const ctx: Ctx = {t, u, k, T, tv}; const xo = S.x ? S.x(ctx) : {}; const A: Actor3[] = [...(Array.isArray(xo) ? xo : []), ...(S.ac ?? []).map(([key, at, h]) => cast(T, t, key, at, h ?? 1.75))];
-  const o = Array.isArray(xo) ? {} : xo; if (S.tv === undefined && S.place === 'lobby') tvTexDefault = tvTex(t, T, {m: 'list', year: 'LIVE', from: R21, to: R21, at: 'n001+999', hi: 0});
+  const o: any = Array.isArray(xo) ? {} : xo; if (o.actors) A.push(...o.actors); if (S.tv === undefined && S.place === 'lobby') tvTexDefault = tvTex(t, T, {m: 'list', year: 'LIVE', from: R21, to: R21, at: 'n001+999', hi: 0});
   if (S.tv) tvTexDefault = tv!;
   const P = PL[S.place]({...ctx, A, o}); const cam = K(k, S.cam.length ? S.cam : [c(0, 2, 5, 0, 2, 0, 50)]);
   const ev = (T.title && t >= T.title[0] && t < T.title[1]) ? 'title' : null; const ch = T.chapters.findIndex((e) => t >= e.t0 && t < e.t1);
@@ -185,11 +212,12 @@ export const ElonFull: React.FC<{timing: Timing; audio?: boolean; captions?: boo
       x.k === 'sign' ? <SignPlate key={j} t={t} at={ts(T, x.at)} o={x} /> :
       x.k === 'stamp' ? <Stamp key={j} t={t} at={ts(T, x.at)} txt={x.txt} x={x.x} y={x.y} col={x.col} /> :
       x.k === 'count' ? <BigCounter key={j} t={t} at={ts(T, x.at)} to={x.to} from={x.from} col={x.col} x={x.x} y={x.y} px={x.px} unit={x.unit} hold={4.2} /> :
-      <LowerThird key={j} t={t} at={ts(T, x.at)} src={T.tags[x.key].src} />)}</AbsoluteFill>}
+      T.tags[x.key].name ? <LightTag key={j} t={t} at={ts(T, x.at)} name={T.tags[x.key].name!} role={T.tags[x.key].role ?? ''} /> : <LowerThird key={j} t={t} at={ts(T, x.at)} src={T.tags[x.key].src} />)}</AbsoluteFill>}
     {!endS && T.chapters.map((e, j) => <Chapter key={j} t={t} t0={e.t0} t1={e.t1} title={e.title} n={j + 1} />)}
-    {ev === 'title' && T.title && <AbsoluteFill style={{background: NAVY, alignItems: 'center', justifyContent: 'center'}}><div style={{textAlign: 'center', transform: `scale(${0.94 + 0.06 * eout(prog(t, T.title[0], T.title[0] + 0.5))})`}}>
-      <div style={{font: `64px "${FONT.label}"`, color: '#9FB2D8', letterSpacing: 12}}>HOW ELON MUSK BECAME</div><div style={{font: `170px "${FONT.title}"`, color: GOLD, textShadow: '0 8px 0 #7A5A20', marginTop: 10}}>THE FIRST TRILLIONAIRE</div></div></AbsoluteFill>}
-    {outro && <AbsoluteFill style={{background: NAVY, alignItems: 'center', justifyContent: 'center'}}><div style={{font: `64px "${FONT.label}"`, color: '#F4EFE2', textAlign: 'center', letterSpacing: 4, lineHeight: 1.4}}>NET WORTH CHANGES EVERY DAY.<br /><span style={{color: GOLD}}>SOURCES IN THE DESCRIPTION.</span></div></AbsoluteFill>}
+    {ev === 'title' && T.title && <AbsoluteFill style={{background: gridCss(), alignItems: 'center', justifyContent: 'center'}}><div style={{textAlign: 'center', transform: `scale(${0.94 + 0.06 * eout(prog(t, T.title[0], T.title[0] + 0.5))})`}}>
+      <div style={{font: `64px "${FONT.label}"`, color: LT.soft, letterSpacing: 12}}>HOW ELON MUSK BECAME</div><div style={{font: `170px "${FONT.title}"`, color: LT.ink, marginTop: 10, lineHeight: 1.05}}>THE FIRST <span style={{color: LT.blue}}>TRILLIONAIRE</span></div>
+      <div style={{height: 12, borderRadius: 6, width: 900 * eout(prog(t, T.title[0] + 0.2, T.title[0] + 0.8)), background: LT.coral, margin: '26px auto 0'}} /></div></AbsoluteFill>}
+    {outro && <AbsoluteFill style={{background: gridCss(), alignItems: 'center', justifyContent: 'center'}}><div style={{font: `64px "${FONT.label}"`, color: LT.ink, textAlign: 'center', letterSpacing: 4, lineHeight: 1.4}}>NET WORTH CHANGES EVERY DAY.<br /><span style={{color: LT.blue}}>SOURCES IN THE DESCRIPTION.</span></div></AbsoluteFill>}
     {endS && T.endscreen && <Img src={staticFile(`${BASE}/endscreen/f_${String(Math.min(299, Math.floor((t - T.endscreen[0]) * 30))).padStart(5, '0')}.jpg`)} style={{width: W, height: H}} />}
     {captions && !endS && !ev && !outro && ch < 0 && <Captions t={t} caps={T.caps} />}
     {audio && <Audio src={staticFile(`${BASE}/mix.wav`)} />}
