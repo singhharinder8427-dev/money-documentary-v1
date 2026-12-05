@@ -46,9 +46,9 @@ export const Corridor3: React.FC<{open?: [number, number, number]; carts?: V3[]}
   <Wall pos={[0, 4.8, -5]} rot={[Math.PI / 2, 0, 0]} size={[14, 18]} top="#F4EEE2" bot="#F4EEE2" />
   {([['SPACEX', 0, '#9FB8D8'], ['TESLA', -4.2, '#FFD9D0'], ['SOLARCITY', 4.2, '#FFF1B8']] as [string, number, string][]).map(([k, x, lc], i) => <group key={k}>
     <Door pos={[x, 0, -13.9]} open={open[i === 0 ? 0 : i === 1 ? 1 : 2]} light={lc} /><MarkSign k={k} pos={[x, 3.1, -13.9]} size={[1.9, 0.7]} /></group>)}
-  {[-4, -8, -12].map((z) => <group key={z}><Box pos={[0, 4.6, z]} size={[3.2, 0.1, 0.5]} r={0.02} color="#FFFFFF" emissive="#FFF3D0" glow={1.2} cast={false} /><Glow pos={[0, 4.4, z]} size={4} color="#FFF3D0" a={0.35} /></group>)}
+  {[-4, -8, -12].map((z) => <group key={z}><Box pos={[0, 4.6, z]} size={[3.2, 0.1, 0.5]} r={0.02} color="#FFFFFF" emissive="#FFF3D0" glow={0.7} cast={false} /><Glow pos={[0, 4.4, z]} size={2.6} color="#FFF3D0" a={0.18} /></group>)}
   {carts.map((p, i) => <CashCart key={i} pos={p} rot={Math.PI} load={3} />)}
-  <pointLight position={[0, 4, -7]} intensity={90} distance={26} decay={2} color="#FFF1D8" /></>;
+  <pointLight position={[0, 4, -7]} intensity={55} distance={26} decay={2} color="#FFF1D8" /></>;
 
 // ---------------------------------------------------------------- 2 vault room (door in the front wall, full / empty shelves, carts)
 export const VaultRoom: React.FC<{fill?: number; door?: number; carts?: {pos: V3; load?: number}[]}> = ({fill = 1, door = 1, carts = []}) => <>
@@ -105,7 +105,7 @@ export const DeskPhone: React.FC<{pos: V3; ring?: number}> = ({pos, ring = 0}) =
 export const FaxMachine: React.FC<{pos: V3; feed?: number; paperTex?: THREE.Texture | null}> = ({pos, feed = 0, paperTex}) => <group position={pos}>
   <Box pos={[0, 0.8, 0]} size={[0.9, 0.3, 0.6]} r={0.04} color="#D8D4C6" /><Box pos={[0, 0, 0]} size={[1.0, 0.8, 0.7]} r={0.03} color="#BDB8A8" />
   <Box pos={[0.25, 1.1, 0.05]} size={[0.36, 0.06, 0.2]} r={0.01} color="#2A2E3A" emissive="#9FE0A8" glow={0.4} /><Box pos={[-0.2, 1.1, 0.12]} size={[0.3, 0.02, 0.16]} r={0.01} color="#B8B2A0" />
-  <Box pos={[0, 0.84, 0.5]} size={[0.66, 0.02, 0.8]} r={0} color="#B8B2A0" /><Box pos={[0, 0.86, 0.42 + feed * 0.5]} size={[0.62, 0.012, 0.72 * feed]} r={0} color="#F6F3EA" />
+  <Box pos={[0, 1.1, 0.12]} size={[0.66, 0.02, 0.5]} r={0} color="#B8B2A0" /><Box pos={[0, 1.12, 0.1 + feed * 0.2]} size={[0.62, 0.012, 0.45 * feed]} r={0} color="#F6F3EA" />
   {paperTex && feed > 0.2 && <mesh position={[0, 0.9 + feed * 0.1, 0.42 + feed * 0.55]} rotation={[-1.2, 0, 0]}><planeGeometry args={[0.6, 0.72]} /><meshBasicMaterial map={paperTex} toneMapped={false} side={THREE.DoubleSide} /></mesh>}</group>;
 
 // ---------------------------------------------------------------- 6 class photo texture (1980s: rows of faceless kids, one circled) + framed photo
@@ -163,8 +163,8 @@ export const SchoolHall: React.FC = () => <>
   <Box pos={[-3.4, 1.6, -9]} size={[0.06, 1.0, 1.6]} r={0.01} color="#8A6A44" /><Box pos={[-3.36, 1.6, -9]} size={[0.04, 0.85, 1.45]} r={0} color="#C9A06A" />{[0, 1, 2].map((i) => <Box key={i} pos={[-3.32, 1.7 - (i % 2) * 0.3, -9.4 + i * 0.4]} size={[0.01, 0.3, 0.26]} r={0} color={['#F4EFE2', '#FFE48A', '#DCE8F4'][i]} />)}
   <group position={[0, 2.8, -16.9]}><mesh><circleGeometry args={[0.3, 32]} /><meshStandardMaterial color="#F4EFE2" /></mesh><mesh position={[0, 0, -0.01]}><circleGeometry args={[0.34, 32]} /><meshStandardMaterial color="#2A2E3A" /></mesh><mesh position={[0, 0.08, 0.01]}><boxGeometry args={[0.025, 0.18, 0.01]} /><meshStandardMaterial color="#1B2340" /></mesh></group>
   {[0.7, 3.1, 5.6].map((z, i) => <Box key={i} pos={[-3.88, 0, -14 + z]} size={[0.06, 2.1, 0.9]} r={0.01} color="#7A5A3A" />)}
-  {[-5, -10, -15].map((z) => <group key={z}><Box pos={[0, 3.0, z]} size={[1.6, 0.08, 0.3]} r={0.02} color="#FFF" emissive="#FFF3D0" glow={1} cast={false} /><Glow pos={[0, 2.9, z]} size={4} color="#FFF3D0" a={0.3} /></group>)}
-  <pointLight position={[0, 2.8, -6]} intensity={40} distance={20} decay={2} color="#FFF3DC" /></>;
+  {[-5, -10, -15].map((z) => <group key={z}><Box pos={[0, 3.0, z]} size={[1.6, 0.08, 0.3]} r={0.02} color="#FFF" emissive="#FFF3D0" glow={0.6} cast={false} /><Glow pos={[0, 2.9, z]} size={2.4} color="#FFF3D0" a={0.15} /></group>)}
+  <pointLight position={[0, 2.0, -6]} intensity={16} distance={20} decay={2} color="#FFF3DC" /></>;
 
 // ---------------------------------------------------------------- 12 Twitter tower (night street, crane, sign hoist 0..1)
 export const TwitterTower: React.FC<{hoist: number}> = ({hoist}) => <>

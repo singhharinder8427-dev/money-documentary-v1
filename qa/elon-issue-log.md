@@ -42,3 +42,48 @@ Round 1 (contact sheets of all 70 shots) found and fixed:
 - Dark, unreadable phone (n049) and fax (n053) shots -> phone macro on the shop-office desk, fax machine recoloured and re-framed.
 - Airplane window hidden behind a seat; Nasdaq screen cropped at the end of n068 -> cameras re-framed.
 Round 2: re-checked every changed shot on stills - fixed. NOT yet checked: motion between frames (only mid-shot stills), caption timing with REAL voice files (the cloud run uses silent estimated clips), sound mix by ear.
+
+## Round 3 (5 Dec 2026, owner's PC): 210 GPU stills (3 per shot, estimated timing), sheets `videos/elon-trillionaire/previews/sheet_*.jpg`
+Found (owner: "correct all these mistakes"):
+1. Bank TV over-used with the same wide -> TV push (S02 03 06 29 52 56 62 64 65 69 70): new angle each return (A6).
+2. S53 / S55 / S63 identical framing + pose; S27 / S28 near-identical.
+3. Elon idles in ~25 shots, same blank face (S12 beaten on stairs, S41-42 "weeks from running out of money").
+4. Elon wears the Tesla chest logo at Zip2 in 1995 (S23-26) - Tesla did not exist yet.
+5. Characters pop up huge / cut at the frame edge: last frame S09 S11 S15 S25 S26 S37 S50; first frame S18 S26 S38 S51.
+6. Line about a person, nobody on screen: S13-14 hospital, S16-17 Blastar desk, S19 plane (ELON MUSK tag with no person, A10),
+   S40, S44, S47, S48, S57 / S59 courtroom (no judge), S66, S68.
+7. S01 last: "+19%" full screen, on no object.  8. S30 $1.43B counter floats in the vault.  9. S54 $44B counter floats on the sky.
+10. S58 $1T counter floats over the crowd / shareholder.  11. S66 "$234" twice in one frame; plate gone in the last frame.
+12. S27 / S28 last: Compaq check / X.com card cover the teller's face.  13. S55 / S63 certificate floats or overlaps the shareholder.
+14. S43 two DENIED stamps stacked.  15. S10 quote card covers the door; tag still typing at the cut.  16. S68 card covers the bullies.
+17. S52 / S65 date tag on top of the bank sign (S65 half hidden).  18. S46 NASA check covers the official.
+19. S14 "WORTHLESS" card faint, gone by the last frame.  20. S33 / S47 cards half-typed at mid-shot (typing too slow).
+21. S20 line says lumber mill, picture is a farm.  22. S21 nothing says University of Pennsylvania.
+23. S36 tally "0 FOR 1" before the first launch.  24. S37 rocket intact after "another failure".  25. S38 tally cut at the edge.
+26. S60 (2026) old "0 FOR 3" sign still standing.  27. S42 "the last money he has" - no money shown.
+28. S69 names 2-5 vanish from the ranking (unclear on mute).  29. S48 fax paper + shelf float.  30. S13-14 grey box floats on the wall.
+31. S11 / S34 ceiling light blows out the top.  32. S03 / S04 teller tags + ranking board cut at the edge.  33. S67 bank sign cut at the edge.
+Fixed how (round 3, re-checked on 213 new stills, then 16 shots again, then S18 again):
+1. Every TV return has its own camera (centre push, left/right trucks, low left, right, crane, low tilt, high left/right, pull-out).
+2. S55 = close two-shot from the right, S63 = high left, S28 = reverse angle from the teller side.
+3. 15 acting variants in `scenes3d/full.py` (kid reading / sad / hurt / happy, teen confident, Zip2 tired / rich, worried, shock, sad,
+   relief, proud, judge, saver thinking / shocked); each shot uses the one that matches its line.
+4. New `musk_1995` in `engine/cast.py` = the locked adult Musk without the Tesla chest logo, used for the Zip2 shots (S23-26).
+5. Characters moved / cameras pulled back: S09 S11 S15 S18 S25 S26 S37 S38 S44 S50 S51 (S16/S26 stay as medium shots, head fully in).
+6. People added: kid in the hospital (S13-14) and at the Blastar desk (S16-17), teen on the plane (S19), Elon sad by a face-down photo
+   frame (S40), worried by the ringing phone (S44), relieved by the fax (S48), saver at the kitchen table (S47, S66), the judge on
+   the raised bench behind a `front`-layer desk (S57, S59), adult Elon at the foot of the stairs (S68). Gate/plane/court/kitchen/fax
+   places now draw actors (S22's teen was missing because the gate ignored them).
+7. S01 ends on the whole SPCX screen.  8. eBay check prop with the counter on it (S30).  9. Twitter check prop (S54).
+10. 2025 pay award paper with the $1T counter (S58).  11. S66 counter removed; the plate is the number, "gone by dinner" empties it.
+12-13. Papers moved off faces / beside people (S27 S28 S46 S50 S51 S55 S63).  14. New `loan_form_blank` (only the live stamp).
+15. S10 quote card above the door, tag starts at 40 %.  16. S68 card moved to the bottom, kept the bullies clear.
+17. Date tags removed where the board already shows the date (S52 S56 S67); S65 date put ON the TV title.  18. NASA folder moved left.
+19. S14 cards light, hold to the end.  20. S47 card starts at the line start; S33 was complete (blinking cursor only).
+21. S20 split: farm, then a new sawmill shot (S20b at 50 % of n022).  22. PENN sign in the dorm (Penn navy #011F5B / red #990000).
+23-25. Tally reads 0 FOR 0 / 1 / 2 and changes the moment each rocket blows up; S37 rocket now fails inside the shot; S38 re-framed.
+26. LaunchPad `tally` optional; the 2026 pad has none.  27. New `check_allin` prop on "the last money he has" (no amount invented).
+28. S69 TV says ALL IN (callback) instead of names vanishing.  29. Fax tray rests on the machine top.  30. Hospital sink on a pedestal.
+31. Corridor, school hall and sawmill lights toned down.  32. S04 camera lowered; set signs at the frame edge otherwise accepted.
+33. S67 pull-out ends with the bank sign inside the frame.
+Not checked yet: motion between frames, timing with the real narration, sound (stills only, estimated timing).

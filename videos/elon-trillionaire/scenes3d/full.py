@@ -14,7 +14,24 @@ CAST = {'banker': dict(who='banker', face=.3, pose=('down', 'down'), expr=dict(m
         'elon_kid': dict(who='musk_kid', face=.2, expr=dict(mouth='flat', brow=.3)),
         'elon_teen': dict(who='musk_teen', face=-.2, expr=dict(mouth='smile')),
         'elon': dict(who='musk', face=.25, expr=dict(mouth='smirk')),
-        'elon_worried': dict(who='musk', face=-.3, expr=dict(mouth='flat', brow=.6))}
+        'elon_worried': dict(who='musk', face=-.3, expr=dict(mouth='flat', brow=.6, brow_tilt=.5), pose=('hip', 'down')),
+        # acting variants (round 3): one idle loop per emotion, so each shot shows the feeling of its line
+        'elon_kid_read': dict(who='musk_kid', face=.35, expr=dict(eyes='half', mouth='smile', brow=.1)),
+        'elon_kid_sad': dict(who='musk_kid', face=-.25, expr=dict(eyes='half', mouth='flat', brow=.55, brow_tilt=.6)),
+        'elon_kid_hurt': dict(who='musk_kid', face=.3, expr=dict(eyes='closed', mouth='o', brow=.7, brow_tilt=.7), pose=('facepalm', 'down')),
+        'elon_kid_happy': dict(who='musk_kid', face=.3, expr=dict(eyes='wide', mouth='open', brow=-.2), pose=('cheer', 'down')),
+        'elon_teen_set': dict(who='musk_teen', face=.3, expr=dict(mouth='smirk', brow=-.2), pose=('hip', 'down')),
+        'elon_zip2': dict(who='musk_1995', face=.25, expr=dict(mouth='smile')),
+        'elon_zip2_tired': dict(who='musk_1995', face=-.2, expr=dict(eyes='half', mouth='flat', brow=.4, brow_tilt=.4)),
+        'elon_zip2_rich': dict(who='musk_1995', face=.2, expr=dict(eyes='wide', mouth='open'), pose=('cheer', 'down')),
+        'elon_shock': dict(who='musk', face=-.2, expr=dict(eyes='wide', mouth='o', brow=.7, brow_tilt=.6), pose=('facepalm', 'down')),
+        'elon_sad': dict(who='musk', face=-.35, expr=dict(eyes='half', mouth='flat', brow=.6, brow_tilt=.7)),
+        'elon_relief': dict(who='musk', face=.25, expr=dict(eyes='closed', mouth='smile', brow=-.1), pose=('cheer', 'down')),
+        'elon_phone': dict(who='musk', face=.3, expr=dict(eyes='wide', mouth='open', brow=.3), pose=('phone', 'down')),
+        'elon_proud': dict(who='musk', face=.15, expr=dict(mouth='smirk', brow=-.2), pose=('cross', 'cross')),
+        'judge': dict(who='judge', face=.0, expr=dict(mouth='flat', brow=.35)),
+        'saver_think': dict(who='saver', face=.3, expr=dict(eyes='half', mouth='flat', brow=.4, brow_tilt=.4)),
+        'saver_shock': dict(who='saver', face=.2, expr=dict(eyes='wide', mouth='o', brow=.6))}
 _K = {'TELLER': 'teller', 'BANKER': 'banker', 'SHAREHOLDER': 'shareholder', 'NASA OFFICIAL': 'nasa'}
 SPEAKERS = {l['id']: _K[l['speaker']] for l in _S['lines'] if l['speaker'] in _K}
 SPANS = {'banker': [('n005', 'n005'), ('n030', 'n030'), ('n038', 'n038'), ('n047', 'n047'), ('n059', 'n059'), ('n062', 'n062'), ('n071', 'n071')],
@@ -22,7 +39,7 @@ SPANS = {'banker': [('n005', 'n005'), ('n030', 'n030'), ('n038', 'n038'), ('n047
          'shareholder': [('n058', 'n058'), ('n061', 'n061'), ('n070', 'n070')], 'nasa': [('n050', 'n050')]}
 IDLE = set(CAST)
 CAST_SPAN = None
-TAGS = {'elon_kid': ('Elon Musk', 'Pretoria, age 12'), 'elon_teen': ('Elon Musk', 'Age 17'), 'elon': ('Elon Musk', 'Zip2 founder'), 'elon_worried': ('Elon Musk', 'Christmas 2008')}
+TAGS = {'elon_kid': ('Elon Musk', 'Pretoria, age 12'), 'elon_teen': ('Elon Musk', 'Age 17'), 'elon': ('Elon Musk', 'Zip2 founder'), 'elon_zip2': ('Elon Musk', 'Zip2 founder'), 'elon_worried': ('Elon Musk', 'Christmas 2008')}
 EVENTS = {}
 # ---- sound: a room bed per place (ranges by line id), music that follows the story, SFX are placed from the shot table in ElonFull.tsx's
 # sibling list SFX_AT below (line id, offset s, sound, gain)

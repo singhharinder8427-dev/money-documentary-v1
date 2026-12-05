@@ -42,6 +42,15 @@ def blastar_check(c, x, y, rot=0):
 def check_22m(c, x, y, rot=0):
     check(c, x, y, 'COMPAQ COMPUTER', 'NO. 5530', 'JUNE 1999', 'Elon Musk', '$22,000,000', 'Twenty-two million', 'Zip2 sale', rot)
 
+def check_ebay(c, x, y, rot=0):
+    check(c, x, y, 'EBAY INC.', 'NO. 2002', 'OCT 2002', 'PayPal owners', '$1.5 BILLION', 'One and a half billion', 'PayPal sale', rot)
+
+def check_twitter(c, x, y, rot=0):
+    check(c, x, y, 'ELON MUSK', 'NO. 0044', 'OCT 2022', 'Twitter owners', '$44 BILLION', 'Forty-four billion', 'Twitter', rot)
+
+def check_allin(c, x, y, rot=0):   # Dec 2008: no amount invented - the line says "almost the last money he has"
+    check(c, x, y, 'ELON MUSK', 'NO. 2008', 'DEC 2008', 'Tesla Motors', 'ALMOST ALL', 'Almost all I have', 'Keep it going', rot)
+
 def business_card(c, x, y, rot=0):
     card(c, x, y, 560, 320, rot, '#FFFFFF', '#F4F4F2')
     c.drawRect(skia.Rect(0, 0, 18, 320), P(GOLD)); c.drawCircle(470, 80, 46, P('#0B1230')); T(c, 'X', 470, 100, 64, GOLD, F_TITLE, 'center')
@@ -130,7 +139,9 @@ def fax(c, x, y, rot=0):
 PROPS = {'blastar_check': (700, 340, blastar_check), 'check_22m': (700, 340, check_22m), 'business_card': (620, 380, business_card), 'boarding_pass': (760, 360, boarding_pass),
          'student_id': (580, 390, student_id), 'loan_form': (560, 700, loan_form), 'payroll_stub': (620, 420, payroll_stub), 'pay_contract': (620, 760, pay_contract),
          'pay_contract_canceled': (620, 760, lambda c, x, y, rot=0: pay_contract(c, x, y, rot, 'canceled')), 'pay_contract_restored': (620, 760, lambda c, x, y, rot=0: pay_contract(c, x, y, rot, 'restored')),
-         'nasa_folder': (740, 560, nasa_folder), 'tax_form': (580, 720, tax_form), 'stock_certificate': (760, 520, stock_certificate), 'fax': (580, 480, fax)}
+         'nasa_folder': (740, 560, nasa_folder), 'tax_form': (580, 720, tax_form), 'stock_certificate': (760, 520, stock_certificate), 'fax': (580, 480, fax),
+         'check_ebay': (700, 340, check_ebay), 'check_twitter': (700, 340, check_twitter), 'check_allin': (700, 340, check_allin),
+         'loan_form_blank': (560, 700, lambda c, x, y, rot=0: loan_form(c, x, y, rot, denied=False))}   # the DENIED stamp lands live (S43)
 
 if __name__ == '__main__':
     OUT = HERE / 'previews'; OUT.mkdir(exist_ok=True)

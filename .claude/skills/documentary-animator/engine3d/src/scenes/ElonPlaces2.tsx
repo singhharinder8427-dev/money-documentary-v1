@@ -90,7 +90,7 @@ export const Sawmill: React.FC<{t: number}> = ({t}) => <>
   {[[-6, -4], [-6, -2.6]].map(([x, z], i) => Array.from({length: 7}, (_, k) => <Box key={`${i}${k}`} pos={[x, 0.1 + k * 0.16, z]} size={[3.2, 0.14, 0.9]} r={0.01} color={k % 2 ? '#D8B878' : '#CFAE70'} />))}
   {[[7, 0.3], [8.2, 0.2], [5.5, 0.15]].map(([x, s], i) => <Ball key={i} pos={[x + 3, 0.2, -3]} r={0.9 * (1 + s)} scale={[1.4, 0.45, 1]} color="#D2B882" rough={1} />)}
   <Box pos={[9.7, 2.6, -2.1]} size={[0.06, 0.06, 0.4]} r={0} color="#3A3E4A" /><Ball pos={[9.7, 2.5, -2.1]} r={0.2} scale={[1, 0.6, 1]} color="#F2C230" />
-  <pointLight position={[0, 5, -4]} intensity={120} distance={20} decay={2} color="#FFE9B8" /><pointLight position={[2, 3, 3]} intensity={30} distance={12} decay={2} color="#FFF3DC" />
+  <pointLight position={[0, 4.2, -4]} intensity={55} distance={20} decay={2} color="#FFE9B8" /><pointLight position={[2, 3, 3]} intensity={30} distance={12} decay={2} color="#FFF3DC" />
 </>;
 export const Dorm: React.FC = () => <>
   <Ground size={[8, 8]} color="#9E8C70" rough={0.9} /><Wall pos={[0, 1.4, -3]} size={[8, 2.8]} top="#E4E0D4" bot="#CFCABB" /><Wall pos={[-3, 1.4, 0]} rot={[0, Math.PI / 2, 0]} size={[6, 2.8]} top="#DCD8CA" bot="#C8C3B2" />
@@ -101,7 +101,7 @@ export const Dorm: React.FC = () => <>
   <Box pos={[2.0, 0.74, -2.4]} size={[0.5, 0.03, 0.34]} r={0.005} color="#F4EFE2" /><Cyl pos={[2.2, 0.74, -2.7]} r={0.07} h={0.02} color="#2A2E3A" /><Cyl pos={[2.2, 0.76, -2.7]} r={0.012} h={0.36} color="#2A2E3A" /><Ball pos={[2.15, 1.14, -2.65]} r={0.07} color="#FFE7B0" emissive="#FFC060" glow={2} cast={false} />
   <Box pos={[2.7, 0, -2.3]} size={[0.5, 0.85, 0.5]} r={0.03} color="#E8E8EC" /><Box pos={[2.7, 0.55, -2.04]} size={[0.02, 0.3, 0.03]} r={0} color="#8A92A4" />
   <Box pos={[-2.3, 0, -0.1]} size={[0.8, 0.4, 0.5]} r={0.1} color="#3E5A3E" /><Box pos={[-0.2, 1.6, -2.97]} size={[1.4, 1.1, 0.04]} r={0} color="#BFD8EC" emissive="#FFFFFF" glow={0.3} />
-  <Sign3 pos={[-1.0, 1.9, -2.96]} size={[0.6, 0.85]} txt="PHYSICS" bg="#1B2A55" fg="#F4EFE2" px={90} /><Box pos={[2.96, 0, 0.4]} size={[0.05, 2.0, 0.9]} r={0.02} color="#7A5A3A" />
+  <Sign3 pos={[-1.0, 1.9, -2.96]} size={[0.6, 0.85]} txt="PHYSICS" bg="#1B2A55" fg="#F4EFE2" px={90} /><Sign3 pos={[0.9, 2.15, -2.96]} size={[1.3, 0.5]} txt="PENN" bg="#011F5B" fg="#FFFFFF" px={150} /><Box pos={[0.9, 1.86, -2.965]} size={[1.3, 0.06, 0.01]} r={0} color="#990000" /><Box pos={[2.96, 0, 0.4]} size={[0.05, 2.0, 0.9]} r={0.02} color="#7A5A3A" />
 </>;
 export const Zip2Office: React.FC = () => <>
   <Ground size={[9, 9]} color="#7A7A80" rough={1} /><Wall pos={[0, 1.5, -3.4]} size={[9, 3]} top="#E2DED2" bot="#CDC8B8" /><Wall pos={[-3.6, 1.5, 0]} rot={[0, Math.PI / 2, 0]} size={[7, 3]} top="#DAD6C8" bot="#C6C1B0" />
@@ -132,7 +132,7 @@ export const LaunchPad: React.FC<{t: number; fire?: boolean; rocket?: boolean; t
   {/* hangar, antenna mast, tally board on posts, palms, tool shed */}
   <group position={[-9, 0, -8]}><Box pos={[0, 0, 0]} size={[6, 3.4, 4]} r={0.05} color="#D8D8DC" /><mesh position={[0, 3.4, 0]} rotation={[0, 0, Math.PI / 4]}><boxGeometry args={[2.1, 2.1, 4.1]} /><meshStandardMaterial color="#C9CED8" metalness={0.3} roughness={0.5} /></mesh><Box pos={[0, 0, 2.02]} size={[3.2, 2.8, 0.08]} r={0} color="#5E6678" /></group>
   <Cyl pos={[10, 0, -6]} r={0.08} h={9} color="#C9CED8" metal={0.6} />{[2, 4.5, 7].map((y) => <Box key={y} pos={[10, y, -6]} size={[1.2 - y * 0.08, 0.05, 0.05]} r={0} color="#C9CED8" />)}<Ball pos={[10, 9.1, -6]} r={0.12} color="#E63946" emissive="#E63946" glow={1.5} cast={false} />
-  <Cyl pos={[2.6, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Cyl pos={[4.8, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Sign3 pos={[3.7, 1.25, 3.4]} size={[2.4, 0.9]} txt={tally} bg="#F4EFE2" fg="#C0392B" px={150} />
+  {tally && <><Cyl pos={[2.6, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Cyl pos={[4.8, 0, 3.4]} r={0.05} h={1.5} color="#6A4A2E" /><Sign3 pos={[3.7, 1.25, 3.4]} size={[2.4, 0.9]} txt={tally} bg="#F4EFE2" fg="#C0392B" px={150} /></>}
   {[[-12, 2, 1], [12, -3, 2], [-6, 4, 3], [14, 3, 5]].map(([x, z, sd], i) => <group key={i} position={[x, 0, z]}><Cyl pos={[0, 0, 0]} r={0.2} rTop={0.12} h={4.4} color="#7A5A3A" rot={[0, 0, (i % 2 ? 0.1 : -0.1)]} />{[0, 1, 2, 3, 4, 5].map((k) => <Box key={k} pos={[Math.cos(k * 1.05) * 1.2, 4.4 - Math.abs(Math.sin(k * 1.05)) * 0.2, Math.sin(k * 1.05) * 1.2]} rot={[0, -k * 1.05, 0.5]} size={[2.2, 0.06, 0.4]} r={0} color="#3E7A45" />)}</group>)}
   <Box pos={[3.4, 0.25, -2.8]} size={[2.2, 0.01, 1.4]} r={0} color="#3A3A3E" opacity={0.6} />
 </>;

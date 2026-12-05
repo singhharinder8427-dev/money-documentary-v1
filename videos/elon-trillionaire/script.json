@@ -76,7 +76,7 @@
    "dramatised": true,
    "sources": [],
    "shot_hint": "teller at her window looks up at the lobby board, pen frozen mid-stamp",
-   "voice": "teller"
+   "voice": "reporter"
   },
   {
    "id": "n005",
@@ -462,7 +462,7 @@
    "dramatised": true,
    "sources": [],
    "shot_hint": "teller at the next window reads a business card: X.COM - ONLINE BANK",
-   "voice": "teller"
+   "voice": "reporter"
   },
   {
    "id": "n032",
@@ -574,7 +574,7 @@
    "dramatised": true,
    "sources": [],
    "shot_hint": "teller wheels out the last cart",
-   "voice": "teller"
+   "voice": "reporter"
   },
   {
    "id": "n040",
@@ -698,7 +698,7 @@
    "dramatised": true,
    "sources": [],
    "shot_hint": "teller stamps it DENIED (gold stamp)",
-   "voice": "teller"
+   "voice": "reporter"
   },
   {
    "id": "n049",
@@ -729,7 +729,7 @@
     "S20"
    ],
    "shot_hint": "NASA office, official on the phone, a space-station model on the shelf",
-   "voice": "nasa_official"
+   "voice": "agent"
   },
   {
    "id": "n051",
@@ -847,7 +847,8 @@
     "S24"
    ],
    "shot_hint": "shareholder at the bank counter, phone showing her 401(k) app",
-   "voice": "shareholder"
+   "voice": "saver",
+   "say": "My four-oh-one-k owns Tesla."
   },
   {
    "id": "n059",
@@ -890,7 +891,7 @@
     "S27"
    ],
    "shot_hint": "shareholder at the bank counter, phone shows TSLA falling",
-   "voice": "shareholder"
+   "voice": "saver"
   },
   {
    "id": "n062",
@@ -1020,7 +1021,7 @@
    "dramatised": true,
    "sources": [],
    "shot_hint": "shareholder at the bank counter again, looking at the board",
-   "voice": "shareholder"
+   "voice": "saver"
   },
   {
    "id": "n071",

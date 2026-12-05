@@ -587,6 +587,7 @@ scenes in `engine3d/src/scenes/JhoLowHook.tsx`. Python side (cast frames, papers
 | Elon Musk (adult) | `cast.py` REAL `musk` | thick dark hair swept back, longer jaw, black crew-neck T-shirt with a Tesla chest logo, dark jeans; tag 'Elon Musk' | LOCKED |
 | Elon Musk, 17 | `musk_teen` | skinny, messy brown hair, grey hoodie, navy jeans (1989, Canada) | LOCKED |
 | Elon Musk, 12 | `musk_kid` | small, messy light-brown hair, navy school blazer, gold tie (Pretoria) | LOCKED |
+| Elon Musk, 1995 (Zip2) | `cast.py` CAST `musk_1995` | the locked adult Musk with NO chest logo (Tesla did not exist yet) | CREATED (Claude, 5 Dec 2026) |
 | The NASA official | ARCHETYPES `nasa` | navy suit, NASA-blue tie + lanyard badge, glasses | LOCKED |
 | Tesla chest logo | `logos.tesla` (`chest='tesla'`) | Tesla-red roundel with a rough white T, drawn fresh (rule 3b) | LOCKED |
 Reused for this video: `banker` (the banker), `clerk` (the teller), `saver` (the shareholder).
@@ -597,6 +598,7 @@ Paper props (`videos/elon-trillionaire/props_elon.py`, paper.py look, LOCKED sty
 student ID (Day 2), loan application + DENIED stamp (gold), payroll stub ($0 / STOCK ONLY), CEO pay contract (open / CANCELED orange / RESTORED gold), NASA folder (12 FLIGHTS $1.6B),
 generic tax return, stock certificate, FAX "FUNDING CLOSED".
 3D props (`engine3d/src/scenes/ElonPlaces2.tsx`): `CashCart`, `Rocket` (Falcon-style), `Roadster` (+ chassis), `Plate` ($234), TWITTER sign, `Sign3` (any sign), `boardTex` (richest-list TV).
+Round 3 (5 Dec 2026), CREATED (Claude): paper props `check_ebay` ($1.5B PayPal sale), `check_twitter` ($44B), `check_allin` (Dec 2008, no amount), `loan_form_blank` (stamp lands live); sawmill shot (S20b), PENN dorm sign, optional launch tally; acting idle variants in `videos/elon-trillionaire/scenes3d/full.py` CAST.
 3D places: `Farm` (Saskatchewan: barn, grain bin, tractor, fence, farmhouse), `Sawmill`, `Dorm`, `Zip2Office` (couch + CRT desks), `LaunchPad` (atoll, rocket, 0 FOR 3 board, optional fire),
 `TeslaShop` (2008, Christmas lights), `NasaOffice`, `ShareholderHall` (FOR / AGAINST screen, voting cards), `NasdaqTower` (SPCX); earlier: `BankLobby` + `BankFront` (LOCKED), `PretoriaStreet`,
 `SchoolStairs`, `HospitalRoom`, `KidBedroom` (`ElonChildhood.tsx`). QA log: `qa/elon-issue-log.md`.
