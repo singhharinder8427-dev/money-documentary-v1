@@ -128,3 +128,39 @@ QA on the first stills (48 frames, 0-31 s), all fixed:
     the wall lamp clear of the teller's head; S06 holds on the photo through "there", then pans to the trillion on "here".
 14. Bridge fix: a scene pause (`PADS`) moved the voices but not the title / chapter cards, so the title covered the word "here" ->
     `bridge3d.py` now moves every card that comes after a pause by the same amount.
+
+## Round 6 (5 Dec 2026, cloud): Chapter 1 "The Kid From Pretoria" redrawn in the LOCKED flat 2.5D style (32.5-90.6 s)
+Owner: the approved reference is the bank opening v4; the rest of the video is redrawn in that style, reusing the 70-shot plan.
+Code: `videos/elon-trillionaire/flat_ch1.py` (+ shared kit `flat25.py`, real word times `make_words.py` -> `flat_words_all.json`).
+Places (one continuous camera each, hand-overs THROUGH objects): Pretoria street at night -> his bedroom -> the family hall ->
+the street again (to his father's gate) -> the father's closed door -> school corridor -> the concrete stairs -> hospital room ->
+the bedroom computer -> the wall map -> chapter card "ONE-WAY TICKET". 74 check stills (cloud), all findings fixed:
+1. The held sci-fi book was navy on his navy blazer (unreadable) -> orange cover with a rocket.
+2. Street: a verge tree trunk stood in front of house B and right behind his head at the name plate; he also covered the plate ->
+   tree moved to the gap between the houses (never on his path), he stops beside the plate, plate made gate-sign sized.
+3. SCALE: on the street he was as tall as the houses and walked on the road -> real scale (~1.3 m next to a ~1.25 m garden wall),
+   on the pavement, suitcase in his hand.
+4. Stairs: the boy himself was never on screen (only a bag fell) -> "One day" cuts to a new angle of the landing: he stands at the
+   top, the older boys (taller, faceless) arrive on "group", one pushes on "throws", his bag tumbles down the steps, their shadows
+   grow on the wall on "beats", the picture closes to black on his face on "blacks out". No blow is shown.
+5. The school bell rang out of frame -> moved above the 2nd classroom door; the stairwell pillar was a blank slab -> lit face,
+   shaded edge, capital + base.
+6. Hospital: his legs showed under the bed -> clipped above the mattress (he sits up in bed); the "bandage" read as two white
+   squares -> a band round the forehead + gauze pad; the side rail floated -> posts down to the frame; GET WELL card cut at the edge.
+7. The biography page slid down through the captions on its way out -> fades in / out in place.
+8. Bedroom desk: he stood BEHIND the desk end (desk leg through his body, arms spread out) while the screen faced us -> he stands in
+   front of the desk corner, hand on the keys; desk front moved behind him.
+9. Watch on mute: "A magazine buys it for about five hundred dollars" had no magazine and no money -> the magazine lands on the
+   desk (BLASTAR cover, no real masthead), he holds the check in both hands with the amount counting $0 -> $500 ON the check, holds
+   it up on "paycheck", then it hangs at his side.
+10. Full-screen BASIC listing was nearly empty -> typing starts on "hides", bigger type, 8 lines.
+11. Blastar ship ran under the captions full-screen -> ship, aliens and title moved inside the visible part of the screen.
+12. "He already knows" cut his head at the bottom of the frame -> wider frame of him under the map, then the push into the map.
+13. Wide stairwell cut his head at the top -> wider frame. A floating schoolbag handle by the door -> removed.
+14. The camera showed past the edge of the bedroom, hall and corridor pictures (black strips) -> `cam()` keeps every camera inside
+    its place picture; checked on every frame of every path.
+15. Sound: the old Chapter 1 SFX belonged to the 3D shots -> 38 new sounds on the flat pictures (`scenes3d/full.py`, light switch,
+    page flips, paper rip, car passing, plate glint, typewriter, sticky note, school bell, shove, bag thud, low braaam, blackout drop,
+    monitor ping, highlighter, stamp, typing, sci-fi blip, magazine, counter, cash, ka-ching, laser whoosh, boom, pin flight).
+    Mix rebuilt, line timing unchanged. Sound rule check: Ch1 clean. Pre-existing, later chapter: 'boom' 3 in a row at ~181 s (n040-n042).
+Not yet done: a video render of Chapter 1 (needs the owner's OK), the PC run on the real ElevenLabs narration, Chapters 2-5.

@@ -1,5 +1,18 @@
 # Checkpoint - 4 Dec 2026 (read this right after START_HERE.md)
 
+## LATEST (5 Dec 2026, IST night) - ELON video: Chapter 1 redrawn in the LOCKED flat 2.5D style (code + cloud check stills only)
+Video: `videos/elon-trillionaire` - "How Elon Musk Became the First Trillionaire". Work branch of this session: `claude/vigilant-cerf-1um0kq`
+(fast-forwarded from `claude/hopeful-einstein-yitvcx`; NOT pushed - the owner said "later").
+- Owner-approved reference: bank opening v4 (`flat_trial_bank30.py`, 0-32.5 s, "mindblowing ... everything on point"). The rest of the
+  video is redrawn in this style, reusing the tested 70-shot plan content.
+- Chapter 1 (32.5-90.6 s, n008-n020) built: `flat_ch1.py` + shared kit `flat25.py`; real word times `make_words.py` ->
+  `flat_words_all.json` (cloud voices, matches the PC Whisper times within ~0.2 s). Ends on the "ONE-WAY TICKET" chapter card.
+- QA round 6 in `qa/elon-issue-log.md` (15 findings, all fixed). New places/props in `ASSET_LIBRARY.md` (CREATED (Claude)).
+  Chapter 1 sounds re-placed in `scenes3d/full.py`; mix rebuilt.
+- Check stills: `python flat_ch1.py still 40.7 59.8 ...` (from the skill folder) -> `videos/elon-trillionaire/previews/ch1_*.png` (not in git).
+- Next: owner looks at the stills -> OK to render Chapter 1 as a video (PC or cloud, ask) -> then Chapter 2 "One-Way Ticket" (n021-) the same way.
+  PC order: `make_video.py voices` -> `bridge3d.py full` -> `make_words.py` -> `flat_ch1.py`.
+
 ## LATEST (4 Dec 2026, evening IST) - NEW 3D ENGINE (engine3d) built, Jho Low hook test ready for the owner's PC render
 Branch `claude/hopeful-einstein-yitvcx`. Owner studied a competitor ("MEGASPEED", Paper Billions / Atlas Napkin style) and asked
 for its 5 qualities in our engine "any how" (CLAUDE.md 4e, FIXES.md 65).

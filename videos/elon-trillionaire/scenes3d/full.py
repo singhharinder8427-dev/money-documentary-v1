@@ -60,13 +60,23 @@ BED = [(('n001', 'start', -0.6), ('n003', 'end', 0), 'amb:murmur', .5), (('n004'
        (('n068', 'start', 0), ('n069', 'end', 0), 'amb:murmur', .55), (('n070', 'start', 0), ('n078', 'end', 0), 'amb:hum', .35)]
 BED = [((a if isinstance(a, tuple) else a), b, nm, g) for a, b, nm, g in BED]
 SFX = []
-_ABS = {'n001', 'n002', 'n003', 'n004', 'n005', 'n006', 'n007'}   # opening lines: a number = seconds after the line starts (elsewhere: fraction of the line)
+_ABS = {'n%03d' % i for i in range(1, 21)}   # opening + Chapter 1 (flat 2.5D): a number = seconds after the line starts (elsewhere: fraction of the line)
 _SX = [('n001', 2.1, 'lib:whoosh-fast', .45), ('n001', 3.3, 'lib:boxing-bell', .7), ('n001', 3.65, 'lib:camera-shutter', .5), ('n001', 4.75, 'lib:display-digits-1', .5),
        ('n002', 'start', 'lib:whoosh-clean', .6), ('n002', 0.2, 'lib:clock-ticking-fast', .45), ('n002', 1.9, 'lib:digital-counting-short', .55), ('n002', 3.15, 'lib:cash-register-kaching', .55),
        ('n003', .2, 'low_tone', .6), ('n003', 0.7, 'lib:camera', .45), ('n004', 0.4, 'lib:click-mouse', .5), ('n005', 0.75, 'lib:display-digits-2', .55), ('n005', 1.57, 'lib:bell-ding', .5),
        ('n006', 0.0, 'lib:riser-reverse', .55), ('n006', 1.45, 'lib:whoosh-memory', .45), ('n006', 1.9, 'lib:highlighter', .6), ('n006', 2.75, 'lib:swish-jump', .5), ('n006', 3.3, 'lib:paper-crumple', .5),
-       ('n006', 3.75, 'pop', .6), ('n007', 0.2, 'lib:whoosh-short', .4), ('n007', 1.6, 'lib:ascending', .4), ('n007', 'end', 'boom', .6), ('n010', .5, 'lib:whoosh-short', .4), ('n014', .7, 'lib:thud-heavy', .6), ('n015', 'start', 'lib:ping', .4), ('n017', .2, 'lib:typing-keyboard', .6),
-       ('n018', .5, 'cash', .6), ('n019', .3, 'boom', .5), ('n021', .6, 'stamp', .8), ('n024', .5, 'lib:paper-flip', .5), ('n028', .5, 'cash', .5), ('n029', .3, 'lib:paper-slide', .6),
+       ('n006', 3.75, 'pop', .6), ('n007', 0.2, 'lib:whoosh-short', .4), ('n007', 1.6, 'lib:ascending', .4), ('n007', 'end', 'boom', .6),
+       # Chapter 1 (flat_ch1.py, 5 Dec 2026): every movement in the flat pictures has its sound, timed to the real word times
+       ('n008', 2.94, 'lib:click', .4), ('n008', 3.52, 'pop', .35), ('n009', 1.95, 'lib:paper-flip', .45), ('n009', 2.99, 'lib:paper-flip', .45),
+       ('n009', 4.35, 'lib:paper-slide', .45), ('n009', 5.55, 'lib:whoosh-short', .35), ('n010', 1.92, 'lib:paper-crumple', .6), ('n010', 2.05, 'lib:whoosh-wind', .35),
+       ('n011', 1.61, 'lib:lens-flare', .35), ('n011', 2.59, 'lib:whoosh-plain', .35), ('n012', 2.04, 'lib:typing-keyboard', .5), ('n012', 4.55, 'lib:pop-2', .45),
+       ('n012', 5.99, 'lib:boxing-bell', .45), ('n013', 1.79, 'lib:whoosh-short', .35), ('n014', .68, 'low_tone', .5), ('n014', 1.38, 'lib:swish-jump', .45),
+       ('n014', 3.63, 'lib:thud-heavy', .5), ('n014', 3.82, 'lib:braaam-easy', .5), ('n014', 4.88, 'lib:bass-drop', .45), ('n015', .1, 'lib:ping', .4), ('n015', .88, 'pop', .35),
+       ('n016', .38, 'lib:paper-slide', .5), ('n016', 4.56, 'lib:highlighter', .5), ('n016', 5.44, 'stamp', .8), ('n016', 7.01, 'lib:whoosh-deep', .45),
+       ('n017', .54, 'lib:typing-keyboard', .55), ('n017', 2.15, 'lib:whoosh-short', .35), ('n018', 1.34, 'lib:scifi-ui', .45), ('n018', 3.44, 'lib:paper-slide', .5),
+       ('n018', 4.46, 'lib:paper-flip', .45), ('n018', 4.76, 'lib:digital-counting-short', .45), ('n018', 6.0, 'cash', .55), ('n019', .44, 'lib:chaching', .5),
+       ('n019', 1.23, 'lib:whoosh-fast-2', .4), ('n019', 1.68, 'boom', .5), ('n019', 3.3, 'lib:whoosh-plain', .35), ('n020', 1.68, 'lib:whoosh-long', .4), ('n020', 2.76, 'pop', .4),
+       ('n021', .6, 'stamp', .8), ('n024', .5, 'lib:paper-flip', .5), ('n028', .5, 'cash', .5), ('n029', .3, 'lib:paper-slide', .6),
        ('n033', .2, 'lib:money', .6), ('n036', .5, 'lib:thud-heavy', .8), ('n037', .2, 'lib:whoosh-deep', .6), ('n040', .55, 'boom', .8), ('n041', .55, 'boom', .6), ('n042', .55, 'boom', .6),
        ('n047', .1, 'lib:paper-slide', .5), ('n048', .6, 'stamp', 1.0), ('n049', 'start', 'buzz', .7), ('n051', .4, 'lib:paper-slide', .5), ('n052', .1, 'low_tone', .6),
        ('n053', .3, 'lib:typing-digital', .6), ('n056', .5, 'pop', .5), ('n057', .3, 'lib:kids-yay', .5), ('n060', .4, 'lib:whoosh-wind', .5), ('n064', .5, 'stamp', 1.0), ('n066', .5, 'stamp', 1.0),

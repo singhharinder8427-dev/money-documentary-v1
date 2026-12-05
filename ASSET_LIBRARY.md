@@ -617,3 +617,16 @@ Replaces engine3d for this video (no Chrome / GPU; ~2 min per 30 s on the PC). C
 | Translucent black silhouettes | `sil()` `people()` | faceless, all the same, arms + legs, contact shadow; phones + flashes | LOCKED |
 | Cinematic title / chapter card | `cards()` `cine_bg()` `cine_text()` `letterbox()` | dark radial background, drifting dust, letterbox bars, light sweep; just the chapter title, no "Chapter N" | LOCKED |
 | Real-voice timing | `flat_words_0_33.json` + `wt()` `_real_caps()` | Whisper word times from the real mix; every picture and caption sits on its spoken word | LOCKED |
+
+### Chapter 1 places + props in the flat 2.5D look (5 Dec 2026) - CREATED (Claude), code `videos/elon-trillionaire/flat_ch1.py`, shared kit `flat25.py`
+| Name | Code key | What it is | Status |
+|---|---|---|---|
+| Pretoria street at night | `STREET` (`st_sky` `st_main` `st_fore`), `house()` `garden_wall()` `jacaranda()` `street_lamp()` | red face-brick houses with corrugated red roofs, white burglar bars, stoeps, garden walls with iron gates + brick pillars, purple jacaranda trees + fallen petals, street lamps, the Union Buildings floodlit on the far hill, city lights; live nursery window (crib + mobile) and brass gate plate | CREATED (Claude) |
+| His 1980s bedroom (night) | `BEDROOM` (`bd_main` `bd_near`), `shelf()` `desk_back()` `desk_front()` | window + curtains + jacaranda, SPACE rocket poster, bed + patterned bedspread, nightstand lamp, shelf with sci-fi paperbacks + maroon/gold encyclopedia A-X + comics, open door, desk with beige home computer, small TV monitor (live screen), joystick, cassette deck, lamp, world map (live pin) | CREATED (Claude) |
+| Family hall (night) | `HALL`, `crayon_family()` `headlights()` | front door, window, hall table + lamp + vase, two suitcases, coat rack; a child's stick-figure drawing that tears in two; car lights sweeping the wall | CREATED (Claude) |
+| Father's door (night) | `FATHER`, `quote_card()` | heavy panelled door, moonlit window, sconce, framed landscape; typed quote card pinned to it + yellow sticky note | CREATED (Claude) |
+| School corridor + concrete stairs (day) | `SCHOOL`, `boys()` `falling_bag()` `wall_shadows()` `bell_ring()` | cream walls, green dado, high windows + light shafts, classroom doors, notice board, crest, red wall bell, pillar, 12 concrete steps with railing, bright landing window; faceless older boys, tumbling school bag, growing shadows | CREATED (Claude) |
+| Hospital room (night) | `HOSP`, `ecg()` `bandage()` | blinds + moon, heart monitor (live ECG, flat line hand-over), IV pole, bed with rails + blanket (front layer), visitor chair with his bag, cabinet + flowers, GET WELL card | CREATED (Claude) |
+| Screens | `basic_screen()` `blastar_screen()` | generic 80s BASIC listing (typed live); the Blastar game (stars, ship, alien saucers, laser, explosion) | CREATED (Claude) |
+| Blastar magazine + his first check | `magazine()` `check()` `desk_check()` | magazine cover (BLASTAR, ship art, no real masthead) landing on the desk; paper-prop check "Elon Musk" with the amount counting to $500 ON it, held in both hands -> raised -> at his side | CREATED (Claude) |
+| Camera kept inside the picture | `cam()` | clamps every camera path so no frame shows past a place's edge | CREATED (Claude) |
