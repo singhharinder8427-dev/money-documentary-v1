@@ -1,0 +1,1490 @@
+{
+ "title": "How GTA 6 Sold $3.79 Billion in One Day",
+ "working_title": "$3.79 Billion in One Day",
+ "title_after": "n008",
+ "end_screen": 10.0,
+ "no_characters": true,
+ "no_dialogue": true,
+ "max_pause": 0.1,
+ "notes": "Owner, 6 Dec 2026, THIS VIDEO ONLY: no characters on screen, no dialogue (narrator only), no pauses in the audio; look = flat 2.5D (Elon video).",
+ "hero_object": "the $79.99 GTA VI receipt (prints at midnight, comes back changed: split into slices, printed again at the end)",
+ "metaphors": {
+  "receipt": "the $79.99 receipt - hero object; ends split into who-gets-what slices",
+  "scoreboard": "best-sellers scoreboard - Rockstar rows tower over the rest; GTA VI fills the top row at the end",
+  "calendar": "the release calendar with crossed-out dates (2025 -> May 2026 -> Nov 19 2026)",
+  "box_mountain": "the mountain of GTA V boxes (230M copies) - comes back in the ending",
+  "budget_cabinet": "the locked BUDGET cabinet - opens in ch4 and fills with envelopes"
+ },
+ "title_card": "$3.79 BILLION IN ONE DAY",
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "November 19, 2026. Midnight. A receipt prints. Grand Theft Auto 6. Seventy-nine ninety-nine.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S17"
+   ],
+   "shot_hint": "OPENING: store counter at midnight, a receipt curls out of the printer: GRAND THEFT AUTO VI  $79.99 (HERO OBJECT)"
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "At that same minute, the game unlocks on millions of consoles around the world.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "pull back through the store window: a night city, thousands of windows lighting up, each with a console glow"
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "A lot of people had downloaded it a week early. They were just waiting for the clock.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "close on a console screen: progress bar 100%, a countdown 00:00:03 -> 00:00:00, the screen flips to PLAY"
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "By the end of that day, Take-Two, the company that owns the game, says it sold three point seven nine billion dollars' worth.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 3790000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "the receipt's TOTAL line becomes a store display: counter $0 -> $3,790,000,000 ON the display; date tag NOV 19 2026"
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "In one day.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "typed card"
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "That's more than Avengers: Endgame made in movie theaters. In its whole run.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "a cinema box-office board: ENDGAME $2.8B (whole run) next to GTA VI $3.79B (one day); the GTA bar is taller"
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Thirty-two and a half million copies were sold before the game even came out.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 32500000,
+    "unit": "copies",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "warehouse of pre-order boxes stacking up; counter 0 -> 32,500,000 COPIES on a shipping display"
+  },
+  {
+   "id": "n008",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Take-Two calls it the biggest launch in entertainment history.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "press release on a desk, Take-Two letterhead (rough logo), gold highlighter on 'BIGGEST LAUNCH'; source tag TAKE-TWO SAYS"
+  },
+  {
+   "id": "n009",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So how does one video game make billions in a single day? And who actually keeps the money?",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "back to the receipt; it starts to split into pieces at the edges (sets up chapter 4)"
+  },
+  {
+   "id": "n010",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "To understand that day, go back thirteen years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "calendar on a store wall flips back 2026 -> 2013 (sepia tint)"
+  },
+  {
+   "id": "n011",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "September 17, 2013. Grand Theft Auto 5 comes out.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "2013 game store at midnight, GTA V boxes in a pyramid, date tag SEP 17 2013"
+  },
+  {
+   "id": "n012",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "It cost a reported two hundred sixty-five million dollars to make and market. One of the most expensive games ever, at the time.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 265000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S27"
+   ],
+   "shot_hint": "a 2013 studio cost ledger (paper prop) on a desk, total $265,000,000 typed in; tag REPORTED"
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "Back then, a new game cost fifty-nine ninety-nine.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "2013 price sticker $59.99 on the box (sets up the price change in chapter 4)"
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "In its first twenty-four hours, it sells eight hundred million dollars' worth.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 800000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "old 2013 receipt prints; counter $0 -> $800,000,000 on the store's sales screen"
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "Three days in, it passes a billion. Guinness called it the fastest any entertainment product had ever hit a billion dollars.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "certificate-style paper prop (no real Guinness logo) slides onto the counter: FASTEST TO $1 BILLION - 3 DAYS; source tag GUINNESS"
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "Most hit games fade after a year. This one didn't.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the store's sales line keeps rising instead of falling; years tick past"
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "It came out on one generation of consoles. Then again on the next one. Then again on the one after that.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "three console shelves light up in turn (2013, 2014, 2022), the same game box on each"
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "People bought the same game, again and again.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "same receipt prints three times with three dates"
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "Then there was GTA Online, the version you play with other people.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "TV screen in a living room: online lobby, many player markers on a city map (no people)"
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "Players could spend real money on fake money. Fake cars. Fake yachts. Fake penthouses.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "real dollar bills slide into a slot and come out as glowing in-game cash; then a car, a yacht, a penthouse pop onto the screen"
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "A lot of them did.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the slot jams with bills"
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "By 2018, MarketWatch estimated GTA 5 had brought in about six billion dollars. More than any movie ever made.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 6000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "newspaper-style paper prop: estimate $6B; counter ON the paper's chart; tag MARKETWATCH ESTIMATE"
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "And it kept selling for eight more years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "calendar pages fly 2018 -> 2026"
+  },
+  {
+   "id": "n024",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "By this fall, Take-Two says, more than two hundred thirty million copies.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 230000000,
+    "unit": "copies",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "a mountain of GTA V boxes; counter 0 -> 230,000,000 COPIES on a sign on top; tag TAKE-TWO, SEPT 2026"
+  },
+  {
+   "id": "n025",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "That's almost one copy for every adult in America.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "US map filled with tiny box icons, nearly every state full"
+  },
+  {
+   "id": "n026",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "One game. One studio. Rockstar.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "typed card; the rough Rockstar mark glows"
+  },
+  {
+   "id": "n027",
+   "beat": "CH1",
+   "chapter": "The $800 Million Day",
+   "speaker": "NARRATOR",
+   "text": "And here's the thing. In this business, nobody else even comes close.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "camera pulls away from the box mountain: everything around it is tiny"
+  },
+  {
+   "id": "n028",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Picture a scoreboard of the best-selling video games of all time.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "HERO SCOREBOARD #1: a tall lit board in an arcade, rows empty"
+  },
+  {
+   "id": "n029",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "At the very top, Minecraft, the block-building game. More than three hundred million copies.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "row 1 flips: MINECRAFT 300M+ (green block cube = real game colours, rough)"
+  },
+  {
+   "id": "n030",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Right behind it, GTA 5.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6",
+    "S8"
+   ],
+   "shot_hint": "row 2 flips: GTA V 230M+ (gold)"
+  },
+  {
+   "id": "n031",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "A little further down, another Rockstar game. Red Dead Redemption 2, a cowboy story from 2018. More than eighty-five million copies.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 85000000,
+    "unit": "copies",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "row flips: RED DEAD REDEMPTION 2 85M+; counter ON the row; a cowboy hat + revolver prop sits on top of the board"
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Two of the best-selling games ever made. Same studio.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "both Rockstar rows glow gold, a bracket joins them with the rough Rockstar mark"
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Now look at everybody else building giant open worlds.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "camera slides down the board to the rivals"
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Cyberpunk 2077 is one of the biggest of the decade. It just passed forty million.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "row: CYBERPUNK 2077 40M (yellow/cyan real game colours, rough)"
+  },
+  {
+   "id": "n035",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "That's a massive hit. And it's still less than a fifth of GTA 5.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6",
+    "S9"
+   ],
+   "shot_hint": "side-by-side box stacks: one tall GTA V stack, one stack less than a fifth as tall"
+  },
+  {
+   "id": "n036",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "It started small. The very first Grand Theft Auto came out in 1997. It was made in Dundee, Scotland, by a small studio called DMA Design. You looked down on tiny cars from above.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S24"
+   ],
+   "shot_hint": "an old 1997 PC monitor on a desk in a Scottish office (rainy window, DUNDEE tag): a top-down city with tiny cars; date tag 1997"
+  },
+  {
+   "id": "n037",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "A year later, Take-Two bought the game's publisher. Brothers Sam and Dan Houser started Rockstar Games in New York to run it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S24"
+   ],
+   "shot_hint": "a New York loft office, 1998, boxes being unpacked, a rough Rockstar mark painted on the door (no people)"
+  },
+  {
+   "id": "n038",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Open worlds are the games where you can go anywhere and do almost anything. They're the hardest and most expensive kind to make.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "a city model on a table, cranes building it piece by piece"
+  },
+  {
+   "id": "n039",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Rockstar has been building them since GTA 3, back in 2001.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "date tag 2001; a small boxy city on the table grows into a huge one (2001 -> 2013 -> 2018)"
+  },
+  {
+   "id": "n040",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "In 2008, GTA 4 sold five hundred million dollars' worth in its first week. A record back then.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 500000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S28"
+   ],
+   "shot_hint": "a 2008 store shelf, GTA IV boxes; date tag 2008; a weekly sales screen counts $0 -> $500,000,000; a RECORD ribbon"
+  },
+  {
+   "id": "n041",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "Then GTA 5 broke it. Each new GTA has opened bigger than the last.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S4",
+    "S28"
+   ],
+   "shot_hint": "row of boxes GTA III -> GTA IV -> GTA V, each with a taller gold sales bar behind it; an empty slot at the end"
+  },
+  {
+   "id": "n042",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "And GTA 6 is the first new one in thirteen years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "shot_hint": "the empty slot fills: the GTA VI box drops in; a gap tag 2013 -> 2026"
+  },
+  {
+   "id": "n043",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "This time, it's Vice City, Rockstar's version of Miami.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "the table city becomes a neon beach skyline at night, palm trees, ocean drive lights"
+  },
+  {
+   "id": "n044",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "And the fans waited. When the first trailer dropped, in December 2023, it got more than ninety million YouTube views in twenty-four hours.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 90000000,
+    "unit": "views",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "a giant phone screen on a billboard plays the trailer; view counter 0 -> 90,000,000 ON the phone; date tag DEC 2023"
+  },
+  {
+   "id": "n045",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "A record for anything that isn't a music video.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S10"
+   ],
+   "shot_hint": "record ribbon pins to the phone"
+  },
+  {
+   "id": "n046",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "That trailer leaked online the night before. Rockstar had to put it out about half a day early.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "a wall clock jumps forward; the billboard phone flips on before its scheduled time; tag LEAKED"
+  },
+  {
+   "id": "n047",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "The second trailer, Rockstar said, hit four hundred seventy-five million views in a day, across every platform.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 475000000,
+    "unit": "views",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "many screens around the city light up at once; counter on the biggest one; tag ROCKSTAR SAYS"
+  },
+  {
+   "id": "n048",
+   "beat": "CH2",
+   "chapter": "Nobody Comes Close",
+   "speaker": "NARRATOR",
+   "text": "So everyone knew this game would sell. The real question was what it would cost.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "back to the board: a big empty row at the top marked GTA VI - ?"
+  },
+  {
+   "id": "n049",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Rockstar has never said what GTA 6 cost to make.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "a locked filing cabinet in a dark office, drawer label BUDGET"
+  },
+  {
+   "id": "n050",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Reports put it somewhere between one and two billion dollars. Rockstar has pushed back on the highest guesses.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "two price tags swing on the cabinet: $1B and $2B; the $2B tag gets a ? stamp; tag REPORTS SAY"
+  },
+  {
+   "id": "n051",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "If that's right, it's several times what GTA 5 cost.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12",
+    "S27"
+   ],
+   "shot_hint": "the 2013 ledger ($265M) beside a towering budget cabinet for GTA VI marked $1-2B? (REPORTS)"
+  },
+  {
+   "id": "n052",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Then, in September 2022, the bet got hacked.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "office monitors flicker; a red ALERT on every screen; date tag SEP 2022"
+  },
+  {
+   "id": "n053",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "A teenager broke into Rockstar's systems and posted more than ninety clips of the unfinished game online.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "a hoodie silhouette's laptop glow in a dark room (faceless, no character), 90 small video tiles fly out of the screen"
+  },
+  {
+   "id": "n054",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Rockstar later told a London court the hack cost it about five million dollars, plus thousands of hours of staff time.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 5000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "court document paper prop (no faces), counter -$5,000,000 orange ON the document; tag ROCKSTAR TOLD THE COURT"
+  },
+  {
+   "id": "n055",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Then came the waiting.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "a wall calendar with a big red circle"
+  },
+  {
+   "id": "n056",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "The game was supposed to come out in the fall of 2025.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "calendar circle on FALL 2025"
+  },
+  {
+   "id": "n057",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Then it was May 2026.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "the circle is crossed out, a new one on MAY 26 2026"
+  },
+  {
+   "id": "n058",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Then, in November 2025, Rockstar pushed it again. To November 19, 2026.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "crossed out again; final circle NOV 19 2026; red round stamp DELAYED"
+  },
+  {
+   "id": "n059",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "The day after that news, Take-Two's stock fell about eight percent.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "stock screen in a trading office: TTWO line drops, orange label -8%"
+  },
+  {
+   "id": "n060",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "And Take-Two is in the S&P 500. So if you own an index fund, a tiny bit of that drop was in your 401(k).",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "a 401(k) statement on a kitchen table; one line TAKE-TWO dips; gold highlighter on S&P 500 INDEX FUND"
+  },
+  {
+   "id": "n061",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "That same month, Rockstar fired more than thirty employees.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "an empty office row: desks cleared, cardboard boxes on chairs (no people)"
+  },
+  {
+   "id": "n062",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Rockstar says they leaked secrets. Their union says they were fired for organizing. Rockstar denies that.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "two paper statements side by side on a desk: ROCKSTAR SAYS / UNION SAYS; tag ROCKSTAR DENIES IT"
+  },
+  {
+   "id": "n063",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "Every extra month meant more salaries to pay, and no new game to sell.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "payroll envelopes pile up on one side, an empty shelf with GTA VI COMING SOON on the other"
+  },
+  {
+   "id": "n064",
+   "beat": "CH3",
+   "chapter": "The Billion-Dollar Bet",
+   "speaker": "NARRATOR",
+   "text": "So on November 19, Take-Two needed a monster day. It got one.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "midnight again: the receipt printer from the opening starts printing"
+  },
+  {
+   "id": "n065",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Remember that receipt? Seventy-nine ninety-nine.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "HERO RECEIPT close-up, $79.99"
+  },
+  {
+   "id": "n066",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "That's ten dollars more than most big games have cost for years.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "two price tags on a shelf: $69.99 (older games) -> $79.99"
+  },
+  {
+   "id": "n067",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Nintendo tried eighty dollars first, with Mario Kart World in 2025. GTA 6 is the biggest game yet to charge it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "shelf price strip slides; a red $79.99 sticker lands on the GTA VI box"
+  },
+  {
+   "id": "n068",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "But here's the part the headline skips.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "camera pushes into the receipt"
+  },
+  {
+   "id": "n069",
+   "beat": "TWIST",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Take-Two doesn't get three point seven nine billion dollars.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "typed card (midpoint twist)"
+  },
+  {
+   "id": "n070",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "That number is what buyers paid in stores. Pre-orders included.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "the $3.79B display from the hook, a tag RETAIL SALES, INCL. PRE-ORDERS"
+  },
+  {
+   "id": "n071",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "An outside firm, Sensor Tower, estimated digital pre-orders on PlayStation and Xbox alone at about two point three six billion.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 2360000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "a research report on a desk with a bar chart; counter ON the report; tag SENSOR TOWER ESTIMATE"
+  },
+  {
+   "id": "n072",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "And most of those buyers didn't pay eighty. Sensor Tower says more than eight in ten picked the hundred-dollar Ultimate Edition.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "a store screen with two editions side by side: STANDARD $79.99 and ULTIMATE $99.99; the ULTIMATE bar fills to 82%; tag SENSOR TOWER ESTIMATE"
+  },
+  {
+   "id": "n073",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "And GTA 6 only runs on PlayStation 5 and Xbox. No PC yet.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "two consoles on a TV stand (rough PlayStation blue / Xbox green marks); an empty spot with a PC tag: NOT YET"
+  },
+  {
+   "id": "n074",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "So every digital copy goes through Sony's or Microsoft's own store. And those stores usually take about thirty percent.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "the receipt is cut like a pie: a 30% slice slides toward the console stores"
+  },
+  {
+   "id": "n075",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "On an eighty-dollar game, that's about twenty-four dollars. Before Rockstar sees a cent.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 24,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "three $10 bills minus change on the counter; counter -$24 orange ON the slice"
+  },
+  {
+   "id": "n076",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "And here's something a lot of buyers didn't expect. There's no disc.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "a GTA VI box on a store shelf is opened: empty disc tray, only a small code card inside; tag NO DISC"
+  },
+  {
+   "id": "n077",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "The boxed copy in stores is a plastic case with a download code inside. Rockstar confirmed it.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "the code card slides out of the case; a console screen shows ENTER CODE -> DOWNLOADING"
+  },
+  {
+   "id": "n078",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Take-Two's CEO said games are now well over ninety percent digital.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "a pie chart printed on an investor handout (paper prop): DIGITAL 90%+ in gold, a thin sliver DISC; source tag TAKE-TWO CEO"
+  },
+  {
+   "id": "n079",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "And once that code is used, there's nothing left to lend, trade or sell used.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "a used-games bin in a store with old GTA V discs; the GTA VI case drops in, opens: empty; a PRE-OWNED price sticker peels off"
+  },
+  {
+   "id": "n080",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Some buyers said they opened the box and found no code at all. Or one that was already used.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S30"
+   ],
+   "shot_hint": "the code card scratched off: blank; a second card stamped ALREADY REDEEMED (red round stamp); a support ticket marked CLOSED"
+  },
+  {
+   "id": "n081",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "And the store that sold the box still keeps its share.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "the HERO RECEIPT: a slice labeled STORE is cut off its bottom"
+  },
+  {
+   "id": "n082",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Then a hacker calling itself Cyberleek jumped in.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S31"
+   ],
+   "shot_hint": "a dark screen; a cursor types the name CYBERLEEK; a skull-free plain hacker handle card (no face, no person)"
+  },
+  {
+   "id": "n083",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "For months it had been posting leaked clips of the game. Now it promised to leak the whole thing.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S31"
+   ],
+   "shot_hint": "a wall of leaked video thumbnails (blurred, LEAKED stamps) filling a monitor; a FULL GAME progress bar appears"
+  },
+  {
+   "id": "n084",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Its demands? Put GTA 6 on a real disc. And apologize.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S31"
+   ],
+   "shot_hint": "a ransom-style note on screen: 1. RELEASE A DISC  2. PUBLIC APOLOGY; it pins next to the empty disc tray from before"
+  },
+  {
+   "id": "n085",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "But there was a catch. The full leak was tied to a crypto coin it had launched. Only if the coin hit thirty million dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 30000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S31"
+   ],
+   "shot_hint": "a crypto price chart on a phone; a target line at $30,000,000 high above the price; counter on the chart's target"
+  },
+  {
+   "id": "n086",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "It never got there. And CoinDesk reported on-chain data showing the coin's operator cashed out about two hundred fifty thousand dollars.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 250000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "dramatised": false,
+   "sources": [
+    "S32"
+   ],
+   "shot_hint": "the chart line spikes then crashes (orange arrow down); a wallet panel shows -$250,000 moving OUT; tag COINDESK"
+  },
+  {
+   "id": "n087",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "On launch day, Cyberleek said it posted a giant Xbox build of the game online.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S33"
+   ],
+   "shot_hint": "a download window: GTA6_XBOX_BUILD - 209 GB; date tag NOV 19 2026"
+  },
+  {
+   "id": "n088",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Researchers said the files looked real. But nobody could actually play them. And fake copies spreading online stole people's passwords instead.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S33"
+   ],
+   "shot_hint": "the download opens to a locked screen CANNOT RUN; beside it a fake gta6_installer.exe icon cracks open and keys/passwords fly out; tag MALWARE"
+  },
+  {
+   "id": "n089",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Rockstar didn't comment. And the first-day number came in anyway. Three point seven nine billion.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S33",
+    "S1"
+   ],
+   "shot_hint": "back to the store sales display from the hook: $3,790,000,000 (callback)"
+  },
+  {
+   "id": "n090",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "So after Sony, Microsoft and the stores take their cut, what's left goes to Take-Two. And out of that, it still has to pay back the billion-dollar bet.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "the last slice slides into a Take-Two envelope; the BUDGET cabinet from chapter 3 opens and the envelope goes in"
+  },
+  {
+   "id": "n091",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "With thirty-two and a half million copies sold before launch day, that bet looks like it paid off.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "the cabinet drawer overflows with envelopes"
+  },
+  {
+   "id": "n092",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "Back in May, Take-Two told investors it expects about eight billion dollars in sales this fiscal year, mostly because of this one game.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 8000000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "dramatised": false,
+   "sources": [
+    "S26"
+   ],
+   "shot_hint": "an investor presentation on a big screen in a dark meeting room; bar for this year jumps; counter $0 -> $8,000,000,000 ON the bar; tag TAKE-TWO FORECAST"
+  },
+  {
+   "id": "n093",
+   "beat": "CH4",
+   "chapter": "Where the $80 Goes",
+   "speaker": "NARRATOR",
+   "text": "One game, carrying a whole company.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the GTA VI box balanced under the whole Take-Two office tower (scale gag)"
+  },
+  {
+   "id": "n094",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "So how did GTA 6 sell three point seven nine billion dollars in one day?",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "back at the midnight store; the HERO RECEIPT on the counter, now split into its colored slices"
+  },
+  {
+   "id": "n095",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "It wasn't really one day.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [],
+   "shot_hint": "the receipt rolls back like a film strip"
+  },
+  {
+   "id": "n096",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "It was a game from 2013 that never stopped selling.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "the GTA V box mountain"
+  },
+  {
+   "id": "n097",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "A studio nobody could catch.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S8"
+   ],
+   "shot_hint": "the scoreboard, GTA VI now in a new top row"
+  },
+  {
+   "id": "n098",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "A hack, two delays, a box with no disc, and a thirteen-year wait.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S13",
+    "S14"
+   ],
+   "shot_hint": "the crossed-out calendar"
+  },
+  {
+   "id": "n099",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "And millions of people who all hit buy at the same midnight.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "the night city of glowing windows"
+  },
+  {
+   "id": "n100",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "One receipt at a time.",
+   "card": true,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "typed card; the receipt prints one last time"
+  },
+  {
+   "id": "n101",
+   "beat": "END",
+   "chapter": "24 Hours",
+   "speaker": "NARRATOR",
+   "text": "And if GTA 5 is any clue, that first day is the smallest number this game will ever post.",
+   "card": false,
+   "counter": null,
+   "dramatised": false,
+   "sources": [
+    "S6",
+    "S7"
+   ],
+   "shot_hint": "the $3.79B display, the GTA V sales line behind it keeps climbing off the top of the frame"
+  }
+ ]
+}
