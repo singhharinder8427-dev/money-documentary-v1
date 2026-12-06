@@ -265,6 +265,6 @@ ARCHETYPES.update({
               glasses=True, glasses_style='rect', lanyard='#0B3D91'),
 })
 for _k in ('musk', 'musk_teen', 'musk_kid'): CAST[_k] = REAL[_k]
-CAST['musk_1995'] = dict(REAL['musk'], chest=None)   # same locked adult Musk before Tesla existed (Zip2 years): no chest logo
+CAST['musk_1995'] = dict(REAL['musk'], chest=None)   # LOCKED 6 Dec 2026: same locked adult Musk before Tesla existed (Zip2 years): no chest logo
 CAST['nasa'] = ARCHETYPES['nasa']
 NAMES.update({'musk': 'ELON MUSK', 'musk_teen': 'ELON MUSK, 17', 'musk_kid': 'ELON MUSK, 12', 'musk_1995': 'ELON MUSK', 'nasa': 'THE NASA OFFICIAL'})

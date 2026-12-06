@@ -15,9 +15,10 @@ ElevenLabs narration, end screen 'The Coin'. Work came from branch `claude/vigil
   was written in chat on 6 Dec (not saved in the repo; it says "one every week" - change that to the real upload schedule).
 - Before upload: re-check $887B (Bloomberg, changes daily); S24 (Tesla in the S&P 500) + S26 (US population) primary links;
   Tesla red #E82127; Compaq / X.com / Twitter colours (sources.md S28).
-- Open: 28 places/props marked CREATED (Claude) in `ASSET_LIBRARY.md` - the owner said "Perfect" on the video; ask before
-  switching them to LOCKED. The Elon session's container also had uncommitted one-line edits to `CLAUDE.md` and `QA_CHECKLIST.md`
-  that the agent there did not make - they are NOT in git (ask the owner what they were if they matter).
+- Assets: every Elon place / prop / character in `ASSET_LIBRARY.md` is now LOCKED (owner, 6 Dec 2026: approved the finished
+  video), incl. `musk_1995` in `engine/cast.py`. The engine3d Jho Low hook pieces stay CREATED (Claude) - that test video is not approved yet.
+  The other open notes above (master file, upload re-checks, pinned comment, the Elon session's unsaved one-line edits) were set
+  aside by the owner on 6 Dec ("ignore all").
 - Re-render on the PC (only with the owner's OK), from `D:\money-documentary-v1`: `make_video.py voices` (in the video folder) ->
   `bridge3d.py full` (writes `engine3d/public/elon-trillionaire/full/` incl. `mix.wav` + `timing.json`) -> `make_words.py` ->
   from `.claude\skills\documentary-animator`: `python ..\..\..\videos\elon-trillionaire\flat_full.py` (stills: `flat_full.py still 12.3 100`,
