@@ -1,6 +1,32 @@
-# Checkpoint - 4 Dec 2026 (read this right after START_HERE.md)
+# Checkpoint - 6 Dec 2026 (read this right after START_HERE.md)
 
-## LATEST (5 Dec 2026, IST night) - ELON video: Chapter 1 redrawn in the LOCKED flat 2.5D style (code + cloud check stills only)
+## LATEST (6 Dec 2026) - ELON video FINISHED: full video rendered (cloud), owner: "Perfect"; upload files done; all merged into main
+Video: `videos/elon-trillionaire` - "How Elon Musk Became the First Trillionaire", English, 6:01 (361.3 s), whole video in the
+flat 2.5D style (opening `flat_trial_bank30.py` + `flat_ch1..4.py`, joined by `flat_full.py`, shared kit `flat25.py`), the owner's
+ElevenLabs narration, end screen 'The Coin'. Work came from branch `claude/vigilant-cerf-1um0kq`; merged into `main` on 6 Dec 2026.
+- Render: cloud, 5 Dec 2026 (owner OK). 24 Mbps master `out/elon_trillionaire_flat.mp4` (~994 MiB) stayed on that cloud machine,
+  NOT in git; the owner got a 9 Mbps copy. 11 frames of the finished file checked; -14 LUFS. Owner watched it: "Perfect".
+- Check log (every QA round, owner findings, full-video pass): `qa/elon-issue-log.md`. Owner rules from this video: FIXES.md 65-71,
+  CLAUDE.md 3f (Claude designs places/props itself, research first, grounding + depth order), 4e (engine3d "flow" style),
+  dialogue rules (speakers inside the action, recurring cast, no tags on generic roles), window views clipped to the glass,
+  chapter cards = next place blurred (no stars), red round stamps (`paper.round_stamp`).
+- Upload: `youtube.md` (3 titles - recommended "How Elon Musk Became the First Trillionaire", description with chapters + 22
+  sources, tags, checklist), `thumbnails/prompts.md` (3 painted prompts, test A "ALL IN / $1 TRILLION" first). A pinned comment
+  was written in chat on 6 Dec (not saved in the repo; it says "one every week" - change that to the real upload schedule).
+- Before upload: re-check $887B (Bloomberg, changes daily); S24 (Tesla in the S&P 500) + S26 (US population) primary links;
+  Tesla red #E82127; Compaq / X.com / Twitter colours (sources.md S28).
+- Open: 28 places/props marked CREATED (Claude) in `ASSET_LIBRARY.md` - the owner said "Perfect" on the video; ask before
+  switching them to LOCKED. The Elon session's container also had uncommitted one-line edits to `CLAUDE.md` and `QA_CHECKLIST.md`
+  that the agent there did not make - they are NOT in git (ask the owner what they were if they matter).
+- Re-render on the PC (only with the owner's OK), from `D:\money-documentary-v1`: `make_video.py voices` (in the video folder) ->
+  `bridge3d.py full` (writes `engine3d/public/elon-trillionaire/full/` incl. `mix.wav` + `timing.json`) -> `make_words.py` ->
+  from `.claude\skills\documentary-animator`: `python ..\..\..\videos\elon-trillionaire\flat_full.py` (stills: `flat_full.py still 12.3 100`,
+  a clip: `flat_full.py seg 150 170`).
+- Jho Low: `videos/jho-low/youtube.md` + `thumbnail_prompts.md` exist (made in the Elon branch). The engine3d Jho Low hook test
+  (`videos/jho-low/scenes3d/hook.py`) is still waiting for the owner's PC render. Whether the final Jho Low PC render was watched is not recorded.
+- Next: owner uploads Elon (thumbnails A/B/C) -> next video (ask script / length / PC-or-cloud / Hindi-or-English, search evidence first).
+
+## EARLIER (5 Dec 2026, IST night) - ELON video: Chapter 1 redrawn in the LOCKED flat 2.5D style (code + cloud check stills only)
 Video: `videos/elon-trillionaire` - "How Elon Musk Became the First Trillionaire". Work branch of this session: `claude/vigilant-cerf-1um0kq`
 (fast-forwarded from `claude/hopeful-einstein-yitvcx`; NOT pushed - the owner said "later").
 - Owner-approved reference: bank opening v4 (`flat_trial_bank30.py`, 0-32.5 s, "mindblowing ... everything on point"). The rest of the
@@ -13,7 +39,7 @@ Video: `videos/elon-trillionaire` - "How Elon Musk Became the First Trillionaire
 - Next: owner looks at the stills -> OK to render Chapter 1 as a video (PC or cloud, ask) -> then Chapter 2 "One-Way Ticket" (n021-) the same way.
   PC order: `make_video.py voices` -> `bridge3d.py full` -> `make_words.py` -> `flat_ch1.py`.
 
-## LATEST (4 Dec 2026, evening IST) - NEW 3D ENGINE (engine3d) built, Jho Low hook test ready for the owner's PC render
+## EARLIER (4 Dec 2026, evening IST) - NEW 3D ENGINE (engine3d) built, Jho Low hook test ready for the owner's PC render
 Branch `claude/hopeful-einstein-yitvcx`. Owner studied a competitor ("MEGASPEED", Paper Billions / Atlas Napkin style) and asked
 for its 5 qualities in our engine "any how" (CLAUDE.md 4e, FIXES.md 65).
 - Built `engine3d` (Remotion + three.js, `.claude/skills/documentary-animator/engine3d/README.md`) + `bridge3d.py` (our locked cast,
@@ -27,8 +53,8 @@ for its 5 qualities in our engine "any how" (CLAUDE.md 4e, FIXES.md 65).
   (ASSET_LIBRARY.md "engine3d places", PENDING) -> plan the next video in the flow style.
 
 
-## LATEST (4 Dec 2026, IST afternoon) - Jho Low DONE in code, QA all clean, cloud render made, owner renders on the PC
-Branch `claude/affectionate-ptolemy-kb25wu` (10+ commits ahead of `main`, not merged - ask the owner before merging).
+## EARLIER (4 Dec 2026, IST afternoon) - Jho Low DONE in code, QA all clean, cloud render made, owner renders on the PC
+Branch `claude/affectionate-ptolemy-kb25wu` (merged into `main` since).
 - Video: `videos/jho-low` - "The $4.5 Billion Heist That Paid for The Wolf of Wall Street", 109 shots, 9:35, end screen
   'The Coin', real ElevenLabs narration (`narration.mp3`).
 - QA before render: layout probe 0 findings (now incl. SCALE OFF), `scripts/qa_check.py` A1-A11 PASS, stage + beat checks ok.
