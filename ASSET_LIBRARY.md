@@ -636,7 +636,7 @@ Replaces engine3d for this video (no Chrome / GPU; ~2 min per 30 s on the PC). C
 | Whole-video renderer | `videos/elon-trillionaire/flat_full.py` | opening + flat_ch1..4 + end screen; `still T..`, `seg A B`, or full render | LOCKED |
 
 ## "How GTA 6 Sold $3.79 Billion in One Day" (7 Dec 2026) - flat 2.5D, Vice City neon palette (THIS VIDEO ONLY: brand colours off, no characters)
-Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` (places), `gta_base.py` (generic flat 2.5D helpers copied from `flat25.py`). Plan: `visual_plan.md`.
+Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py` (places), `render_library.py` (library stills), `gta_base.py` (generic flat 2.5D helpers copied from `flat25.py`). Plan: `visual_plan.md`.
 | Name | Code key | What it is | Status |
 |---|---|---|---|
 | Vice City palette | `flat_gta` PINK / YEL / LOSS / CYAN / VIOLET / MINT / PANEL, `SUNSET` `NIGHT` `DAY` | neon pink accent, sun-yellow money, red-orange losses, cyan tags, deep purple panels; sunset / night / day skies | CREATED (Claude) |
@@ -655,3 +655,22 @@ Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` (places), `gta_b
 | Midnight game store (inside, night) | `places_hook.STORE` | shelves of boxes on brackets, MIDNIGHT LAUNCH neon on chains, countdown TV (`st_tv`), register with $79.99 display, receipt printer (`PRINT_SLOT`), card reader; window to the street + the waiting line; counter front + box pyramid table in `fore` | CREATED (Claude) |
 | Midnight game store (outside, night) | `places_hook.STORE_FRONT` | deco block with glass shop front, MIDNIGHT GAMES neon, line of silhouettes behind a rope, palms in planters, parked car, shiny street | CREATED (Claude) |
 | Neon Miami / Ocean Drive | `places_hook.MIAMI_SUNSET` `MIAMI_NIGHT` | sunset (sun path on the bay) or night (lit towers); downtown across the bay, causeway lights, 9 deco hotels with neon signs, palms, sports cars, crowd, framing fronds | CREATED (Claude) |
+| Living room with console (night) | `places_all.LIVING` (`TV_RECT`) | couch, coffee table + controller, TV on a stand with console, window to the night city; screens: countdown / ENTER CODE / DOWNLOADING / PLAY | CREATED (Claude) |
+| Pre-order warehouse | `places_all.WAREHOUSE` (`wh_display`) | two racks of GTA VI box pallets + middle aisle, parked forklift, neon shipping display with the counter | CREATED (Claude) |
+| Cinema front + box-office board | `places_all.CINEMA` (`boxoffice_board`) | NOW SHOWING marquee with bulbs, ticket window, poster frame, silhouette line, ENDGAME $2.80B vs GTA VI $3.79B board | CREATED (Claude) |
+| 2013 game store (flashback) | `places_all.STORE2013` (`CRT_SALES`) | GTA V pyramid, $59.99 stickers, CRT sales screen, LAUNCH TONIGHT banner; sunset flashback tint, live screens untinted on top | CREATED (Claude) |
+| Console generations shelf | `places_all.CONSOLES` (`console(gen)`) | three shelves, three generic console generations, the same old GTA box on each | CREATED (Claude) |
+| Release row of boxes | `places_all.RELEASE_ROW` (`old_box(ed)`) | GTA III / IV / V boxes on a lit shelf with sales bars, empty slot for VI | CREATED (Claude) |
+| Budget office | `places_all.BUDGET` (`ledger()`) | locked BUDGET filing cabinet, desk + chair, binder shelf, lamp, night window; $265M ledger on a clipboard | CREATED (Claude) |
+| Arena + jumbotron | `places_all.ARENA` (`jumbotron`, `SCORE_ROWS`) | empty seat rows, hanging jumbotron with best-seller rows | CREATED (Claude) |
+| Dundee office 1997 (flashback) | `places_all.DUNDEE` | small office, beige PC + CRT with a top-down city, tenement window | CREATED (Claude) |
+| New York loft 1998 (flashback) | `places_all.LOFT` | brick walls, moving boxes, rough R* on the door | CREATED (Claude) |
+| Billboard square + phone | `places_all.BILLBOARDS` (`BIG_SCREEN`) | framed giant screens on towers, trailer view counter, RECORD ribbon | CREATED (Claude) |
+| Studio at night / after firings | `places_all.STUDIO` `STUDIO_FIRED` (`server_alert`) | rows of desks + monitors, server room with red BREACH alert; fired version: cardboard boxes + badges on desks | CREATED (Claude) |
+| Courtroom (empty) | `places_all.COURTROOM` (`court_paper`) | judge's bench, generic shield crest, dock, clerk's desk with the cost paper on a clipboard | CREATED (Claude) |
+| Release calendar wall | `places_all.CALENDAR` (`calendar_pages(state)`) | FALL 2025 -> MAY 26 2026 -> NOV 19 2026 pages, crossed out in turn | CREATED (Claude) |
+| Kitchen table + 401(k) | `places_all.KITCHEN` (`k401`) | table, phone on a stand with the stock screen, statement lying flat | CREATED (Claude) |
+| Investor meeting room | `places_all.INVESTOR` (`INVESTOR_SCREEN`) | big screen with bars and Take-Two logo, long table + chairs | CREATED (Claude) |
+| Hacker room (no person) | `places_all.HACKER` (`HACK_SCREENS`) | dark desk, three monitors (handle / ransom / download), phone with crypto chart | CREATED (Claude) |
+| Live screens (UI kit) | `places_all.scr_*` | countdown, code entry, store checkout with 30% cut, online shop, trailer views, stock, handle, ransom, crypto crash, download / CANNOT RUN / malware, sales bars, editions, top-down city | CREATED (Claude) |
+| Used-games bin | `places_all.used_bin()` | wire bin with PRE-OWNED sign, box drop animation | CREATED (Claude) |
