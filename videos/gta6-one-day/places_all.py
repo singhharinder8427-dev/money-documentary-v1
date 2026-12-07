@@ -335,26 +335,26 @@ def boxoffice_board(c, t, x0=880, y0=120, x1=1920, y1=700, u=1.0):
         txt(c, f'${v:.2f}B', cx, base - bh - 16 * k, 46 * k, WHITE, AL); txt(c, nm, cx, base + 44 * k, 40 * k, WHITE, AL); txt(c, sub, cx, base + 84 * k, 26 * k, CYAN, BC)
 
 # ================================================================== P6 2013 game store (flashback) + P8 console generations + P13 release row
-def store2013():
+def store2013(ed='V', year='2013', cal=('SEPTEMBER', '17', '2013'), price='$59.99', banner='LAUNCH TONIGHT'):
     """Checklist: 2013 midnight store: GTA V box pyramid on a table with $59.99 stickers, a CRT sales screen on the counter, a wall
     calendar SEP 17 2013, shelves, a printed LAUNCH TONIGHT banner on string, linoleum floor. Drawn normally; shown through `flashback()`."""
     def far(c):
         wall(c, 0, 2600, 760, '#4A3A6E', '#2E2448'); ceiling_lights(c, 0, 2600)
         for sy in (300, 470):
             c.drawRect(skia.Rect(200, sy, 2400, sy + 14), P('#6A5A8E'))
-            for x in range(230, 2380, 74): old_box(c, x + 30, sy - 46, 60, 'V') if (x // 74) % 2 else box(c, x, sy - 92, x + 60, sy, '#5A8EB0', '#3A6A8A', 4)
+            for x in range(230, 2380, 74): old_box(c, x + 30, sy - 46, 60, ed) if (x // 74) % 2 else box(c, x, sy - 92, x + 60, sy, '#5A8EB0', '#3A6A8A', 4)
         c.drawLine(300, 150, 1500, 150, P('#E6D9FF', stroke=2))
         for k in range(10): c.drawPath(poly([(320 + k * 120, 150), (420 + k * 120, 150), (370 + k * 120, 220)]), P((YEL, PINK, CYAN)[k % 3]))
-        txt(c, 'LAUNCH TONIGHT', 900, 120, 60, WHITE, AL)
-        paper.calendar_page(c, 2150, 180, rot=3, mon='SEPTEMBER', day='17', dow='2013')
+        txt(c, banner, 900, 120, 60, WHITE, AL)
+        paper.calendar_page(c, 2150, 180, rot=3, mon=cal[0], day=cal[1], dow=cal[2])
         floor(c, 0, 760, 2600, '#7A6E8E', '#4A3E5E', tiles=True)
     def main(c):
         desk(c, 300, 690, 1300, ('#5A4A7A', '#3A2E5A')); monitor(c, 800, 690, 330, crt=True, screen=lambda k, r_, t: (screen_bg(k, r_, '#1E3A2A', '#0E1E14'), txt(k, 'SALES', (r_[0] + r_[2]) / 2, r_[1] + 60, 40, '#9EF0B0', TY)))
         c.drawRect(skia.Rect(1500, 860, 2400, 890), P('#9A8AB8')); box(c, 1510, 890, 2390, H, '#5A4A7A', '#3A2E5A')
         bh = 100 * 1.38
         for r_, xs in enumerate(((1600, 1720, 1840, 1960, 2080, 2200, 2320), (1660, 1780, 1900, 2020, 2140, 2260), (1720, 1840, 1960, 2080, 2200), (1780, 1900, 2020, 2140))):
-            for bx in xs: old_box(c, bx, 860 - bh / 2 - r_ * (bh + 2), 100, 'V', price='$59.99' if r_ == 0 and bx == 1960 else None)
-    return Place('store2013', {'far': (.85, far, 2600), 'main': (1.0, main, 2600)}, subject=(1400, 560))
+            for bx in xs: old_box(c, bx, 860 - bh / 2 - r_ * (bh + 2), 100, ed, price=price if r_ == 0 and bx == 1960 else None)
+    return Place('store' + year, {'far': (.85, far, 2600), 'main': (1.0, main, 2600)}, subject=(1400, 560))
 STORE2013 = store2013()
 CRT_SALES = (668, 441, 932, 630)   # where the CRT screen is (main layer) for the live $800M counter
 

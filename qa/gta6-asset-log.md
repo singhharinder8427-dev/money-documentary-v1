@@ -50,3 +50,14 @@ All fixes visible. Cinema board pulled in from the right edge; budget still re-c
 - GTA VI logo gradient: sample the real colours from Rockstar's official art and list them in `sources.md` (rule 3b).
 - Ultimate edition price: confirm before it appears on any screen.
 - Verify Take-Two / PlayStation / Xbox brand colours from their official brand pages and list them in `sources.md`.
+
+## Second asset generation (shot plan needs) - 7 Dec 2026
+New: BOX_MOUNTAIN, CITY_MODEL, STORE2008, TOWER, six paper props, shelf props, US map, cash-slot screen (`places_extra.py`).
+Round 1 - 5 findings, all fixed:
+1. Box-mountain sign sat on top of the boxes with no visible posts (raised; posts stand on the top box).
+2. US map north-east corner was a thin spike (outline softened).
+3. Paper props overlapped on the check sheet, so their text could not be judged (sheet re-laid out; each prop checked: nothing cut).
+4. Take-Two tower top and logo out of frame (rebuilt at frame scale: box 300 wide, tower on it, crown + logo in view).
+5. Black strip under the tower skyline (sidewalk band added in the far layer).
+Round 2 - full sheet (30 tiles): clean.
+Shot plan: `shot_plan.md` (101 shots, every line covered, mute line per shot) from `make_shot_plan.py`.

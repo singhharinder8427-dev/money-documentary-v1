@@ -636,7 +636,7 @@ Replaces engine3d for this video (no Chrome / GPU; ~2 min per 30 s on the PC). C
 | Whole-video renderer | `videos/elon-trillionaire/flat_full.py` | opening + flat_ch1..4 + end screen; `still T..`, `seg A B`, or full render | LOCKED |
 
 ## "How GTA 6 Sold $3.79 Billion in One Day" (7 Dec 2026) - flat 2.5D, Vice City neon palette (THIS VIDEO ONLY: brand colours off, no characters)
-Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py` (places), `render_library.py` (library stills), `gta_base.py` (generic flat 2.5D helpers copied from `flat25.py`). Plan: `visual_plan.md`.
+Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py` + `places_extra.py` (places), `render_library.py` (library stills), `gta_base.py` (generic flat 2.5D helpers copied from `flat25.py`). Plan: `visual_plan.md`.
 | Name | Code key | What it is | Status |
 |---|---|---|---|
 | Vice City palette | `flat_gta` PINK / YEL / LOSS / CYAN / VIOLET / MINT / PANEL, `SUNSET` `NIGHT` `DAY` | neon pink accent, sun-yellow money, red-orange losses, cyan tags, deep purple panels; sunset / night / day skies | CREATED (Claude) |
@@ -674,3 +674,10 @@ Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py
 | Hacker room (no person) | `places_all.HACKER` (`HACK_SCREENS`) | dark desk, three monitors (handle / ransom / download), phone with crypto chart | CREATED (Claude) |
 | Live screens (UI kit) | `places_all.scr_*` | countdown, code entry, store checkout with 30% cut, online shop, trailer views, stock, handle, ransom, crypto crash, download / CANNOT RUN / malware, sales bars, editions, top-down city | CREATED (Claude) |
 | Used-games bin | `places_all.used_bin()` | wire bin with PRE-OWNED sign, box drop animation | CREATED (Claude) |
+| Box mountain (sunset) | `places_extra.BOX_MOUNTAIN` (`MOUNT_SIGN`, `rival_boxes`) | heap of GTA V boxes on an open lot, counter sign on posts on the summit, tiny rival boxes at the foot | CREATED (Claude) |
+| City model room | `places_extra.CITY_MODEL` + `city_model(stage)` | model table with a block city that grows 2001 -> 2013 -> 2018 (beach + palms), tiny cranes, clamp lamps | CREATED (Claude) |
+| 2008 store (flashback) | `places_extra.STORE2008` (`store2013(ed=...)`) | the 2013 store dressed for GTA IV: IV boxes, APRIL 29 2008, MIDNIGHT LAUNCH | CREATED (Claude) |
+| Take-Two tower | `places_extra.TOWER` | NYC night street, office tower with rough Take-Two crown standing on a building-size GTA VI box (scale gag) | CREATED (Claude) |
+| Paper props (GTA set) | `press_release` `certificate` `newspaper` `research_report` `pie_handout` `support_ticket` | paper.py look; our own seal / masthead / report header (no real logos except rough Take-Two) | CREATED (Claude) |
+| Shelf props | `price_strip` `price_sticker` `coming_soon_shelf` `payroll_pile` | $69.99 / $79.99 shelf strip, red sticker, empty COMING SOON shelf, payroll envelope pile | CREATED (Claude) |
+| US map + cash slot | `us_map(fill)` `scr_cash_slot(jam)` | rough lower-48 shape filling with box icons; TV screen: real bills in, game cash out, JAMMED | CREATED (Claude) |

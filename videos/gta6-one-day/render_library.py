@@ -2,6 +2,7 @@
 import sys, skia
 from places_hook import *
 from places_all import *
+from places_extra import *
 OUT = HERE / 'previews'; OUT.mkdir(exist_ok=True)
 def scr(fn, r_, *a, **k): return lambda c: (c.save(), c.clipRect(skia.Rect(*r_)), fn(c, r_, 1.0, *a, **k), c.restore())
 def fb(pl):   # flashback places are drawn through the sunset tint
@@ -26,7 +27,22 @@ SPECS = {
  'kitchen': (KITCHEN, None, {'fore': lambda k: (paper_flat(k, 950, 820, 380), phone_stand(k, 1450, 830, 130, scr_stock))}),
  'investor': (INVESTOR, None, {'far': scr(scr_bars, INVESTOR_SCREEN)}),
  'hacker': (HACKER, None, {'main': lambda k: [scr(f, r_)(k) for f, r_ in zip((scr_handle, scr_ransom, scr_crypto), HACK_SCREENS)]}),
+
+ 'box_mountain': (BOX_MOUNTAIN, None, {'main': lambda k: (display(k, *MOUNT_SIGN, '230,000,000', YEL, 'COPIES', CYAN), rival_boxes(k, 1))}),
+ 'city_model': (CITY_MODEL, None, {'main': lambda k: city_model(k, 1, 1.2)}),
+ 'store2008': (STORE2008, 'fb', {}, {'main': lambda k: display(k, *CRT_SALES, '$500,000,000', YEL, 'FIRST WEEK', CYAN)}),
+ 'tower': (TOWER, None, {}),
 }
+def papers_sheet(c):
+    wall(c, 0, W, 300, '#2E2058', '#1A1036'); c.drawRect(skia.Rect(0, 300, W, H), P('#6A4A3A')); c.drawRect(skia.Rect(0, 300, W, H), P('#000000', a=40))
+    for fn, x, y, kw in ((press_release, 330, 290, {}), (certificate, 960, 270, {}), (newspaper, 1590, 290, {}),
+                         (research_report, 330, 800, {}), (pie_handout, 960, 810, {}), (support_ticket, 1590, 810, {})):
+        c.save(); c.translate(x, y); c.scale(.62, .62); fn(c, 0, 0, **kw); c.restore()
+def props_sheet(c):
+    sky(c, 0, 0, W, H, 'night', seed=2); us_map(c, 60, 60, 900, 520, .7)
+    scr_cash_slot(c, (980, 60, 1860, 500), 1.0, 1.0); scr_cash_slot(c, (980, 540, 1420, 800), 1.0, 1.0, jam=True)
+    box(c, 40, 560, 940, 1060, '#3E2A6E', '#2A1A4E'); price_strip(c, 80, 900, 900, 1.0); gta_box(c, 650, 790, 110); price_sticker(c, 690, 800, 110)
+    old_box(c, 300, 790, 110, 'V'); coming_soon_shelf(c, 1460, 760, 1880); desk(c, 1000, 1000, 1880, ('#7A4E3A', '#4E2E22')); payroll_pile(c, 1200, 1000, 12)
 def screens_sheet(c):
     sky(c, 0, 0, W, H, 'night', seed=2)
     for (fn, r_, kw) in ((scr_online_shop, (40, 40, 940, 400), {}), (scr_store_checkout, (980, 40, 1880, 520), {'cut': True}), (scr_editions, (40, 440, 640, 760), {}),
@@ -34,16 +50,17 @@ def screens_sheet(c):
                          (scr_crypto, (40, 800, 640, 1060), {'crash': 1.0}), (scr_stock, (680, 800, 1180, 1060), {})):
         scr(fn, r_, **kw)(c); c.drawRect(skia.Rect(*r_), P(CYAN, stroke=2))
     used_bin(c, 1530, 1060, 420, 1.0)
-names = sys.argv[1:] or list(SPECS) + ['screens']
+names = sys.argv[1:] or list(SPECS) + ['screens', 'papers', 'props']
 s = skia.Surface(W, H); c = s.getCanvas(); made = []
 for n in names:
     c.clear(skia.ColorBLACK)
-    if n == 'screens': screens_sheet(c)
+    if n in ('screens', 'papers', 'props'): globals()[n + '_sheet'](c)
     else:
         pl, mode, lives, *top = SPECS[n]
         if mode == 'fb':
             flashback(c, lambda k: draw_place(k, pl, 1.0, pl.subject[0], 540, lives=lives))
             for nm, fn in (top[0] if top else {}).items(): c.save(); cam_scene(c, 1.0, pl.subject[0], 540, pl.layers[nm][0]); fn(c); c.restore()   # live screens stay untinted
+        elif mode == 'up': draw_place(c, pl, 1.0, pl.subject[0], -150, lives=lives)
         else: draw_place(c, pl, 1.0, pl.subject[0], 540, lives=lives)
         pl.drop()
     p = OUT / f'lib_{n}.png'; s.makeImageSnapshot().save(str(p), skia.kPNG); made.append(p); print(p)
