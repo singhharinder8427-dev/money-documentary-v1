@@ -226,3 +226,9 @@ Checked against `videos/national-debt/out/final.mp4` - all true.
 Owner: "render the whole video at once, don't repeat the mistakes." `flat_ch2/3/4.py` + `flat_full.py`. Every rule from 66-70 applied to all chapters: window views clipped,
 chapter pages = next place blurred, round red stamps, `cam()` clamps, front layer for furniture, numbers sit on their objects (TV, contract, sign, plate, tag cards).
 Sound cues are placed on real word times (`wo()` in `scenes3d/full.py`); re-mix without the 3D cast with the bridge3d wrapper (load_scene patched: CAST/TAGS/papers empty).
+
+## 72. Crowd silhouettes: no joints visible (owner, 6 Dec 2026, GTA 6 video)
+Owner: "we need silhouettes for crowd, keep in mind no joints visible." Crowd people are ONE smooth filled outline (head flowing
+into the neck and shoulders, arms part of the body shape, legs one tapered shape), drawn opaque into one layer and faded once. Never
+separate stick limbs, round line caps, a gap between head and body, or darker overlaps at elbows / knees / hips. Faceless, small, in
+crowds and behind glass only; never close-ups, never talking (no-characters videos). The Elon `sil()` (stick limbs) is not used for crowds.
