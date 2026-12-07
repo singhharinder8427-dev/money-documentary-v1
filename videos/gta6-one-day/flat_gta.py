@@ -71,7 +71,7 @@ def palm(c, x, base, h, lean=.12, mode='day', seed=1):
     """Curved tapered trunk with ring marks, 9 drooping fronds, coconuts. mode: 'day' | 'night' (uplit) | 'sil' (sunset silhouette)."""
     rnd = random.Random(seed); top = (x + lean * h, base - h)
     tr, trd, lf, lfd = (TRUNK, TRUNK_D, LEAF, LEAF_D) if mode == 'day' else (('#7A4E6E', '#4A2A4E', '#2C6B5A', '#173F38') if mode == 'night' else ('#2A1238',) * 4)
-    n = 14; wb, wt = h * .045, h * .028; left, right = [], []
+    n = 14; wb, wt = (h * .032, h * .02) if mode == 'sil' else (h * .045, h * .028); left, right = [], []
     for i in range(n + 1):
         u = i / n; px = x + lean * h * (u ** 1.6); py = base - h * u; wd = lerp(wb, wt, u)
         left.append((px - wd, py)); right.append((px + wd, py))
@@ -95,7 +95,7 @@ def palm(c, x, base, h, lean=.12, mode='day', seed=1):
     if mode == 'night': glow(c, x, base - h * .25, h * .35, PINK, 60)
 
 # ------------------------------------------------------------------ art-deco hotel (Ocean Drive)
-def deco_hotel(c, x0, base, w, h, body='peach', trim=CYAN, sign=None, mode='night', seed=3, lit=.55):
+def deco_hotel(c, x0, base, w, h, body='peach', trim=CYAN, sign=None, mode='night', seed=3, lit=.55, rows=None, door=90):
     """Ocean Drive art-deco hotel: stepped centre fin above the roof, eyebrow ledges over each window row, porthole windows,
     a neon trim along the roof + fin, an optional vertical neon sign, a lit entrance with an awning. Flat, no outlines."""
     rnd = random.Random(seed); a, b = DECO[body]
@@ -106,7 +106,7 @@ def deco_hotel(c, x0, base, w, h, body='peach', trim=CYAN, sign=None, mode='nigh
     fx0, fx1 = x0 + w * .42, x0 + w * .58                                  # centre fin, stepped top
     for k, (dx, up) in enumerate(((0, h * .16), (w * .025, h * .24), (w * .05, h * .3))):
         box(c, fx0 + dx, base - h - up, fx1 - dx, base - h + 2, a, b)
-    rows = max(3, int(h / 70)); cols = max(4, int(w / 60))
+    rows = rows or max(3, int(h / 70)); cols = max(4, int(w / 60))
     for r_ in range(rows):
         yy = base - h + 40 + r_ * (h - 120) / rows
         c.drawRect(skia.Rect(x0 - 6, yy - 10, x0 + w + 6, yy - 2), P(mix(a, '#FFFFFF', .35)))   # eyebrow ledge
@@ -119,10 +119,10 @@ def deco_hotel(c, x0, base, w, h, body='peach', trim=CYAN, sign=None, mode='nigh
             c.drawRect(skia.Rect(wx, yy + 12, wx + ww, yy + 12 + (h - 120) / rows * .52), P(col))
             if mode == 'day': c.drawRect(skia.Rect(wx, yy + 12, wx + ww * .35, yy + 12 + (h - 120) / rows * .52), P('#FFFFFF', a=70))
     for k in range(3):                                                    # portholes on the fin
-        c.drawCircle((fx0 + fx1) / 2, base - h + 60 + k * 70, w * .03, P('#FFD58A' if mode != 'day' else '#5FA9C9'))
+        c.drawCircle((fx0 + fx1) / 2, base - h + 60 + k * 46, min(w * .03, 13), P('#FFD58A' if mode != 'day' else '#5FA9C9'))
     ex0, ex1 = x0 + w * .38, x0 + w * .62                                  # entrance + awning
-    c.drawRect(skia.Rect(ex0, base - 90, ex1, base), P('#FFD58A' if mode != 'day' else '#3B2A5C'))
-    c.drawPath(poly([(ex0 - 20, base - 96), (ex1 + 20, base - 96), (ex1 + 6, base - 76), (ex0 - 6, base - 76)]), P(mix(trim, '#000000', .2)))
+    c.drawRect(skia.Rect(ex0, base - door, ex1, base), P('#FFD58A' if mode != 'day' else '#3B2A5C'))
+    c.drawPath(poly([(ex0 - 20, base - door - 6), (ex1 + 20, base - door - 6), (ex1 + 6, base - door + 14), (ex0 - 6, base - door + 14)]), P(mix(trim, '#000000', .2)))
     if mode != 'day':
         glow(c, (ex0 + ex1) / 2, base - 40, 120, '#FFC060', 70)
         neon_path(c, poly([(x0, base - h), (fx0, base - h), (fx0, base - h - h * .16), (fx1, base - h - h * .16), (fx1, base - h), (x0 + w, base - h)]), trim, 3.5)
@@ -223,7 +223,7 @@ def cover_art(c, x0, y0, x1, y1):
         c.drawRect(skia.Rect(bx, y1 - h_ * .12 - bh, bx + bw, y1), P('#3A1458')); bx += bw + 2
     c.drawRect(skia.Rect(x0, y1 - h_ * .12, x1, y1), P('#2A1238'))
     palm(c, x0 + w_ * .12, y1 - h_ * .05, h_ * .55, .1, 'sil', 2); palm(c, x1 - w_ * .1, y1 - h_ * .05, h_ * .48, -.14, 'sil', 3)
-    gta6_logo(c, x0 + w_ * .5, y0 + h_ * .4, w_ / 520)
+    sc = min(w_ / 520, h_ / 560); gta6_logo(c, x0 + w_ * .5, y0 + h_ * .2 + 200 * sc, sc)
     c.restore()
 def gta_box(c, x, y, w, rot=0.0, state='closed', code_state='code'):
     """Game case centred at (x, y), width w (closed ratio 1:1.38). state 'open' shows the inside: code card left, EMPTY disc tray right."""
@@ -257,7 +257,7 @@ def code_card(c, x, y, w, state='code'):
     if state == 'code': txt(c, 'XK4F-9QZ2-T7VB', w / 2, h_ * .655, w * .085, '#1B1030', TY)
     elif state == 'blank': c.drawRRect(skia.RRect.MakeRectXY(bx, 6, 6), P('#C9C2D6'))
     txt(c, 'Redeem on your console store', w / 2, h_ * .8, w * .06, '#6B6080', BC)
-    if state == 'redeemed': paper.round_stamp(c, 'CODE STATUS', 'ALREADY', w / 2, h_ * .63, r=w * .36, col=STAMP, rot=-14, word2='REDEEMED')
+    if state == 'redeemed': paper.round_stamp(c, 'ALREADY USED', 'REDEEMED', w / 2, h_ * .64, r=w * .46, col=STAMP, rot=-8)
     c.restore()
 
 # ------------------------------------------------------------------ HERO: the $79.99 receipt (paper.py look, thermal paper)
@@ -270,7 +270,7 @@ def receipt(c, x, y, w, shown=1.0, rot=0.0, total='$79.99', slices=(), cut=0.0):
     lh = w * .085; h_ = lh * (len(RECEIPT_LINES) + 4.2); vis = h_ * clamp(shown)
     if vis <= 1: return
     c.save(); c.translate(x, y); c.rotate(rot); c.translate(-w / 2, 0)
-    c.save(); c.clipRect(skia.Rect(-60, -10, w + 60, vis + 30))
+    c.save(); c.clipRect(skia.Rect(-60, -10, w + 600, vis + 30))
     edge = [(w * i / 24, h_ + (8 if i % 2 else 0)) for i in range(25)]
     paper.fill(c, poly([(0, 0), (w, 0)] + edge[::-1]), '#FFFFFF', '#F3EFE8', shadow=12)
     yy = lh * 1.3
@@ -287,9 +287,18 @@ def receipt(c, x, y, w, shown=1.0, rot=0.0, total='$79.99', slices=(), cut=0.0):
     for k in range(26): c.drawRect(skia.Rect(w * .2 + k * w * .023, yy, w * .2 + k * w * .023 + (w * .012 if k % 3 else w * .006), yy + lh * .8), P('#2A2238'))
     for lab, f0, f1, col in slices:
         y0, y1 = h_ * f0, h_ * f1; c.drawRect(skia.Rect(0, y0, w, y1), P(col, a=70))
-        c.drawLine(0, y0, w, y0, P(col, stroke=3)); txt(c, lab, w / 2, (y0 + y1) / 2 + lh * .25, lh * .7, col, BC)
+        c.drawLine(0, y0, w, y0, P(col, stroke=3))
+        fo = font(BC, lh * .7); tw = fo.measureText(lab); ty = (y0 + y1) / 2
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(w + 14, ty - lh * .55, w + 44 + tw, ty + lh * .45), 8, 8), P(col))
+        c.drawPath(poly([(w + 2, ty), (w + 16, ty - lh * .25), (w + 16, ty + lh * .25)]), P(col))
+        txt(c, lab, w + 29, ty + lh * .22, lh * .7, PANEL, BC, 'left')
     c.restore(); c.restore()
     return h_
+
+def receipt_printing(c, sx, sy, w, shown, **kw):
+    """The receipt coming UP out of a printer slot at (sx, sy): the first line (store name) leaves first; paper below the slot hidden."""
+    lh = w * .085; h_ = lh * (len(RECEIPT_LINES) + 4.2); vis = h_ * clamp(shown)
+    c.save(); c.clipRect(skia.Rect(sx - w, sy - h_ - 40, sx + w + 600, sy)); receipt(c, sx, sy - vis, w, 1.0, **kw); c.restore()
 
 # ------------------------------------------------------------------ neon number display (counters ALWAYS on their object, centred with padding)
 def display(c, x0, y0, x1, y1, value_txt, col=YEL, label=None, frame=CYAN, on=1.0):

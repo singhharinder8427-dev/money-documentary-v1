@@ -31,7 +31,7 @@ def st_far(c):
     c.drawPath(poly([(gx0 + 60, gy0), (gx0 + 140, gy0), (gx0 + 40, gy1), (gx0 - 40, gy1)]), P('#FFFFFF', a=22))   # glass glare
     for x in (gx0, (gx0 + gx1) / 2, gx1): c.drawRect(skia.Rect(x - 7, gy0 - 7, x + 7, gy1 + 7), P('#120826'))
     for y in (gy0, gy1): c.drawRect(skia.Rect(gx0 - 7, y - 7, gx1 + 7, y + 7), P('#120826'))
-    neon_text(c, 'OPEN', 350, 260, 64, PINK, AL)
+    neon_text(c, 'OPEN', 420, 250, 56, PINK, AL)
     # wall shelves (on brackets) full of game boxes
     rnd = random.Random(3)
     for row, sy in enumerate((300, 470, 640)):
@@ -61,8 +61,10 @@ def st_tv(c, t, x=2280, y=150):
     display(c, x - 156, y + 14, x + 156, y + 186, f'00:00:0{left}' if t < 3.2 else 'PLAY', YEL if t < 3.2 else PINK, None, VIOLET)
 def st_main(c):
     wd = 2600
-    # the counter (front face in `fore`; its top + the things on it here)
-    c.drawRect(skia.Rect(700, 690, 1900, 712), P('#B98AFF'))                    # counter top edge
+    # the counter: top + front panel together on this layer; the things on it are drawn after (depth order)
+    box(c, 700, 712, 1900, 1080, '#5A2E9A', '#2A1252'); c.drawRect(skia.Rect(700, 712, 1900, 726), P('#000000', a=60))
+    neon_path(c, rect(700, 760, 1900, 770), PINK, 3)
+    c.drawRect(skia.Rect(690, 690, 1910, 712), P('#B98AFF'))                    # counter top
     # register: base + screen on a stand + keypad
     c.drawRect(skia.Rect(1500, 600, 1720, 690), P('#2A1E3E')); c.drawRect(skia.Rect(1590, 520, 1630, 600), P('#1A1028'))
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(1460, 380, 1760, 540), 10, 10), P('#0E0820'))
@@ -77,22 +79,20 @@ def st_main(c):
 PRINT_SLOT = (1180, 610)                                                        # where the receipt comes out (world, main layer)
 def st_fore(c):
     wd = 2600
-    box(c, 700, 712, 1900, 1080, '#5A2E9A', '#2A1252')                        # counter front panel (in front of everything behind)
-    c.drawRect(skia.Rect(700, 712, 1900, 726), P('#000000', a=60))
-    neon_path(c, rect(700, 760, 1900, 770), PINK, 3)
     c.drawRect(skia.Rect(2000, 900, 2560, 930), P('#B98AFF')); box(c, 2010, 930, 2550, H, '#3A1E66', '#1A0B3B')   # display table
-    for i, (bx, by) in enumerate(((2080, 860), (2180, 860), (2280, 860), (2380, 860), (2480, 860), (2130, 760), (2230, 760), (2330, 760), (2430, 760), (2180, 660), (2280, 660), (2380, 660))):
-        gta_box(c, bx, by - 20, 92)
+    bh = 92 * 1.38                                                         # pyramid: each row stands ON the row below
+    for r_, xs in enumerate(((2080, 2180, 2280, 2380, 2480), (2130, 2230, 2330, 2430), (2180, 2280, 2380))):
+        for bx in xs: gta_box(c, bx, 900 - bh / 2 - r_ * (bh + 2), 92)
 STORE = Place('store', {'far': (.8, st_far, 2600), 'main': (1.0, st_main, 2600), 'fore': (1.25, st_fore, 2600)}, subject=(1300, 600))
 
 # ------------------------------------------------------------------ P1 outside: the shop front at night
 def sf_far(c):
     wd = 3000
     sky(c, 0, 0, wd, 760, 'night', sun=(2500, 160, 46), seed=7)
-    deco_hotel(c, 60, 760, 520, 560, 'sea', PINK, 'VICE', 'night', 3)
-    deco_hotel(c, 2300, 760, 600, 600, 'pink', CYAN, 'OCEAN', 'night', 8)
+    deco_hotel(c, 60, 760, 520, 620, 'sea', PINK, 'VICE', 'night', 3, rows=2, door=230)
+    deco_hotel(c, 2300, 760, 600, 640, 'pink', CYAN, 'OCEAN', 'night', 8, rows=2, door=230)
     # the shop building: two-floor deco block, shop on the ground floor
-    deco_hotel(c, 700, 760, 1500, 500, 'lav', CYAN, None, 'night', 12, lit=.4)
+    deco_hotel(c, 700, 760, 1500, 520, 'lav', CYAN, None, 'night', 12, lit=.5, rows=1, door=230)
     c.drawRect(skia.Rect(760, 470, 2140, 760), P('#120826'))                                    # shop glass front (frame)
     def inside(k):
         box(k, 780, 490, 2120, 760, '#4A2A7A', '#2B1257')
@@ -125,7 +125,7 @@ STORE_FRONT = Place('store_front', {'far': (.85, sf_far, 3000), 'main': (1.0, sf
 def miami(kind='sunset'):
     wd = 3800; mode = 'sunset' if kind == 'sunset' else 'night'
     def far(c):
-        sky(c, 0, 0, wd, 600, kind, sun=(1900, 560, 120) if kind == 'sunset' else (2900, 150, 50), seed=12)
+        sky(c, 0, 0, wd, 600, kind, sun=(1900, 330, 110) if kind == 'sunset' else (2900, 150, 50), seed=12)
         rnd = random.Random(8); x = 300
         while x < 3500:                                                                          # distant downtown towers across the bay
             bw = rnd.uniform(60, 140); bh = rnd.uniform(120, 360); col = '#4A1E6E' if kind == 'sunset' else '#1E0B3A'
@@ -142,11 +142,12 @@ def miami(kind='sunset'):
         c.drawRect(skia.Rect(0, 650, wd, 660), P('#2A1238'))                                     # causeway + lights
         for x in range(0, wd, 70): c.drawCircle(x, 646, 3, P('#FFD58A')); glow(c, x, 646, 14, '#FFD58A', 120)
     def main(c):
-        x = 0; specs = [('peach', CYAN, 'TIDES'), ('lav', PINK, None), ('sea', PINK, 'BREAKWATER'), ('pink', CYAN, None), ('cream', VIOLET, 'CARDOZO'),
+        box(c, 0, 700, wd, 842, '#4A2A6E' if kind == 'sunset' else '#1E0B3A', '#2A1448' if kind == 'sunset' else '#12061F')   # ground behind (side streets)
+        x = 40; specs = [('peach', CYAN, 'SURF'), ('lav', PINK, None), ('sea', PINK, 'CORAL'), ('pink', CYAN, None), ('cream', VIOLET, 'LUNA'),
                         ('peach', MINT, None), ('lav', CYAN, 'VICE'), ('sea', PINK, None), ('white', PINK, 'PALMS')]
-        for i, (body, trim, sign) in enumerate(specs):
-            bw = 420 if i % 2 == 0 else 360; bh = 420 + (i * 37) % 120
-            deco_hotel(c, x + 10, 840, bw - 20, bh, body, trim, sign[:8] if sign else None, mode, 40 + i, lit=.5); x += bw
+        for i, (body, trim, sign) in enumerate(specs):       # Ocean Drive hotels are low (3 floors); side streets between some
+            bw = 400 if i % 2 == 0 else 340; bh = 380 + (i * 37) % 80
+            deco_hotel(c, x, 840, bw, bh, body, trim, sign, mode, 40 + i, lit=.5, rows=3, door=92); x += bw + (60 if i % 3 == 2 else 6)
         box(c, 0, 840, wd, 900, '#B58AC9' if kind == 'sunset' else '#4A2E6E', '#7A5A9E' if kind == 'sunset' else '#2A1848')   # sidewalk
         c.drawRect(skia.Rect(0, 900, wd, 914), P('#E6D9FF'))
         box(c, 0, 914, wd, H, '#3A1E5E' if kind == 'sunset' else '#1A0B30', '#1A0B30' if kind == 'sunset' else '#0A0418')       # Ocean Drive
@@ -154,9 +155,9 @@ def miami(kind='sunset'):
         for x in range(200, wd, 600): glow(c, x, 980, 220, PINK if (x // 600) % 2 else CYAN, 40)
     def near(c):
         for i, x in enumerate(range(120, wd, 460)):
-            c.drawRect(skia.Rect(x - 40, 880, x + 40, 912), P('#6A4E8E')); palm(c, x, 884, 520 + (i % 3) * 40, .1 if i % 2 else -.08, mode if mode == 'night' else 'sil', 60 + i)
-        car(c, 900, 1010, 460, '#FF2E88', mode, 1, CYAN); car(c, 2400, 1010, 460, '#19E3FF', mode, -1, PINK); car(c, 3300, 1010, 440, '#FFD23F', mode, 1, VIOLET)
-        crowd(c, 1400, 2100, 880, 120, 7, seed=71, a=210, col='#120624')
+            c.drawRect(skia.Rect(x - 30, 884, x + 30, 912), P('#6A4E8E')); palm(c, x, 888, 470 + (i % 3) * 40, .1 if i % 2 else -.08, mode if mode == 'night' else 'sil', 60 + i)
+        car(c, 900, 1010, 250, '#FF2E88', mode, 1, CYAN); car(c, 2400, 1010, 250, '#19E3FF', mode, -1, PINK); car(c, 3300, 1010, 240, '#FFD23F', mode, 1, VIOLET)
+        crowd(c, 1400, 2100, 884, 66, 8, seed=71, a=210, col='#120624')
     def fore(c):
         palm(c, -80, 1300, 1100, .3, 'sil', 91); palm(c, wd + 60, 1300, 1060, -.32, 'sil', 92)
     return Place('miami_' + kind, {'far': (.6, far, wd), 'main': (.85, main, wd), 'near': (1.0, near, wd), 'fore': (1.4, fore, wd)}, subject=(1900, 600))
