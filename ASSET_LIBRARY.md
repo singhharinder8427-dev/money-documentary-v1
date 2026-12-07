@@ -634,3 +634,24 @@ Replaces engine3d for this video (no Chrome / GPU; ~2 min per 30 s on the PC). C
 | Hero TV "richest people" ranking | `flat_ch4.rank_tv()` | bank-lobby wall TV: sorted bars (Musk gold), #1 badge, 42% pie, $1T counter, orange loss label, gap bracket, rows go dark except MUSK, final flicker | LOCKED |
 | Elon video props | `props_elon.py`, `flat_ch4.tesla_cert()` `bird()` `tesla_mark()` | payroll stub, pay contract (blank / round red CANCELED / gold RESTORED stamps), Tesla share certificate, NASA folder, tax form, fax, Twitter sign (rough bird), cash vs stock pile | LOCKED |
 | Whole-video renderer | `videos/elon-trillionaire/flat_full.py` | opening + flat_ch1..4 + end screen; `still T..`, `seg A B`, or full render | LOCKED |
+
+## "How GTA 6 Sold $3.79 Billion in One Day" (7 Dec 2026) - flat 2.5D, Vice City neon palette (THIS VIDEO ONLY: brand colours off, no characters)
+Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` (places), `gta_base.py` (generic flat 2.5D helpers copied from `flat25.py`). Plan: `visual_plan.md`.
+| Name | Code key | What it is | Status |
+|---|---|---|---|
+| Vice City palette | `flat_gta` PINK / YEL / LOSS / CYAN / VIOLET / MINT / PANEL, `SUNSET` `NIGHT` `DAY` | neon pink accent, sun-yellow money, red-orange losses, cyan tags, deep purple panels; sunset / night / day skies | CREATED (Claude) |
+| Skies | `sky(kind, sun)` | multi-stop sunset with low sun + flat clouds, purple night with moon, Miami-blue day | CREATED (Claude) |
+| Neon tubes | `neon_text()` `neon_path()` `neon_rect()` | glow + tinted tube + white core; `on` dims for flicker / switching on | CREATED (Claude) |
+| Palm tree | `palm(mode=day/night/sil)` | curved ringed trunk, 9 drooping fronds with leaflet cuts, coconuts; uplit at night, silhouette at sunset | CREATED (Claude) |
+| Ocean Drive art-deco hotel | `deco_hotel()` | pastel block, stepped centre fin, eyebrow ledges, portholes, lit windows, neon roof trim, vertical neon sign, awning entrance | CREATED (Claude) |
+| Jointless crowd silhouette | `crowd_sil()` `crowd()` | ONE smooth outline (head into shoulders, arms in the body, legs one shape), cap / ponytail / backpack variants, contact shadow (FIXES 72) | CREATED (Claude) |
+| Sports car (side) | `car()` | low wedge body, dark glass, rims, head / tail lights, neon underglow at night | CREATED (Claude) |
+| Logos (rough 2D, rule 3b) | `gta6_logo()` `rockstar_logo()` `taketwo_logo()` | GTA VI gradient 'VI' (colours to sample from official art), Rockstar yellow R*, Take-Two wordmark | CREATED (Claude) |
+| GTA VI box (hero 2) | `gta_box(state=closed/open)` `cover_art()` | our own sunset cover + rough logo, CODE IN BOX band; open = code card + EMPTY disc tray | CREATED (Claude) |
+| Code card | `code_card(state=code/blank/redeemed)` | download-code card, blank code, round ALREADY REDEEMED stamp | CREATED (Claude) |
+| $79.99 receipt (HERO) | `receipt(shown, slices, cut)` | thermal paper prints down, MIDNIGHT GAMES 11/19/2026, TOTAL $79.99 in pink, barcode; slice bands for chapter 4 | CREATED (Claude) |
+| Neon display | `display()` | dark purple screen in a neon frame, value auto-fits with padding (counters on their object) | CREATED (Claude) |
+| Tag / date tag / chapter card | `tag()` `date_tag()` `chapter_card()` `cine_bg()` | neon-edged purple pills; chapter page = next place blurred + white title + pink neon rule + cyan sub-line | CREATED (Claude) |
+| Midnight game store (inside, night) | `places_hook.STORE` | shelves of boxes on brackets, MIDNIGHT LAUNCH neon on chains, countdown TV (`st_tv`), register with $79.99 display, receipt printer (`PRINT_SLOT`), card reader; window to the street + the waiting line; counter front + box pyramid table in `fore` | CREATED (Claude) |
+| Midnight game store (outside, night) | `places_hook.STORE_FRONT` | deco block with glass shop front, MIDNIGHT GAMES neon, line of silhouettes behind a rope, palms in planters, parked car, shiny street | CREATED (Claude) |
+| Neon Miami / Ocean Drive | `places_hook.MIAMI_SUNSET` `MIAMI_NIGHT` | sunset (sun path on the bay) or night (lit towers); downtown across the bay, causeway lights, 9 deco hotels with neon signs, palms, sports cars, crowd, framing fronds | CREATED (Claude) |
