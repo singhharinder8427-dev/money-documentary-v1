@@ -247,3 +247,9 @@ characters, just the detective. We will show different characters like analyst, 
 they're murmuring something with facial expression change and hand gestures. We present it like the detective is showing us."
 Kit additions (existing looks pixel-identical): eyes 'happy', mouths 'frown' / 'wavy', draw_char(brow_lift=, tear=).
 Emotion sheet: characters/detective_emotions.py (12 emotions). Next: logo + banner, both drawn in code and as ChatGPT prompts.
+
+## 75. Chapter titles need time to read (owner, 8 Dec 2026, after GTA 6)
+Owner: "The audio in GTA 6 was fabulous, without pauses, but when the chapter title came we need it at least 2.5 s so that we can read."
+GTA 6's chapter card (`gta_core.chap`, d=2.0) held the full title only about 1.1 s. Rule from the next video: the full title is held
+still for at least 2.5 s (card about 3.5 s in total: 0.6 s in, 2.5 s hold, 0.4 s out), longer for long titles; the narration keeps
+flowing under it with no pause. The GTA 6 video stays as it is. Written into CLAUDE.md 4a "Chapter titles".

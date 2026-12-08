@@ -209,9 +209,15 @@ Values: navy 0.78 at the edge, clear zone 0.30, gold 0.18. Preview `experiments/
 
 ## Channel name (locked)
 - **DIRTY DOLLAR** (owner's final choice). Written "DIRTY" in white + "DOLLAR" in gold, Alfa Slab One.
-- Branding in `branding/`: `profile_800.png` (**official profile photo**: the CEO close-up with gold dollar-sign eyes
+- **Official branding from 8 Dec 2026 (owner: "Code painted is good"): the money detective**, made in code by
+  `branding/make_detective_branding.py`: `profile_detective_800.png` (**official profile photo**: the detective peering through
+  his gold magnifier, smirk, gold rays, no text) and `banner_detective_2560x1440.png` (**official banner**: detective pointing at
+  "DIRTY DOLLAR" + tagline **"EVERY FORTUNE LEAVES A TRAIL"** + a CASE FILE No. 001 folder with a red CASE OPEN stamp, all inside
+  the phone-safe strip; faint evidence board with red string above/below for desktop/TV). Phone check: `preview_detective_branding.png`.
+  ChatGPT painted alternatives (not used): `detective_branding_prompts.md`. The CEO files below are kept as spares.
+- Older branding (spares) in `branding/`: `profile_800.png` (was the official profile photo: the CEO close-up with gold dollar-sign eyes
   and a greedy grin, gold rays, no text; `profile_coin_800.png` = spare coin version), `banner_2560x1440.png`
-  (text inside YouTube's safe area; cast on the sides - desktop/TV), `banner_mobile_2560x1440.png` (**the official banner** - owner's choice: cast +
+  (text inside YouTube's safe area; cast on the sides - desktop/TV), `banner_mobile_2560x1440.png` (was the official banner: cast +
   name + tagline all inside the phone-visible strip), made by `make_branding.py`.
 - "Paper Trillions" was only a working placeholder - never use it publicly.
 

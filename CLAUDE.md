@@ -187,6 +187,10 @@ Put the tag in each shot's `hud` and record it in the shot hint. Never skip it f
   office view, place their path behind the glass and clip it to the window so the figures stay outside the room.
 - **Chapter titles.** Lengthen the fully visible hold between the entrance and exit animations. Play each title at
   normal speed and give viewers enough time to read the whole title, including longer titles.
+  **Hard minimum (owner, 8 Dec 2026, after GTA 6):** the title stays FULLY visible and still (after the entrance, before the
+  exit) for at least **2.5 s**, longer for long titles. The narration keeps running under it with no pause (the GTA 6 audio
+  flow is the standard). GTA 6's `chap(d=2.0)` held the full title only ~1.1 s; from the next video use a total card time of
+  about 3.5 s (0.6 s in + 2.5 s hold + 0.4 s out).
 - **Visual variety.** Use each story background composition and graphic element for one beat. Change the main visual
   every 3 to 3.5 seconds. Break longer lines into distinct, script-relevant visual beats and plan enough scenes, props,
   diagrams, documents, or character reactions to show what each line describes.
