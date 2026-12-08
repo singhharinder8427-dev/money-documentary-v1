@@ -59,6 +59,7 @@ def st_tv(c, t, x=2280, y=150):
     drop(c, x - 170, y, x + 170, y + 200, r=10, a=110); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 170, y, x + 170, y + 200), 10, 10), P('#0B0614'))
     left = max(0, 3 - int(t)) if t < 3.2 else 0
     display(c, x - 156, y + 14, x + 156, y + 186, f'00:00:0{left}' if t < 3.2 else 'PLAY', YEL if t < 3.2 else PINK, None, VIOLET)
+REG = (1574, 394, 1846, 526)                                                    # register customer display (world, main layer)
 def st_main(c):
     wd = 2600
     # the counter: top + front panel together on this layer; the things on it are drawn after (depth order)
@@ -66,17 +67,19 @@ def st_main(c):
     neon_path(c, rect(700, 760, 1900, 770), PINK, 3)
     c.drawRect(skia.Rect(690, 690, 1910, 712), P('#B98AFF'))                    # counter top
     # register: base + screen on a stand + keypad
-    c.drawRect(skia.Rect(1500, 600, 1720, 690), P('#2A1E3E')); c.drawRect(skia.Rect(1590, 520, 1630, 600), P('#1A1028'))
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(1460, 380, 1760, 540), 10, 10), P('#0E0820'))
-    display(c, 1474, 394, 1746, 526, '$79.99', YEL, 'GTA VI', CYAN)
+    # (QA 7 Dec: printer and register pulled apart so a receipt close-up never shows half a register screen or a second $79.99)
+    c.drawRect(skia.Rect(1600, 600, 1820, 690), P('#2A1E3E')); c.drawRect(skia.Rect(1690, 520, 1730, 600), P('#1A1028'))
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(REG[0] - 14, REG[1] - 14, REG[2] + 14, REG[3] + 14), 10, 10), P('#0E0820'))
+    display(c, *REG, 'WELCOME', CYAN, 'MIDNIGHT GAMES', VIOLET)               # customer display; shots draw sales / prices over it
     for i in range(3):
-        for j in range(4): c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(1520 + j * 46, 618 + i * 22, 1556 + j * 46, 634 + i * 22), 3, 3), P('#4A3A66'))
+        for j in range(4): c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(1620 + j * 46, 618 + i * 22, 1656 + j * 46, 634 + i * 22), 3, 3), P('#4A3A66'))
     # receipt printer (the hero prints from its slot) + card reader
-    drop(c, 1060, 600, 1300, 690, r=12, a=110); box(c, 1060, 600, 1300, 690, '#3A2E50', '#221A33', 12)
-    c.drawRect(skia.Rect(1090, 604, 1270, 616), P('#0B0614'))                    # the paper slot
-    c.drawCircle(1270, 660, 8, P(MINT)); glow(c, 1270, 660, 30, MINT, 120)
-    box(c, 1360, 610, 1440, 690, '#1A1028', '#0E0820', 10); c.drawRect(skia.Rect(1372, 622, 1428, 650), P('#3FC5F0'))
-PRINT_SLOT = (1180, 610)                                                        # where the receipt comes out (world, main layer)
+    drop(c, 880, 600, 1120, 690, r=12, a=110); box(c, 880, 600, 1120, 690, '#3A2E50', '#221A33', 12)
+    c.drawRect(skia.Rect(910, 604, 1090, 616), P('#0B0614'))                     # the paper slot
+    c.drawCircle(1090, 660, 8, P(MINT)); glow(c, 1090, 660, 30, MINT, 120)
+    box(c, 1340, 610, 1420, 690, '#1A1028', '#0E0820', 10); c.drawRect(skia.Rect(1352, 622, 1408, 650), P('#3FC5F0'))
+PRINT_SLOT = (1000, 610)                                                        # where the receipt comes out (world, main layer)
+RX = PRINT_SLOT[0] + 60                                                         # camera x for receipt close-ups (zoom >= 2.0 keeps the register out)
 def st_fore(c):
     wd = 2600
     c.drawRect(skia.Rect(2000, 900, 2560, 930), P('#B98AFF')); box(c, 2010, 930, 2550, H, '#3A1E66', '#1A0B3B')   # display table

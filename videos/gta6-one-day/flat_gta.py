@@ -263,18 +263,20 @@ def code_card(c, x, y, w, state='code'):
 # ------------------------------------------------------------------ HERO: the $79.99 receipt (paper.py look, thermal paper)
 RECEIPT_LINES = [('MIDNIGHT GAMES', None), ('11/19/2026   12:00 AM', None), ('', None),
                  ('GRAND THEFT AUTO VI', '79.99'), ('STANDARD EDITION', ''), ('', None), ('SUBTOTAL', '79.99')]
-def receipt(c, x, y, w, shown=1.0, rot=0.0, total='$79.99', slices=(), cut=0.0):
+def old_receipt_lines(date, game='GRAND THEFT AUTO V', price='59.99', store='GAME WORLD'):
+    return [(store, None), (date, None), ('', None), (game, price), ('', ''), ('', None), ('SUBTOTAL', price)]
+def receipt(c, x, y, w, shown=1.0, rot=0.0, total='$79.99', slices=(), cut=0.0, lines=None):
     """Thermal receipt centred on its top edge at (x, y). shown 0..1 = how much has printed out (grows downward).
     slices = [(label, from, to, colour)] tint bands of the receipt (chapter 4: STORE / CONSOLE STORE / TAKE-TWO);
     cut>0 slides the bottom slice away (the store's share leaving)."""
-    lh = w * .085; h_ = lh * (len(RECEIPT_LINES) + 4.2); vis = h_ * clamp(shown)
+    RL = lines or RECEIPT_LINES; lh = w * .085; h_ = lh * (len(RL) + 4.2); vis = h_ * clamp(shown)
     if vis <= 1: return
     c.save(); c.translate(x, y); c.rotate(rot); c.translate(-w / 2, 0)
     c.save(); c.clipRect(skia.Rect(-60, -10, w + 600, vis + 30))
     edge = [(w * i / 24, h_ + (8 if i % 2 else 0)) for i in range(25)]
     paper.fill(c, poly([(0, 0), (w, 0)] + edge[::-1]), '#FFFFFF', '#F3EFE8', shadow=12)
     yy = lh * 1.3
-    for a, b in RECEIPT_LINES:
+    for a, b in RL:
         if a:
             if b is None: txt(c, a, w / 2, yy, lh * .62, '#2A2238', TY)
             else:
@@ -297,7 +299,7 @@ def receipt(c, x, y, w, shown=1.0, rot=0.0, total='$79.99', slices=(), cut=0.0):
 
 def receipt_printing(c, sx, sy, w, shown, **kw):
     """The receipt coming UP out of a printer slot at (sx, sy): the first line (store name) leaves first; paper below the slot hidden."""
-    lh = w * .085; h_ = lh * (len(RECEIPT_LINES) + 4.2); vis = h_ * clamp(shown)
+    lh = w * .085; h_ = lh * (len(kw.get('lines') or RECEIPT_LINES) + 4.2); vis = h_ * clamp(shown)
     c.save(); c.clipRect(skia.Rect(sx - w, sy - h_ - 40, sx + w + 600, sy)); receipt(c, sx, sy - vis, w, 1.0, **kw); c.restore()
 
 # ------------------------------------------------------------------ neon number display (counters ALWAYS on their object, centred with padding)

@@ -209,7 +209,10 @@ doc = dict(title=TITLE, working_title='$3.79 Billion in One Day', title_after=ti
                       'calendar': 'the release calendar with crossed-out dates (2025 -> May 2026 -> Nov 19 2026)',
                       'box_mountain': 'the mountain of GTA V boxes (230M copies) - comes back in the ending',
                       'budget_cabinet': 'the locked BUDGET cabinet - opens in ch4 and fills with envelopes'},
-           title_card='$3.79 BILLION IN ONE DAY', lines=lines)
+           title_card='$3.79 BILLION IN ONE DAY',
+           end_cta={'id': 'e001', 'text': "Want more money stories like this? Hit subscribe, and watch this one next.",
+                    'note': 'owner, 7 Dec 2026: spoken over the 10 s end screen (style A The Coin) to ask viewers to subscribe; not a story line'},
+           lines=lines)
 (HERE / 'script.json').write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding='utf-8')
 
 words = sum(len(re.findall(r"[\w'$.,-]+", l['text'])) for l in lines)
@@ -234,11 +237,12 @@ for l in lines:
     if l['beat'] == 'TWIST': tag += ' [MIDPOINT TWIST]'
     md.append(f"- `{l['id']}` **NARRATOR:** {l['text']}{tag}")
     if l['id'] == title_after: md += ['', f"**[TITLE CARD: {doc['title_card']}]**"]
+md += ['', f"**[END SCREEN 10 s, style A The Coin]** `{doc['end_cta']['id']}` **NARRATOR:** {doc['end_cta']['text']}"]
 (HERE / 'script.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
 
 vs = [f'# Voice script - {TITLE}', '',
       'Narrator: your ElevenLabs voice, one file, these lines in this order. Owner rule for this video: NO pauses - read it straight through,',
       'no long breaths between lines and no dramatic stops. Numbers are written the way they should be said.', '']
-vs += [f"{l['id']}  {l['text']}" for l in lines]
+vs += [f"{l['id']}  {l['text']}" for l in lines] + ['', f"{doc['end_cta']['id']}  {doc['end_cta']['text']}   (over the end screen)"]
 (HERE / 'voice_script.md').write_text('\n'.join(vs) + '\n', encoding='utf-8')
 print(len(lines), 'lines', words, 'words')

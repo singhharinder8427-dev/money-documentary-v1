@@ -659,7 +659,7 @@ Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py
 | Pre-order warehouse | `places_all.WAREHOUSE` (`wh_display`) | two racks of GTA VI box pallets + middle aisle, parked forklift, neon shipping display with the counter | CREATED (Claude) |
 | Cinema front + box-office board | `places_all.CINEMA` (`boxoffice_board`) | NOW SHOWING marquee with bulbs, ticket window, poster frame, silhouette line, ENDGAME $2.80B vs GTA VI $3.79B board | CREATED (Claude) |
 | 2013 game store (flashback) | `places_all.STORE2013` (`CRT_SALES`) | GTA V pyramid, $59.99 stickers, CRT sales screen, LAUNCH TONIGHT banner; sunset flashback tint, live screens untinted on top | CREATED (Claude) |
-| Console generations shelf | `places_all.CONSOLES` (`console(gen)`) | three shelves, three generic console generations, the same old GTA box on each | CREATED (Claude) |
+| Console generations shelf | `places_all.CONSOLES` (`console(gen)`) | three shelves, three generic console generations, the same old GTA box on each; `console(gen=3)` white-fin console (black core, two white fins), `console(gen=4)` black tower (vented top, green glow) - generic shapes, no product art (QA 7 Dec) | CREATED (Claude) |
 | Release row of boxes | `places_all.RELEASE_ROW` (`old_box(ed)`) | GTA III / IV / V boxes on a lit shelf with sales bars, empty slot for VI | CREATED (Claude) |
 | Budget office | `places_all.BUDGET` (`ledger()`) | locked BUDGET filing cabinet, desk + chair, binder shelf, lamp, night window; $265M ledger on a clipboard | CREATED (Claude) |
 | Arena + jumbotron | `places_all.ARENA` (`jumbotron`, `SCORE_ROWS`) | empty seat rows, hanging jumbotron with best-seller rows | CREATED (Claude) |
@@ -679,5 +679,5 @@ Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py
 | 2008 store (flashback) | `places_extra.STORE2008` (`store2013(ed=...)`) | the 2013 store dressed for GTA IV: IV boxes, APRIL 29 2008, MIDNIGHT LAUNCH | CREATED (Claude) |
 | Take-Two tower | `places_extra.TOWER` | NYC night street, office tower with rough Take-Two crown standing on a building-size GTA VI box (scale gag) | CREATED (Claude) |
 | Paper props (GTA set) | `press_release` `certificate` `newspaper` `research_report` `pie_handout` `support_ticket` | paper.py look; our own seal / masthead / report header (no real logos except rough Take-Two) | CREATED (Claude) |
-| Shelf props | `price_strip` `price_sticker` `coming_soon_shelf` `payroll_pile` | $69.99 / $79.99 shelf strip, red sticker, empty COMING SOON shelf, payroll envelope pile | CREATED (Claude) |
-| US map + cash slot | `us_map(fill)` `scr_cash_slot(jam)` | rough lower-48 shape filling with box icons; TV screen: real bills in, game cash out, JAMMED | CREATED (Claude) |
+| Shelf props | `price_strip` `price_sticker` `coming_soon_shelf` `payroll_pile` | $69.99 / $79.99 shelf strip, red sticker, empty COMING SOON shelf, payroll envelope pile; `gta_shots_c.shelf_close()` = close-up of one shelf (strip + older games + $80 games) on the blurred store, for price beats (QA 7 Dec) | CREATED (Claude) |
+| US map + cash slot | `us_map(fill)` `scr_cash_slot(jam)` | rough lower-48 shape filling with box icons; TV screen: real bills in, game cash out (`jam=True`: a rush of bills, taller gold stacks; no label) | CREATED (Claude) |

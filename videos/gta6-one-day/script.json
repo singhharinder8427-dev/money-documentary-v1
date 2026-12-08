@@ -16,6 +16,11 @@
   "budget_cabinet": "the locked BUDGET cabinet - opens in ch4 and fills with envelopes"
  },
  "title_card": "$3.79 BILLION IN ONE DAY",
+ "end_cta": {
+  "id": "e001",
+  "text": "Want more money stories like this? Hit subscribe, and watch this one next.",
+  "note": "owner, 7 Dec 2026: spoken over the 10 s end screen (style A The Coin) to ask viewers to subscribe; not a story line"
+ },
  "lines": [
   {
    "id": "n001",

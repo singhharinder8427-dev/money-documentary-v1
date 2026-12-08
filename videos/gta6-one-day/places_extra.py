@@ -91,13 +91,13 @@ def support_ticket(c, x, y, rot=4, closed=True):
 
 def price_strip(c, x0, y, x1, new_u=1.0, sticker_u=0.0):
     """Checklist: a store shelf-edge price strip (the plastic channel on the shelf front) with two clip-in tags: $69.99 (older games)
-    and $79.99 (slides in, new_u). sticker_u > 0: a red $79.99 sticker slaps onto the GTA VI box above (drawn by the caller's box)."""
+    and $79.99 (slides in 150 px along the strip, new_u: stays inside the frame, QA 7 Dec). sticker_u > 0: a red $79.99 sticker slaps onto the GTA VI box above (drawn by the caller's box)."""
     c.drawRect(skia.Rect(x0, y, x1, y + 56), P('#DCD6E8')); c.drawRect(skia.Rect(x0, y, x1, y + 8), P('#F4F1FA')); drop(c, x0, y, x1, y + 56, 4, 70, 8)
     def tg(cx, s, col, sub):
         c.drawRect(skia.Rect(cx - 90, y + 6, cx + 90, y + 52), P('#FFFFFF')); txt(c, s, cx, y + 40, 34, col, AL); txt(c, sub, cx, y + 78, 20, LILAC, BC)
     tg(x0 + (x1 - x0) * .28, '$69.99', '#1B1030', 'MOST BIG GAMES')
     if new_u > 0:
-        c.save(); c.translate((1 - ease(clamp(new_u))) * 400, 0); tg(x0 + (x1 - x0) * .72, '$79.99', LOSS, 'GTA VI'); c.restore()
+        c.save(); c.translate((1 - ease(clamp(new_u))) * 150, 0); tg(x0 + (x1 - x0) * .72, '$79.99', LOSS, 'GTA VI'); c.restore()
 
 def price_sticker(c, x, y, w=120, u=1.0, s='$79.99'):
     """Round-corner red price sticker that slaps on (u: scale-in with a small overshoot)."""
@@ -251,22 +251,25 @@ TOWER = tower()
 # ================================================================== CASH SLOT screen (real bills in, glowing fake cash out)
 def scr_cash_slot(c, r_, t, u=1.0, jam=False):
     """On the TV: a payment slot on the left eating a real green dollar bill (real object colour), on the right glowing in-game cash
-    stacks pop out; jam=True: three bills stuck half-in, a red JAMMED light."""
+    stacks pop out; jam=True: a rush of bills, the stacks shoot up."""
     x0, y0, x1, y1 = r_; w_, h_ = x1 - x0, y1 - y0; screen_bg(c, r_)
     sx, sy = x0 + w_ * .28, y0 + h_ * .55; box(c, sx - w_ * .16, sy - 16, sx + w_ * .16, sy + 16, '#0B0712', '#0B0712', 8)
     def bill(x, y, a=255):
         bw_, bh_ = w_ * .24, h_ * .16; c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - bw_ / 2, y - bh_, x + bw_ / 2, y), 6, 6), P('#8FBF7A', a=a))
         c.drawCircle(x, y - bh_ / 2, bh_ * .3, P('#5E8E4A', a=a)); txt(c, '$', x, y - bh_ * .32, bh_ * .5, '#2E5E2A', AL)
-    if jam:
-        for k in range(3): bill(sx - w_ * .06 + k * w_ * .06, sy - 4 + k * 3)
-        c.drawCircle(sx + w_ * .2, sy, 12, P(LOSS)); txt(c, 'JAMMED', sx, sy + h_ * .2, h_ * .08, LOSS, BC)
+    tall = 1.0
+    if jam:                                                              # "a lot of them did": a rush of bills into the slot, the stacks shoot up
+        for j in range(5):
+            k = (t * 1.6 + j / 5) % 1; ox = (j - 2) * w_ * .07 * (1 - k)
+            bill(sx + ox, sy - 6 + k * h_ * .18 - h_ * .3 * (1 - k), int(255 * min(1, (1 - k) * 3)))
+        tall = 1.9
     else:
         k = (t * .8) % 1; bill(sx, sy - 6 + k * h_ * .18 - h_ * .18, int(255 * (1 - k)))
     for i in range(3):
         kk = clamp(u * 3 - i)
         if kk <= 0: continue
         cx = x0 + w_ * (.62 + i * .12); cy = y0 + h_ * .62
-        glow(c, cx, cy, w_ * .08, PINK, int(120 * kk)); box(c, cx - w_ * .05, cy - h_ * .18 * kk, cx + w_ * .05, cy, YEL, YEL_G, 4)
+        glow(c, cx, cy, w_ * .08, PINK, int(120 * kk)); box(c, cx - w_ * .05, cy - h_ * .18 * kk * tall, cx + w_ * .05, cy, YEL, YEL_G, 4)
     txt(c, 'REAL $  ->  GAME $', x0 + w_ / 2, y0 + h_ * .16, h_ * .09, WHITE, BC)
 
 EXTRA = {'box_mountain': BOX_MOUNTAIN, 'city_model': CITY_MODEL, 'store2008': STORE2008, 'tower': TOWER}

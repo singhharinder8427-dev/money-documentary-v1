@@ -130,3 +130,5 @@
 - `n099` **NARRATOR:** And millions of people who all hit buy at the same midnight.
 - `n100` **NARRATOR:** One receipt at a time. [CARD]
 - `n101` **NARRATOR:** And if GTA 5 is any clue, that first day is the smallest number this game will ever post.
+
+**[END SCREEN 10 s, style A The Coin]** `e001` **NARRATOR:** Want more money stories like this? Hit subscribe, and watch this one next.

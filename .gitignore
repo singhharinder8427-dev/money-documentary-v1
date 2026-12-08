@@ -10,3 +10,4 @@ videos/*/voices/
 !videos/*/thumbnails/*.png
 videos/*/previews/
 videos/*/voices_estimate/
+videos/*/audio/*.wav

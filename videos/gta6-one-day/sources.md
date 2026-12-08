@@ -42,6 +42,12 @@ third-party estimates are named ("Sensor Tower", "MarketWatch", "reports").
 ## Company brand colours (rule 3b) - to check on official brand pages at the asset step
 Take-Two, Rockstar Games, PlayStation, Xbox, Nintendo, Minecraft / Mojang, CD Projekt (Cyberpunk), Sensor Tower, YouTube.
 
+| Company | Colour used | Where | Checked |
+|---|---|---|---|
+| Xbox | green `#107C10` (R16 G124 B16, PMS 362) | n073 console tag | Xbox Brand Guidelines 2019-04-15 (Microsoft PDF): https://retrocdn.net/images/c/c0/Xbox_BrandGuidelines_2019-04-15.pdf |
+| PlayStation | heritage "PlayStation Blue" `#003791` | n073 console tag | Sony publishes no public hex; `#003791` is the classic wordmark blue (community-documented: https://madegooddesigns.com/playstation-brand-guidelines/ ), the current playstation.com web blue is `#0070CC` (https://brandfetch.com/my.playstation.com ). Kept `#003791`; switch to `#0070CC` if the owner prefers the current web blue. |
+| Take-Two, Rockstar, Nintendo, Minecraft, CD Projekt, Sensor Tower, YouTube | - | drawn as neutral tags / generic boxes in this video (no logo colours used yet) | to check before any of them gets a logo or brand colour on screen |
+
 ## Not checked / handle with care
 1. **Endgame ~$2.80B** worldwide theatrical (Box Office Mojo) - widely quoted, not opened this session.
 2. **Cyberpunk 2077 "just passed 40 million"** - recheck CD Projekt's latest figure before lock.

@@ -4,7 +4,7 @@ floor, sits on a surface or hangs from a visible bracket / cable; furniture near
 Screens are LIVE functions (state per beat), drawn on a place's layer through `lives`."""
 import random, math, skia
 from flat_gta import *
-from gta_base import _rgb, _rgba
+from gta_base import _rgb, _rgba, star
 
 # ================================================================== shared furniture + props
 def window(c, x0, y0, x1, y1, view, frame='#1A0B30', bars=(2, 1)):
@@ -134,10 +134,19 @@ def console(c, x, base, w, gen=3, col=None):
     elif gen == 2:
         c.drawPath(poly([(x - w / 2, base), (x + w / 2, base), (x + w * .46, base - w * .2), (x - w * .46, base - w * .2)]), P('#1A1622'))
         c.drawLine(x - w * .1, base - w * .2, x - w * .12, base, P(CYAN, stroke=3))
-    else:
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - w * .16, base - w * .9, x + w * .16, base), 22, 22), P('#F4F1FA'))
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - w * .07, base - w * .86, x + w * .07, base - 4), 14, 14), P('#16101F'))
-        glow(c, x, base - w * .85, 50, CYAN, 120)
+    elif gen == 4:                                                       # 2020s black tower: plain box, vented top, small power light
+        box(c, x - w * .17, base - w * .74, x + w * .17, base, '#24202E', '#0E0C14', 8)
+        c.drawRect(skia.Rect(x - w * .17, base - w * .74, x + w * .17, base - w * .7), P('#3A3448'))
+        for i in range(6): c.drawCircle(x - w * .1 + i * w * .04, base - w * .72, w * .012, P('#0B0910'))
+        glow(c, x, base - w * .74, w * .32, col or '#107C10', 60); c.drawCircle(x - w * .12, base - w * .64, w * .014, P('#F4F1FA'))
+    else:                                                                # 2020s white-fin console: black core between two white fins
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - w * .085, base - w * .8, x + w * .085, base), 6, 6), P('#16101F'))
+        for sgn in (-1, 1):
+            f = skia.Path(); f.moveTo(x + sgn * w * .085, base); f.lineTo(x + sgn * w * .085, base - w * .84)
+            f.quadTo(x + sgn * w * .15, base - w * .95, x + sgn * w * .25, base - w * .97); f.quadTo(x + sgn * w * .2, base - w * .5, x + sgn * w * .15, base - w * .03)
+            f.lineTo(x + sgn * w * .12, base); f.close(); c.drawPath(f, P('#F4F1FA'))
+            c.drawLine(x + sgn * w * .088, base - w * .78, x + sgn * w * .088, base - w * .04, P(CYAN, stroke=2))
+        glow(c, x, base - w * .5, w * .3, CYAN, 60)
 def controller(c, x, y, w, rot=0.0):
     c.save(); c.translate(x, y); c.rotate(rot); shadow(c, 0, w * .3, w * .5, 70)
     p = skia.Path(); p.moveTo(-w * .5, 0); p.quadTo(-w * .55, w * .32, -w * .38, w * .32); p.lineTo(-w * .2, w * .12); p.lineTo(w * .2, w * .12)
@@ -169,17 +178,19 @@ def scr_code(c, r_, t, state='enter'):
         fo = font(AL, 60); sz = min(60, 60 * (x1 - x0 - 60) / fo.measureText('CODE ALREADY USED')); txt(c, 'CODE ALREADY USED', cx, cy + sz * .35, sz, LOSS, AL)
 def scr_store_checkout(c, r_, t, cut=False):
     """Console store checkout: GTA VI $79.99, and a 30% slice tag."""
-    screen_bg(c, r_); x0, y0, x1, y1 = r_; cx = (x0 + x1) / 2
-    c.drawRect(skia.Rect(x0, y0, x1, y0 + 60), P('#120626')); txt(c, 'CONSOLE STORE', x0 + 30, y0 + 42, 34, LILAC, BC, 'left')
-    cover_art(c, x0 + 40, y0 + 90, x0 + 300, y0 + 450)
-    txt(c, 'GRAND THEFT AUTO VI', x0 + 340, y0 + 150, 48, WHITE, AL, 'left'); txt(c, '$79.99', x0 + 340, y0 + 240, 70, YEL, AL, 'left')
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 340, y0 + 290, x0 + 640, y0 + 360), 14, 14), P(PINK)); txt(c, 'BUY', x0 + 490, y0 + 340, 44, WHITE, AL)
-    if cut: tag(c, 'STORE KEEPS ~30%', x0 + 340, y0 + 430, 40, LOSS, 'left')
+    screen_bg(c, r_); x0, y0, x1, y1 = r_; k = min((x1 - x0) / 900, (y1 - y0) / 500)          # laid out for 900 x 500, scaled to the screen
+    c.drawRect(skia.Rect(x0, y0, x1, y0 + 60 * k), P('#120626')); txt(c, 'CONSOLE STORE', x0 + 30 * k, y0 + 42 * k, 34 * k, LILAC, BC, 'left')
+    cover_art(c, x0 + 40 * k, y0 + 90 * k, x0 + 300 * k, y0 + 450 * k); lx = x0 + 340 * k; room = x1 - 30 * k - lx
+    ts = 48 * k
+    while font(AL, ts).measureText('GRAND THEFT AUTO VI') > room and ts > 10: ts *= .95
+    txt(c, 'GRAND THEFT AUTO VI', lx, y0 + 150 * k, ts, WHITE, AL, 'left'); txt(c, '$79.99', lx, y0 + 240 * k, 70 * k, YEL, AL, 'left')
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(lx, y0 + 290 * k, lx + 300 * k, y0 + 360 * k), 14 * k, 14 * k), P(PINK)); txt(c, 'BUY', lx + 150 * k, y0 + 340 * k, 44 * k, WHITE, AL)
+    if cut: tag(c, 'STORE KEEPS ~30%', lx, y0 + 430 * k, 40 * k, LOSS, 'left')
 def scr_online_shop(c, r_, t):
     """Our own online-shop UI (not the game's): fake cash, a car, a yacht, a penthouse, each with an in-game price; real-money card."""
     screen_bg(c, r_); x0, y0, x1, y1 = r_; w_ = x1 - x0
     txt(c, 'ONLINE SHOP', x0 + 30, y0 + 52, 40, LILAC, BC, 'left')
-    items = (('CASH PACK', '$ 1,000,000', 'cash'), ('SUPERCAR', '$ 2,400,000', 'car'), ('YACHT', '$ 6,000,000', 'yacht'), ('PENTHOUSE', '$ 4,000,000', 'house'))
+    items = (('CASH PACK', 'GTA$1,000,000', 'cash'), ('SUPERCAR', 'GTA$2,400,000', 'car'), ('YACHT', 'GTA$6,000,000', 'yacht'), ('PENTHOUSE', 'GTA$4,000,000', 'house'))
     for i, (nm, pr, kind) in enumerate(items):
         bx0 = x0 + 30 + i * (w_ - 60) / 4; bx1 = bx0 + (w_ - 60) / 4 - 20
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx0, y0 + 80, bx1, y1 - 30), 14, 14), P('#2A1450')); cx = (bx0 + bx1) / 2; cy = y0 + 80 + (y1 - y0 - 110) * .42
@@ -191,12 +202,12 @@ def scr_online_shop(c, r_, t):
         else:
             c.drawRect(skia.Rect(cx - 40, cy - 60, cx + 40, cy + 40), P('#C9A8FF'))
             for k in range(4): c.drawRect(skia.Rect(cx - 30, cy - 50 + k * 22, cx + 30, cy - 38 + k * 22), P('#FFD58A'))
-        txt(c, nm, cx, y1 - 110, 30, WHITE, BC); txt(c, pr, cx, y1 - 66, 30, YEL, BC)
-def scr_trailer(c, r_, t, views=90_000_000, record=False):
+        txt(c, nm, cx, y1 - 110, 30, WHITE, BC); txt(c, pr, cx, y1 - 66, min(30, 30 * (bx1 - bx0 - 16) / font(BC, 30).measureText(pr)), YEL, BC)
+def scr_trailer(c, r_, t, views=90_000_000, record=False, n=1):
     screen_bg(c, r_, '#2B1257', '#120626'); x0, y0, x1, y1 = r_; cx = (x0 + x1) / 2
     cover_art(c, x0, y0, x1, y0 + (y1 - y0) * .62)
     c.drawCircle(cx, y0 + (y1 - y0) * .31, (y1 - y0) * .08, P('#000000', a=120)); c.drawPath(poly([(cx - 14, y0 + (y1 - y0) * .26), (cx - 14, y0 + (y1 - y0) * .36), (cx + 22, y0 + (y1 - y0) * .31)]), P(WHITE))
-    txt(c, 'Grand Theft Auto VI - Trailer 1', x0 + 20, y0 + (y1 - y0) * .72, (y1 - y0) * .06, WHITE, BC, 'left')
+    txt(c, f'Grand Theft Auto VI - Trailer {n}', x0 + 20, y0 + (y1 - y0) * .72, (y1 - y0) * .06, WHITE, BC, 'left')
     display(c, x0 + 20, y0 + (y1 - y0) * .76, x1 - 20, y1 - 16, f'{int(views):,} VIEWS', YEL, None, PINK)
     if record: tag(c, 'RECORD', x1 - 200, y0 + 60, 40, PINK)
 def scr_stock(c, r_, t, drop=.08):
@@ -212,7 +223,7 @@ def scr_stock(c, r_, t, drop=.08):
 def scr_handle(c, r_, t, text='CYBERLEEK', n=None):
     screen_bg(c, r_, '#0B0614', '#05020A'); x0, y0, x1, y1 = r_
     s = text if n is None else text[:n]
-    for k in range(8): txt(c, ''.join(random.Random(k).choice('01ABCDEF') for _ in range(40)), x0 + 10, y0 + 24 + k * (y1 - y0) / 8, (y1 - y0) / 12, '#3A2A5A', TY, 'left')
+    for k in range(8): rr = random.Random(k); txt(c, ''.join(rr.choice('0123456789abcdef  ') for _ in range(40)), x0 + 10, y0 + 24 + k * (y1 - y0) / 8, (y1 - y0) / 12, '#3A2A5A', TY, 'left')
     sz = min((y1 - y0) * .22, (x1 - x0) * .9 / max(1, len(text) * .62)); neon_text(c, s + ('_' if int(t * 2) % 2 else ''), (x0 + x1) / 2, (y0 + y1) / 2 + sz * .35, sz, MINT, TY)
 def scr_ransom(c, r_, t):
     screen_bg(c, r_, '#0B0614', '#05020A'); x0, y0, x1, y1 = r_
@@ -222,25 +233,37 @@ def scr_ransom(c, r_, t):
 def scr_crypto(c, r_, t, crash=0.0, target=30_000_000):
     """Coin chart: target line high above; spike then crash (crash 0..1); the $250,000 cash-out panel when crash > .5."""
     screen_bg(c, r_, '#120626', '#05020A'); x0, y0, x1, y1 = r_
-    ty = y0 + (y1 - y0) * .18; c.drawLine(x0 + 20, ty, x1 - 20, ty, P(YEL, stroke=3)); txt(c, f'TARGET {money(target)}', x1 - 24, ty - 14, (y1 - y0) * .05, YEL, BC, 'right')
-    n = 30; pts = []
+    ty = y0 + (y1 - y0) * .18; c.drawLine(x0 + 20, ty, x1 - 20, ty, P(YEL, stroke=3)); s_ = f'TARGET {money(target)}'
+    txt(c, s_, (x0 + x1) / 2, ty - 14, min((y1 - y0) * .05, (x1 - x0 - 36) * (y1 - y0) * .05 / font(BC, (y1 - y0) * .05).measureText(s_)), YEL, BC)
+    n = 30; pts = []; w_, h_ = x1 - x0, y1 - y0; yb = y1 - h_ * .3                 # chart above the cash-out panel's space (QA 7 Dec)
     for i in range(n + 1):
         u = i / n; v = .25 + .5 * math.exp(-((u - .55) / .14) ** 2) * (1 if u < .55 else 1 - crash) + (.0 if u < .55 else -.18 * crash * (u - .55) / .45)
-        pts.append((x0 + 30 + (x1 - x0 - 60) * u, y1 - 40 - (y1 - y0 - 120) * max(.04, v)))
-    p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, P(PINK if crash < .3 else LOSS, stroke=6))
-    if crash > .5: tag(c, '-$250,000 CASHED OUT', x0 + 30, y1 - (y1 - y0) * .12, (y1 - y0) * .06, LOSS, 'left')
+        pts.append((x0 + w_ * .1 + w_ * .8 * u, yb - (yb - ty - 30) * max(.04, v) / .78))   # the spike never reaches the target line
+    p = skia.Path(); p.moveTo(*pts[0]); [p.lineTo(*q) for q in pts[1:]]; c.drawPath(p, P(PINK if crash < .3 else LOSS, stroke=max(3, w_ * .025)))
+    if crash > .5:                                                       # cash-out panel: filled, two lines fitted to the narrow phone screen
+        a = clamp((crash - .5) / .15); px0, px1 = x0 + w_ * .07, x1 - w_ * .07; py1 = y1 - h_ * .04; py0 = py1 - h_ * .21; cx = (x0 + x1) / 2
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(px0, py0, px1, py1), w_ * .05, w_ * .05), P(LOSS, a=int(240 * a)))
+        room = (px1 - px0) * .86
+        s1 = min(h_ * .05, room * 40 / font(BC, 40).measureText('CASHED OUT')); s2 = min(h_ * .085, room * 40 / font(AL, 40).measureText('$250,000'))
+        txt(c, 'CASHED OUT', cx, py0 + h_ * .065, s1, WHITE, BC, a=int(255 * a)); txt(c, '$250,000', cx, py1 - h_ * .035, s2, WHITE, AL, a=int(255 * a))
 def scr_download(c, r_, t, state='dl'):
     screen_bg(c, r_, '#0B0614', '#05020A'); x0, y0, x1, y1 = r_; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     if state == 'dl':
         txt(c, 'GTA6_XBOX_BUILD', cx, cy - 50, (y1 - y0) * .1, WHITE, TY); txt(c, '209 GB', cx, cy + 10, (y1 - y0) * .1, CYAN, AL)
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 60, cy + 40, x1 - 60, cy + 70), 10, 10), P('#3A2458')); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 60, cy + 40, x0 + 60 + (x1 - x0 - 120) * clamp(t / 3), cy + 70), 10, 10), P(CYAN))
-    elif state == 'norun':
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(cx - 70, cy - 120, cx + 70, cy - 10), 16, 16), P('#3A2458', stroke=12)); c.drawRect(skia.Rect(cx - 100, cy - 60, cx + 100, cy + 60), P(LOSS))
-        txt(c, 'CANNOT RUN', cx, cy + 140, (y1 - y0) * .1, LOSS, AL)
-    else:   # fake installer leaking passwords
-        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(cx - 80, cy - 110, cx + 80, cy + 40), 14, 14), P('#C9C2D6')); txt(c, 'gta6_installer.exe', cx, cy + 90, (y1 - y0) * .06, WHITE, TY)
-        for k in range(6): txt(c, '*' * (6 + k % 4), cx + 120 + k * 30, cy - 80 - k * 26, 30, LOSS, TY, 'left')
-        tag(c, 'MALWARE', cx, y1 - 30, (y1 - y0) * .07, LOSS)
+    elif state == 'norun':                                               # an error window: title bar, a red X, CANNOT RUN + why
+        h = y1 - y0; w_ = x1 - x0; bx0, by0, bx1, by1 = cx - w_ * .36, y0 + h * .12, cx + w_ * .36, y1 - h * .1
+        c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(bx0, by0, bx1, by1), 8, 8), P('#E6E0F0')); c.drawRect(skia.Rect(bx0, by0, bx1, by0 + h * .13), P(LOSS))
+        txt(c, 'ERROR', bx0 + 10, by0 + h * .1, h * .08, WHITE, BC, 'left'); xc, yc, r = bx0 + w_ * .14, (by0 + by1) / 2 + h * .05, h * .13
+        c.drawCircle(xc, yc, r, P(LOSS)); c.drawLine(xc - r * .45, yc - r * .45, xc + r * .45, yc + r * .45, P(WHITE, stroke=r * .22)); c.drawLine(xc + r * .45, yc - r * .45, xc - r * .45, yc + r * .45, P(WHITE, stroke=r * .22))
+        txt(c, 'CANNOT RUN', xc + r + w_ * .03, yc - h * .02, h * .1, '#1B1030', AL, 'left'); txt(c, 'no Xbox Series player for this file', xc + r + w_ * .03, yc + h * .1, h * .055, '#4A3E66', BC, 'left')
+    else:   # fake installer leaking passwords: a program file icon with stars (passwords) streaming out of it
+        h = y1 - y0; fw, fh = h * .32, h * .42; fx0, fy0 = cx - fw / 2, y0 + h * .14
+        f = skia.Path(); f.moveTo(fx0, fy0); f.lineTo(fx0 + fw * .7, fy0); f.lineTo(fx0 + fw, fy0 + fw * .3); f.lineTo(fx0 + fw, fy0 + fh); f.lineTo(fx0, fy0 + fh); f.close()
+        c.drawPath(f, P('#E6E0F0')); c.drawPath(poly([(fx0 + fw * .7, fy0), (fx0 + fw * .7, fy0 + fw * .3), (fx0 + fw, fy0 + fw * .3)]), P('#B8AED0'))
+        txt(c, 'EXE', cx, fy0 + fh * .72, fh * .22, LOSS, AL); txt(c, 'gta6_installer.exe', cx, fy0 + fh + h * .1, h * .06, WHITE, TY)
+        for k in range(5): txt(c, '*' * (5 + k % 3), fx0 + fw + 16 + k * h * .08, fy0 + fh * .3 - k * h * .05, h * .07, LOSS, TY, 'left')
+        tag(c, 'MALWARE', cx, y1 - h * .06, h * .065, LOSS)
 def scr_bars(c, r_, t, vals=((2024, 5.35), (2025, 5.63), (2026, 6.66), (2027, 8.0)), hi=3):
     """Investor screen: yearly bars, the forecast bar (hi) in sun yellow with $8B ON it."""
     screen_bg(c, r_); x0, y0, x1, y1 = r_; n = len(vals); bw = (x1 - x0 - 120) / n
@@ -379,7 +402,7 @@ def release_row():
         for i, (yr, hb) in enumerate((('2001', 160), ('2008', 260), ('2013', 380), ('2026', 0))):
             x = 500 + i * 520
             c.drawPath(poly([(x - 30, 80), (x + 30, 80), (x + 180, 820), (x - 180, 820)]), P('#FFE7B0', a=26)); c.drawRect(skia.Rect(x - 20, 80, x + 20, 110), P('#3A2E50'))
-            if hb: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 60, 560 - hb, x + 60, 560), 8, 8), P(YEL, a=230))
+            if hb: c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x - 60, 560 - hb, x + 60, 630), 8, 8), P(YEL, a=230))   # stands on the plinth, behind the box
             box(c, x - 120, 640, x + 120, 830, '#3A2458', '#24103F'); c.drawRect(skia.Rect(x - 130, 630, x + 130, 646), P('#5A3A8E')); txt(c, yr, x, 760, 50, LILAC, AL); shadow(c, x, 832, 150, 80)
     def main(c):
         for i, ed in enumerate(('III', 'IV', 'V')): old_box(c, 500 + i * 520, 630 - 69, 100, ed)
@@ -443,10 +466,14 @@ def jumbotron(c, t, rows=SCORE_ROWS, shown=4, x0=1050, y0=200, x1=1950, y1=640):
     for x in (x0 + 80, x1 - 80): c.drawLine(x, 160, x, y0, P('#3A2E50', stroke=6))
     drop(c, x0, y0, x1, y1, r=16, a=140); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), 16, 16), P('#0B0614')); neon_rect(c, x0, y0, x1, y1, PINK, 4, 16)
     txt(c, 'BEST-SELLING GAMES EVER', (x0 + x1) / 2, y0 + 64, 44, LILAC, BC)
-    for i, (nm, v, rk) in enumerate(rows[:shown]):
+    n_rank = 0
+    for i, row in enumerate(rows[:shown]):
+        nm, v, rk = row[:3]; star_row = len(row) > 3 and row[3] == '*'           # '*' = a starred row outside the ranking (GTA VI)
         y = y0 + 110 + i * (y1 - y0 - 130) / len(rows); col = YEL if rk else WHITE
         c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0 + 30, y, x1 - 30, y + (y1 - y0 - 130) / len(rows) - 12), 8, 8), P('#1E0E3E'))
-        txt(c, f'{i + 1}', x0 + 70, y + 54, 48, col, AL); txt(c, nm, x0 + 120, y + 54, 48, col, AL, 'left'); txt(c, v, x1 - 60, y + 54, 48, col, AL, 'right')
+        if star_row: star(c, x0 + 70, y + 38, 26, col)
+        else: n_rank += 1; txt(c, f'{n_rank}', x0 + 70, y + 54, 48, col, AL)
+        txt(c, nm, x0 + 120, y + 54, 48, col, AL, 'left'); txt(c, v, x1 - 60, y + 54, 48, col, AL, 'right')
 
 # ================================================================== P11 Dundee 1997 office + P12 New York loft 1998 (flashbacks)
 def dundee():
@@ -600,7 +627,7 @@ CALENDAR = calendar_wall()
 def calendar_pages(c, t, state=3):
     """Pinned pages; state 1 = FALL 2025 circled, 2 = crossed + MAY 26 2026 circled, 3 = both crossed + NOV 19 2026 circled."""
     for i, (mon, day, dow) in enumerate((('FALL 2025', '?', 'PLANNED'), ('MAY', '26', '2026'), ('NOVEMBER', '19', '2026'))):
-        x = 620 + i * 580; paper.calendar_page(c, x, 460, rot=(-3, 2, -1)[i], mon=mon, day=day, dow=dow); c.drawCircle(x, 300, 12, P(LOSS))
+        x = 620 + i * 580; paper.calendar_page(c, x, 460, rot=(-3, 2, -1)[i], mon=mon, day=day, dow=dow)
         if state > i: ov = skia.Path(); ov.addOval(skia.Rect(x - 170, 380, x + 170, 600)); neon_path(c, ov, PINK, 4)
         if state > i + 1:
             p = skia.Path(); p.moveTo(x - 160, 330); p.lineTo(x + 160, 640); p.moveTo(x + 160, 330); p.lineTo(x - 160, 640); c.drawPath(p, P(LOSS, stroke=14))
@@ -684,7 +711,7 @@ def scr_editions(c, r_, t, fill=.82):
     for i, (nm, pr, v) in enumerate((('STANDARD', '$79.99', 1 - fill), ('ULTIMATE', '$99.99', fill))):
         cx = x0 + w_ * (.25 + .5 * i); txt(c, nm, cx, y0 + 70 * k, 48 * k, WHITE, AL); txt(c, pr, cx, y0 + 125 * k, 44 * k, YEL, AL)
         bh = (y1 - y0 - 230 * k) * v; c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(cx - w_ * .14, y1 - 30 * k - bh, cx + w_ * .14, y1 - 30 * k), 10, 10), P(PINK if i else VIOLET))
-        txt(c, f'{int(round(v * 100))}%', cx, y1 - 44 * k - bh, 48 * k, WHITE, AL)
+        if fill >= .8: txt(c, ('<20%', '80%+')[i], cx, y1 - 44 * k - bh, 48 * k, WHITE, AL)   # source: "more than eight in ten" (no exact figure)
 
 ALL = {'living': LIVING, 'warehouse': WAREHOUSE, 'cinema': CINEMA, 'store2013': STORE2013, 'consoles': CONSOLES, 'release_row': RELEASE_ROW,
        'budget': BUDGET, 'arena': ARENA, 'dundee': DUNDEE, 'loft': LOFT, 'billboards': BILLBOARDS, 'studio': STUDIO, 'studio_fired': STUDIO_FIRED,

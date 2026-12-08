@@ -104,3 +104,5 @@ n098  A hack, two delays, a box with no disc, and a thirteen-year wait.
 n099  And millions of people who all hit buy at the same midnight.
 n100  One receipt at a time.
 n101  And if GTA 5 is any clue, that first day is the smallest number this game will ever post.
+
+e001  Want more money stories like this? Hit subscribe, and watch this one next.   (over the end screen)
