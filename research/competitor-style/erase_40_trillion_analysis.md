@@ -23,7 +23,7 @@ and end promo skipped. Technique study only; never copy their characters, drawin
    checkout as the ending payoff ("it gets paid quietly at the checkout").
 8. **Hook:** shock number 0:00 -> real quote 0:32 -> joke reaction 0:48 -> title question 0:56 -> promise 1:15 ->
    flashback with date tag 1:38. Black handwritten text cards only every 1-2 minutes.
-9. One recurring host (Uncle Sam). **Owner decision: we do NOT use a host character.**
+9. One recurring host (Uncle Sam). **Owner decision: we do NOT use a host character.** (Changed 8 Dec 2026: the money detective, `CLAUDE.md` 4f.)
 
 ## Owner decisions (30 Nov 2026) - all built into the engine and rules
 - Points 1-4 adopted: one new element per ~3 s on the key word (`make_video.py beats` -> beats.md, QA `qa_beats.txt`),

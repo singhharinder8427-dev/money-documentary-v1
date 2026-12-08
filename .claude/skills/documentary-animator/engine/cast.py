@@ -268,3 +268,16 @@ for _k in ('musk', 'musk_teen', 'musk_kid'): CAST[_k] = REAL[_k]
 CAST['musk_1995'] = dict(REAL['musk'], chest=None)   # LOCKED 6 Dec 2026: same locked adult Musk before Tesla existed (Zip2 years): no chest logo
 CAST['nasa'] = ARCHETYPES['nasa']
 NAMES.update({'musk': 'ELON MUSK', 'musk_teen': 'ELON MUSK, 17', 'musk_kid': 'ELON MUSK, 12', 'musk_1995': 'ELON MUSK', 'nasa': 'THE NASA OFFICIAL'})
+
+# ---- THE MONEY DETECTIVE - the channel's brand character, LOCKED by the owner 8 Dec 2026 ("A1-B matte, hat perfect"; preview
+# characters/detective_A1_black.png, made by characters/detective_preview.py). Do not change without asking.
+# Matte black belted trench coat (no shine), brown fedora with the brand-gold band, black square glasses, navy tie, slick dark-brown hair.
+# Always drawn with hat=True. Props: kit.magnifier() (gold rim) and kit.notebook(). He speaks with the narrator's voice (the owner's
+# ElevenLabs narrator); mouth = kit.mouth_track(narration) while he is on screen. Rule: CLAUDE.md 4f. In dark night scenes give him the
+# kit rim light so the black coat never sinks into the navy background. NO name tag (brand character, not a story person).
+BRAND_CAST = {
+ 'detective': dict(skin='#E9B98F', skin_d='#CC9A6E', suit='#2F2F36', suit_d='#222228', lapel='#3B3B44', belt='#1C1C21', gloss=False,
+                   shirt='#F4EFE2', tie=NAVY, outfit='trench', hair='slick', hair_col='#2A1A12', glasses=True, glasses_style='rect',
+                   hat_style='fedora', hat_col='#4A3426', hat_band=GOLD, pants='#26262C', shoes='#18181C'),
+}
+CAST.update(BRAND_CAST); NAMES['detective'] = 'THE MONEY DETECTIVE'

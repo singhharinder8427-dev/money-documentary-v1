@@ -62,22 +62,13 @@ lesson chapter (Template A Ch5, day-print lesson sets, red-flags board). Every v
 frame to the last, motion never stops, the viewer never looks away; any money point is woven into the story itself.
 This overrides Template A, BRAND.md and the skills wherever they mention Ch5 / the lesson part.
 
-**Dialogue moments (standing rule, every script; updated by the owner 4 Dec 2026 after the MEGASPEED study):** about a quarter
-of the lines are short dialogue moments that turn a fact into a scene. Real people only speak short real quotes or paraphrases
-of documented exchanges; never invent claims in their mouths. Never skip this and never wait for the owner to ask. HOW
-(owner-approved 4 Dec 2026, `research/competitor-style/megaspeed_full_analysis.md`):
-1. **The speakers are part of the scene's action, in the place where the fact happens** - the reporter knocking on the door,
-   the banker at the loans desk, the inspector counting boxes, the customs officer waving trucks through. **No commentators**
-   (no pair standing in front of a board talking about the story).
-2. **A small recurring cast per video** (2-4 generic roles, e.g. one investigator who follows the money from start to end, one
-   reporter, one saver), listed in `script.json` `"cast"`. They come back across the video instead of a new pair every scene.
-3. **Lines of 1-6 words, and the answer delivers the fact** ("Who lent you the money?" - "Also, Alibaba."). 2-4 lines per
-   exchange, under 10 s, often ending on a sting.
-4. **People act while they talk** (knock, type, stamp, count, sign, hand something over); filmed simply: over the shoulder,
-   from behind, a hand in frame, a split screen for a phone call.
-5. **No name tags on generic roles.** Costume, props and place make the role clear (press badge, police uniform, LOANS sign,
-   clicker). The description says "Some scenes are dramatized; the dialogue between generic characters is illustrative."
-   Mark dramatised lines `"dramatised": true` in `script.json` as before.
+**No spoken dialogue - only the detective speaks (standing rule, owner-set 8 Dec 2026; replaces the 4 Dec "dialogue moments"
+rule).** Every video is THE DIRTY DOLLAR FILES: the money detective presents the case to the viewer, in the narrator's voice (4f).
+Other characters (analyst, clerk, teacher, police officer, real people...) still appear in the scenes where the facts happen, but they
+NEVER speak lines: they "murmur" - mouths moving silently or under a very quiet murmur bed, never words over the narration - with
+facial expressions changing and hand gestures that SHOW the fact (the clerk stamps, the officer waves trucks through, the analyst
+throws up his hands). Real people's documented quotes appear as paper props or typed cards (3e), not as speech. No Kokoro dialogue
+voices, no `"dramatised"` speech lines; `script.json` `"cast"` still lists the 2-4 recurring generic roles who act in the scenes.
 
 ## 3. When the script is final: re-read the engine, then plan the assets BEFORE any shot is coded
 Re-read `engine/` + `videos/ponzi-full/shots.py` + `FIXES.md` against this script, then tell the owner exactly which new
@@ -216,7 +207,7 @@ Put the tag in each shot's `hud` and record it in the shot hint. Never skip it f
      time jump.
   4. **Callbacks:** every metaphor object comes back later in a changed state (pile smaller, door shut); `beats.md` flags them.
   5. **Section moods:** day look (`day/*` sets) for ordinary-life scenes, sepia (`shots.sepia(draw)`) for history
-     flashbacks; everything else stays in the flat-vector illustration look (3d). No host character.
+     flashbacks; everything else stays in the flat-vector illustration look (3d). No host character, except the money detective (4f).
 - **Digital counters.** Center the rendered orange digits horizontally and vertically inside the border. Keep visible
   padding around the full value, including signs and symbols, throughout the count and at the final value.
 - **Character acting.** Match facial expressions and body language to each spoken line and update them as the emotion
@@ -255,6 +246,29 @@ Remotion + 3D, final renders on the Windows PC, cloud check stills allowed while
 checker apply to the 2D engine only); tags only where a viewer truly needs a name; text stages are not required. Name + role tags,
 "watch on mute" (4c) and the brand / colour / paper rules stay. STATUS: first test = the Jho Low hook (n001-n008); owner: "mind blowing", fixes in FIXES.md 66. Places and props are Claude's own designs (3f).
 
+## 4f. The money detective - the channel's brand character (owner, 8 Dec 2026)
+Owner: "I need someone getting to conclusions during the video, like a fixed character to use as brand identity." This replaces the
+old "no host character" decision.
+- **Who:** cast `detective`, LOCKED 8 Dec 2026 (`engine/cast.py` BRAND_CAST, preview `characters/detective_A1_black.png`): matte black
+  belted trench coat, brown fedora with the brand-gold band, black square glasses, navy tie; props `kit.magnifier()` (gold rim) and
+  `kit.notebook()`. Always `hat=True`. Never restyle him; rim light in dark night scenes so the black coat never sinks into navy.
+- **When:** key moments only, about 6-10 per video: the hook (opens the case), the end of each chapter (draws the conclusion: what it
+  means, where the money went), and the ending ("case closed"). The story scenes stay as they are.
+- **How:** he stands IN the scene where the fact happens (beside the evidence, the vault door, the receipt), never as a commentator in
+  front of a board. He acts: points at the evidence, checks his notebook, raises the magnifier. "Watch on mute" applies: his gesture
+  points at what the line is about.
+- **Voice:** the narrator IS him (the owner's ElevenLabs narrator voice, no separate voice): the whole video is the detective showing us
+  the case. Narration lines spoken while he is on screen are marked `"detective": true` in `script.json`; his mouth follows the
+  narration (`kit.mouth_track`). His on-screen lines are short, plain conclusions (one sentence).
+- **Format, THE DIRTY DOLLAR FILES (owner, 8 Dec 2026; study `research/CHANNEL_FORMAT_STUDY.md`):** fixed opening = a case file slides
+  onto a desk with its stamp + "Let's follow the money."; chapters are case-file tabs ("EXHIBIT 1: ..."); a recurring evidence board
+  (one exhibit pinned per chapter with red string) where he draws each chapter's conclusion; fixed ending = one-sentence verdict + red
+  CASE CLOSED stamp, then the end screen. Catchphrases: "Follow the money." / "Case closed."
+- **Emotions:** `characters/detective_emotions.py` `EMOTIONS` (happy, laughing, sad, angry, arrogant, shocked, scared, confused, thinking,
+  suspicious, disgusted, case closed) - pass them to `kit.draw_char`; match the emotion to the line.
+- **No name tag** (brand character, not a story person).
+- First used in the video after GTA 6; the GTA 6 video stays as it is.
+
 ## 4b. Quality check BEFORE any render (hard rule, owner-set 22 Nov 2026)
 After the shots are coded and before asking to render: run `make_video.py qa` (3 frames per shot, real camera), review every sheet against SKILL.md step 5, fix, re-check changed shots, and tell the owner what was found.
 **How:** follow `QA_CHECKLIST.md` EVERY time (owner's standard, 22 Nov 2026): picture matches the line, props held / grounded, faces match
@@ -284,7 +298,7 @@ approved that remaining fail.
 - M3 a calm, textured background behind every explainer / number / diagram (parchment stage or `calm=True`)
 - M4 gold strip: every on-screen gold matches the brand swatch (no darker gold from overlays or blends)
 - M5 typewriter font (Special Elite) on every typed card
-- M6 dialogue: one shared set where the fact happens, the speakers busy with the scene's action (no commentators), the camera
+- M6 (dialogue is retired 8 Dec 2026 - only the detective speaks) silent reactions: one shared set where the fact happens, the speakers busy with the scene's action (no commentators), the camera
   moves between them (shot / reverse-shot, over-the-shoulder, from behind, a hand in frame, split screen for a call), no slide /
   swipe / wipe between speakers, the listener reacts; a name tag only for a real person (generic roles: none)
 - M7 first / last 10 frames of every shot: no stray light, flash or half-drawn element

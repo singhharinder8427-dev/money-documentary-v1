@@ -147,7 +147,7 @@ ARM = {  # left arm: (elbow, hand, show_hand); right arm is mirrored
     'count': ((-126, -300), (-120, -372), True)}   # hand raised in front (counting / listing)
 FRONT_POSES = ('facepalm', 'phone')
 HAIR_STYLES = ('bald', 'slick', 'silver', 'bob', 'curly', 'buzz', 'bun', 'long', 'quiff', 'swoop', None)
-OUTFITS = ('suit', 'open', 'sweater', 'hoodie', 'jacket', 'vest')   # suit = jacket+tie (locked default); open = jacket, open collar, no tie
+OUTFITS = ('suit', 'open', 'sweater', 'hoodie', 'jacket', 'vest', 'trench', 'inverness')   # suit = jacket+tie (locked default); open = jacket, open collar, no tie; trench / inverness (Sherlock cape coat) = money detective (8 Dec 2026)
 
 def _arm(spec):  # 'name' or ('from', 'to', k) blended with overshoot; ('from', 'to', k, 'raw') = k already shaped (engine/motion.py)
     if isinstance(spec, str): return ARM[spec]
@@ -188,10 +188,22 @@ def _body_acc(c, spec, lw):
     if spec.get('tie_clip') and spec.get('tie') and not spec.get('bowtie'):   # gold tie bar across the tie
         rect(c, -16, BODY_TOP + 56, 16, BODY_TOP + 62, GOLD, lw * .35, r=2, v=gold_d)
 
+def _off(path, dx, dy): q = skia.Path(path); q.offset(dx, dy); return q
+
+def _tweed(c, x0, y0, x1, y1, spec, step=22):
+    """Check tweed over the current clip (money detective's Sherlock look, 8 Dec 2026): thin dark lines both ways + a sparse accent overcheck."""
+    d, a2 = spec.get('check', '#00000033'), spec.get('check2')
+    dk = ink(2.2, d[:7], int(d[7:9], 16) if len(d) > 7 else 70)
+    for k, xx in enumerate(range(int(x0), int(x1) + 1, step)):
+        c.drawLine(xx, y0, xx, y1, ink(2.6, a2, 110) if a2 and k % 3 == 1 else dk)
+    for k, yy in enumerate(range(int(y0), int(y1) + 1, step)):
+        c.drawLine(x0, yy, x1, yy, ink(2.6, a2, 110) if a2 and k % 3 == 1 else dk)
+
 def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, brow_tilt=0.0, arms=('down', 'down'),
-              tilt=0.0, bob=0.0, squash=0.0, sweat=-1.0, light=-1, rim=None, hat=False, legs=None, pupil=0.0, sparkle=0.0):
+              tilt=0.0, bob=0.0, squash=0.0, sweat=-1.0, light=-1, rim=None, hat=False, legs=None, pupil=0.0, sparkle=0.0, brow_lift=0.0, tear=0.0):
     """x,y = feet. s=1 -> head radius 100 px (s=1 wide shot, s~2.15 close-up with feet at y~1390).
-    face -1..1 = 3/4 turn. light -1 = key from left. eyes: dot/half/wide/closed. mouth: smile/smirk/flat/o/mid/open."""
+    face -1..1 = 3/4 turn. light -1 = key from left. eyes: dot/half/wide/closed/happy. mouth: smile/smirk/flat/o/mid/open/grit/frown/wavy.
+    brow_lift 0..1 raises only the screen-right brow (arrogant / doubtful); tear 0..1 = a tear under the screen-left eye (sad) - 8 Dec 2026."""
     lw = max(5.2, 4.0 / s); R = HEAD_R
     c.save(); c.translate(x, y); c.scale(s, s)
     pants = spec.get('pants', spec['suit_d'])
@@ -207,6 +219,9 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         bk.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R - 16, -R - 6, R + 16, bot), 44, 44)); shape(c, bk, spec.get('hair_col', '#1C1B22'), lw); c.restore()
     nk = skia.Path(); nk.addRRect(skia.RRect.MakeRectXY(skia.Rect(-22, HEAD_CY + 70, 22, BODY_TOP + 16), 8, 8)); shape(c, nk, spec['skin_d'], lw)
     body = skia.Path(); body.addRRect(skia.RRect.MakeRectXY(skia.Rect(-86, BODY_TOP, 86, BODY_BOT), 22, 22))
+    if spec.get('outfit') in ('trench', 'inverness'):   # trench / Inverness coat (money detective, 8 Dec 2026): one garment from the shoulders to the knees
+        sk_ = skia.Path(); sk_.moveTo(-84, BODY_BOT - 40); sk_.lineTo(84, BODY_BOT - 40); sk_.lineTo(98, -66); sk_.quadTo(0, -56, -98, -66); sk_.close()
+        body = skia.Op(body, sk_, skia.PathOp.kUnion_PathOp)
     c.drawPath(body, fp(spec['suit'])); c.save(); c.clipPath(body, doAntiAlias=True)
     if spec.get('gloss', True): c.drawRect(skia.Rect(-74, BODY_TOP + 10, -50, BODY_BOT - 14), fp((255, 255, 255), 55, blur=8))
     sh = skia.Path(body); sh.offset(light * 16, -5); c.drawPath(skia.Op(body, sh, skia.PathOp.kDifference_PathOp), fp(spec['suit_d']))
@@ -226,7 +241,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
     else:
      if spec.get('wing_collar'):
         for sx in (-1, 1): poly(c, [(sx * 4, BODY_TOP - 10), (sx * 30, BODY_TOP - 14), (sx * 22, BODY_TOP + 10)], '#FFFFFF', lw * .55)
-     v = skia.Path(); v.moveTo(-34, BODY_TOP - 4); v.lineTo(0, BODY_TOP + 96 if outfit == 'suit' else BODY_TOP + 64); v.lineTo(34, BODY_TOP - 4); v.close(); c.drawPath(v, fp(spec['shirt']))
+     v = skia.Path(); v.moveTo(-34, BODY_TOP - 4); v.lineTo(0, BODY_TOP + 96 if outfit == 'suit' else BODY_TOP + 100 if outfit in ('trench', 'inverness') else BODY_TOP + 64); v.lineTo(34, BODY_TOP - 4); v.close(); c.drawPath(v, fp(spec['shirt']))
      if outfit == 'open' or spec.get('tie') is None:
         for sx in (-1, 1): poly(c, [(sx * 4, BODY_TOP + 2), (sx * 34, BODY_TOP - 4), (sx * 26, BODY_TOP + 22)], spec['shirt'], lw * .6)
      elif spec.get('bowtie'):
@@ -234,7 +249,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         bt.moveTo(0, by); bt.lineTo(24, by - 14); bt.lineTo(24, by + 14); bt.close(); shape(c, bt, spec['tie'], lw * .75); circ(c, 0, by, 5, spec['tie'], lw * .7)
      else:
         poly(c, [(-9, BODY_TOP + 24), (9, BODY_TOP + 24), (13, BODY_TOP + 82), (0, BODY_TOP + 98), (-13, BODY_TOP + 82)], spec['tie'], lw * .75)
-     for sx in ((-1, 1) if outfit != 'robe' else ()):   # robe (judge, 29 Nov 2026): no suit lapels
+     for sx in ((-1, 1) if outfit not in ('robe', 'trench', 'inverness') else ()):   # robe (judge, 29 Nov 2026): no suit lapels; trench draws its own
         lp = skia.Path(); lp.moveTo(sx * 36, BODY_TOP - 2); lp.lineTo(sx * 2, BODY_TOP + 98); lp.lineTo(sx * 2, BODY_BOT); c.drawPath(lp, ink(lw * .75))
         c.drawLine(sx * 22, BODY_TOP + 58, sx * 40, BODY_TOP + 44, ink(lw * .6))
      if spec.get('pin') == 'nauru':   # Nauru flag lapel pin (Ocean Floor, 30 Nov 2026): blue, gold stripe, white star
@@ -257,6 +272,26 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         c.drawLine(0, BODY_TOP + 60, 0, BODY_BOT, ink(lw * .7))
         for sx in (-1, 1):
             for k_ in (1, 2): c.drawLine(sx * 22 * k_, BODY_TOP + 70, sx * 26 * k_, BODY_BOT - 4, ink(lw * .4, (70, 70, 84)))
+     if outfit == 'trench':   # trench coat (money detective, 8 Dec 2026): epaulettes, wide notched lapels, double-breasted buttons, belt + gold buckle
+        lap = spec.get('lapel', spec['suit_d'])
+        for sx in (-1, 1):
+            rect(c, min(sx * 84, sx * 46), BODY_TOP + 2, max(sx * 84, sx * 46), BODY_TOP + 18, lap, lw * .55, r=5)
+            circ(c, sx * 54, BODY_TOP + 10, 4.5, spec['suit_d'], lw * .35)
+            poly(c, [(sx * 30, BODY_TOP - 6), (sx * 4, BODY_TOP + 100), (sx * 34, BODY_TOP + 76), (sx * 72, BODY_TOP + 30), (sx * 58, BODY_TOP + 20),
+                     (sx * 62, BODY_TOP + 6), (sx * 52, BODY_TOP - 10)], lap, lw * .7)
+            for yy in (BODY_TOP + 114, BODY_TOP + 136): circ(c, sx * 26, yy, 6, spec['suit_d'], lw * .45)
+        if spec.get('gloss', True): c.drawRect(skia.Rect(-74, BODY_BOT - 14, -52, -76), fp((255, 255, 255), 55, blur=8))
+        c.drawLine(0, BODY_TOP + 100, 3, -58, ink(lw * .7))
+        for sx in (-1, 1): c.drawLine(sx * 42, -112, sx * 70, -96, ink(lw * .6))
+        by_ = BODY_BOT - 52; belt = spec.get('belt', spec['suit_d'])
+        rect(c, -90, by_ - 11, 90, by_ + 11, belt, lw * .6)
+        poly(c, [(15, by_ - 9), (40, by_ + 26), (30, by_ + 32), (8, by_ + 2)], belt, lw * .5)
+        rect(c, -15, by_ - 15, 15, by_ + 15, BRAND_GOLD, lw * .55, r=3); rect(c, -8, by_ - 8, 8, by_ + 8, belt, lw * .4, r=2)
+     if outfit == 'inverness':   # Inverness coat under the cape (money detective, 8 Dec 2026): check tweed, single-breasted, knee length
+        _tweed(c, -100, BODY_TOP, 100, -50, spec)
+        c.drawLine(0, BODY_TOP + 100, 3, -58, ink(lw * .7))
+        for yy in (BODY_TOP + 150, BODY_TOP + 178, BODY_TOP + 206): circ(c, -8, yy, 6, spec['suit_d'], lw * .45)
+        for sx in (-1, 1): c.drawLine(sx * 42, -112, sx * 70, -96, ink(lw * .6))
      if outfit == 'vest':   # hi-vis vest (gold) with grey reflective stripes
         for sx in (-1, 1):
             poly(c, [(sx * 10, BODY_TOP + 4), (sx * 62, BODY_TOP + 4), (sx * 86, BODY_BOT), (sx * 10, BODY_BOT)], spec.get('vest_col', BRAND_GOLD), lw * .8)
@@ -275,6 +310,8 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         rect(c, -17, BODY_TOP + 104, 17, BODY_TOP + 146, '#F4EFE2', lw * .5, r=4); c.drawRect(skia.Rect(-11, BODY_TOP + 112, 11, BODY_TOP + 124), fp(spec['lanyard']))
      _body_acc(c, spec, lw)
      c.restore(); c.drawPath(body, ink(lw))
+     if outfit == 'trench':   # turned-up collar standing round the neck, above the shoulder line
+        for sx in (-1, 1): poly(c, [(sx * 14, BODY_TOP + 8), (sx * 22, BODY_TOP - 16), (sx * 50, BODY_TOP - 20), (sx * 62, BODY_TOP + 4), (sx * 40, BODY_TOP + 12)], spec.get('lapel', spec['suit_d']), lw * .7)
     def _draw_arm(side, a):
         e, h, show = _arm(a); m = 1 if side < 0 else -1
         sx, sy = SHOULDER[0] * m, SHOULDER[1]; ex, ey, hx_, hy_ = e[0] * m, e[1], h[0] * m, h[1]
@@ -298,6 +335,15 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
     front = [(sd, a) for sd, a in ((-1, arms[0]), (1, arms[1])) if (a if isinstance(a, str) else a[1]) in FRONT_POSES]
     for side, a in ((-1, arms[0]), (1, arms[1])):
         if (side, a) not in front: _draw_arm(side, a)
+    if spec.get('outfit') == 'inverness':   # Inverness shoulder cape: the arms come out from under it; open at the front over the tie
+        for sx in (-1, 1):
+            cp = skia.Path(); cp.moveTo(sx * 30, BODY_TOP - 8); cp.cubicTo(sx * 84, BODY_TOP - 14, sx * 108, BODY_TOP + 10, sx * 112, BODY_TOP + 60)
+            cp.lineTo(sx * 118, BODY_TOP + 122); cp.quadTo(sx * 70, BODY_TOP + 136, sx * 14, BODY_TOP + 128); cp.lineTo(sx * 30, BODY_TOP + 40); cp.close()
+            c.drawPath(cp, fp(spec['suit'])); c.save(); c.clipPath(cp, doAntiAlias=True)
+            if spec.get('gloss', True) and sx < 0: c.drawRect(skia.Rect(-96, BODY_TOP + 10, -74, BODY_TOP + 110), fp((255, 255, 255), 55, blur=8))
+            if sx > 0: c.drawPath(skia.Op(cp, _off(cp, light * 16, -5), skia.PathOp.kDifference_PathOp), fp(spec['suit_d']))
+            _tweed(c, -130, BODY_TOP - 20, 130, BODY_TOP + 140, spec); c.restore(); c.drawPath(cp, ink(lw))
+        for sx in (-1, 1): poly(c, [(sx * 14, BODY_TOP + 8), (sx * 22, BODY_TOP - 16), (sx * 50, BODY_TOP - 20), (sx * 64, BODY_TOP + 6), (sx * 40, BODY_TOP + 16)], spec.get('lapel', spec['suit_d']), lw * .7)
     c.save(); c.translate(0, HEAD_CY); c.rotate(tilt)
     fw, fh = spec.get('face_shape', (1.0, 1.0)); c.scale(fw, fh)   # real people: face cut (wide / long / narrow), e.g. (1.08, .94)
     head = skia.Path(); head.addRRect(head_rrect(0, 0, R)); hair = spec.get('hair')
@@ -408,6 +454,30 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         sk = skia.Path(); sk.moveTo(-R + 2, -58); sk.lineTo(-R + 10, -R - 34); sk.quadTo(0, -R - 44, R - 10, -R - 34); sk.lineTo(R - 2, -58); sk.quadTo(0, -48, -R + 2, -58); sk.close()
         shape(c, sk, spec.get('hat_col', '#15141A'), lw)
         c.save(); c.clipPath(sk, doAntiAlias=True); c.drawRect(skia.Rect(-R + 14, -R - 40, -R + 34, -60), fp((255, 255, 255), 40, blur=6)); c.restore()
+    elif hat and spec.get('hat_style') == 'deerstalker':   # Sherlock deerstalker (money detective, 8 Dec 2026): check tweed dome, front peak, ear flaps tied up on top with a gold bow
+        hc = spec.get('hat_col', '#8A6A44'); hd_ = spec.get('hat_d', spec.get('suit_d', '#6A5034'))
+        cr = skia.Path(); cr.moveTo(-R + 2, -58); cr.cubicTo(-R + 2, -R - 74, R - 2, -R - 74, R - 2, -58); cr.quadTo(0, -50, -R + 2, -58); cr.close()
+        c.drawPath(cr, fp(hc)); c.save(); c.clipPath(cr, doAntiAlias=True); _tweed(c, -R, -R - 70, R, -50, spec, 18)
+        c.drawRect(skia.Rect(-R + 12, -R - 40, -R + 32, -70), fp((255, 255, 255), 45, blur=6)); c.restore(); c.drawPath(cr, ink(lw))
+        c.drawLine(0, -R - 54, 0, -58, ink(lw * .45))
+        for sx in (-1, 1):
+            fl = skia.Path(); fl.moveTo(sx * (R + 4), -60); fl.quadTo(sx * (R + 8), -R - 18, sx * 34, -R - 46); fl.lineTo(sx * 16, -R - 38)
+            fl.quadTo(sx * (R - 16), -R - 8, sx * (R - 18), -60); fl.close(); shape(c, fl, hd_, lw * .8)
+            c.drawLine(sx * (R - 4), -66, sx * 30, -R - 36, ink(lw * .35, (255, 255, 255), 70))
+        for sx in (-1, 1): oval(c, sx * 14 - 11, -R - 57, sx * 14 + 11, -R - 39, spec.get('hat_band', '#C8A04A'), lw * .45)
+        circ(c, 0, -R - 46, 6, spec.get('hat_band', '#C8A04A'), lw * .45)
+        pk = skia.Path(); pk.moveTo(-80, -64); pk.cubicTo(-34, -74, 34, -74, 80, -64); pk.cubicTo(70, -46, 34, -40, 0, -40); pk.cubicTo(-34, -40, -70, -46, -80, -64); pk.close()
+        shape(c, pk, hd_, lw)
+    elif hat and spec.get('hat_style') == 'fedora':   # fedora (money detective, 8 Dec 2026): tapered crown with a centre dent + front pinches, band, wide snap brim dipping at the front
+        hc = spec.get('hat_col', '#2E2E38'); hb = spec.get('hat_band', '#7E1C24')
+        bm = skia.Path(); bm.moveTo(-R - 46, -64); bm.cubicTo(-R - 46, -76, -80, -82, 0, -82); bm.cubicTo(80, -82, R + 46, -76, R + 46, -64)
+        bm.cubicTo(R + 46, -54, 80, -47, 0, -45); bm.cubicTo(-80, -47, -R - 46, -54, -R - 46, -64); bm.close(); shape(c, bm, hc, lw)
+        cr = skia.Path(); cr.moveTo(-R + 4, -66); cr.lineTo(-R + 16, -R - 46); cr.quadTo(-R + 22, -R - 66, -40, -R - 64); cr.quadTo(-12, -R - 62, 0, -R - 50)
+        cr.quadTo(12, -R - 62, 40, -R - 64); cr.quadTo(R - 22, -R - 66, R - 16, -R - 46); cr.lineTo(R - 4, -66); cr.quadTo(0, -58, -R + 4, -66); cr.close()
+        c.drawPath(cr, fp(hc)); c.save(); c.clipPath(cr, doAntiAlias=True)
+        c.drawRect(skia.Rect(-R + 14, -R - 52, -R + 34, -96), fp((255, 255, 255), 45, blur=6))
+        c.drawRect(skia.Rect(-R, -94, R, -50), fp(hb)); c.drawLine(-R, -94, R, -94, ink(lw * .7)); c.restore(); c.drawPath(cr, ink(lw))
+        for sx in (-1, 1): pn = skia.Path(); pn.moveTo(sx * 28, -R - 54); pn.quadTo(sx * 18, -R - 32, sx * 24, -R - 12); c.drawPath(pn, ink(lw * .5))
     elif hat:
         crown = skia.Path(); crown.moveTo(-R + 6, -56); crown.cubicTo(-R - 2, -R - 82, R + 2, -R - 82, R - 6, -56); crown.close()
         shape(c, crown, spec.get('hat_col', '#2E2E38'), lw); c.save(); c.clipPath(crown, doAntiAlias=True)
@@ -444,6 +514,8 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         elif eyes == 'wide':
             oval(c, ex - 17*sq, eyy - 17, ex + 17*sq, eyy + 17, '#FBFBF7', lw * .7)
             c.drawOval(skia.Rect(ex - 5.5*sq + pupil*6, eyy - 5.5, ex + 5.5*sq + pupil*6, eyy + 5.5), fp(INK))
+        elif eyes == 'happy':   # squinting happy / laughing eyes: upward arcs (8 Dec 2026)
+            e = skia.Path(); e.moveTo(ex - 12*sq, eyy + 4); e.quadTo(ex, eyy - 12, ex + 12*sq, eyy + 4); c.drawPath(e, ink(lw * .85))
         elif eyes == 'closed':
             e = skia.Path(); e.moveTo(ex - 11*sq, eyy); e.quadTo(ex, eyy + 9, ex + 11*sq, eyy); c.drawPath(e, ink(lw * .8))
         elif eyes == 'half':
@@ -455,7 +527,7 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             oval(c, ex - 14*sq, eyy - 16*eh, ex + 14*sq, eyy + 16*eh, '#FBFBF7', lw * .65)
             px = ex + pupil * 5 + (face * 3)
             c.drawOval(skia.Rect(px - 7*sq, eyy - 6*eh, px + 7*sq, eyy + 9*eh), fp(INK)); c.drawCircle(px + 2.5, eyy - 1, 2.6*eh, fp((255, 255, 255), 235))
-        inner = 1 if ex0 < 0 else -1; by = eyy - 29 - brow * 9
+        inner = 1 if ex0 < 0 else -1; by = eyy - 29 - brow * 9 - (brow_lift * 13 if ex0 > 0 else 0)
         _b = (ex - 13*sq, by + (brow_tilt*7 if inner < 0 else -brow_tilt*7), ex + 13*sq, by + (brow_tilt*7 if inner > 0 else -brow_tilt*7))
         if spec.get('brow_col'):   # thick light brows (outlined)
             c.drawLine(*_b, ink(lw * 2.2, INK)); c.drawLine(*_b, ink(lw * 1.4, spec['brow_col']))
@@ -481,6 +553,14 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             mu.cubicTo(mx+12, my-12, mx+30, my-10, mx+40, my-30); mu.cubicTo(mx+30, my-22, mx+12, my-28, mx, my-20); mu.close()
         c.drawPath(mu, fp(spec.get('moustache_col', spec.get('hair_col', '#1C1B22'))))
         if spec.get('moustache_outline'): c.drawPath(mu, ink(lw * .55))
+    if tear > 0:   # a tear rolling down under the screen-left eye (8 Dec 2026)
+        tx_, ty_ = -30 + face * 40, 22 + 26 * min(tear, 1.0); td = skia.Path(); td.moveTo(tx_, ty_ - 14); td.cubicTo(tx_ + 9, ty_ - 2, tx_ + 8, ty_ + 8, tx_, ty_ + 8)
+        td.cubicTo(tx_ - 8, ty_ + 8, tx_ - 9, ty_ - 2, tx_, ty_ - 14); td.close(); shape(c, td, '#8FC8EE', lw * .55)
+    if mouth == 'frown': m = skia.Path(); m.moveTo(mx - 16, my + 8); m.quadTo(mx, my - 6, mx + 16, my + 8); c.drawPath(m, ink(lw * .8))
+    elif mouth == 'wavy':
+        m = skia.Path(); m.moveTo(mx - 18, my + 3)
+        for k_ in range(4): m.quadTo(mx - 13.5 + k_ * 9, my + (-5 if k_ % 2 == 0 else 9), mx - 9 + k_ * 9, my + 3)
+        c.drawPath(m, ink(lw * .75))
     if mouth == 'grit':
         my = my + 12
         gp = skia.Path(); gp.addRRect(skia.RRect.MakeRectXY(skia.Rect(mx - 34, my - 14, mx + 34, my + 16), 10, 10))
@@ -519,6 +599,32 @@ def cane(c, x, y, s, arms, side=1, bob=0.0):
     p = skia.Path(); p.addArc(skia.Rect(hx - 4 * s, hy - 16 * s, hx + 26 * s * side if side > 0 else hx + 4 * s, hy + 14 * s), 180, 180)
     hd = skia.Path(); hd.moveTo(hx, hy + 8 * s); hd.quadTo(hx, hy - 16 * s, hx + side * 18 * s, hy - 14 * s); hd.quadTo(hx + side * 32 * s, hy - 12 * s, hx + side * 30 * s, hy + 2 * s)
     c.drawPath(hd, ink(15 * s, INK)); c.drawPath(hd, ink(9 * s, BRAND_GOLD))
+
+def magnifier(c, x, y, s, arms, side=1, bob=0.0, angle=-15, skin=None):
+    """The money detective's magnifying glass (8 Dec 2026) held in one hand: dark wood handle, brand-gold rim, glass with a shine.
+    angle = handle direction in degrees from straight up (negative leans to screen-left). Draw after the character; pass skin and
+    the hand is drawn again over the handle so it grips it."""
+    hx_, hy_ = hand_pos(x, y, s, arms, side, bob); a = math.radians(angle); ux, uy = math.sin(a), -math.cos(a)
+    L, Rg = 62 * s, 40 * s; tx, ty = hx_ + ux * L, hy_ + uy * L; cx, cy = tx + ux * Rg, ty + uy * Rg
+    for w, v in ((15, INK), (8, '#5A3A22')): c.drawLine(hx_ - ux * 14 * s, hy_ - uy * 14 * s, tx, ty, ink(w * s, v))
+    c.drawCircle(cx, cy, Rg, fp('#BFE4FF', 215)); c.drawCircle(cx + Rg * .18, cy + Rg * .18, Rg * .72, fp('#8EC8F0', 120, blur=6 * s))
+    c.drawArc(skia.Rect(cx - Rg * .68, cy - Rg * .68, cx + Rg * .36, cy + Rg * .36), 190, 80, False, ink(7 * s, '#FFFFFF', 235))
+    c.drawCircle(cx + Rg * .42, cy + Rg * .3, 4 * s, fp('#FFFFFF', 200))
+    c.drawCircle(cx, cy, Rg, ink(15 * s)); c.drawCircle(cx, cy, Rg, ink(8 * s, BRAND_GOLD))
+    if skin: circ(c, hx_, hy_, 13 * s, skin, max(5.2, 4.0 / s) * .8 * s)
+    return cx, cy
+
+def notebook(c, x, y, s, arms, side=-1, bob=0.0, tilt=8, skin=None):
+    """The money detective's pocket notepad (8 Dec 2026) held up in one hand: cream ruled pages, navy top binding, gold elastic.
+    Draw after the character; pass skin and the thumb is drawn again over the pad's edge."""
+    from engine.core import NAVY as _NV, PAPER as _PP
+    hx_, hy_ = hand_pos(x, y, s, arms, side, bob)
+    c.save(); c.translate(hx_ - side * 20 * s, hy_ - 30 * s); c.rotate(tilt * side); c.scale(s, s)
+    c.drawRect(skia.Rect(-28, -36, 40, 52), fp((0, 0, 0), 60, blur=6))
+    rect(c, -34, -46, 34, 46, _PP, 5, r=5); rect(c, -34, -46, 34, -28, _NV, 5, r=5)
+    for k in range(4): c.drawLine(-22, -12 + k * 14, 22, -12 + k * 14, ink(2.5, '#9AA3B8'))
+    c.drawLine(24, -28, 24, 46, ink(4, BRAND_GOLD)); c.restore()
+    if skin: circ(c, hx_, hy_, 13 * s, skin, max(5.2, 4.0 / s) * .8 * s)
 
 def hand_pos(x, y, s, arms, side, bob=0.0):
     """World position of a character's hand (side -1 = screen-left hand, 1 = screen-right) for props held in hand."""

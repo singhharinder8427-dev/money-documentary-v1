@@ -232,3 +232,18 @@ Owner: "we need silhouettes for crowd, keep in mind no joints visible." Crowd pe
 into the neck and shoulders, arms part of the body shape, legs one tapered shape), drawn opaque into one layer and faded once. Never
 separate stick limbs, round line caps, a gap between head and body, or darker overlaps at elbows / knees / hips. Faceless, small, in
 crowds and behind glass only; never close-ups, never talking (no-characters videos). The Elon `sil()` (stick limbs) is not used for crowds.
+
+## 73. The money detective - brand character (owner, 8 Dec 2026, after the GTA 6 video)
+Owner: "it still lacks something... I need someone getting to conclusions during the video, like a fixed character to use as brand
+identity." Choices (question tool): money detective; key moments (hook, chapter ends, ending, 6-10 per video); the narrator is him;
+design now, use from the next video. Design rounds: 3 trench looks -> A (camel) -> + black square glasses (A1) -> Sherlock style tried
+(deerstalker + Inverness cape, kept in the kit as CREATED) -> owner picked A1-B: matte black trench, brown fedora, gold band, square
+glasses. Kit additions (every existing character re-drawn pixel-identical): outfit 'trench' + 'inverness', hat_style 'fedora' +
+'deerstalker', spec 'belt' / 'check' / 'check2', kit.magnifier(), kit.notebook(). Rule: CLAUDE.md 4f.
+
+## 74. THE DIRTY DOLLAR FILES format + no spoken dialogue + detective emotions (owner, 8 Dec 2026)
+Owner chose "research first" (study: research/CHANNEL_FORMAT_STUDY.md), then: "go with Dirty Dollar Files ... skip the dialogue
+characters, just the detective. We will show different characters like analyst, clerk, teacher, police but no dialogue - just like
+they're murmuring something with facial expression change and hand gestures. We present it like the detective is showing us."
+Kit additions (existing looks pixel-identical): eyes 'happy', mouths 'frown' / 'wavy', draw_char(brow_lift=, tear=).
+Emotion sheet: characters/detective_emotions.py (12 emotions). Next: logo + banner, both drawn in code and as ChatGPT prompts.

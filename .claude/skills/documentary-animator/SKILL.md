@@ -75,6 +75,12 @@ and the owner has approved the result, apply those instructions on every video. 
 6. Never copy another channel's characters, frames, titles or thumbnails.
 7. Output is always **1920x1080, 30 fps, H.264 24 Mbps, AAC 256 kbps**, max 10 minutes.
 
+- **No spoken dialogue (owner, 8 Dec 2026, CLAUDE.md 2):** only the detective / narrator speaks. Scene characters react silently:
+  mouths murmur (no words, at most a very quiet murmur bed), faces change, hands gesture. No Kokoro dialogue clips.
+- **The money detective (owner, 8 Dec 2026, `CLAUDE.md` 4f):** in every new video, cast `detective` appears at the hook, each
+  chapter end and the ending (about 6-10 times) to draw the conclusion, inside the scene, acting (point / notebook / magnifier), mouth
+  on the narration, no name tag, rim light at night. Plan his moments in `beats.md` from the `"detective": true` lines.
+
 ## Setup (once per machine)
 
 ```bash

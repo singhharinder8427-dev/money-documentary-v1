@@ -32,6 +32,7 @@ Code lives in `.claude/skills/documentary-animator/engine/` (`cast.py`, `sets.py
 | Howard Lutnick | `lutnick` | bald top, short grey sides, close-trimmed grey beard + moustache, wide ruddy face, wide grin, dark suit, white shirt, navy patterned tie (REAL, from owner's reference) | Nvidia Files Part 2 | LOCKED (23 Nov) |
 | The Officer (intel) | `intel` | dark grey-navy suit, white shirt, dark tie, gold-badge lanyard, short dark hair (generic; NOT the hi-vis Inspector) | Nvidia Files Part 2 | LOCKED (23 Nov) |
 | The Reporter (no bun) | `reporter2` | short brown bob, glasses, soft blue jacket, press lanyard (generic) | Nvidia Files Part 2 | LOCKED (23 Nov) |
+| **The Money Detective** (brand character) | `detective` | matte black belted trench coat (no shine), brown fedora with a brand-gold band, black square glasses, navy tie, slick dark-brown hair; props kit `magnifier()` + `notebook()`; no name tag; narrator's voice (CLAUDE.md 4f) | brand (8 Dec 2026), first use: video after GTA 6 | LOCKED (8 Dec) |
 
 ## Sets / places  (`engine/sets.py`, key = `get_set(name)`)
 Places from 22 Nov to 2 Dec 2026 were made in the real-colour night look (CLAUDE.md 3d): flat 2D real colours -> `looks.real_night`.
@@ -681,3 +682,16 @@ Code: `videos/gta6-one-day/flat_gta.py` (kit), `places_hook.py` + `places_all.py
 | Paper props (GTA set) | `press_release` `certificate` `newspaper` `research_report` `pie_handout` `support_ticket` | paper.py look; our own seal / masthead / report header (no real logos except rough Take-Two) | CREATED (Claude) |
 | Shelf props | `price_strip` `price_sticker` `coming_soon_shelf` `payroll_pile` | $69.99 / $79.99 shelf strip, red sticker, empty COMING SOON shelf, payroll envelope pile; `gta_shots_c.shelf_close()` = close-up of one shelf (strip + older games + $80 games) on the blurred store, for price beats (QA 7 Dec) | CREATED (Claude) |
 | US map + cash slot | `us_map(fill)` `scr_cash_slot(jam)` | rough lower-48 shape filling with box icons; TV screen: real bills in, game cash out (`jam=True`: a rush of bills, taller gold stacks; no label) | CREATED (Claude) |
+
+## The money detective kit add-ons (8 Dec 2026) - preview `characters/detective_preview.py` (sheets in `characters/detective_*.png`)
+New optional keys in `kit.draw_char`, default off - every existing look re-drawn pixel-identical.
+| Name | Key | What it is | Status |
+|---|---|---|---|
+| Trench coat | kit `outfit='trench'` (+ spec `belt`, `lapel`) | one garment to the knees: wide notched lapels, turned-up collar, epaulettes, double-breasted buttons, belt + brand-gold buckle, slant pockets | LOCKED (8 Dec, on `detective`) |
+| Fedora | kit `hat_style='fedora'` | tapered crown with a centre dent + front pinches, band in `hat_band`, wide snap brim | LOCKED (8 Dec, on `detective`) |
+| Magnifying glass | `kit.magnifier(c, x, y, s, arms, side, angle=, skin=)` | dark wood handle, brand-gold rim, glass with a shine, held in the hand | LOCKED (8 Dec) |
+| Pocket notebook | `kit.notebook(c, x, y, s, arms, side, skin=)` | cream ruled pad, navy binding, gold elastic, held in the hand | LOCKED (8 Dec) |
+| Detective emotions | `characters/detective_emotions.py` `EMOTIONS` | 12 ready face+pose sets for `draw_char` | CREATED (Claude) - owner review |
+| New faces (any character) | kit eyes `'happy'`, mouths `'frown'` `'wavy'`, `draw_char(brow_lift=, tear=)` | happy squint, sad frown, nervous mouth, one raised brow, tear | CREATED (Claude) |
+| Deerstalker | kit `hat_style='deerstalker'` | Sherlock cap: check tweed dome, front peak, ear flaps tied up with a gold bow | CREATED (Claude) - tried, not picked |
+| Inverness cape coat | kit `outfit='inverness'` (+ spec `check`, `check2`) | Sherlock check-tweed coat with a shoulder cape | CREATED (Claude) - tried, not picked |

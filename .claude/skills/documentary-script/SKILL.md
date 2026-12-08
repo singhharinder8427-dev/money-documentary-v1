@@ -69,6 +69,14 @@ actually type and say - match the search terms from the search-demand rule.
   Bad: "The Bitcoin Seizure Saga Unveiled", "An Analysis of the Prince Group Forfeiture".
 
 ---------------------------------------------------------------------------------------------------------------------
+- **THE DIRTY DOLLAR FILES + no spoken dialogue (owner, 8 Dec 2026, overrides section 6 and every "dialogue" rule below):** the
+  script is one narration voice (the detective presenting the case: case-file opening, EXHIBIT chapter tabs, evidence-board
+  conclusions, CASE CLOSED ending). No dialogue lines for anyone else; write instead what the people in the scene DO and how they
+  react (face + gesture). Real quotes go on paper props / typed cards.
+- **The money detective (owner, 8 Dec 2026, `CLAUDE.md` 4f):** mark 6-10 narration lines `"detective": true` in `script.json`:
+  the hook line that opens the case, the last line of each chapter (the conclusion: what it means / where the money went) and the
+  ending. Write them as short, plain one-sentence conclusions in the narrator's voice (the narrator is the detective). Facts only.
+
 ## 2. Workflow
 
 0. **Read the repo first** (`CLAUDE.md` step 1): the script must match how the engine and past videos work.

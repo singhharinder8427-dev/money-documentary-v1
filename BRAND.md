@@ -46,6 +46,12 @@ or down arrow; gains in navy ink with an up arrow (no green); small handwriting 
 - Outfits in navy / gold / grey / brown / black. Cast so far: CEO (fair skin, side-parted silver hair, white outlined
   moustache, glasses, navy suit, gold tie), Analyst, Worker, Banker, Investor.
 - Built on the drawing kit of the "Claude 2D Animation Long Form" skill **made by aivxer** (keep this credit), modified.
+- **The money detective (brand character, LOCKED 8 Dec 2026):** cast `detective`: matte black belted trench coat, brown fedora with
+  a brand-gold band, black square glasses, navy tie, gold-rimmed magnifying glass + pocket notebook. Appears at key moments (hook,
+  chapter ends, ending) to draw the conclusions, in the narrator's voice. Rules: `CLAUDE.md` 4f.
+- **Format (LOCKED 8 Dec 2026): THE DIRTY DOLLAR FILES** - every video is a case the detective shows us (case-file opening, evidence
+  board, EXHIBIT chapter tabs, CASE CLOSED stamp). Only the detective speaks; other characters react silently (faces + gestures).
+  Emotion sheet: `characters/detective_emotions.py`.
 
 ## Flat-vector illustration (OFFICIAL VIDEO STYLE from 3 Dec 2026, owner) - `CLAUDE.md` 3d
 - Locked as samples on 1 Dec 2026 ("clean and very appealing", "mesmerized by the details"), used for the whole of
