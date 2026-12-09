@@ -2,20 +2,34 @@
  "title": "The GTA 6 Hacker Cost Rockstar $5 Million. He Walked Free",
  "format": "THE DIRTY DOLLAR FILES",
  "case_no": "002",
- "test": "30-second hook test (owner, 8 Dec 2026: 'first we need to work with only 30 sec of test'); full script follows Outline 1",
- "runtime_target": "8-10 min (full video)",
+ "runtime_target": "8-10 min",
  "lang": "en",
  "render": "cloud (ask before any render)",
  "no_dialogue": true,
  "hero_object": "the TV streaming stick (hotel room) - comes back at the end",
  "cast": {
-  "judge": "sentences him, puts the pen down (silent)",
-  "officer": "police who placed him in the hotel (silent)",
-  "developer": "Rockstar developer reacting to the leak (silent)"
+  "judge": "sentences him (silent)",
+  "officer": "moves him, arrests him, finds the phone (silent)",
+  "developer": "Rockstar / Uber staff reacting to the messages (silent)"
  },
  "real": {
   "kurtaj": "Arion Kurtaj - hooded figure (owner choice), tag 'ARION KURTAJ' / 'GTA 6 hacker, 21'"
  },
+ "status": "LOCKED by the owner (9 Dec 2026)",
+ "end_screen": true,
+ "chapters": [
+  "EXHIBIT 1: The Hotel Room",
+  "EXHIBIT 2: Ninety Clips",
+  "EXHIBIT 3: The Price Tag",
+  "EXHIBIT 4: Free to Go"
+ ],
+ "motif": "the TV in the hotel room (streaming stick) + \"Who really paid?\"",
+ "metaphors": [
+  "the empty ransom envelope (money he never got)",
+  "the stack of bills on the evidence board (who paid)",
+  "the locked hospital door with no date (no end date)",
+  "the four-year wall calendar (time paid)"
+ ],
  "lines": [
   {
    "id": "n001",
@@ -129,6 +143,1655 @@
    "detective": true,
    "sources": [],
    "shot_hint": "Detective at his evidence board: pins the hotel photo, pulls the red string to a gold '?' note; 'suspicious' -> narrowed eyes. CARD: LET'S FOLLOW THE MONEY."
+  },
+  {
+   "id": "n008",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Rewind to 2021. Oxfordshire, England.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S19"
+   ],
+   "shot_hint": "CHAPTER CARD (case-file tab EXHIBIT 1: THE HOTEL ROOM, 0.6 s in + 2.5 s hold + 0.4 s out, narration keeps running). Then a quiet English street at night, one lit bedroom window; date tag 2021."
+  },
+  {
+   "id": "n009",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "A sixteen-year-old named Arion Kurtaj.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Push through the window: Kurtaj (cap + mask) at a desk, three monitors glow on his face. Name tag ARION KURTAJ / OXFORDSHIRE, 16."
+  },
+  {
+   "id": "n010",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "He's part of a hacking crew that calls itself Lapsus$.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "Monitor: chat window with the group name LAPSUS$ in plain type; little anonymous avatars pop in."
+  },
+  {
+   "id": "n011",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "The crew goes after giants. Samsung. Microsoft. Nvidia.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S19"
+   ],
+   "shot_hint": "Three rough company marks (Nvidia green eye, Samsung blue oval, Microsoft four squares, rule 3b) pinned to a wall one by one, red string."
+  },
+  {
+   "id": "n012",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Their tricks aren't fancy. Fake phone calls. Stolen phone numbers. Even paying insiders for their passwords.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S26"
+   ],
+   "shot_hint": "Three quick paper icons pop on the wall: a phone with a fake caller ID, a SIM card, an envelope of cash passed under a desk (no how-to detail)."
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "His own target that summer? A phone company.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S18"
+   ],
+   "shot_hint": "Whip to a phone-shop sign: BT / EE (real colours); a phone on the counter."
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "He breaks into BT and its mobile network, EE.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S18"
+   ],
+   "shot_hint": "Inside a server room: one rack light flips from gold to red; a cursor blinks."
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Weeks later, customers' phone numbers start getting hijacked.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Split row of 3 phones (silhouette owners): their SIM icons fly out of the phones toward a dark phone."
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Whoever controls your number gets your texts. Including your bank codes.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Close-up: a text arrives on the dark phone: YOUR BANK CODE: 4 8 1 9. A silhouette owner pats empty pockets."
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Then a ransom demand: $4 million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 4000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "Typed ransom note (paper prop) slides onto a desk; orange counter ON the note runs to $4,000,000."
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Nobody pays.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S18"
+   ],
+   "shot_hint": "Typed card NOBODY PAYS. over the note; a round red UNPAID stamp (paper.round_stamp) hits the note."
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "In February 2022, the crew hits Nvidia. Logins for more than 71,000 employees end up online.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S28"
+   ],
+   "shot_hint": "Nvidia green eye mark (rule 3b) on a glass door; a long roll of employee badge cards spills out under it (blank faces)."
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Their demand? Unlock Nvidia's graphics cards for crypto mining. One of the strangest ransom notes ever.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S28"
+   ],
+   "shot_hint": "Typed ransom note pinned to a graphics card on the desk: UNLOCK THE CARDS (paraphrase); typed card THE STRANGEST RANSOM NOTE."
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "By March 2022, rival hackers turn on him. They post his name and home address online.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "Date tag MARCH 2022. A forum screen fills with a blurred file; a red pin drops on a map of Oxford."
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "They claim he's sitting on 300 bitcoin. About $14 million.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "A small treasure chest of gold coins with a big paper tag CLAIMED - $14M? (no counter: unproven claim). Keep it on the board for later."
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "Nobody has ever proven that.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "Typed card NEVER PROVEN; a question-mark sticky note lands on the chest."
+  },
+  {
+   "id": "n024",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "His dad tells the BBC he thought his son was just playing video games.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "Kitchen doorway, a silhouette dad (no face) holds a mug and looks toward a glowing bedroom door; game controller on the table."
+  },
+  {
+   "id": "n025",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "That same month, police arrest seven people in the Lapsus$ case. The youngest is 16.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "Police van doors slam; seven blank evidence tags (16-21) on a hook board."
+  },
+  {
+   "id": "n026",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "The police catch up. He's charged. They take his laptop.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S8",
+    "S11"
+   ],
+   "shot_hint": "Police officer (silent) lifts the laptop into an evidence bag; Kurtaj's hands stay on the empty desk."
+  },
+  {
+   "id": "n027",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "In September 2022, they move him for his own protection.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S8"
+   ],
+   "shot_hint": "Date tag SEPT 2022. Back seat of a police car at night, the officer drives, Kurtaj looks out the window."
+  },
+  {
+   "id": "n028",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "To a budget hotel in Bicester. One bed. One TV.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S8"
+   ],
+   "shot_hint": "Hotel room set (HOTEL, 2.5D): door opens, the officer drops a bag on the bed; the TV is off. Tag BICESTER, ENGLAND."
+  },
+  {
+   "id": "n029",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "No laptop. Out on bail. Watched by police.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S8",
+    "S11"
+   ],
+   "shot_hint": "Three small paper tags pin to the room one by one: NO LAPTOP (on the empty desk), ON BAIL (on the door), POLICE PROTECTION (on the window)."
+  },
+  {
+   "id": "n030",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Hotel Room",
+   "speaker": "NARRATOR",
+   "text": "They took his laptop. They left him a TV.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "shot_hint": "DETECTIVE in the hotel doorway, magnifier up, pointing at the TV; typed card. Evidence board after: pin EXHIBIT 1 = instant photo HOTEL ROOM."
+  },
+  {
+   "id": "n031",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "So what can a kid with no laptop do from a hotel room? September 15, 2022. San Francisco.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "CHAPTER CARD EXHIBIT 2: NINETY CLIPS (full 2.5 s hold). Then the Uber office at night, black-and-white Uber wordmark (rule 3b); date tag SEPT 15, 2022."
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Uber's staff open their work chat. Someone is already inside.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S22"
+   ],
+   "shot_hint": "Developer (silent) at a desk, the work-chat screen fills with a stranger's message (blurred); he leans back, hands up."
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Data gets copied. Accounts get deleted.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Screen close-up: folders fly into a dark box, account rows vanish one by one."
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "The hacker even announces the breach himself, right in Uber's own chat.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "Chat screen: a new message bubble from an unknown user pops in, every reader's head turns (PARAPHRASE, no quote text on screen)."
+  },
+  {
+   "id": "n035",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Uber has to shut its own chat down to get him out.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S22"
+   ],
+   "shot_hint": "A big breaker switch on the wall flips; every screen in the office goes dark at once."
+  },
+  {
+   "id": "n036",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Uber's bill: more than $2.8 million, prosecutors say.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 2800000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Uber invoice paper prop, orange counter on it to $2,800,000, tag PROSECUTORS SAY."
+  },
+  {
+   "id": "n037",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Three days later, the same hacker gets into Rockstar.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7",
+    "S20"
+   ],
+   "shot_hint": "Match cut: the dark box becomes Rockstar's yellow R mark on an office door; the door creaks open."
+  },
+  {
+   "id": "n038",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Into the private Slack, where the game's developers talk.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "Rockstar studio at night: rows of desks, game art on the walls, a chat window on every screen."
+  },
+  {
+   "id": "n039",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "All with a TV streaming stick, a hotel TV and a phone.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S9",
+    "S12"
+   ],
+   "shot_hint": "Hard cut back to the hotel: the stick glows in the TV, the phone on the bed. HERO OBJECT close-up."
+  },
+  {
+   "id": "n040",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "He leaves the staff a message.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "On a developer's screen a new chat message pops up (no readable text yet); the developer leans in."
+  },
+  {
+   "id": "n041",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Contact him within 24 hours, or he leaks the game's source code.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "Typed card (PARAPHRASE of the trial evidence, no quote marks): CONTACT ME IN 24 HOURS. A 24-hour clock starts ticking on the wall."
+  },
+  {
+   "id": "n042",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Rockstar doesn't call.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S20"
+   ],
+   "shot_hint": "The office phone on the developer's desk stays dark; the clock hand sweeps."
+  },
+  {
+   "id": "n043",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Fans have waited nine years for this game. Since GTA 5 in 2013.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "A wall calendar flips 2013 -> 2022 fast; a GTA V box gathers dust on a shelf."
+  },
+  {
+   "id": "n044",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "September 18. A fan forum. A new post.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "Forum page (hk_places.forum) on a monitor, date tag SEPT 18, 2022; a new thread title types in."
+  },
+  {
+   "id": "n045",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Ninety videos of GTA 6. Unfinished. Never meant to be seen.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7",
+    "S11"
+   ],
+   "shot_hint": "The 90 video tiles fill the page (counter 90 VIDEOS in the corner); typed card NINETY VIDEOS."
+  },
+  {
+   "id": "n046",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "There's a robbery in a diner. A woman in the lead. A city that looks a lot like Miami.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S24"
+   ],
+   "shot_hint": "Three tiles enlarge one by one (flat, no real footage): a diner counter, a woman's silhouette with a cap, a neon palm-tree skyline."
+  },
+  {
+   "id": "n047",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Signed: teapotuberhacker.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S7"
+   ],
+   "shot_hint": "Zoom on the username under the post: teapotuberhacker, a tiny teapot avatar."
+  },
+  {
+   "id": "n048",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "The internet loses it. Clips spread everywhere in hours.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "Phones in many silhouette hands, the same clip on every screen; Take-Two takedown notices (paper) fly in and miss."
+  },
+  {
+   "id": "n049",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Rockstar's developers watch years of unfinished work get picked apart online.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "Developer (silent) at night scrolling a wall of comments and freeze-frames of his own work; he rubs his eyes."
+  },
+  {
+   "id": "n050",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Monday morning, Take-Two stock drops more than 6% before the bell.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S16"
+   ],
+   "shot_hint": "Stock-ticker board (Wall Street): TTWO line dips; trader (silent) grabs his head. Orange -6% tag ON the dip."
+  },
+  {
+   "id": "n051",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Rockstar says it's extremely disappointed. And that work goes on.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S6"
+   ],
+   "shot_hint": "Rockstar statement as a paper prop on the corkboard; the words \"extremely disappointed\" underlined (real quote, S6)."
+  },
+  {
+   "id": "n052",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Four days after the leak, police arrest a 17-year-old in Oxfordshire.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "Night street, police car lights (blue) on a house front; date tag SEPT 22, 2022; officer leads a figure out (face hidden)."
+  },
+  {
+   "id": "n053",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "He's charged with breaking his bail. And with computer crimes.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S17"
+   ],
+   "shot_hint": "Charge sheet slides in: BREACH OF BAIL x2 / COMPUTER MISUSE x2."
+  },
+  {
+   "id": "n054",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "This time, he stays locked up.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Cell door closes (cell door prop); date tag SEPT 2022 stays on screen."
+  },
+  {
+   "id": "n055",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Ninety clips. Zero dollars paid. So who's paying for all this?",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S20",
+    "S18"
+   ],
+   "shot_hint": "DETECTIVE at the evidence board: pins EXHIBIT 2 (forum page printout) next to the hotel photo, red string; holds up an empty envelope."
+  },
+  {
+   "id": "n056",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "December 2023. Rockstar finally drops the real GTA 6 trailer.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "Date tag DEC 5, 2023. A big screen in a dark room switches on: the GTA VI logo (flat_gta)."
+  },
+  {
+   "id": "n057",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "And yes, even that trailer leaks. Rockstar has to post it the night before.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S25"
+   ],
+   "shot_hint": "A phone screen shows a blurry trailer frame; a wall clock jumps backward from 9 AM to 6 PM; Rockstar's R mark posts early (paper notice: POSTED EARLY)."
+  },
+  {
+   "id": "n058",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Ninety million views in 24 hours. A world record.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S15"
+   ],
+   "shot_hint": "View counter ON the screen (white, not gold: not money) runs to 90,000,000; typed card A WORLD RECORD."
+  },
+  {
+   "id": "n059",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Two weeks later, he's in court to be sentenced.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14",
+    "S19"
+   ],
+   "shot_hint": "Courtroom (judge's bench, dark wood): two doctors' reports (paper) on the bench, stamp UNFIT TO STAND TRIAL in the paper-stamp style."
+  },
+  {
+   "id": "n060",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Back in August, doctors said he wasn't fit to stand trial. So a jury decided one thing only: did he do it? They said yes.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14",
+    "S19"
+   ],
+   "shot_hint": "Jury box (silhouettes, no faces); a foreperson stands; a single typed slip: PROVED."
+  },
+  {
+   "id": "n061",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "Twelve offenses. Including the hotel room hack.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S19",
+    "S8"
+   ],
+   "shot_hint": "The jury slip gets 12 tally marks; the hotel instant photo pinned to it."
+  },
+  {
+   "id": "n062",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "And his side points to that trailer. Look how well it did. Where's the harm?",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "The trailer screen rolls into the courtroom on a cart; the 90,000,000 count still glowing (PARAPHRASE of the defense argument)."
+  },
+  {
+   "id": "n063",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "The leak became his defense.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Typed card THE LEAK BECAME HIS DEFENSE. Hold 0.5 s."
+  },
+  {
+   "id": "n064",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "The judge doesn't buy it. Real people and real companies got hurt, she says.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Judge (silent, robes) shakes her head and slides the trailer cart away with her pen."
+  },
+  {
+   "id": "n065",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "His skills and his drive make him a high risk to the public, she says.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Judge taps a thick case file twice; a gauge on the wall (paper) swings to HIGH."
+  },
+  {
+   "id": "n066",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "And the doctors add one more thing. He wants to go back to hacking, as soon as possible.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Medical report paper prop; the real phrase \"as soon as possible\" highlighted in gold marker (documented wording, S14)."
+  },
+  {
+   "id": "n067",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "His 17-year-old partner in the case can't be named. He gets an 18-month youth order.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S27"
+   ],
+   "shot_hint": "A second silhouette (no face, black bar) walks away from court with an ankle tag; tag 18 MONTHS."
+  },
+  {
+   "id": "n068",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "A hospital order means doctors decide when he gets out. Not a calendar.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "The wall calendar's pages go blank; a doctor's clipboard hangs where the date should be."
+  },
+  {
+   "id": "n069",
+   "beat": "MID",
+   "chapter": "EXHIBIT 2: Ninety Clips",
+   "speaker": "NARRATOR",
+   "text": "So he isn't sent to prison. He's sent to a secure hospital. With no end date.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S14",
+    "S19"
+   ],
+   "shot_hint": "DETECTIVE beside a locked hospital door (small window, no date on the sign); he taps his notebook: NO END DATE."
+  },
+  {
+   "id": "n070",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "So what did ninety clips really cost?",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [],
+   "shot_hint": "CHAPTER CARD EXHIBIT 3: THE PRICE TAG (full 2.5 s hold). Then the cost sheet (hk_props.cost_sheet) on the board."
+  },
+  {
+   "id": "n071",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Rockstar's answer: about $5 million. Plus thousands of hours of staff time.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 5000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "sources": [
+    "S10",
+    "S21"
+   ],
+   "shot_hint": "Cost sheet: orange counter ON the sheet to $5,000,000, tag ROCKSTAR SAYS; a stack of time cards drops beside it."
+  },
+  {
+   "id": "n072",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "That's over $55,000 for every single clip.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S10",
+    "S7"
+   ],
+   "shot_hint": "One video tile slides out of the forum grid with a price tag $55,000 hanging from it (5,000,000 / 90 = $55,556)."
+  },
+  {
+   "id": "n073",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "That's more than a brand-new car. Per clip.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S29"
+   ],
+   "shot_hint": "A shiny new sedan rolls in next to the video tile; both carry a price tag (car ~$50,000 avg. new-car price, tile $55,000)."
+  },
+  {
+   "id": "n074",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "The judge's number is smaller. About $1.5 million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 1500000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "A second sheet (court) slides over half the first; orange counter to $1,500,000, tag THE JUDGE."
+  },
+  {
+   "id": "n075",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Even that works out to about $16,700 a clip.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "The $55,000 price tag on the video tile flips to $16,700 (1,500,000 / 90 = $16,667)."
+  },
+  {
+   "id": "n076",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Not counting the wider damage to the business. Either way, millions.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S21"
+   ],
+   "shot_hint": "Both sheets side by side; a gold bracket joins them: MILLIONS."
+  },
+  {
+   "id": "n077",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "And Rockstar isn't the only one with a bill.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Pull back: three more bills pinned on the board."
+  },
+  {
+   "id": "n078",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Uber: more than $2.8 million.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Uber bill lights up; its total already shown (no second counter)."
+  },
+  {
+   "id": "n079",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Revolut: data from thousands of customers exposed.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Revolut card (rough mark) with a stack of customer cards fanning out; silhouette faces, no names."
+  },
+  {
+   "id": "n080",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "EE customers: their phone numbers hijacked.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Callback: the hijacked-phone row from n014, now with red X stamps."
+  },
+  {
+   "id": "n081",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "And the public pays too. The police. The courts. Years of hospital care.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S14"
+   ],
+   "shot_hint": "Three small buildings in a row (police station, court, hospital), each with a coin dropping in from above (gold = money)."
+  },
+  {
+   "id": "n082",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Meanwhile, locked up, he doesn't exactly calm down.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Hospital corridor at night; a door rattles."
+  },
+  {
+   "id": "n083",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "The court hears about dozens of incidents of injuries and damage.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S14"
+   ],
+   "shot_hint": "Incident log (paper) with tally marks filling a column."
+  },
+  {
+   "id": "n084",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: The Price Tag",
+   "speaker": "NARRATOR",
+   "text": "Millions in damage. Not one ransom paid. So why does he walk?",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S11",
+    "S18",
+    "S21"
+   ],
+   "shot_hint": "DETECTIVE at the board: pins EXHIBIT 3 (the stack of bills), circles the empty envelope again, turns to the court photo."
+  },
+  {
+   "id": "n085",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "January 2026. A court rules the hospital order can be lifted.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "CHAPTER CARD EXHIBIT 4: FREE TO GO (full 2.5 s hold). Then the hospital door from n049 unlocks; date tag JAN 2026."
+  },
+  {
+   "id": "n086",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "He's fit to face the charges now.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Kurtaj walks down the corridor between two officers (silent)."
+  },
+  {
+   "id": "n087",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "By March, he's in prison. And he's caught with a phone.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "shot_hint": "Prison cell; a guard (silent) lifts a mattress, finds a phone; date tag MARCH 2026."
+  },
+  {
+   "id": "n088",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "He uses it to send a mocking message to 999. That's Britain's 911.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "Phone screen: outgoing call screen 999 with a tiny smiley; typed card BRITAIN'S 911. The guard's face: deadpan."
+  },
+  {
+   "id": "n089",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "A six-week trial is set to start on November 9.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Court diary page (paper): NOV 9 - TRIAL (6 WEEKS) circled."
+  },
+  {
+   "id": "n090",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "A week in, everything changes.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "shot_hint": "The diary page flips once to NOV 16."
+  },
+  {
+   "id": "n091",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "November 16. He pleads guilty to six charges.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "shot_hint": "Woolwich Crown Court exterior (COURT set), date tag NOV 16, 2026; inside, a charge sheet with six lines ticks off one by one."
+  },
+  {
+   "id": "n092",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Fraud. Computer crimes. And that prison phone.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S13"
+   ],
+   "shot_hint": "Charge sheet close-up: FRAUD / COMPUTER MISUSE / MOBILE PHONE IN PRISON highlighted; the phone from n062 in an evidence bag."
+  },
+  {
+   "id": "n093",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Seven more charges are left on file.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "The rest of the charge sheet folds under; a drawer marked ON FILE slides shut."
+  },
+  {
+   "id": "n094",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Three days later, GTA 6 finally comes out.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Date tag NOV 19, 2026. A store at midnight, the GTA VI box on the shelf (game_photo), a line of fans."
+  },
+  {
+   "id": "n095",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "At midnight, it unlocks on millions of consoles.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "A grid of living-room TVs (night) flick on one after another with the GTA VI logo."
+  },
+  {
+   "id": "n096",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "32.5 million copies. About $3.79 billion on day one, Take-Two says.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 3790000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "detective": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Callback to the opening: the case-file photo; gold counter ON the photo to $3,790,000,000, tag TAKE-TWO SAYS."
+  },
+  {
+   "id": "n097",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Take-Two calls it the biggest launch in entertainment history.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "A gold trophy on the Take-Two shelf; tag TAKE-TWO SAYS."
+  },
+  {
+   "id": "n098",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "The most wanted game on Earth. Finally in people's hands.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Silhouette hands lift the box off the shelf; the shelf empties."
+  },
+  {
+   "id": "n099",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "November 23. Woolwich Crown Court.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S12"
+   ],
+   "shot_hint": "The 30 s test court shot: doors, press, date tag NOV 23, 2026."
+  },
+  {
+   "id": "n100",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "The judge starts at nine years. Takes two off for his time in hospital.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Sentence paper: 9 YEARS typed, a pen strikes it, 2 written in the margin."
+  },
+  {
+   "id": "n101",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "He has to weigh what Kurtaj did against his young age and his diagnoses, the judge says.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S12"
+   ],
+   "shot_hint": "Old brass scales on the bench (prop): a heavy stack of bills on one side, a small birth-year card 2005 + a medical folder on the other."
+  },
+  {
+   "id": "n102",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Seven years.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S13"
+   ],
+   "shot_hint": "Stamp 7 YEARS (slam_stamp, red) on the paper; typed card SEVEN YEARS."
+  },
+  {
+   "id": "n103",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "But he's already spent four years locked up.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13",
+    "S17"
+   ],
+   "shot_hint": "A wall calendar flips from SEPT 2022 to NOV 2026 (four years of pages fly)."
+  },
+  {
+   "id": "n104",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Police say his time in custody and in hospital was counted.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "A tally sheet: custody + hospital blocks add up and cover the 7 YEARS bar almost completely."
+  },
+  {
+   "id": "n105",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "So he walks out on licence. The same day.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S4",
+    "S13"
+   ],
+   "shot_hint": "Stamp RELEASED (gold); court doors open, Kurtaj walks into the light (30 s test shot, changed state)."
+  },
+  {
+   "id": "n106",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "On licence is Britain's version of parole. Break the rules, and he goes back inside.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "Simple two-panel paper diagram: OUTSIDE (door open) / BREAK THE RULES -> BACK INSIDE (door shut)."
+  },
+  {
+   "id": "n107",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Four days after the biggest launch in history, the guy who leaked it is outside. Free.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Callback to the hook: Kurtaj on the court steps, press flashes; a billboard across the street shows the GTA VI box. Typed card FREE."
+  },
+  {
+   "id": "n108",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "The judge has one warning for him. Don't waste those talents.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "shot_hint": "Judge's note card (paper prop) with the real words in quote marks: \"Don't waste those talents\" (documented quote, S12)."
+  },
+  {
+   "id": "n109",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "He also calls him a very talented young man.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "shot_hint": "Second line appears on the judge's note card: \"a very talented young man\" (documented, S12). Kurtaj's eyes above the mask: a small blink."
+  },
+  {
+   "id": "n110",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Free to Go",
+   "speaker": "NARRATOR",
+   "text": "Police want five years of tight limits on what he does online.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13"
+   ],
+   "shot_hint": "A phone screen with app icons; two generic chat icons get padlocks (no real app logos: terms unconfirmed)."
+  },
+  {
+   "id": "n111",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So who really paid?",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "DETECTIVE at the full evidence board, all four exhibits pinned, magnifier on the empty envelope."
+  },
+  {
+   "id": "n112",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Start with the ransoms. As far as the record shows, nobody ever paid him a cent.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S18",
+    "S20"
+   ],
+   "shot_hint": "The empty ransom envelope from Exhibit 1 pinned in the center; a red line crosses it out."
+  },
+  {
+   "id": "n113",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Rockstar paid with money. And with thousands of hours its people spent cleaning up.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S10",
+    "S21"
+   ],
+   "shot_hint": "Board close-up: string from the cost sheet to Rockstar's R mark."
+  },
+  {
+   "id": "n114",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Uber, EE and Revolut paid. Their customers paid with their data.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11"
+   ],
+   "shot_hint": "String runs from the bills to the hijacked phones and customer cards."
+  },
+  {
+   "id": "n115",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The public paid for the police, the courts and the hospital.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S11",
+    "S14"
+   ],
+   "shot_hint": "String to the three small buildings."
+  },
+  {
+   "id": "n116",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "He paid with four years of his life.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S13",
+    "S17"
+   ],
+   "shot_hint": "String to the instant photo of the hotel room; the streaming stick photo pinned beside it (HERO OBJECT, last time). Typed card FOUR YEARS."
+  },
+  {
+   "id": "n117",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And the $14 million in bitcoin those rivals talked about? Still just a claim.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S23"
+   ],
+   "shot_hint": "The treasure chest from Exhibit 1 opens: empty, one question-mark note inside."
+  },
+  {
+   "id": "n118",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "And GTA 6 still made $3.79 billion. In one day.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The gold $3.79B case-file photo swings into the middle of the board, above everything."
+  },
+  {
+   "id": "n119",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "At that pace, it made Rockstar's whole $5 million in under two minutes.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S1",
+    "S10"
+   ],
+   "shot_hint": "A stopwatch beside the cost sheet: second hand sweeps 0 -> 1:54 while the orange $5M bar fills gold. (3.79B / 86,400 s = $43,866 a second; $5M = 114 s.) Typed card UNDER TWO MINUTES."
+  },
+  {
+   "id": "n120",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The leak cost millions. The game made billions. Case closed.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "sources": [
+    "S1",
+    "S10"
+   ],
+   "shot_hint": "DETECTIVE closes the case file; red CASE CLOSED stamp (round_stamp, 'case closed' emotion). Fade to the end screen (The Coin, 10 s)."
   }
  ]
 }

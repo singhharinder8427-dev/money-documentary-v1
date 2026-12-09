@@ -292,3 +292,23 @@ REAL.update({
                 face_shape=(.94, 1.02), brow_col='#2A1E18'),
 })
 CAST['kurtaj'] = REAL['kurtaj']; NAMES['kurtaj'] = 'ARION KURTAJ'
+
+# ---- GTA 6 hacker video (9 Dec 2026): UK roles, CREATED (Claude). Generic roles: no name tags. hat=True for ukpolice + ukjudge only (prison officer + doctor: hat=False).
+CAST.update({
+ 'ukpolice': dict(skin='#E2B48E', skin_d='#C49570', suit='#17181F', suit_d='#0F1015', shirt='#F4F4F4', tie='#14141A', outfit='vest',
+                  vest_col='#1C1D25', vest_stripes=False, vest_label='POLICE', hair='buzz', hair_col='#3A2A1E', pants='#15161C', shoes='#0E0F14',
+                  hat_style='peaked', hat_col='#15161C', hat_band='#15161C', hat_check=True, hat_badge='#C9CED6'),
+ 'ukjudge':  dict(skin='#EDC9A8', skin_d='#D2AA88', suit='#4E3A6E', suit_d='#3A2B54', shirt='#FFFFFF', tie='#F4F4F4', outfit='robe',
+                  hair='bob', hair_col='#6A5646', glasses=True, hat_style='wig', face_shape=(.96, 1.02)),
+ 'ukguard':  dict(skin='#8A5A3C', skin_d='#6E4529', suit='#1C1E26', suit_d='#121319', shirt='#EDEFF3', tie='#14141A', outfit='sweater',
+                  hair='buzz', hair_col='#121212', epaulette='#0E0F14', rank_stars=0, watch='steel', pants='#15161C', shoes='#0E0F14', lanyard='#8A8F99'),
+ 'doctor':   dict(skin='#C99772', skin_d='#AC7A55', suit='#F4F3EE', suit_d='#D8D6CE', shirt='#7FA6C9', tie=None, outfit='open',
+                  hair='slick', hair_col='#1A1410', glasses=True, lanyard='#5B86B8'),
+})
+# GTA 6 hacker video (9 Dec 2026): tech-company staff (Uber / Rockstar) - generic roles, no company or flag badge
+CAST.update({
+ 'developer':  dict(skin='#EBC49C', skin_d='#CFA67E', suit='#3A3F55', suit_d='#2A2E40', shirt='#3A3F55', tie=None, outfit='sweater', hair='slick', hair_col='#15141A',
+                    headset=True, lanyard='#2A5BD7'),                                                   # hoodie-grey sweater, headset, lanyard
+ 'developer2': dict(skin='#8A5A3C', skin_d='#6E4428', suit='#5A2E3A', suit_d='#44222C', shirt='#5A2E3A', tie=None, outfit='sweater', hair='curly', hair_col='#121212',
+                    glasses=True, lanyard='#2A5BD7'),
+})

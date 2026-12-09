@@ -298,6 +298,11 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
             if spec.get('vest_stripes', True):   # hi-vis stripes (off for a waistcoat, Jho Low video 3 Dec 2026)
                 for yy in (BODY_TOP + 118, BODY_TOP + 146): c.drawLine(sx * 12, yy, sx * 84, yy, ink(lw * 1.5, '#D9DCE4'))
         c.drawLine(0, BODY_TOP + 20, 0, BODY_BOT, ink(lw * .6))
+        if spec.get('vest_label'):   # word patch on the chest, e.g. POLICE on a UK stab vest (GTA 6 hacker, 9 Dec 2026)
+            from engine.core import F_TITLE
+            f = skia.Font(F_TITLE, 24); lab = spec['vest_label']; tw = f.measureText(lab)
+            rect(c, -tw / 2 - 12, BODY_TOP + 34, tw / 2 + 12, BODY_TOP + 66, spec.get('vest_label_bg', '#F4F4F4'), lw * .45, r=4)
+            c.drawString(lab, -tw / 2, BODY_TOP + 59, f, fp(spec.get('vest_label_col', '#14141A')))
      if spec.get('apron'):   # shop apron with a pocket and neck strap
         c.drawLine(-30, BODY_TOP + 4, -40, BODY_TOP + 60, ink(lw * .6, spec['apron'])); c.drawLine(30, BODY_TOP + 4, 40, BODY_TOP + 60, ink(lw * .6, spec['apron']))
         rect(c, -60, BODY_TOP + 60, 60, BODY_BOT + 4, spec['apron'], lw * .7, r=8); rect(c, -30, BODY_TOP + 120, 30, BODY_TOP + 160, None, lw * .4, r=4)
@@ -455,9 +460,25 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
     elif hat and spec.get('hat_style') == 'peaked':   # police / officer peaked cap: flat top, band, gold badge, black visor
         top = skia.Path(); top.moveTo(-R - 14, -R - 40); top.lineTo(R + 14, -R - 40); top.lineTo(R - 4, -64); top.lineTo(-R + 4, -64); top.close()
         shape(c, top, spec.get('hat_col', '#1E2A40'), lw)
-        c.drawRect(skia.Rect(-R + 4, -96, R - 4, -64), fp(spec.get('hat_band', '#0E1424'))); c.drawLine(-R + 4, -96, R - 4, -96, ink(lw * .6))
-        circ(c, 0, -R - 14 + 6, 16, GOLD, lw * .6)
+        c.drawRect(skia.Rect(-R + 4, -96, R - 4, -64), fp(spec.get('hat_band', '#0E1424')))
+        if spec.get('hat_check'):   # UK police "Sillitoe tartan" band: 3 rows of black-and-white squares (GTA 6 hacker, 9 Dec 2026)
+            sq = 32 / 3
+            for row in range(3):
+                for k in range(int((2 * R - 8) / sq) + 1):
+                    if (k + row) % 2 == 0: c.drawRect(skia.Rect(-R + 4 + k * sq, -96 + row * sq, min(R - 4, -R + 4 + (k + 1) * sq), -96 + (row + 1) * sq), fp('#F2F2F2'))
+        c.drawLine(-R + 4, -96, R - 4, -96, ink(lw * .6))
+        circ(c, 0, -R - 14 + 6, 16, spec.get('hat_badge', GOLD), lw * .6)
         vz = skia.Path(); vz.moveTo(-R + 2, -66); vz.quadTo(0, -36, R - 2, -66); vz.close(); shape(c, vz, '#14141A', lw * .8)
+    elif hat and spec.get('hat_style') == 'wig':   # English court wig, front view (GTA 6 hacker, 9 Dec 2026): pale grey horsehair cap, 3 rows of side curls
+        wc = spec.get('hat_col', '#E4E0D6'); wd = spec.get('hat_band', '#BDB7A8')
+        dm = skia.Path(); dm.moveTo(-R - 4, -30); dm.cubicTo(-R - 10, -R - 66, R + 10, -R - 66, R + 4, -30); dm.quadTo(R - 10, -70, 0, -76); dm.quadTo(-R + 10, -70, -R - 4, -30); dm.close()
+        shape(c, dm, wc, lw)
+        for k in range(4):   # crown texture: soft curved rows
+            rw = skia.Path(); yy = -R - 34 + k * 16; rw.moveTo(-R + 6 + k * 6, yy + 10); rw.quadTo(0, yy - 8, R - 6 - k * 6, yy + 10); c.drawPath(rw, ink(lw * .3, wd))
+        for sx in (-1, 1):
+            for k, yy in enumerate((-40, -10, 20)):   # the side rolls
+                cx_ = sx * (R + 6); oval(c, cx_ - 20, yy - 13, cx_ + 20, yy + 13, wc, lw * .8)
+                c.drawArc(skia.Rect(cx_ - 12, yy - 7, cx_ + 12, yy + 7), 200 if sx < 0 else -20, 140, False, ink(lw * .3, wd))
     elif hat and spec.get('hat_style') == 'hard':   # safety hard hat (Ocean Floor, 30 Nov 2026): dome, centre ridge, short brim
         dome = skia.Path(); dome.moveTo(-R - 6, -60); dome.cubicTo(-R - 8, -R - 70, R + 8, -R - 70, R + 6, -60); dome.close()
         shape(c, dome, spec.get('hat_col', BRAND_GOLD), lw)
