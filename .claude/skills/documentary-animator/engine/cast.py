@@ -281,3 +281,14 @@ BRAND_CAST = {
                    hat_style='fedora', hat_col='#4A3426', hat_band=GOLD, pants='#26262C', shoes='#18181C'),
 }
 CAST.update(BRAND_CAST); NAMES['detective'] = 'THE MONEY DETECTIVE'
+
+# ---- GTA 6 hacker video (8 Dec 2026, owner: "hooded hacker") ----
+REAL.update({
+ # Arion Kurtaj (Lapsus$, GTA 6 leak 2022; aged 17 then, 21 at sentencing in Nov 2026): few clear public photos. Owner (8 Dec 2026):
+ # "hood looked like a helmet - a hat and a black mask with hoodie will work": black baseball cap, black face mask, charcoal hoodie
+ # (hood down). Always hat=True. Young + slim; only the eyes show.
+ 'kurtaj': dict(skin='#E6BD98', skin_d='#C99C76', suit='#3A3F4A', suit_d='#2A2E36', shirt='#C9CED6', tie=None, outfit='hoodie',
+                hat_style='cap', hat_col='#1C1C22', mask='#17171D', pants='#2F3A55', shoes='#1E1E24', hair='slick', hair_col='#2A1E18',
+                face_shape=(.94, 1.02), brow_col='#2A1E18'),
+})
+CAST['kurtaj'] = REAL['kurtaj']; NAMES['kurtaj'] = 'ARION KURTAJ'

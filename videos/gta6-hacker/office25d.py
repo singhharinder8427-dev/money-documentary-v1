@@ -97,7 +97,9 @@ def _back(c):
 
 # ------------------------------------------------------------------ MID layer: evidence board, filing cabinet, coat rack, case boxes
 BOARD = (110, 150, 860, 600)    # frame coords of the cork board (exhibits get pinned here per video)
-def _mid(c, exhibits=True):
+EXHIBITS = True   # False = a clean board (a video pins its own exhibits live)
+def _mid(c, exhibits=None):
+    exhibits = EXHIBITS if exhibits is None else exhibits
     X = lambda x: x + OX; Y = lambda y: y + OY
     bx0, by0, bx1, by1 = [v + o for v, o in zip(BOARD, (OX, OY, OX, OY))]
     shadow(c, bx0 + 10, by0 + 14, bx1 + 22, by1 + 26, 140, 20)
@@ -218,13 +220,14 @@ def _cam(c, cam, k):
     z = 1 + (cam.get('zoom', 1.0) - 1) * k / DEPTH['front']
     c.translate(W / 2, H / 2); c.scale(z, z); c.translate(-W / 2 - cam.get('x', 0) * k, -H / 2 - cam.get('y', 0) * k)
 
-def frame(c, t, cam=None, actors=None, subject=(960, 520)):
+def frame(c, t, cam=None, actors=None, subject=(960, 520), mid_live=None):
     """Draw the office at time t with a camera {x, y, zoom}. actors(c) draws characters in frame coords (behind the desk)."""
     cam = cam or {}
     c.saveLayer(None, None)                                         # background group (gets the brand vignette)
     for name in ('back', 'mid'):
         c.save(); _cam(c, cam, DEPTH[name]); c.drawImage(layer(name), -OX, -OY)
         if name == 'back': window_twinkle(c, t)
+        if name == 'mid' and mid_live: mid_live(c, t)
         c.restore()
     brandvig.paint(c, *subject) if brandvig.ON else None
     c.restore()

@@ -347,6 +347,9 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
     c.save(); c.translate(0, HEAD_CY); c.rotate(tilt)
     fw, fh = spec.get('face_shape', (1.0, 1.0)); c.scale(fw, fh)   # real people: face cut (wide / long / narrow), e.g. (1.08, .94)
     head = skia.Path(); head.addRRect(head_rrect(0, 0, R)); hair = spec.get('hair')
+    if spec.get('hood'):   # hood up (hooded figure, GTA 6 hacker video, 8 Dec 2026): the hood's back + sides frame the head
+        hb_ = skia.Path(); hb_.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R - 30, -R - 38, R + 30, R + 24), R * .9, R * .9)); shape(c, hb_, spec.get('hood_col', spec['suit']), lw)
+        c.save(); c.clipPath(hb_, doAntiAlias=True); c.drawRect(skia.Rect(-R - 30, 0, R + 30, R + 30), fp(spec.get('suit_d', '#000000'))); c.restore()
     if hair == 'bald':
         for sx in (-1, 1):
             tf = skia.Path(); tf.moveTo(sx * 84, -44)
@@ -439,6 +442,16 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         cr = skia.Path(); cr.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R + 8, -R - 18, R - 8, -54), 8, 8)); shape(c, cr, spec.get('hat_col', '#E8C77A'), lw)
         c.save(); c.clipPath(cr, doAntiAlias=True); c.drawRect(skia.Rect(-R, -82, R, -60), fp(spec.get('hat_band', '#14213D'))); c.restore(); c.drawPath(cr, ink(lw))
         for k in range(-3, 4): c.drawLine(k * 22, -R - 14, k * 22 + 4, -84, ink(lw * .3, (180, 140, 70)))
+    elif hat and spec.get('hat_style') == 'cap':   # baseball cap, front view (GTA 6 hacker, 8 Dec 2026): round crown, panel seams, top button, curved brim
+        c.save(); c.translate(0, -16)   # sits high enough that the brows (the emotion) stay visible under the brim
+        hc = spec.get('hat_col', '#1C1C22'); cr = skia.Path(); cr.moveTo(-R + 2, -48); cr.cubicTo(-R - 6, -R - 74, R + 6, -R - 74, R - 2, -48); cr.close()
+        shape(c, cr, hc, lw); c.save(); c.clipPath(cr, doAntiAlias=True)
+        c.drawRect(skia.Rect(-R + 16, -R - 50, -R + 38, -70), fp((255, 255, 255), 40, blur=6))
+        for sx in (-1, 1): sm = skia.Path(); sm.moveTo(0, -R - 46); sm.quadTo(sx * 46, -R - 30, sx * 60, -52); c.drawPath(sm, ink(lw * .35, '#000000', 160))
+        c.restore(); c.drawPath(cr, ink(lw)); circ(c, 0, -R - 46, 7, hc, lw * .5)
+        br = skia.Path(); br.moveTo(-R - 4, -54); br.quadTo(0, -74, R + 4, -54); br.quadTo(R + 2, -26, 0, -22); br.quadTo(-R - 2, -26, -R - 4, -54); br.close()
+        shape(c, br, spec.get('hat_brim', hc), lw); c.drawPath(br, fp('#000000', 60))
+        c.restore()
     elif hat and spec.get('hat_style') == 'peaked':   # police / officer peaked cap: flat top, band, gold badge, black visor
         top = skia.Path(); top.moveTo(-R - 14, -R - 40); top.lineTo(R + 14, -R - 40); top.lineTo(R - 4, -64); top.lineTo(-R + 4, -64); top.close()
         shape(c, top, spec.get('hat_col', '#1E2A40'), lw)
@@ -483,6 +496,14 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         shape(c, crown, spec.get('hat_col', '#2E2E38'), lw); c.save(); c.clipPath(crown, doAntiAlias=True)
         c.drawRect(skia.Rect(-R, -86, R, -56), fp(spec.get('hat_band', '#7E1C24'))); c.drawLine(-R, -86, R, -86, ink(lw * .7)); c.restore()
         c.drawPath(crown, ink(lw)); oval(c, -R - 40, -70, R + 40, -40, spec.get('hat_col', '#2E2E38'), lw)
+    if spec.get('hood'):   # hood rim over the forehead + a shadow over the upper face (eyes stay readable)
+        c.save(); c.clipPath(head, doAntiAlias=True)
+        c.drawRect(skia.Rect(-R, -R, R, 34), sp(linear(0, -R, 0, 34, [col('#0B0E1A', int(255 * spec.get('hood_shadow', .8))), col('#0B0E1A', int(140 * spec.get('hood_shadow', .8))), col('#0B0E1A', 0)], [0, .55, 1])))
+        c.restore()
+        rim = skia.Path(); rim.moveTo(-R - 14, 40); rim.cubicTo(-R - 18, -R - 30, R + 18, -R - 30, R + 14, 40)
+        rim.lineTo(R - 6, 40); rim.cubicTo(R - 2, -R + 8, -R + 2, -R + 8, -R + 6, 40); rim.close()
+        shape(c, rim, spec.get('hood_col', spec['suit']), lw)
+        c.drawPath(rim, fp(spec.get('suit_d', '#000000'), 90))
     if spec.get('headset'):   # headset over the head with a boom mic (Ocean Floor, 30 Nov 2026)
         c.drawArc(skia.Rect(-R - 8, -R - 34, R + 8, R - 20), 180, 180, False, ink(lw * 1.6, '#2A2E36'))
         for sx in (-1, 1): rect(c, sx * (R + 2) - 12, -30, sx * (R + 2) + 12, 20, '#2A2E36', lw * .6, r=8)
@@ -583,6 +604,13 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
         for i in range(8):
             r_ = (20 if i % 2 == 0 else 5) * k; a = i * math.pi / 4; (st.moveTo if i == 0 else st.lineTo)(sx_ + r_ * math.cos(a), sy_ + r_ * math.sin(a))
         st.close(); c.drawPath(st, fp('#FFFFFF'))
+    if spec.get('mask'):   # black face mask over nose + mouth (GTA 6 hacker, 8 Dec 2026): eyes stay visible, ear loops at the sides
+        mk = skia.Path(); mk.moveTo(-R + 4, 34); mk.quadTo(0, 4, R - 4, 34); mk.lineTo(R, R); mk.lineTo(-R, R); mk.close()
+        mk = skia.Op(mk, head, skia.PathOp.kIntersect_PathOp); mc = spec['mask'] if isinstance(spec['mask'], str) else '#17171D'
+        c.drawPath(mk, fp(mc)); c.save(); c.clipPath(mk, doAntiAlias=True)
+        for yy in (56, 76): fl = skia.Path(); fl.moveTo(-R * .62, yy); fl.quadTo(0, yy - 8, R * .62, yy); c.drawPath(fl, ink(lw * .35, '#3A3A46'))
+        c.drawRect(skia.Rect(-R * .7, 30, -R * .45, 80), fp((255, 255, 255), 30, blur=6)); c.restore(); c.drawPath(mk, ink(lw))
+        for sx in (-1, 1): c.drawLine(sx * (R - 6), 36, sx * (R + 2), 6, ink(lw * .55, mc))
     c.restore(); c.save()   # back to body space: arms that go in front of the face
     for side, a in front: _draw_arm(side, a)
     c.translate(0, HEAD_CY); c.rotate(tilt)

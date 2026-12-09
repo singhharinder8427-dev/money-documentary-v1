@@ -1,0 +1,134 @@
+{
+ "title": "The GTA 6 Hacker Cost Rockstar $5 Million. He Walked Free",
+ "format": "THE DIRTY DOLLAR FILES",
+ "case_no": "002",
+ "test": "30-second hook test (owner, 8 Dec 2026: 'first we need to work with only 30 sec of test'); full script follows Outline 1",
+ "runtime_target": "8-10 min (full video)",
+ "lang": "en",
+ "render": "cloud (ask before any render)",
+ "no_dialogue": true,
+ "hero_object": "the TV streaming stick (hotel room) - comes back at the end",
+ "cast": {
+  "judge": "sentences him, puts the pen down (silent)",
+  "officer": "police who placed him in the hotel (silent)",
+  "developer": "Rockstar developer reacting to the leak (silent)"
+ },
+ "real": {
+  "kurtaj": "Arion Kurtaj - hooded figure (owner choice), tag 'ARION KURTAJ' / 'GTA 6 hacker, 21'"
+ },
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Four days after GTA 6 made $3.79 billion...",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 3790000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "detective": true,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "OPENING (detective's office, 2.5D): case file slides onto the desk, stamp CASE FILE No. 002; it flips open to a game-box photo; gold counter on the photo runs to $3.79B, small tag TAKE-TWO. Detective at the desk, 'suspicious'."
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "...the guy who leaked it walked out of court.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S4"
+   ],
+   "shot_hint": "Woolwich Crown Court exterior, day: doors open, the hooded figure (kurtaj) walks out; date tag NOV 23, 2026; name tag ARION KURTAJ / 'GTA 6 hacker, 21'."
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Seven years. Out the same day.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "shot_hint": "Court paper (paper.py): stamp 7 YEARS (red), then gold stamp RELEASED; judge's hand puts the pen down."
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Back in 2022, he stole ninety clips of the most wanted game on Earth.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S6",
+    "S7"
+   ],
+   "shot_hint": "Push into a forum page on a monitor: 90 video thumbnails tile in; date tag SEPT 2022 (sepia-free flashback, night)."
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "From a hotel room. With a TV streaming stick.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "shot_hint": "Hotel room at night (police put him there after an earlier arrest; laptop taken): TV glows, camera slides to a small streaming stick in the TV; the detective's magnifier swings over it. HERO OBJECT: the streaming stick."
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Rockstar says it cost them $5 million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 5000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "sources": [
+    "S3",
+    "S10"
+   ],
+   "shot_hint": "Invoice slides out of a printer; amount types in $5,000,000 under tag ROCKSTAR SAYS (judge's figure was lower: attributed claim)."
+  },
+  {
+   "id": "n007",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So who really paid? Let's follow the money.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "sources": [],
+   "shot_hint": "Detective at his evidence board: pins the hotel photo, pulls the red string to a gold '?' note; 'suspicious' -> narrowed eyes. CARD: LET'S FOLLOW THE MONEY."
+  }
+ ]
+}
