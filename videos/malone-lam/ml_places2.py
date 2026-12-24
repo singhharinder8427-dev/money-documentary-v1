@@ -76,7 +76,7 @@ def handbag(c, x, y, w=110, rot=0, v=('#F2A0B8', '#B85A7E')):
 CLUB = Set25('ml_club', [('back', .5, _c_back), ('vip', .85, _c_vip), ('table', .95, _c_table), ('front', 1.2, lambda c: None)], actors_after='vip', subject=(560, 520))
 
 # ================================================================== CARS
-def car(c, x, y, s=1.0, kind='super', a='#C8102E', b='#6A0A1C', refl=True, lights=True):
+def car(c, x, y, s=1.0, kind='super', a='#C8102E', b='#6A0A1C', refl=True, lights=True, riders=()):
     """side view facing right, (x, y) = floor under the middle; s=1 -> 920 px long (4.6 m at 2 px/cm). kinds: super hyper sedan suv boxy"""
     K = dict(super=(-460, 460, 232), hyper=(-470, 470, 218), sedan=(-540, 540, 312), suv=(-500, 500, 326), boxy=(-450, 450, 380))[kind]; h = K[2]
     def body(c):
@@ -90,7 +90,9 @@ def car(c, x, y, s=1.0, kind='super', a='#C8102E', b='#6A0A1C', refl=True, light
             p = P((-440, -70), (-440, -h + 8), (-424, -h), (110, -h), (150, -238), (430, -228), (446, -210), (446, -70)); win = P((-410, -h + 26), (92, -h + 26), (126, -238), (-410, -238)); wx, wr = (-290, 296), 84
         contact(c, 0, 0, (K[1] - K[0]) * .5, 170); grad(c, p, -h, -40, a, b); c.save(); c.clipPath(p, doAntiAlias=True)
         c.drawPath(curve((-470, -h * .55), ((-200, -h * .66), (200, -h * .5), (480, -h * .46))), st(10, '#FFFFFF', 74)); c.drawRect(skia.Rect(-600, -72, 600, 0), fp('#000000', 70)); c.restore()
-        grad(c, win, -h, -h * .62, '#4A5A92', '#12162E'); c.save(); c.clipPath(win, doAntiAlias=True); c.drawPath(P((-170, -h), (-110, -h), (-190, -120), (-250, -120)), fp('#FFFFFF', 46)); c.restore()
+        grad(c, win, -h, -h * .62, '#4A5A92', '#12162E'); c.save(); c.clipPath(win, doAntiAlias=True)
+        for q in riders: c.drawCircle(q, -h + 78, 33, fp('#070916')); c.drawRoundRect(skia.Rect(q - 50, -h + 108, q + 50, 0), 26, 26, fp('#070916'))   # silhouettes inside
+        c.drawPath(P((-170, -h), (-110, -h), (-190, -120), (-250, -120)), fp('#FFFFFF', 46)); c.restore()
         px = dict(super=-70, hyper=-60, sedan=-110, suv=-150, boxy=-150)[kind]; c.drawLine(px, -h + 18, px - 4, -h * .62, st(9, b)); c.drawPath(curve((px - 6, -h * .6), ((px - 14, -120), (px - 10, -90), (px + 8, -76))), st(3, '#000000', 90)); c.drawLine(px + 26, -h * .53, px + 62, -h * .53, st(6, '#E9ECF4', 200))
         if kind in ('super', 'hyper'): c.drawPath(P((-250, -134), (-150, -122), (-166, -84), (-236, -84)), fp('#0B0D1C')); 
         if kind == 'hyper': g(c, -470, -206, -392, -194, b, b, r=3); c.drawLine(-420, -196, -408, -160, st(8, b))

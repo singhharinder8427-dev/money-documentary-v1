@@ -58,7 +58,7 @@ L = [
 ('CH2', C2, "On August 26, one of the guys gets his delivery. Fifty grand. In plush.", '', o(50000), 'S1', "Date tag AUG 26. Front porch: a courier hands over a cheerful box; two plush faces look out."),
 ('CH2', C2, "So let's use that as our measuring stick. One stuffed animal, $25,000.", '', None, 'S1', "Detective chalks on a board: [plush] = $25,000."),
 ('CH2', C2, "The whole heist? About 9,800 of them.", 'C', b(9800), 'S1', "Crane-up: one plush, a shelf, a room, then a warehouse packed to the ceiling."),
-('CH2', C2, "Cash is dangerous, though. In September, one of their money guys sends $400,000 for a swap.", '', None, 'S1', "Parking garage at night: a duffel goes into a car window."),
+('CH2', C2, "Cash is dangerous, though. In September, one of their money guys sends $400,000 for a swap.", '', None, 'S1', "Parking garage at night: a duffel full of cash goes into an open car trunk."),
 ('CH2', C2, "The other side just keeps it. Sixteen stuffed animals. Gone.", '', b(16), 'S1', "The car drives off; the money guy stands holding nothing; sixteen plush shapes fade off the chalkboard."),
 ('CH2', C2, "Who do you call when somebody robs you of stolen money?", '', None, 'S1', "He looks at his phone, thumb over 9-1-1, then puts it away."),
 ('CH2', C2, "Nobody. And that's not even the worst of it.", 'D', None, 'S3', "Board: detective pins a photo of a road in Connecticut and doesn't smile."),
@@ -120,7 +120,7 @@ L = [
 
 ('END', None, "Back to the stuffed animals.", '', None, 'S1', "Detective's desk, the first plush, seam open. Chalkboard: 9,800."),
 ('END', None, "The FBI found a lot of them. The $37 million. About $20 million one partner agreed to hand over.", '', None, 'S3 S5', "Rows of plush roll into an evidence room."),
-('END', None, "Some went to cars. Some went to clubs. Some got stolen from the guys who stole it.", '', None, 'S1 S3', "Three quick callbacks: the bay full of plush, the club receipt, the car window in the garage."),
+('END', None, "Some went to cars. Some went to clubs. Some got stolen from the guys who stole it.", '', None, 'S1 S3', "Three quick callbacks: the bay full of plush, the club receipt, the open trunk in the garage."),
 ('END', None, "But a month after the arrests, prosecutors said at least $100 million was still missing.", '', o(100000000), 'S5', "Warehouse from Exhibit 2: a huge empty section under one light."),
 ('END', None, "That's 4,000 stuffed animals. And two years later, a lot of it still can't be traced.", 'C', b(4000), 'S1 S4', "Camera drifts over the empty shelves; dust."),
 ('END', None, "It belonged to a man who picked up his phone.", 'H', None, 'S3', "The Washington kitchen. The phone, face up, dark."),
