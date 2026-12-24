@@ -752,3 +752,9 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Cars, detailed side view | `ml_places2.py` `car(kind='super' / 'hyper' / 'sedan' / 'suv' / 'boxy')` | five generic body types, glass, rims, headlights, floor reflection | LOCKED |
 | Car showroom / empty garage (night) | `ml_places2.py` `SHOWROOM` + `lineup(n, empty)` | 12 bays, one ceiling light per car (lights come on as he buys); empty version with oil stains | LOCKED |
 | Bear warehouse, full / nearly empty | `ml_places2.py` `WAREHOUSE`, `WAREHOUSE_EMPTY` + `forklift()`, `dust()` | true-perspective aisle, racks of stuffed bears both sides, lamps, lane lines | LOCKED |
+| The cash guy (generic crew) | cast `cashguy` | buzz cut, short beard, gray sweatshirt; never named or tagged | LOCKED |
+| Packing kitchen (night) | `videos/malone-lam/ml_places3.py` `PACK` | cream cabinets, blinds, microwave; packing line of bears, cash, stuffing, tape gun, boxes | LOCKED |
+| Shipping box, duffel | `ml_places3.py` `box(open_, peek)`, `duffel(open_k)` | cardboard box with bears looking out; black duffel with cash | LOCKED |
+| Parking garage (night) | `ml_places3.py` `PARKING` + `trunk_lid()` | pillars B2 / B3, strip lights, EXIT sign, bay lines | LOCKED |
+| Connecticut street (day) | `ml_places3.py` `LANE` + `van()`, `bow()`, `keys()` | clapboard colonials, big trees, stone wall, FOR SALE sign; white van, gift bow, car keys with the bow | LOCKED |
+| New Mexico adobe house (night) | `ml_places3.py` `ADOBE` + `window(k)`, `camera_led()`, `tripod_phone()`, `brick()` | smashed window with a silhouette and flashlight, security camera, phone streaming from across the street | LOCKED |
