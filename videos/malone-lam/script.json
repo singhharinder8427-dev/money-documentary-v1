@@ -1,0 +1,1787 @@
+{
+ "title": "How a 20-Year-Old Stole $245 Million and Got Caught in 31 Days",
+ "alternatives": [
+  "The $245 Million Bitcoin Heist That Fell Apart in 31 Days",
+  "Malone Lam: Where Did the $245 Million Go?",
+  "He Stole $245 Million. Then He Went Shopping"
+ ],
+ "format": "THE DIRTY DOLLAR FILES",
+ "case_no": "003",
+ "runtime_target": "8 min",
+ "lang": "en",
+ "render": "cloud (ask before any render)",
+ "status": "LOCKED by the owner (24 Dec 2026)",
+ "no_dialogue": true,
+ "title_after": "n006",
+ "chapters": [
+  "EXHIBIT 1: The Phone Call",
+  "EXHIBIT 2: Cash in the Mail",
+  "EXHIBIT 3: Thirty Cars",
+  "EXHIBIT 4: Off the Dock"
+ ],
+ "direction": {
+  "event": "Malone Lam and partners took $245 million in bitcoin from one man on Aug 18, 2024; Lam pleaded guilty on Sept 8, 2026",
+  "conflict": "A crew that can steal anything by phone cannot stop showing off, and becomes a target itself",
+  "stakes": "$245 million; at least $100 million unaccounted for a month after the arrests",
+  "viewer_question": "Where did $245 million go?"
+ },
+ "hero_object": "the stuffed animal with $25,000 inside (cut open in the hook, the measuring stick, empty at the end)",
+ "metaphors": [
+  "the stuffed animal = $25,000 (full, counted, empty)",
+  "the ringing phone (hook, heist, sinking in the bay, declined)",
+  "the 31-day calendar",
+  "the car lineup (fills up, towed away)"
+ ],
+ "clues": [
+  {
+   "plant": "n003",
+   "payoff": "n105",
+   "new_meaning": "the same call, this time declined"
+  },
+  {
+   "plant": "n049",
+   "payoff": "n077",
+   "new_meaning": "the son with the gift car is the one who talks"
+  },
+  {
+   "plant": "n001",
+   "payoff": "n107",
+   "new_meaning": "full of cash, then empty"
+  }
+ ],
+ "cast": {
+  "caller": "the crew partner on the phone (silent)",
+  "cash guy": "packs and mails the cash (silent)",
+  "agent": "FBI, builds the case (silent)",
+  "judge": "reacts in court (silent)"
+ },
+ "real": {
+  "lam": "Malone Lam - tag 'MALONE LAM' / 'Ringleader, pleaded guilty 2026'"
+ },
+ "lines": [
+  {
+   "id": "n001",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "This stuffed animal has $25,000 inside.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "OPENING: case file No. 003 slides onto the detective's desk; he slits the seam of a plain round teal plush (no brand); banded cash pushes out. Paper tag on it: $25,000."
+  },
+  {
+   "id": "n002",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The crew that mailed it just stole $245 million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 245000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Pull back: the plush sits on an open shipping box; the counter runs on the evidence photo of a bitcoin wallet screen."
+  },
+  {
+   "id": "n003",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "With a phone call.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "A phone lights up on a dark kitchen table: INCOMING CALL."
+  },
+  {
+   "id": "n004",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The guy running it is 20. An eighth-grade dropout.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S2",
+    "S8"
+   ],
+   "shot_hint": "Lam steps out of a gold sports car into club light. NAME TAG: MALONE LAM / ringleader, pleaded guilty 2026."
+  },
+  {
+   "id": "n005",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "He'll buy more than 30 cars. A $2 million watch. And he'll be in handcuffs in 31 days.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "shot_hint": "Car keys drop on the desk one by one, then the watch, then handcuffs land on top."
+  },
+  {
+   "id": "n006",
+   "beat": "HOOK",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So where did $245 million go? Let's follow the money.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Detective stands the plush on the desk like a witness, magnifier up. Title card: THE DIRTY DOLLAR FILES, CASE 003."
+  },
+  {
+   "id": "n007",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "It starts with Minecraft.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S4",
+    "S6"
+   ],
+   "shot_hint": "CHAPTER TAB. A blocky generic game world on a monitor (our own design); chat bubbles pop."
+  },
+  {
+   "id": "n008",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "That's where Malone Lam, a teenager in Singapore, meets the friends he'll steal with.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S4",
+    "S6"
+   ],
+   "shot_hint": "Bedroom in Singapore at night, high-rise windows; Lam at the monitor; string lines run from his avatar to two others across a world map."
+  },
+  {
+   "id": "n009",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "In October 2023, he flies to the US. Three of them share a house in Texas.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "shot_hint": "Date tag OCT 2023. Plane crosses the map; three gaming chairs in an empty living room."
+  },
+  {
+   "id": "n010",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "They're not there to play games.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The game window closes; a spreadsheet of blurred names replaces it, reflected in Lam's eyes."
+  },
+  {
+   "id": "n011",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "They have stolen lists. Dozens of them, full of people who own crypto.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Long printout unrolls off a desk, names blacked out; Lam circles one line."
+  },
+  {
+   "id": "n012",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Somebody picks a name. Somebody calls. Somebody else empties the account.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Three pairs of hands down one table: a pen circles, a headset goes on, a cursor clicks."
+  },
+  {
+   "id": "n013",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "By early 2024, the office is a rented mansion in Los Angeles. Six bedrooms. Eleven bathrooms.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Encino mansion exterior, camera pushes through the window to rows of desks and screens in a marble living room."
+  },
+  {
+   "id": "n014",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Eleven bathrooms. For a call center.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "A caller in a headset walks past door after door marked WC, looking for his desk."
+  },
+  {
+   "id": "n015",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "And when a call doesn't work, they have a backup plan.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S7"
+   ],
+   "shot_hint": "A phone hangs up; a gloved hand picks up a brick."
+  },
+  {
+   "id": "n016",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "In July, one of them flies to New Mexico and throws a brick through a window.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S7"
+   ],
+   "shot_hint": "Night, adobe house; brick through glass; a phone on a tripod streams the house from across the street."
+  },
+  {
+   "id": "n017",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "The victim's own security camera gets the whole thing.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S7"
+   ],
+   "shot_hint": "Security-monitor view: the burglar freezes and looks straight into the lens."
+  },
+  {
+   "id": "n018",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Later that month, a fake support call brings in $14 million.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 14000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Date tag JULY 24, 2024. Counter runs on a crypto-account screen while the caller's chair spins."
+  },
+  {
+   "id": "n019",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "It's their biggest score yet. It lasts 25 days.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": true,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Wall calendar flips from July 24 to August 18."
+  },
+  {
+   "id": "n020",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "August 18, 2024. Washington, D.C. A man is at home when his phone rings.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Same phone from the hook, now in a warm row-house kitchen; silhouette man (no face) reaches for it."
+  },
+  {
+   "id": "n021",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "He got into bitcoin early. He has more than 4,100 of them.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "A safe door drawn on his laptop screen; a paper tag 4,100 BTC hangs on the handle."
+  },
+  {
+   "id": "n022",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "The caller says he's from Google. Someone's trying to break into your account.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S5"
+   ],
+   "shot_hint": "Split screen: the man at home, the caller in the marble living room, boots on the desk."
+  },
+  {
+   "id": "n023",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "And that sounds true. He's been getting security alerts all week.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "Seven alert banners stack up on his phone, one per day."
+  },
+  {
+   "id": "n024",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "The crew sent those too.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "Pull back from the alerts: a crew member's finger is on the send button."
+  },
+  {
+   "id": "n025",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Then a second call. This one says he's from Gemini, the exchange where he keeps crypto.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S5"
+   ],
+   "shot_hint": "A second phone line lights; the caller swaps to a different headset. Gemini shown as a rough brand mark, rule 3b."
+  },
+  {
+   "id": "n026",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "He's very helpful. He gets the man to install a program so he can see the screen.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "The man's laptop screen appears, live, on the caller's monitor. No program name shown."
+  },
+  {
+   "id": "n027",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Now they're looking right at the keys to his bitcoin.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "Two cursors on one screen: the man's, and one that isn't his."
+  },
+  {
+   "id": "n028",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "Before he even hangs up, it's gone. All of it.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": true,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "The safe door on the screen swings open: empty. The paper tag flips to 0."
+  },
+  {
+   "id": "n029",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "$245 million. One man. One phone.",
+   "card": true,
+   "counter": {
+    "from": 0,
+    "to": 245093239,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Counter on the laptop screen; the man sits down slowly."
+  },
+  {
+   "id": "n030",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "In a recording from that day, one of them yells that he's going to spaz out.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Marble living room explodes: chairs roll, someone jumps on a desk; paper quote on the desk mic: \"I'm going to spaz out!\" (speaker not identified)."
+  },
+  {
+   "id": "n031",
+   "beat": "CH1",
+   "chapter": "EXHIBIT 1: The Phone Call",
+   "speaker": "NARRATOR",
+   "text": "They have the money. Now they need a way to spend it.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "EVIDENCE BOARD: detective pins the phone, runs red string to an empty space."
+  },
+  {
+   "id": "n032",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Here's the thing about stolen bitcoin. Everybody can watch it move.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "CHAPTER TAB. Glowing footprints of coins cross a dark map; the detective's magnifier follows them."
+  },
+  {
+   "id": "n033",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "So they split it up. Account to account. Exchange to exchange.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "One gold stream breaks into dozens of thin ones, twisting through pipes."
+  },
+  {
+   "id": "n034",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Then they swap it into a coin that's built to hide who's paying who.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Gold coins drop into a gray tumbler and come out blank."
+  },
+  {
+   "id": "n035",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "But a nightclub doesn't want a blank coin. It wants cash.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Club cashier window: a hand taps a sign CASH OR CARD."
+  },
+  {
+   "id": "n036",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "So they call the cash guys. For about 10 percent, crypto goes in, and bags of bills come out.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Back room: phone taps phone; a duffel slides over the table; one bundle in ten is pushed aside."
+  },
+  {
+   "id": "n037",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "How do you get a bag of cash across the country? You don't fly with it.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Airport X-ray belt: a duffel shows solid blocks of bills; the traveler backs away."
+  },
+  {
+   "id": "n038",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "You mail a stuffed animal.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The detective holds up the plush from the hook. Same seam."
+  },
+  {
+   "id": "n039",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say each one had about $25,000 hidden inside.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Kitchen table assembly line: bundle in, stuffing in, zip-tie, box, tape. (Say 'hidden inside'; how it was closed is not in the record.)"
+  },
+  {
+   "id": "n040",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "On August 26, one of the guys gets his delivery. Fifty grand. In plush.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 50000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Date tag AUG 26. Front porch: a courier hands over a cheerful box; two plush faces look out."
+  },
+  {
+   "id": "n041",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "So let's use that as our measuring stick. One stuffed animal, $25,000.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Detective chalks on a board: [plush] = $25,000."
+  },
+  {
+   "id": "n042",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "The whole heist? About 9,800 of them.",
+   "card": true,
+   "counter": {
+    "from": 0,
+    "to": 9800,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Crane-up: one plush, a shelf, a room, then a warehouse packed to the ceiling."
+  },
+  {
+   "id": "n043",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Cash is dangerous, though. In September, one of their money guys sends $400,000 for a swap.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Parking garage at night: a duffel goes into a car window."
+  },
+  {
+   "id": "n044",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "The other side just keeps it. Sixteen stuffed animals. Gone.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 16,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The car drives off; the money guy stands holding nothing; sixteen plush shapes fade off the chalkboard."
+  },
+  {
+   "id": "n045",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Who do you call when somebody robs you of stolen money?",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "He looks at his phone, thumb over 9-1-1, then puts it away."
+  },
+  {
+   "id": "n046",
+   "beat": "CH2",
+   "chapter": "EXHIBIT 2: Cash in the Mail",
+   "speaker": "NARRATOR",
+   "text": "Nobody. And that's not even the worst of it.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Board: detective pins a photo of a road in Connecticut and doesn't smile."
+  },
+  {
+   "id": "n047",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "August 25. One week after the heist. Danbury, Connecticut.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S6",
+    "S9"
+   ],
+   "shot_hint": "Quiet leafy street, daylight. Date tag."
+  },
+  {
+   "id": "n048",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "A couple is out looking at houses in their Lamborghini.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S9"
+   ],
+   "shot_hint": "Lamborghini SUV rolls past a FOR SALE sign. Silhouettes only."
+  },
+  {
+   "id": "n049",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "It's a gift from their son. He's 18, and he was in on the heist.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S6",
+    "S9"
+   ],
+   "shot_hint": "Flash back: a bow on the hood; the son's hand drops the keys into a parent's palm."
+  },
+  {
+   "id": "n050",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "A car rams them from behind. A white van cuts them off.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S6",
+    "S9"
+   ],
+   "shot_hint": "Hard jolt, coffee cup flies; the van swings across the windshield."
+  },
+  {
+   "id": "n051",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Six masked men drag them out, beat the father with a bat, and tie them up.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S9"
+   ],
+   "shot_hint": "No violence shown: masked shadows on the van's side, a dropped shoe on the road, the van door slams."
+  },
+  {
+   "id": "n052",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "They want the son's bitcoin.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": true,
+   "sources": [
+    "S3",
+    "S6"
+   ],
+   "shot_hint": "Music cuts out. Typed card."
+  },
+  {
+   "id": "n053",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "People on the street see it all and call 911. Police chase down the van, and the couple gets out alive.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S9"
+   ],
+   "shot_hint": "Neighbors on phones; police lights fill the van's mirror; the van door opens to daylight."
+  },
+  {
+   "id": "n054",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The man who helped set it up, another hacker, later gets 15 years.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S9"
+   ],
+   "shot_hint": "Court paper prop: 15 YEARS."
+  },
+  {
+   "id": "n055",
+   "beat": "MID",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "One week. That's how long it took for the thieves to become the target.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S9"
+   ],
+   "shot_hint": "Detective on the empty street, picks up the car keys with the gift bow still on."
+  },
+  {
+   "id": "n056",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "So does Malone Lam lie low? He goes shopping.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "CHAPTER TAB. Smash cut: showroom lights thunk on, row by row."
+  },
+  {
+   "id": "n057",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "Lamborghinis. Ferraris. Rolls-Royces. More than 30 cars in about a month.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Cars slide into a long lineup; the camera can't find the end. Rough marks only."
+  },
+  {
+   "id": "n058",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "The priciest car in the crew's fleet? $3.8 million. That's 152 stuffed animals. For one car.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 152,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "A silver hypercar on a scale; plush pile up on the other side."
+  },
+  {
+   "id": "n059",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He doesn't put them in his name. He's careful. He sets up a company.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Lam slides a form over a desk, looking pleased."
+  },
+  {
+   "id": "n060",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He calls it Crypto Administration LLC.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The form turns around: CRYPTO ADMINISTRATION LLC. Detective's hand slowly lowers the magnifier."
+  },
+  {
+   "id": "n061",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He wants another rental house too. It takes $3 million to get it, and he asks if he can see it first.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Lam at tall gates, peeking between the bars."
+  },
+  {
+   "id": "n062",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "Bad idea, he's told. On paper, the house is for a 55-year-old man and his family.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Lease paper prop: a 55-year-old family man; beside it, Lam in a hoodie and a diamond chain."
+  },
+  {
+   "id": "n063",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "And at night, there are the clubs.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "City lights streak; a velvet rope drops."
+  },
+  {
+   "id": "n064",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "One Los Angeles club. One night. $569,000.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 569000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S2",
+    "S3"
+   ],
+   "shot_hint": "Club receipt prints on and on; counter on the receipt."
+  },
+  {
+   "id": "n065",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "That's 23 stuffed animals on one tab.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 23,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Sparkler bottles arrive one by one, each with a plush riding on it."
+  },
+  {
+   "id": "n066",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He throws designer handbags into the crowd like T-shirts at a ball game. Some cost more than a year's rent.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Lam on the banquette winds up and throws; hands reach up; orange handbags spin in slow motion. (Bags worth tens of thousands: S1, S3.)"
+  },
+  {
+   "id": "n067",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "In about three weeks, he and his friends burn through more than $4 million in LA clubs.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 4000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Calendar pages Aug 19 to Sept 10 fall into an ice bucket."
+  },
+  {
+   "id": "n068",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "His own people see where this is going.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Two crew members on a balcony look down at him; music muffled."
+  },
+  {
+   "id": "n069",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "On September 6, one of the money guys texts another partner.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Phone in a dark car. Date tag SEPT 6."
+  },
+  {
+   "id": "n070",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He thinks Malone has \"a huge chance of getting caught.\"",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Text bubble, exact words from the indictment, p. 23: \"a huge chance of getting caught\"."
+  },
+  {
+   "id": "n071",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "The partner hopes he'll simmer down.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Reply bubble; behind it, through the windshield, Lam drives by in another new car."
+  },
+  {
+   "id": "n072",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He does not simmer down.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "shot_hint": "Private jet door opens; friends pour out onto a Miami runway."
+  },
+  {
+   "id": "n073",
+   "beat": "CH3",
+   "chapter": "EXHIBIT 3: Thirty Cars",
+   "speaker": "NARRATOR",
+   "text": "He hid the money. He put the spending under a spotlight.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "BOARD: detective pins the club receipt under a real spotlight."
+  },
+  {
+   "id": "n074",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "But Malone isn't their only weak spot. The other one is tiny.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "CHAPTER TAB. Magnifier slides over lines of a log and stops."
+  },
+  {
+   "id": "n075",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Another partner opens an account to hold almost $30 million. Prosecutors say he forgets to hide his internet address.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "A sign-up page; a small glowing home icon pops up next to it and nobody notices."
+  },
+  {
+   "id": "n076",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Investigators follow it to his rental house. $47,500 a month.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S5"
+   ],
+   "shot_hint": "The glowing line runs from the screen across the map to a front door in Encino."
+  },
+  {
+   "id": "n077",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Then, on September 9, the FBI knocks on a door in New Jersey. It's the son from Connecticut.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Date tag SEPT 9. Apartment hallway, two agents."
+  },
+  {
+   "id": "n078",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "They find $37 million in stolen crypto.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 37000000,
+    "unit": "$",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Counter on a seized laptop in an evidence bag."
+  },
+  {
+   "id": "n079",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "And at his parents' house, he'd stashed $500,000 in cash. In the laundry machine.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Laundry room: agent opens the round door, a duffel sits in the drum."
+  },
+  {
+   "id": "n080",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Yes. Actual money laundering.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "The agent looks at the drum, then at his partner. Beat."
+  },
+  {
+   "id": "n081",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "He agrees to cooperate. Now the FBI has somebody on the inside.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S6"
+   ],
+   "shot_hint": "A chair slides out across an interview table; he sits."
+  },
+  {
+   "id": "n082",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "September 18. Miami. Day 31.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Calendar stops at 31. Waterfront mansion at dusk."
+  },
+  {
+   "id": "n083",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Prosecutors say an off-duty cop leaks the news. They're on their way to arrest you.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Lam's phone lights his face; the smile goes."
+  },
+  {
+   "id": "n084",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Malone Lam walks out behind his mansion, down to the boat dock.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Long tracking shot from behind, the line of parked supercars on one side, the water on the other."
+  },
+  {
+   "id": "n085",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "And drops his phone in the bay.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": true,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Hand opens. Slow fall. Splash. Sound goes underwater."
+  },
+  {
+   "id": "n086",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "It doesn't help.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Blue and red light ripples across the water above the sinking phone."
+  },
+  {
+   "id": "n087",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "The FBI arrests him. Same day, they get his partner at the Los Angeles airport.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S5"
+   ],
+   "shot_hint": "Split screen: dock, airport gate. Cuffs click twice."
+  },
+  {
+   "id": "n088",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "He's wearing a $500,000 watch. Twenty stuffed animals. On his wrist.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 20,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Cuff closes beside the watch."
+  },
+  {
+   "id": "n089",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "In court, a judge hears about the cars and the clubs. She says it sounds like \"Ferris Bueller gone bad.\"",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "Judge (silent) lowers her glasses; typed quote card: \"Ferris Bueller gone bad\". Magistrate Judge Alicia Valle, Miami."
+  },
+  {
+   "id": "n090",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "And from jail, on a recorded line, Lam talks to his friends.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Jail phone on the wall, a small red REC light above it."
+  },
+  {
+   "id": "n091",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "\"We always talked about what it would be like if I were to go down, but never thought it would be this crazy.\"",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Transcript paper prop, exact words, indictment p. 31. Narrator reads it flat; Lam's mouth does not sync."
+  },
+  {
+   "id": "n092",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "And the shopping still doesn't stop.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S7"
+   ],
+   "shot_hint": "Orange box with a ribbon on a doorstep."
+  },
+  {
+   "id": "n093",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "While he sits in jail, his friends use stolen money to buy his girlfriend Hermes bags.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S7"
+   ],
+   "shot_hint": "Split: a jail tray slides in; a designer bag slides out of tissue paper. Girlfriend = hands only, not named."
+  },
+  {
+   "id": "n094",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "Prosecutors end up charging 18 people. Most of them under the law built to take down the mob.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "shot_hint": "Board fills: eighteen blank cards, one tied to the next."
+  },
+  {
+   "id": "n095",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "September 2026. Malone Lam pleads guilty. He's 22.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S2",
+    "S4"
+   ],
+   "shot_hint": "Courtroom: Lam in a plain suit stands. Name tag again."
+  },
+  {
+   "id": "n096",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "The judge asks if he remembers which cars he bought himself.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S2"
+   ],
+   "shot_hint": "Lam's eyes go up, counting; a parade of tiny cars circles his head."
+  },
+  {
+   "id": "n097",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "He's giving up a lot of them, to help pay back the victims.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S4"
+   ],
+   "shot_hint": "Tow trucks pull the lineup away, one by one, until the garage is empty."
+  },
+  {
+   "id": "n098",
+   "beat": "CH4",
+   "chapter": "EXHIBIT 4: Off the Dock",
+   "speaker": "NARRATOR",
+   "text": "He's facing up to 20 years. But a garage full of cars isn't $245 million. Where's the rest?",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S2",
+    "S4"
+   ],
+   "shot_hint": "Detective alone in the empty garage, one oil stain, notebook out."
+  },
+  {
+   "id": "n099",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Back to the stuffed animals.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "Detective's desk, the first plush, seam open. Chalkboard: 9,800."
+  },
+  {
+   "id": "n100",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "The FBI found a lot of them. The $37 million. About $20 million one partner agreed to hand over.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S3",
+    "S5"
+   ],
+   "shot_hint": "Rows of plush roll into an evidence room."
+  },
+  {
+   "id": "n101",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Some went to cars. Some went to clubs. Some got stolen from the guys who stole it.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Three quick callbacks: the scale, the receipt, the car window in the garage."
+  },
+  {
+   "id": "n102",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "But a month after the arrests, prosecutors said at least $100 million was still missing.",
+   "card": false,
+   "counter": {
+    "from": 0,
+    "to": 100000000,
+    "unit": "$",
+    "colour": "orange"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S5"
+   ],
+   "shot_hint": "Warehouse from Exhibit 2: a huge empty section under one light."
+  },
+  {
+   "id": "n103",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "That's 4,000 stuffed animals. And two years later, a lot of it still can't be traced.",
+   "card": true,
+   "counter": {
+    "from": 0,
+    "to": 4000,
+    "unit": "stuffed animals",
+    "colour": "gold"
+   },
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "shot_hint": "Camera drifts over the empty shelves; dust."
+  },
+  {
+   "id": "n104",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "It belonged to a man who picked up his phone.",
+   "card": false,
+   "counter": null,
+   "detective": false,
+   "hold": true,
+   "sources": [
+    "S3"
+   ],
+   "shot_hint": "The Washington kitchen. The phone, face up, dark."
+  },
+  {
+   "id": "n105",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "So if somebody calls about your account, and they sound really helpful? Hang up. Look up the number yourself.",
+   "card": false,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1"
+   ],
+   "shot_hint": "The phone lights: INCOMING CALL. Detective's gloved finger presses decline."
+  },
+  {
+   "id": "n106",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "They could hide the money in a toy. They couldn't hide what it bought.",
+   "card": true,
+   "counter": null,
+   "detective": false,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Plush in front, Lam's empty garage reflected in its plastic eyes."
+  },
+  {
+   "id": "n107",
+   "beat": "END",
+   "chapter": null,
+   "speaker": "NARRATOR",
+   "text": "Thirty-one days. $245 million. Case closed.",
+   "card": true,
+   "counter": null,
+   "detective": true,
+   "hold": false,
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "shot_hint": "Detective turns the plush upside down: empty. Closes the file; red CASE CLOSED stamp. End screen: The Coin, 10 s."
+  }
+ ]
+}
