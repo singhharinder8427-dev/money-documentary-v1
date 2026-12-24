@@ -747,3 +747,8 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Mansion call center, Los Angeles (night) | `ml_places.py` `MANSION`, `DESKS` | marble hall, chandelier, gallery with eleven BATH doors, folding tables with plastic cloths, cables, cans | LOCKED |
 | Miami waterfront house + dock (night) | `ml_places.py` `DOCK` + `police()`, `cell()` | lit white villa, sports cars, palms, motorboat, wooden dock, skyline + moon on the bay, red / blue police light | LOCKED |
 | Under the dock | `ml_places.py` `UNDER` + `surface()`, `bubbles()`, `fish()` | pilings, sea grass, light shafts, police light rippling from above, glowing phone sinking | LOCKED |
+| Los Angeles nightclub (night) | `videos/malone-lam/ml_places2.py` `CLUB` + `beams()`, `sparkler()`, `crowd()` | VIP velvet sofa on a platform, bottles in ice buckets, DJ booth + LED wall, mirror ball, balcony with two silhouettes, rope, crowd with phones | LOCKED |
+| Designer handbag (generic) | `ml_places2.py` `handbag()` | structured pink bag, gold buckle, no brand | LOCKED |
+| Cars, detailed side view | `ml_places2.py` `car(kind='super' / 'hyper' / 'sedan' / 'suv' / 'boxy')` | five generic body types, glass, rims, headlights, floor reflection | LOCKED |
+| Car showroom / empty garage (night) | `ml_places2.py` `SHOWROOM` + `lineup(n, empty)` | 12 bays, one ceiling light per car (lights come on as he buys); empty version with oil stains | LOCKED |
+| Bear warehouse, full / nearly empty | `ml_places2.py` `WAREHOUSE`, `WAREHOUSE_EMPTY` + `forklift()`, `dust()` | true-perspective aisle, racks of stuffed bears both sides, lamps, lane lines | LOCKED |
