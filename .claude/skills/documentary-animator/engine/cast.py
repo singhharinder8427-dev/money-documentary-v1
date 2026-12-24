@@ -312,3 +312,11 @@ CAST.update({
  'developer2': dict(skin='#8A5A3C', skin_d='#6E4428', suit='#5A2E3A', suit_d='#44222C', shirt='#5A2E3A', tie=None, outfit='sweater', hair='curly', hair_col='#121212',
                     glasses=True, lanyard='#2A5BD7'),
 })
+
+# ---- Malone Lam (case 003, 24 Dec 2026) - LOCKED by the owner 24 Dec 2026. Real person, pleaded guilty 8 Sept 2026: signature traits
+# only (thick black fringe to the brows, slim face, clean-shaven), never a photo likeness; always shown with a name tag. Two looks: club and court.
+REAL['lam'] = dict(skin='#EFCDA6', skin_d='#D3AC82', suit='#F1EEE8', suit_d='#CFCAC2', shirt='#FFFFFF', tie=None, outfit='hoodie', hair='fringe', hair_col='#17161C',
+                   face_shape=(.95, 1.02), pants='#23252E', shoes='#F1EEE8', chain='pendant', watch='gold')
+REAL['lam_court'] = dict(skin='#EFCDA6', skin_d='#D3AC82', suit='#3A3F4A', suit_d='#2A2E36', shirt='#FFFFFF', tie='#23252E', outfit='suit', hair='fringe', hair_col='#17161C',
+                         face_shape=(.95, 1.02))
+for _k in ('lam', 'lam_court'): CAST[_k] = REAL[_k]; NAMES[_k] = 'MALONE LAM'
