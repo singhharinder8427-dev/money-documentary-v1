@@ -742,3 +742,13 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Fringe hairstyle | kit `hair='fringe'` | thick straight fringe with choppy tips, brows stay visible | LOCKED |
 | Stuffed bear (hero object, $25,000) | `videos/malone-lam/ml_props.py` `plush(state='closed' / 'open' / 'empty')` | teal plush, cream belly, crooked white seam; cash pushes out; limp and empty at the end. Teal = this toy only | LOCKED |
 | Strapped $100 bundle | `ml_props.py` `bill()` | flat green bills with a paper strap | LOCKED |
+| The callers (3 variants, generic crew) | cast `caller` `caller2` `caller3` | headsets, hoodies / sweater; never named or tagged | LOCKED |
+| Victim's kitchen, Washington (night) | `videos/malone-lam/ml_places.py` `KITCHEN` + `laptop(state, k)`, `ring()` | wood table, pendant lamp, row houses + Capitol through the window, wallet safe with a second red cursor, ringing phone; the man only from behind, no face | LOCKED |
+| Mansion call center, Los Angeles (night) | `ml_places.py` `MANSION`, `DESKS` | marble hall, chandelier, gallery with eleven BATH doors, folding tables with plastic cloths, cables, cans | LOCKED |
+| Miami waterfront house + dock (night) | `ml_places.py` `DOCK` + `police()`, `cell()` | lit white villa, sports cars, palms, motorboat, wooden dock, skyline + moon on the bay, red / blue police light | LOCKED |
+| Under the dock | `ml_places.py` `UNDER` + `surface()`, `bubbles()`, `fish()` | pilings, sea grass, light shafts, police light rippling from above, glowing phone sinking | LOCKED |
+| Los Angeles nightclub (night) | `videos/malone-lam/ml_places2.py` `CLUB` + `beams()`, `sparkler()`, `crowd()` | VIP velvet sofa on a platform, bottles in ice buckets, DJ booth + LED wall, mirror ball, balcony with two silhouettes, rope, crowd with phones | LOCKED |
+| Designer handbag (generic) | `ml_places2.py` `handbag()` | structured pink bag, gold buckle, no brand | LOCKED |
+| Cars, detailed side view | `ml_places2.py` `car(kind='super' / 'hyper' / 'sedan' / 'suv' / 'boxy')` | five generic body types, glass, rims, headlights, floor reflection | LOCKED |
+| Car showroom / empty garage (night) | `ml_places2.py` `SHOWROOM` + `lineup(n, empty)` | 12 bays, one ceiling light per car (lights come on as he buys); empty version with oil stains | LOCKED |
+| Bear warehouse, full / nearly empty | `ml_places2.py` `WAREHOUSE`, `WAREHOUSE_EMPTY` + `forklift()`, `dust()` | true-perspective aisle, racks of stuffed bears both sides, lamps, lane lines | LOCKED |

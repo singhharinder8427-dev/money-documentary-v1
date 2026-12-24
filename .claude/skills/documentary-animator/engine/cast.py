@@ -320,3 +320,8 @@ REAL['lam'] = dict(skin='#EFCDA6', skin_d='#D3AC82', suit='#F1EEE8', suit_d='#CF
 REAL['lam_court'] = dict(skin='#EFCDA6', skin_d='#D3AC82', suit='#3A3F4A', suit_d='#2A2E36', shirt='#FFFFFF', tie='#23252E', outfit='suit', hair='fringe', hair_col='#17161C',
                          face_shape=(.95, 1.02))
 for _k in ('lam', 'lam_court'): CAST[_k] = REAL[_k]; NAMES[_k] = 'MALONE LAM'
+
+# Crew role for case 003: the caller (generic, never named or tagged, not modeled on any real person). Three variants fill the call center. CREATED (Claude)
+CAST['caller'] = dict(skin='#D9A47A', skin_d='#B98259', suit='#7A2E3A', suit_d='#5A2029', shirt='#E8E2D8', tie=None, outfit='hoodie', hair='curly', hair_col='#2A1A12', headset=True, pants='#2A2E36')
+CAST['caller2'] = dict(skin='#F2D3B5', skin_d='#D9B593', suit='#5B6474', suit_d='#424A58', shirt='#E8E2D8', tie=None, outfit='hoodie', hair='buzz', hair_col='#8A5A2E', headset=True, pants='#2A2E36')
+CAST['caller3'] = dict(skin='#8D5A3B', skin_d='#6F4429', suit='#C9A98A', suit_d='#A98A6C', shirt='#3A2E26', tie=None, outfit='sweater', hair='quiff', hair_col='#15110F', headset=True, pants='#2A2E36')
