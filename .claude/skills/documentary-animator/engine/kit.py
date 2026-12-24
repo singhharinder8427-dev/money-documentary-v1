@@ -146,7 +146,7 @@ ARM = {  # left arm: (elbow, hand, show_hand); right arm is mirrored
     'wave': ((-150, -380), (-176, -470), True),    # hand up by the head
     'count': ((-126, -300), (-120, -372), True)}   # hand raised in front (counting / listing)
 FRONT_POSES = ('facepalm', 'phone')
-HAIR_STYLES = ('bald', 'slick', 'silver', 'bob', 'curly', 'buzz', 'bun', 'long', 'quiff', 'swoop', None)
+HAIR_STYLES = ('bald', 'slick', 'silver', 'bob', 'curly', 'buzz', 'bun', 'long', 'quiff', 'swoop', 'fringe', None)
 OUTFITS = ('suit', 'open', 'sweater', 'hoodie', 'jacket', 'vest', 'trench', 'inverness')   # suit = jacket+tie (locked default); open = jacket, open collar, no tie; trench / inverness (Sherlock cape coat) = money detective (8 Dec 2026)
 
 def _arm(spec):  # 'name' or ('from', 'to', k) blended with overshoot; ('from', 'to', k, 'raw') = k already shaped (engine/motion.py)
@@ -442,6 +442,15 @@ def draw_char(c, x, y, s, spec, face=0.0, eyes='dot', mouth='smile', brow=0.0, b
                 c.drawPath(gp, fp(spec['hair_grey'])); c.drawPath(gp, ink(lw * .7))
         for k_ in (0, 1, 2):   # comb lines sweeping back
             cl = skia.Path(); cl.moveTo(-30 + fs + k_ * 34, -R - 30 + k_ * 4); cl.quadTo(10 + fs + k_ * 30, -R - 38, 50 + fs + k_ * 24, -R - 22 + k_ * 6); c.drawPath(cl, ink(lw * .45, (120, 120, 140)))
+    if hair == 'fringe':   # thick straight fringe down to the brows, full rounded top, choppy tips (Malone Lam, 24 Dec 2026)
+        fs = face * 10; hf = skia.Path(); hf.moveTo(-R - 7, 6); hf.cubicTo(-R - 20, -40, -R - 16, -R - 6, -R + 34, -R - 26)
+        hf.cubicTo(-30, -R - 46, 44, -R - 46, R - 30, -R - 24); hf.cubicTo(R + 18, -R - 4, R + 20, -40, R + 7, 6)
+        hf.lineTo(R - 7, -16)
+        for tx, ty in ((80, -58), (67, -46), (50, -66), (33, -52), (16, -69), (-2, -48), (-19, -68), (-37, -51), (-54, -66), (-69, -46), (-81, -57)): hf.lineTo(tx + fs, ty)
+        hf.lineTo(-R + 7, -16); hf.close(); c.drawPath(hf, fp(hcol)); c.save(); c.clipPath(hf, doAntiAlias=True)
+        gl = skia.Path(); gl.moveTo(-70 + fs, -98); gl.quadTo(-52 + fs, -122, -14 + fs, -128); gl.quadTo(-44 + fs, -108, -58 + fs, -86); gl.close(); c.drawPath(gl, fp((104, 108, 136), 200, blur=2.5))   # soft shine on one side
+        for k_ in range(6): cl = skia.Path(); cl.moveTo(-8 + fs * .5 + (k_ - 2.5) * 10, -R - 30); cl.quadTo((k_ - 2.5) * 30 + fs, -R + 4, (k_ - 2.5) * 32 + fs, -66); c.drawPath(cl, ink(lw * .4, (70, 72, 92), 170))
+        c.restore(); c.drawPath(hf, ink(lw))
     if hat and spec.get('hat_style') == 'boater':   # flat straw boater (1920s)
         oval(c, -R - 38, -70, R + 38, -44, spec.get('hat_col', '#E8C77A'), lw)
         cr = skia.Path(); cr.addRRect(skia.RRect.MakeRectXY(skia.Rect(-R + 8, -R - 18, R - 8, -54), 8, 8)); shape(c, cr, spec.get('hat_col', '#E8C77A'), lw)

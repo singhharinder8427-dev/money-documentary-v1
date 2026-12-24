@@ -75,7 +75,7 @@ L = [
 
 ('CH3', C3, "So does Malone Lam lie low? He goes shopping.", '', None, 'S1', "CHAPTER TAB. Smash cut: showroom lights thunk on, row by row."),
 ('CH3', C3, "Lamborghinis. Ferraris. Rolls-Royces. More than 30 cars in about a month.", '', None, 'S1', "Cars slide into a long lineup; the camera can't find the end. Rough marks only."),
-('CH3', C3, "The priciest car in the crew's fleet? $3.8 million. That's 152 stuffed animals. For one car.", '', b(152), 'S1', "A silver hypercar on a scale; plush pile up on the other side."),
+('CH3', C3, "The priciest car in the crew's fleet? $3.8 million. That's 152 stuffed animals. For one car.", '', b(152), 'S1', "A silver hypercar parks on a painted bay; the empty bay next to it fills with plush, layer by layer, until the pile hides the car."),
 ('CH3', C3, "He doesn't put them in his name. He's careful. He sets up a company.", '', None, 'S1', "Lam slides a form over a desk, looking pleased."),
 ('CH3', C3, "He calls it Crypto Administration LLC.", 'C', None, 'S1', "The form turns around: CRYPTO ADMINISTRATION LLC. Detective's hand slowly lowers the magnifier."),
 ('CH3', C3, "He wants another rental house too. It takes $3 million to get it, and he asks if he can see it first.", '', None, 'S1', "Lam at tall gates, peeking between the bars."),
@@ -120,7 +120,7 @@ L = [
 
 ('END', None, "Back to the stuffed animals.", '', None, 'S1', "Detective's desk, the first plush, seam open. Chalkboard: 9,800."),
 ('END', None, "The FBI found a lot of them. The $37 million. About $20 million one partner agreed to hand over.", '', None, 'S3 S5', "Rows of plush roll into an evidence room."),
-('END', None, "Some went to cars. Some went to clubs. Some got stolen from the guys who stole it.", '', None, 'S1 S3', "Three quick callbacks: the scale, the receipt, the car window in the garage."),
+('END', None, "Some went to cars. Some went to clubs. Some got stolen from the guys who stole it.", '', None, 'S1 S3', "Three quick callbacks: the bay full of plush, the club receipt, the car window in the garage."),
 ('END', None, "But a month after the arrests, prosecutors said at least $100 million was still missing.", '', o(100000000), 'S5', "Warehouse from Exhibit 2: a huge empty section under one light."),
 ('END', None, "That's 4,000 stuffed animals. And two years later, a lot of it still can't be traced.", 'C', b(4000), 'S1 S4', "Camera drifts over the empty shelves; dust."),
 ('END', None, "It belonged to a man who picked up his phone.", 'H', None, 'S3', "The Washington kitchen. The phone, face up, dark."),

@@ -734,3 +734,11 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Court / money props, chapter 2-3 | `hk_ch2.py` `cell_door` `envelope` `big_screen` `crown` `gauge`; `hk_ch3.py` `price_tag` `clip_tile` `sedan` `judge_sheet` | cell door, ransom envelope, big trailer screen, Crown Court shot helper, risk gauge, price tag, clip tile, sedan, judge's sentence sheet | CREATED (Claude) |
 | Diary page + calendar flip | `hk_props2.py` `diary_page`, `hk_ch4.py` `e4_flip` / `e4_cal` | NOV 9 to 16 diary pages; calendar flip to the release date | CREATED (Claude) |
 | GTA 6 Hacker video tools | `videos/gta6-hacker/hk_qa.py`, `hk_audio.py`, `owner_voice.py`, `hk_core.py` | QA checker A1-A10 without a render (`qa/gta6-hacker-qa-report.md`); full sound mix with 74 scanned sound cues; narration tightening + word timing; `finish()` fixes repeated transitions | CREATED (Claude) |
+
+## "How a 20-Year-Old Stole $245 Million and Got Caught in 31 Days" (Malone Lam, case 003, 24 Dec 2026) - LOCKED by the owner 24 Dec 2026
+| Name | Key / code | What | Status |
+|---|---|---|---|
+| Malone Lam (REAL, pleaded guilty 8 Sept 2026) | cast `lam` (club: white hoodie, gold chain + watch), `lam_court` (gray suit) | thick black fringe, slim face, clean-shaven; always name-tagged | LOCKED |
+| Fringe hairstyle | kit `hair='fringe'` | thick straight fringe with choppy tips, brows stay visible | LOCKED |
+| Stuffed bear (hero object, $25,000) | `videos/malone-lam/ml_props.py` `plush(state='closed' / 'open' / 'empty')` | teal plush, cream belly, crooked white seam; cash pushes out; limp and empty at the end. Teal = this toy only | LOCKED |
+| Strapped $100 bundle | `ml_props.py` `bill()` | flat green bills with a paper strap | LOCKED |
