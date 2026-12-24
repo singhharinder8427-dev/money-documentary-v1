@@ -14,7 +14,7 @@ import flat_gta as FG                                            # rough GTA VI 
 
 MANILA, MANILA_D = '#E2C285', '#C9A462'
 
-def case_folder(c, x, y, w=760, rot=-3, open_k=0.0, stamp_t=-1.0, inner=None):
+def case_folder(c, x, y, w=760, rot=-3, open_k=0.0, stamp_t=-1.0, inner=None, case='CASE 002'):
     """Manila case file centred at (x, y). open_k 0..1 = the front cover flips up (foreshortened), showing `inner(c, w, h)` drawn in
     folder coords (0,0 = top-left of the folder). stamp_t = seconds since the CASE FILE stamp hit (-1 = not yet)."""
     h = w * .7; c.save(); c.translate(x, y); c.rotate(rot); c.translate(-w / 2, -h / 2)
@@ -33,7 +33,7 @@ def case_folder(c, x, y, w=760, rot=-3, open_k=0.0, stamp_t=-1.0, inner=None):
         if stamp_t >= 0:                                       # circular rubber stamp (paper.round_stamp): variety vs the sentence stamps
             r = w * .15; kk = 2.2 - 1.2 * ease_out(min(stamp_t / .18, 1)); a = min(stamp_t / .06, 1)
             c.save(); c.translate(w * .78, h * .66); c.scale(kk, kk); c.saveLayerAlpha(None, int(255 * a))
-            round_stamp(c, 'FOLLOW THE MONEY', 'CASE 002', 0, 0, r=r, col=RED, rot=-12); c.restore(); c.restore()
+            round_stamp(c, 'FOLLOW THE MONEY', case, 0, 0, r=r, col=RED, rot=-12); c.restore(); c.restore()
         c.restore()
     c.restore()
 
