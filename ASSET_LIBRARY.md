@@ -758,3 +758,8 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Parking garage (night) | `ml_places3.py` `PARKING` + `trunk_lid()` | pillars B2 / B3, strip lights, EXIT sign, bay lines | LOCKED |
 | Connecticut street (day) | `ml_places3.py` `LANE` + `van()`, `bow()`, `keys()` | clapboard colonials, big trees, stone wall, FOR SALE sign; white van, gift bow, car keys with the bow | LOCKED |
 | New Mexico adobe house (night) | `ml_places3.py` `ADOBE` + `window(k)`, `camera_led()`, `tripod_phone()`, `brick()` | smashed window with a silhouette and flashlight, security camera, phone streaming from across the street | LOCKED |
+| Papers + quotes (case 003) | `videos/malone-lam/ml_props2.py` `club_receipt` `name_list` `llc_form` `lease` `court_order` `jail_call` `judge_quote` `quote_paper` | paper.py look; exact quotes from the indictment and AP | LOCKED |
+| Phone screens | `ml_props2.py` `alerts(n)`, `text_thread(u1, u2)` | a week of security alerts; two-bubble text thread | LOCKED |
+| Washing machine with cash, flatbed tow truck, DAY counter page | `ml_props2.py` `laundry`, `tow_truck(load)`, `day_card(n)` | door swings open on a duffel; amber lights, car on the bed; tear-off DAY pages | LOCKED |
+| Bear tally | `ml_props2.py` `bear_tally(n)` | bears lined up as a measuring stick with the count | LOCKED |
+| Company marks (rough) | `ml_props2.py` `google`, `gemini`, `car_badge('lamborghini' / 'ferrari' / 'rolls')` | simplified shapes in the companies' colours | LOCKED |

@@ -58,3 +58,8 @@ Brief (owner): research + write, about 8 min, English (US), cloud render. Format
 - The two DOJ releases (May 2025, Dec 2025) did not open here; confirm in a browser.
 - Who made the call: AP says two partners; the 2024 memo says Serrano and Lam. The script says "the caller" and never puts Lam on the phone.
 - "Hang up. Look up the number yourself." is general safety advice, not a sourced claim.
+
+## Company marks on screen (rough 2D versions, rule 3b)
+- Google: #4285F4 #EA4335 #FBBC05 #34A853 (widely published; not checked on Google's own brand page).
+- Gemini (crypto exchange): #00DCFA on black - third-party palette sites only; its press kit was not opened.
+- Lamborghini gold + black, Ferrari yellow with the Italian flag bar, Rolls-Royce midnight blue + silver: third-party palette sites and descriptions only. Check each brand page before upload.
