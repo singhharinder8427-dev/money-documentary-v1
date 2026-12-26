@@ -1,6 +1,6 @@
 # Asset plan - Malone Lam (case 003)
 Look: flat-vector illustration built as 2.5D layered sets (CLAUDE.md 3d), brand vignette, night + day only. Each new item: research checklist, one QA still
-(asked for first), grounding + depth check, then an ASSET_LIBRARY.md row as CREATED (Claude). Status: PLAN, nothing built.
+(asked for first), grounding + depth check, then an ASSET_LIBRARY.md row as CREATED (Claude). Status: BUILT (24-26 Dec 2026).
 
 ## 1. Reuse
 | Need (lines) | Library asset |

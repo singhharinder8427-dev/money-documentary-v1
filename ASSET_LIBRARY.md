@@ -763,3 +763,18 @@ New optional keys in `kit.draw_char`, default off - every existing look re-drawn
 | Washing machine with cash, flatbed tow truck, DAY counter page | `ml_props2.py` `laundry`, `tow_truck(load)`, `day_card(n)` | door swings open on a duffel; amber lights, car on the bed; tear-off DAY pages | LOCKED |
 | Bear tally | `ml_props2.py` `bear_tally(n)` | bears lined up as a measuring stick with the count | LOCKED |
 | Company marks (rough) | `ml_props2.py` `google`, `gemini`, `car_badge('lamborghini' / 'ferrari' / 'rolls')` | simplified shapes in the companies' colours | LOCKED |
+| Teen bedroom, Singapore (night) | `videos/malone-lam/ml_places4.py` `SGROOM` | housing blocks with lit corridors through a grille window, aircon, fan, gaming chair, desk with a big monitor | CREATED (Claude) |
+| Bare living room, Texas (night) | `ml_places4.py` `TEXAS` + `gaming_chair()` | window on a flat prairie with a water tower, moving boxes, TV on the floor | CREATED (Claude) |
+| US federal courtroom, front and from the bench | `ml_places4.py` `COURT`, `GALLERY` + `us_flag()`, `seal()` | wood panels, seal, flags, raised bench; doors, pews with people, defense table | CREATED (Claude) |
+| Jail phone wall | `ml_places4.py` `JAIL` + `handset()`, `jail_cord()` | painted blocks, steel wall phone with armored cord, ALL CALLS ARE RECORDED plate | CREATED (Claude) |
+| Airport security + airport gate | `ml_places4.py` `XRAY` + `xray_box()`, `xray_screen()`; `GATE52` | belt, X-ray machine, screen showing blocks of cash; gate seats, plane at the window | CREATED (Claude) |
+| Laundry room | `ml_places4.py` `LAUNDRY` + `dryer()`, `basket()` | tiled wall, shelf, checker floor, window | CREATED (Claude) |
+| Front porch, two versions (day) | `ml_places4.py` `PORCH` (red door), `PORCH2` (Los Angeles rental, wood door) | clapboards, fanlight, lantern, doormat, planters | CREATED (Claude) |
+| Gates of a big house (night) | `ml_places4.py` `GATE` + `gate(k)` | stone pillars with lanterns, iron gates, hedges, lit mansion and palms | CREATED (Claude) |
+| Apartment corridor (night) | `ml_places4.py` `HALL` + `hall_door(k, inside)` | doors 4A-4C, wall lamps, carpet, EXIT sign; door 4B opens | CREATED (Claude) |
+| FBI interview room, evidence room | `ml_places4.py` `INTERVIEW` + `recorder()`; `EVIDENCE` + `ev_bag()`; `ml_ch5.py` `cart()` | one-way mirror, steel table, hanging lamp; shelves of numbered boxes, evidence bag, cart | CREATED (Claude) |
+| Inside a parked car, private jet on the runway (night) | `ml_places4.py` `CARIN`, `RUNWAY` | windshield with the club street, dashboard; jet with open door and stairs | CREATED (Claude) |
+| Dark map, coin tumbler, coins | `ml_places4.py` `dark_map()`, `tumbler()`, `coin()`; `ml_map.py` | navy world map (locked outlines), glass drum: gold coins in, blank coins out | CREATED (Claude) |
+| Small props | `ml_kit.py` `fist()` `blade()` `headset()` `carkeys()` `crew_table()` `big_monitor()` `laptop2()` `chalkboard()`; `ml_ch1.py` `blockworld()`; `ml_ch4.py` `giftbox()` | hands with sleeves, letter opener, top-down crew table, our own blocky game world, gift box | CREATED (Claude) |
+| Evidence board, case 003 | `ml_kit.py` `exhibits()`, `PICS`, `note()` | photos THE CALL, THE MAIL, DANBURY, THE CLUBS, THE PHONE with red string on the office board | CREATED (Claude) |
+| Malone Lam video tools | `videos/malone-lam/ml_core.py`, `ml_video.py`, `ml_qa.py` | word timing, captions, transitions, acting helpers; automatic check incl. covered faces and overlapping tags | tools |

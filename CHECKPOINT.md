@@ -1,6 +1,18 @@
-# Checkpoint - 6 Dec 2026 (read this right after START_HERE.md)
+# Checkpoint - 26 Dec 2026 (read this right after START_HERE.md)
 
-## LATEST (6 Dec 2026) - ELON video FINISHED: full video rendered (cloud), owner: "Perfect"; upload files done; all merged into main
+## LATEST (26 Dec 2026) - MALONE LAM (case 003): ALL SHOTS CODED, automatic check clean, NOT rendered, no narration yet
+Video: `videos/malone-lam` - "How a 20-Year-Old Stole $245 Million and Got Caught in 31 Days", THE DIRTY DOLLAR FILES case 003, English, about 8:24 incl. the end
+screen (owner, 26 Dec: keep "The Coin"). Script locked + shot plan approved 24 Dec.
+- **Code:** `ml_core.py` (timing, captions, chapter tabs, transitions, acting), `ml_kit.py` (shared pieces), `ml_places4.py` (16 small sets), shots in `ml_ch0.py` (hook)
+  .. `ml_ch5.py` (verdict), runner `ml_video.py` (`check`, `qa`, `still`, `list`, `render`). Every element lands on a word.
+- **Timing is an ESTIMATE** (155 wpm). When the narration arrives: write `timing.json` (as `videos/gta6-hacker/owner_voice.py` does); every shot re-times itself; run the check again.
+- **Check:** `python3 videos/malone-lam/ml_qa.py` -> `qa/malone-lam-qa-report.md`, all rows pass; stills of every shot looked at (owner OK for check stills, 26 Dec).
+- **Not done:** court news (hearing of 8 Dec 2026; the script says "facing up to 20 years"), narration, sound mix (no `ml_audio.py` yet, row A4 not run), company colours on their
+  brand pages, render (cloud, ask first), thumbnails, `youtube.md`.
+- Small sets and props of this pass are CREATED (Claude) in `ASSET_LIBRARY.md`.
+- Finished in between: GTA 6 One Day (Dec 8) and The GTA 6 Hacker, case 002 (final render 13 Dec, title chosen 17 Dec); upload status not recorded.
+
+## EARLIER (6 Dec 2026) - ELON video FINISHED: full video rendered (cloud), owner: "Perfect"; upload files done; all merged into main
 Video: `videos/elon-trillionaire` - "How Elon Musk Became the First Trillionaire", English, 6:01 (361.3 s), whole video in the
 flat 2.5D style (opening `flat_trial_bank30.py` + `flat_ch1..4.py`, joined by `flat_full.py`, shared kit `flat25.py`), the owner's
 ElevenLabs narration, end screen 'The Coin'. Work came from branch `claude/vigilant-cerf-1um0kq`; merged into `main` on 6 Dec 2026.
